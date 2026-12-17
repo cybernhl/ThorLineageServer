@@ -1,0 +1,90 @@
+name: Smoke Test
+
+# Manual / test-branch only. Downloads the private runtime bundle (runtime
+# config/data/maps + DB schema) from a secret URL; nothing private is
+# committed to this public repo. Delete this branch when done testing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci-smoke-test]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: smoke-root
+          MARIADB_DATABASE: 182_user
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Download private runtime bundle
+        env:
+          BUNDLE_URL: ${{ secrets.RUNTIME_BUNDLE_URL }}
+        run: |
+          if [ -z "$BUNDLE_URL" ]; then
+            echo "::error::Secret RUNTIME_BUNDLE_URL is not set. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          curl -sL -o bundle.zip "$BUNDLE_URL"
+          file bundle.zip
+          mkdir -p bundle
+          unzip -q bundle.zip "Lineage/runtime/*" "Lineage/old_ref/*/182_user.sql" -d bundle || unzip -q bundle.zip -d bundle
+          find bundle -maxdepth 3 -type d | head -20
+
+      - name: Import schema
+        run: |
+          SQL=$(find bundle -name 182_user.sql | head -1)
+          echo "Schema: $SQL"
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client
+          mariadb -h127.0.0.1 -uroot -psmoke-root 182_user < "$SQL"
+          mariadb -h127.0.0.1 -uroot -psmoke-root -e "SELECT COUNT(*) AS tables_in_182_user FROM information_schema.tables WHERE table_schema='182_user';"
+
+      - name: Prepare runtime
+        run: |
+          cp -r bundle/Lineage/runtime ./runtime-run
+          cd runtime-run
+          # Linux is case-sensitive; the pack was built on Windows
+          [ -d Config ] && [ ! -e config ] && ln -s Config config || true
+          [ -d Data ] && [ ! -e data ] && ln -s Data data || true
+          ls
+
+      - name: Run GameServer (smoke)
+        run: |
+          cd runtime-run
+          timeout 90 java -Xms512m -Xmx1024m -cp GameServer.jar com.lineage.Server > server_output.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 18); do
+            sleep 5
+            if ss -tln | grep -qE ':(2000|2106|7777|20000) '; then
+              echo "Game port listening:"
+              ss -tln | grep -E ':(2000|2106|7777|20000) '
+              break
+            fi
+            kill -0 $SERVER_PID 2>/dev/null || { echo "Server exited early"; break; }
+          done
+          echo "===== server_output.log (tail) ====="
+          tail -100 server_output.log || true
+          kill $SERVER_PID 2>/dev/null || true
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-server-log
+          path: runtime-run/server_output.log
+          retention-days: 7
