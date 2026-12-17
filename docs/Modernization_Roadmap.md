@@ -1,0 +1,64 @@
+# 現代化逐步改寫路線
+
+日期：2026-12-18
+適用：ThorLineageServer（1.82 核心 shadow 改寫版，Java 1.8、Gradle）
+
+## 工作原則（不變）
+
+1. **不污染原始碼**：原始 reference 保持原樣、可隨時比對；改寫在新 folder／shadow 方式進行，穩定後才正式取代。
+2. **小步改、小步驗證、小步 push**：像資深工程師維護 legacy 系統一樣，一次只改一個邊界或一個模組，驗證通過就 commit＋push，不累積大改動才推。每步都要能單獨 revert。
+3. **先能跑，再變好**：開發階段先求勉強能跑；安全性警告與 build 通過之間取捨時，先記錄取捨理由，再逐步還債。
+4. **驗證分級**：編譯驗證（GitHub Actions 正規 Gradle build）→ 啟動驗證（jar 啟動、log 無 FATAL）→ 連線驗證（Python 假客戶端連線／送首包）→ 行為驗證（對照 reference 或公開 L1J 的預期行為）。每階段至少做到前兩級，碰封包與遊戲邏輯的階段要做到第三、四級。
+5. **文件跟著走**：每階段的決策與取捨寫進 `docs/`，讓 repo 對後來的人有參考意義。來源比對見 `Reference_Code_Comparison.md`。
+
+## 階段規劃
+
+### 階段 0：文件與 CI（進行中）
+
+- 範圍：reference 來源比對文件、本路線文件；GitHub Actions workflow（Gradle build、jar artifact）。
+- 驗證：Actions 綠燈、artifact 可下載。
+- 完成標準：push 後 CI 自動編譯，結果可查；不再靠本機 Gradle daemon（助理 VM 的 loopback 限制使本機 Gradle 不可靠）。
+
+### 階段 1：Java 17 編譯驗證
+
+- 範圍：只升編譯目標到 Java 17，不改遊戲邏輯。處理舊相依與被移除 API：Netty 3.6.2、`sun.misc` shim、反射存取、舊 MySQL driver 類別名（`com.mysql.jdbc.Driver`）等。
+- 做法：先在 shadow／新設定上試編，錯誤逐類修；dependency 替換優先安全性警告多的，記錄每項替換理由。
+- 驗證：Actions 以 JDK 17 build 通過；jar 啟動到 config 載入階段（缺 runtime 資料時錯誤訊息可判讀）。
+- 完成標準：Java 17 編譯零錯誤，Java 8 行為不回歸（或明確宣告放棄 Java 8）。
+
+### 階段 2：DatabaseFactory 抽介面＋SQLite 開發模式
+
+- 範圍：`DatabaseFactory`／`DatabaseFactoryLogin` 收斂到 `DataSource` 介面；新增 SQLite 模式（JDBC sqlite-jdbc），MySQL 模式保留，設定檔切換。方言差異（`NOW()` 等約 28 處）收進小方言層。
+- 背景評估：MySQL/SQLite 轉換與 JDBC vs AndroidX SQLite 比較已完成，結論為現階段 JDBC＋sqlite-jdbc，AndroidX 留到 Kotlin/KMP 階段。
+- 驗證：刪掉 .db 檔 → 啟動自動建表匯入種子資料 → Python 連線通過 → 重啟資料保留；MySQL 模式設定切換仍可啟動（有環境時驗證）。
+- 完成標準：開發測試免架 MySQL；schema 與種子資料有版本管理。
+
+### 階段 3：Netty 3 處理
+
+- 範圍：評估並執行 Netty 3.6.2 的去留——升 Netty 4、或收斂到 MINA 單一網路層（目前兩套痕跡並存）。echo opcode 表與加解密（`echo/encryptions`）是 1.82 協定核心，行為不可變。
+- 驗證：Python 假客戶端送首包（版本要求／登入封包）並核對回應 bytes；與改版前錄製的封包樣本比對（golden test）。
+- 完成標準：只剩一套網路層；封包行為與改版前一致。
+
+### 階段 4：實體繼承拆解（逐步、逐功能）
+
+- 範圍：`model.Instance` 等繼承鏈逐步改組合：位置、血量、戰鬥數值、背包、AI 行為拆成元件，舊類別先當 facade。一次搬一個功能，不一次全拆；`com.lineage.data.*` 商業腳本層最後動。
+- 驗證：每個功能搬移附行為測試或假客戶端場景；無公開對照的商業邏輯以現有 code 為規格。
+- 完成標準：新功能不再需要繼承舊實體類別；耦合點（static singleton）逐個收斂到介面後面。
+
+### 階段 5：Kotlin 漸進導入
+
+- 範圍：新模組用 Kotlin 寫（設定、封包 codec、Repository 等邊界先行），Java/Kotlin 混編，舊 Java 逐步退場。不做機械式全檔轉換。
+- 驗證：每模組編譯＋既有驗證全過；null 行為差異逐處核對。
+- 完成標準：邊界模組 Kotlin 化，核心邏輯有明確的遷移清單與順序。
+
+### 階段 6：Rust 評估（最後）
+
+- 範圍：先接封包 codec 與網路層驗證，不碰遊戲邏輯；以 Java/Kotlin 版為行為規格與 golden test 來源。評估重點是協定完整度與資料表行為，不是語法翻譯。
+- 驗證：Rust 版與現行版對同一組封包樣本輸出一致。
+- 完成標準：有數據支持的 go/no-go 結論寫進 docs；不預設一定要全 Rust。
+
+## 節奏約定
+
+- 每個階段再切成可獨立 push 的小步（一個介面、一個 dependency、一個模組），每步附驗證結果。
+- 遇到「shadow 版是否真的能 work」的疑慮（目前僅 Python 連線驗證，未用真客戶端進遊戲）：優先補假客戶端封包驗證，逐步逼近真實行為；若證據顯示 shadow 基礎不可靠，再評估整個 repo rebase 重來的成本，不先假設。
+- reference 原碼不進 repo；需要比對時用清單、字串與 checksum 對照（見 `Reference_Code_Comparison.md` 未知數一節）。
