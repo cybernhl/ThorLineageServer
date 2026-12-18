@@ -68,12 +68,23 @@ jobs:
         run: |
           SQL=$(find bundle -name 182_user.sql | head -1)
           echo "Schema: $SQL"
+          if [ -z "$SQL" ]; then
+            echo "::error::182_user.sql not found in bundle"
+            exit 1
+          fi
           sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client
-          mariadb -h127.0.0.1 -uroot -psmoke-root \
+          # Ubuntu mariadb-client defaults to requiring SSL; the service
+          # container has no SSL, so --skip-ssl is required (ERROR 2026).
+          mariadb --skip-ssl -h127.0.0.1 -uroot -psmoke-root \
             -e "SET GLOBAL lower_case_table_names=1;" || true
-          mariadb -h127.0.0.1 -uroot -psmoke-root 182_user < "$SQL"
-          mariadb -h127.0.0.1 -uroot -psmoke-root \
-            -e "SELECT COUNT(*) AS tables_in_182_user FROM information_schema.tables WHERE table_schema='182_user';"
+          if ! mariadb --skip-ssl -h127.0.0.1 -uroot -psmoke-root 182_user < "$SQL" > import.log 2>&1; then
+            echo "::error::Schema import failed: $(tail -5 import.log | tr '\n' ' ')"
+            tail -50 import.log
+            exit 1
+          fi
+          mariadb --skip-ssl -h127.0.0.1 -uroot -psmoke-root \
+            -e "SELECT COUNT(*) AS tables_in_182_user FROM information_schema.tables WHERE table_schema='182_user';" \
+            || { echo "::error::Table count query failed"; exit 1; }
 
       - name: Prepare runtime
         run: |
