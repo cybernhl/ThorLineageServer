@@ -7,12 +7,13 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.config.ConfigSQL;
+import com.lineage.db.Database;
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 
 /**
  * 登入資料庫連接設置管理
  */
-public class DatabaseFactoryLogin {
+public class DatabaseFactoryLogin implements Database {
 
 	private static final Log _log = LogFactory.getLog(DatabaseFactoryLogin.class );
 
@@ -75,6 +76,7 @@ public class DatabaseFactoryLogin {
 	/**
 	 * 資料庫連線關閉
 	 */
+	@Override
 	public void shutdown() {
 		try {
 			this._source.close();
@@ -95,7 +97,7 @@ public class DatabaseFactoryLogin {
 	 * @return
 	 * @throws SQLException
 	 */
-	public static DatabaseFactoryLogin get() throws SQLException {
+	public static Database get() throws SQLException {
 		if (_instance == null) {
 			_instance = new DatabaseFactoryLogin();
 		}
@@ -108,6 +110,7 @@ public class DatabaseFactoryLogin {
 	 * @return Connection
 	 * @throws SQLException
 	 */
+	@Override
 	public Connection getConnection() {
 		Connection con = null;
 
