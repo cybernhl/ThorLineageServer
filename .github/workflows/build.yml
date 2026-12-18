@@ -9,31 +9,37 @@ on:
 jobs:
   compile:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21']
     steps:
       # Submodules (allatori / allatori_annotations) are only needed for the
       # obfuscation task, not for compilation, so they are not checked out.
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: ${{ matrix.java }}
           cache: gradle
 
       - name: Compile GameServer
         run: |
           chmod +x gradlew
-          if ! ./gradlew :GameServer:jar --no-daemon --stacktrace > build.log 2>&1; then
+          if ! ./gradlew :GameServer:jar :GameServer:compileTestJava :GameServer:runEncryptionCoreTest --no-daemon --stacktrace > build.log 2>&1; then
             grep -E "error:|FAILED|Could not|What went wrong" -A2 build.log | head -20 | while IFS= read -r line; do echo "::error::BUILD: $line"; done
             tail -60 build.log
             exit 1
           fi
           tail -20 build.log
+          echo "::notice::JDK ${{ matrix.java }} warnings total: $(grep -c 'warning:' build.log || true)"
+          grep -oE '\[(deprecation|removal|unchecked|rawtypes|sun.misc|options|try|fallthrough|finally|serial|path|processing)\]' build.log | sort | uniq -c | while read -r n kind; do echo "::notice::JDK ${{ matrix.java }} warning $kind x$n"; done || true
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
-          name: GameServer-jar
+          name: GameServer-jar-jdk${{ matrix.java }}
           path: GameServer/build/libs/*.jar
           retention-days: 14

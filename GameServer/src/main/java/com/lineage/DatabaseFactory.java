@@ -7,12 +7,13 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.config.ConfigSQL;
+import com.lineage.db.Database;
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 
 /**
  * 資料庫連接設置管理
  */
-public class DatabaseFactory {
+public class DatabaseFactory implements Database {
     private static final Log _log = LogFactory.getLog(DatabaseFactory.class);
     // 連接池
     private ComboPooledDataSource _source;
@@ -35,7 +36,7 @@ public class DatabaseFactory {
     /**
      * 取得該類的實例.
      */
-    public static DatabaseFactory get() {
+    public static Database get() {
         return Holder.instance;
     }
 
@@ -76,6 +77,7 @@ public class DatabaseFactory {
     /**
      * 資料庫連線關閉
      */
+    @Override
     public void shutdown() {
         try {
             this._source.close();
@@ -94,6 +96,7 @@ public class DatabaseFactory {
      * 
      * @return Connection
      */
+    @Override
     public Connection getConnection() {
         Connection con = null;
 

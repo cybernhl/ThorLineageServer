@@ -1,0 +1,47 @@
+# 現代化進度
+
+逐步改、逐步驗證、逐步推。一個改動驗證過就 commit 一次，commit message 寫清楚做了什麼、為什麼、驗證方式。每完成一步更新本文件。
+
+## 版號規則
+
+- 打包用 GitHub Actions 產 jar artifact，搭配 JitPack 發布。
+- tag 用字母遞增：`0.0.a`、`0.0.b`、`0.0.c` ……
+- `0.0.a` 到 `0.0.z` 之後進位為 `0.a.a`、`0.a.b`、`0.a.c` ……（第二段字母進位、第三段歸 a 重新遞增）。
+
+## 已完成
+
+| 項目 | 做法 | 狀態 | Commit / Run |
+|---|---|---|---|
+| Reference 比對 | 指紋盤點（VER=182、banner、opcode 表頭）對照公開 L1J 系譜，結論 1.82 商業套端血脈；三代（old_ref／ref／repo）對照確認未脫節不需 rebase | 完成 | `c1b4802`，docs/Reference_Code_Comparison.md、docs/Modernization_Roadmap.md |
+| CI 編譯驗證 | GitHub Actions Build workflow，`:GameServer:jar`，jar artifact | 完成 | `4914eec` 起，後續演進見下 |
+| Smoke 啟動驗證 | MariaDB service + secret bundle 匯入 182_user.sql + runtime 啟動查 port 2060；本機先跑通（HWID 抽介面 shadow 版、JDBC unix socket、sql.properties Password 鍵名修正） | 完成 | `34c89fc` smoke.yml 進 master；Smoke run 50325014142 success |
+| ItemTable 括號 bug 修復 | `ItemTable.java` 4 處 `.intValue()` 接在 void setter 後，原始碼編譯不過，CI 抓出後修正 | 完成 | `0cb24b0`；Build run 50325007597 success |
+
+## 進行中
+
+### A. JDK 17 編譯基線
+
+- 做法：source/targetCompatibility 1.8 → 17；Build workflow matrix JDK 17／21 雙編譯（fail-fast false）；smoke 執行期維持 JDK 21（fat jar 為 Java 21 編譯），最後才升 21。
+- 過程：Java 17 source level 拒絕在 `sun.misc` 定義 shim 類別，改直呼 `java.util.Base64` 並刪 shim（行為不變）。
+- 狀態：完成。`4386ee7`（基線）＋`4fba8c7`（BASE64 shim 修正），Build run 50326892569，JDK 17 與 21 兩 job 皆 success，jar artifact 各一份。
+- 編譯警告：兩 JDK 皆 100 個（javac 預設上限），全為 `[removal]` 類，待後續逐步清理。
+- 打包：`b7b8e54` 加 JitPack 設定（maven-publish＋jitpack.yml，JDK 17）；tag `0.0.a`。
+
+### C. 搬 ref 測試類回 repo
+
+- 做法：ref 的 10 個 Java 測試類（皆 main 手動測試、非 JUnit）盤點後搬回 6 個進 `GameServer/src/test`：`ClientSimulation`（模擬客戶端連 2060）、`QuickServer`（最小模擬 server）、`EncryptionCoreTest`（Blowfish 往返）、`AccountLifecycleTest`、`DataMappingStabilityTest`、`DatabaseConcurrencyTest`（後三者需 DB，屬手動整合測試，跑法見 `GameServer/src/test/README.md`）。
+- 未搬 4 個：`EncryptionSystemTest`（sun.misc BASE64Encoder 已於階段 A 移除，由 EncryptionCoreTest 取代）、`DbExplorerTest`／`ServerSimulation`／`SqlTest`（DB 探索重複功能，SqlTest 寫死 root 空密碼）。
+- CI：Build workflow 加 `compileTestJava` 編譯全部測試類，並實際執行不需 DB/server 的 `runEncryptionCoreTest`；需 DB/server 的只編譯驗證、不在 CI 跑，避免紅燈。
+- 狀態：完成。`4436ce6`，Build run 50327796924，JDK 17／21 兩 job 皆 success。tag `0.0.b`。
+
+## 待辦
+
+### B. DatabaseFactory 抽介面
+
+- 做法：第一步抽 `DataSource` 介面，`DatabaseFactory`／`DatabaseFactoryLogin` 回傳介面型別、行為不變；第二步加 SQLite 開發模式；第三步逐個 DataTable 抽 Repository。每步一 commit，smoke 驗證。
+- 狀態：未開始。
+
+### D. 修地圖／bless 小錯誤
+
+- 做法：14 張地圖障礙數據異常、droplist 缺 `bless` 欄位，先查資料或 code 問題再修，讓啟動 log 乾淨。
+- 狀態：未開始。

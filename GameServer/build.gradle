@@ -2,11 +2,12 @@ plugins {
     id "application"
 //    alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.shadow)
+    id "maven-publish"
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 //kotlin {
@@ -25,7 +26,15 @@ configurations.all {
     }
 }
 
-//FIXME no test !!!
+// Manual main-method tests live in src/test (see src/test/README.md).
+// Only EncryptionCoreTest needs no DB/server, so CI runs it directly;
+// the rest are compile-verified and run manually against a live DB/server.
+task runEncryptionCoreTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs EncryptionCoreTest (Blowfish round-trip, no DB/server needed)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.EncryptionCoreTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
@@ -168,4 +177,17 @@ dependencies {
     // implementation ("org.slf4j:slf4j-simple:2.0.16") // Removed in favor of Logback
 
     testImplementation(libs.junit)
+}
+
+// JitPack publishing: tag builds (0.0.a, 0.0.b, ...) publish the GameServer jar.
+// JitPack substitutes the git tag as the version.
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = "com.github.cybernhl"
+            artifactId = "ThorLineageServer"
+            version = System.getenv("VERSION") ?: "0.0.a"
+            from components.java
+        }
+    }
 }
