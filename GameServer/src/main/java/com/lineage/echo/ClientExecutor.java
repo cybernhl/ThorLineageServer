@@ -8,9 +8,6 @@ import com.lineage.server.model.L1Clan;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.mina.core.session.IoSession;
-import org.jboss.netty.buffer.ChannelBuffer;
-import org.jboss.netty.buffer.ChannelBuffers;
-import org.jboss.netty.channel.Channel;
 
 import com.lineage.commons.system.LanSecurityManager;
 import com.lineage.config.ConfigIpCheck;
@@ -54,14 +51,6 @@ public class ClientExecutor extends OpcodesClient {
     public long _authdata;
 
     /**
-     * 數據處理使用的套接字對像
-     */
-    private Channel _csocket = null;
-    /**
-     * 我所請求的數據包
-     */
-    private ChannelBuffer buffer;
-    /**
      * 我所要求的全部數據包大小
      */
     private Long packet_size;
@@ -79,7 +68,6 @@ public class ClientExecutor extends OpcodesClient {
     public ClientExecutor(final IoSession session) {
         this._session = session;
         packet_size = packet_send_size = 0L;
-        buffer = ChannelBuffers.dynamicBuffer();
         pc = new L1PcInstance(this);
     }
 
@@ -87,28 +75,6 @@ public class ClientExecutor extends OpcodesClient {
         this._ip = new StringBuilder(ip);
     }
 
-    public ClientExecutor() {
-        buffer = ChannelBuffers.dynamicBuffer();
-        pc = new L1PcInstance(this);
-    }
-
-    /**
-     * 客戶端連接時初始化函數
-     *
-     * @param socket
-     * @param key
-     */
-    public void update(Channel socket) {
-        this._csocket = socket;
-        packet_size = packet_send_size = Long.valueOf(0);
-        String[] address = socket.getRemoteAddress().toString().substring(1).split(":");
-        _ip = new StringBuilder().append(address[0]);
-        buffer.clear();
-    }
-
-    public ChannelBuffer getBuffer() {
-        return buffer;
-    }
 
     /**
      * 傳回要求傳輸數據包大小
@@ -199,7 +165,6 @@ public class ClientExecutor extends OpcodesClient {
             _activeChar = null;// 登入人物資料
             _account = null;// 連線帳戶資料
 
-            //_csocket = null;
             _keys = null;
 
             StringBuilder stringBuilder = new StringBuilder();
@@ -322,15 +287,6 @@ public class ClientExecutor extends OpcodesClient {
     public boolean setMac(final StringBuilder mac) {
         _mac = mac;
         return true;
-    }
-
-    /**
-     * 傳回 Socket
-     *
-     * @return
-     */
-    public Channel getSocket() {
-        return _csocket;
     }
 
     public IoSession get_session() {

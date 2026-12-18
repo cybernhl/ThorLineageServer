@@ -118,7 +118,6 @@ public class ClientUseOP {
 				break;
 
 			case OpcodesClient.C_OPCODE_QUITGAME:// 要求離開遊戲
-				//LineageServer.close();
 				break;
 
 			case OpcodesClient.C_OPCODE_CHANGE_PASSWORD:// 修改密碼(登錄界面)
