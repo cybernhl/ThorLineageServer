@@ -1,10 +1,13 @@
 package com.lineage;
 
 import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.LineNumberReader;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 
@@ -35,7 +38,8 @@ public class TextMapReader extends MapReader {
 	 *            
 	 * @return byte[][]
 	 * 
-	 * @throws IOException
+	 * @return 障礙數據；檔案缺失時回傳 null（呼叫端彙總後一行 WARN，
+	 *         並以全 0 空白數據代替，與舊行為一致）
 	 */
 	private byte[][] read(final int mapId, final int xSize, final int ySize) {
 		final byte[][] map = new byte[xSize][ySize];
@@ -68,9 +72,14 @@ public class TextMapReader extends MapReader {
 				y++;
 			}
 			in.close();
-		
+
+		} catch (final FileNotFoundException e) {
+			// maps/<id>.txt 缺失是資料缺口而非程式錯誤（182 套端
+			// maps 資料夾本就缺 14 張，見 docs/PROGRESS.md 階段 D）：
+			// 不逐張噴 ERROR，由呼叫端彙總成一行 WARN。
+			return null;
 		} catch (final Exception e) {
-			_log.error("指定地圖加載障礙數據異常: " + mapId);
+			_log.error("指定地圖加載障礙數據異常: " + mapId, e);
 		}
 		return map;
 	}
@@ -85,7 +94,8 @@ public class TextMapReader extends MapReader {
 		final Map<Integer, L1Map> maps = new HashMap<Integer, L1Map>();
 
 		final Map<Integer, MapData> mapDatas = MapsTable.get().getMaps();
-		
+		final List<Integer> missingMaps = new ArrayList<Integer>();
+
 		for (final Integer key : mapDatas.keySet()) {
 			final MapData mapData = mapDatas.get(key);
 			
@@ -94,9 +104,15 @@ public class TextMapReader extends MapReader {
 			final int ySize = mapData.endY - mapData.startY + 1;
 			L1V1Map map = null;
 			try {
+				byte[][] tiles = this.read(mapId, xSize, ySize);
+				if (tiles == null) {
+					missingMaps.add(mapId);
+					// 全 0 = 無可通行位元，該圖全域不可通行（舊行為不變）
+					tiles = new byte[xSize][ySize];
+				}
 				map = new L1V1Map(
-						(short) mapId, 
-						this.read(mapId, xSize, ySize), 
+						(short) mapId,
+						tiles,
 						mapData.startX,
 						mapData.startY, 
 						mapData.isUnderwater, 
@@ -122,6 +138,11 @@ public class TextMapReader extends MapReader {
 			if (map != null) {
 				maps.put(mapId, map);
 			}
+		}
+		if (!missingMaps.isEmpty()) {
+			java.util.Collections.sort(missingMaps);
+			_log.warn("地圖障礙數據檔缺失 " + missingMaps.size() + " 張（maps/<id>.txt 不存在，"
+					+ "以全域不可通行的空白數據代替）: " + missingMaps);
 		}
 		return maps;
 	}
