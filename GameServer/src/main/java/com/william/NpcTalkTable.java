@@ -3,7 +3,7 @@ package com.william;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
 
@@ -44,12 +44,12 @@ public class NpcTalkTable {
 
 	private void getData() {
 		Connection cn = null;
-		Statement ps = null;
+		PreparedStatement ps = null;
 		ResultSet rs = null;
 		try {
 			cn = DatabaseFactory.get().getConnection();
-			ps = cn.createStatement();
-			rs = ps.executeQuery("SELECT * FROM william_npc_action");
+			ps = cn.prepareStatement("SELECT * FROM william_npc_action");
+			rs = ps.executeQuery();
 
 			while (rs.next()) {
 				ArrayList<Object> arraylist = new ArrayList<Object>();

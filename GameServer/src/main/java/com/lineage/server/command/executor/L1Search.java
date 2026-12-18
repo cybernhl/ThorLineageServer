@@ -93,15 +93,20 @@ public class L1Search implements L1CommandExecutor {
 			pc.sendPackets(new S_SystemMessage(" "));
 
 			if (type.equals("防具")) {
-				statement = con.prepareStatement("SELECT item_id,name,bless FROM armor WHERE name Like '%" + name + "%'");
+				statement = con.prepareStatement("SELECT item_id,name,bless FROM armor WHERE name Like ?");
+				statement.setString(1, "%" + name + "%");
 			} else if (type.equals("武器")) {
-				statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon WHERE name Like '%" + name + "%'");
+				statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon WHERE name Like ?");
+				statement.setString(1, "%" + name + "%");
 			} else if (type.equals("道具")) {
-				statement = con.prepareStatement("SELECT item_id,name,bless FROM etcitem WHERE name Like '%" + name + "%'");
+				statement = con.prepareStatement("SELECT item_id,name,bless FROM etcitem WHERE name Like ?");
+				statement.setString(1, "%" + name + "%");
 			} else if (type.equals("變身")) {
-				statement = con.prepareStatement("SELECT polyid,name FROM polymorphs WHERE name Like '%" + name + "%'");
+				statement = con.prepareStatement("SELECT polyid,name FROM polymorphs WHERE name Like ?");
+				statement.setString(1, "%" + name + "%");
 			} else if (type.equals("NPC")) {
-				statement = con.prepareStatement("SELECT npcid,name FROM npc WHERE name Like '%" + name + "%'");
+				statement = con.prepareStatement("SELECT npcid,name FROM npc WHERE name Like ?");
+				statement.setString(1, "%" + name + "%");
 			} else {
 				error = true;
 				pc.sendPackets(new S_SystemMessage("請輸入 .find [防具,武器,道具,變身,NPC] [物件名稱]"));
@@ -152,7 +157,8 @@ public class L1Search implements L1CommandExecutor {
 
 			pc.sendPackets(new S_SystemMessage("正在搜尋符合 '" + name.replace("%"," ") + " ' 的物件名稱:"));
 
-			statement = con.prepareStatement("SELECT item_id,name,bless FROM armor WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT item_id,name,bless FROM armor WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count1 = 0;
 			ResultSet rs = statement.executeQuery();
 			while(rs.next()) {
@@ -175,7 +181,8 @@ public class L1Search implements L1CommandExecutor {
 			rs.close();
 			statement.close();
 //祝福
-			statement = con.prepareStatement("SELECT item_id,name,bless FROM armor_bless WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT item_id,name,bless FROM armor_bless WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count6 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {
@@ -199,7 +206,8 @@ public class L1Search implements L1CommandExecutor {
 			statement.close();
 			//
 
-			statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count2 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {
@@ -222,7 +230,8 @@ public class L1Search implements L1CommandExecutor {
 			rs.close();
 			statement.close();
 			//祝吳武器
-			statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon_bless WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT item_id,name,bless FROM weapon_bless WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count7 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {
@@ -245,7 +254,8 @@ public class L1Search implements L1CommandExecutor {
 			rs.close();
 			statement.close();
 
-			statement = con.prepareStatement("SELECT item_id,name,bless FROM etcitem WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT item_id,name,bless FROM etcitem WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count3 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {
@@ -268,7 +278,8 @@ public class L1Search implements L1CommandExecutor {
 			rs.close();
 			statement.close();
 
-			statement = con.prepareStatement("SELECT polyid,name FROM polymorphs WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT polyid,name FROM polymorphs WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count4 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {
@@ -283,7 +294,8 @@ public class L1Search implements L1CommandExecutor {
 			rs.close();
 			statement.close();
 
-			statement = con.prepareStatement("SELECT npcid,name FROM npc WHERE name Like '%" + name + "%'");
+			statement = con.prepareStatement("SELECT npcid,name FROM npc WHERE name Like ?");
+			statement.setString(1, "%" + name + "%");
 			int count5 = 0;
 			rs = statement.executeQuery();
 			while(rs.next()) {

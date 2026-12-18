@@ -191,7 +191,11 @@ jobs:
       # (INSERT ... SET / VALUE / SYSDATE -> standard SQL) plus the
       # source-only mapper classes seven of them reference, so the
       # sqlite leg exercises the fixed character/item writes.
-      - name: Build overlay classes (stage D + B2 + B3-1)
+      # B3-2 adds the SQL-leak fixes: L1Search (parameterized LIKE)
+      # and the five com/william loaders switched from
+      # createStatement to PreparedStatement (startup SELECTs, so
+      # both legs exercise them).
+      - name: Build overlay classes (stage D + B2 + B3-1 + B3-2)
         run: |
           SRC=GameServer/src/main/java
           mkdir -p overlay-classes overlay-src
@@ -271,7 +275,13 @@ jobs:
             $O/server/datatables/mappers/ClanMapper.java \
             $O/server/datatables/mappers/MailMapper.java \
             $O/server/datatables/mappers/PetMapper.java \
-            $O/server/datatables/mappers/CharacterMapper.java
+            $O/server/datatables/mappers/CharacterMapper.java \
+            $O/server/command/executor/L1Search.java \
+            overlay-src/com/william/AutoAddSkillTable.java \
+            overlay-src/com/william/NpcTalkTable.java \
+            overlay-src/com/william/PayBonus.java \
+            overlay-src/com/william/Reward.java \
+            overlay-src/com/william/Reward1.java
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 
