@@ -26,7 +26,15 @@ configurations.all {
     }
 }
 
-//FIXME no test !!!
+// Manual main-method tests live in src/test (see src/test/README.md).
+// Only EncryptionCoreTest needs no DB/server, so CI runs it directly;
+// the rest are compile-verified and run manually against a live DB/server.
+task runEncryptionCoreTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs EncryptionCoreTest (Blowfish round-trip, no DB/server needed)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.EncryptionCoreTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
