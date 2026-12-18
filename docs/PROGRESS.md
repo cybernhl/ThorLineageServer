@@ -27,12 +27,14 @@
 - 編譯警告：兩 JDK 皆 100 個（javac 預設上限），全為 `[removal]` 類，待後續逐步清理。
 - 打包：`b7b8e54` 加 JitPack 設定（maven-publish＋jitpack.yml，JDK 17）；tag `0.0.a`。
 
-## 待辦
-
 ### C. 搬 ref 測試類回 repo
 
-- 做法：ref 的 ClientSimulation 等約 10 個測試類搬回 repo，接上 CI，先確認編得過、跑得起來，之後改封包層有模擬客戶端可測。
-- 狀態：未開始。
+- 做法：ref 的 10 個 Java 測試類（皆 main 手動測試、非 JUnit）盤點後搬回 6 個進 `GameServer/src/test`：`ClientSimulation`（模擬客戶端連 2060）、`QuickServer`（最小模擬 server）、`EncryptionCoreTest`（Blowfish 往返）、`AccountLifecycleTest`、`DataMappingStabilityTest`、`DatabaseConcurrencyTest`（後三者需 DB，屬手動整合測試，跑法見 `GameServer/src/test/README.md`）。
+- 未搬 4 個：`EncryptionSystemTest`（sun.misc BASE64Encoder 已於階段 A 移除，由 EncryptionCoreTest 取代）、`DbExplorerTest`／`ServerSimulation`／`SqlTest`（DB 探索重複功能，SqlTest 寫死 root 空密碼）。
+- CI：Build workflow 加 `compileTestJava` 編譯全部測試類，並實際執行不需 DB/server 的 `runEncryptionCoreTest`；需 DB/server 的只編譯驗證、不在 CI 跑，避免紅燈。
+- 狀態：完成。`4436ce6`，Build run 50327796924，JDK 17／21 兩 job 皆 success。tag `0.0.b`。
+
+## 待辦
 
 ### B. DatabaseFactory 抽介面
 
