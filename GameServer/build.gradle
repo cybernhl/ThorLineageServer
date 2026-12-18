@@ -167,6 +167,9 @@ dependencies {
 
     implementation ("org.apache.mina:mina-core:2.2.9")
     implementation ("com.mysql:mysql-connector-j:8.4.0")
+    // Stage B2: SQLite dev mode behind the Database interface
+    // (sql.properties DB_TYPE=sqlite). MySQL stays the default.
+    implementation ("org.xerial:sqlite-jdbc:3.49.1.0")
     implementation ("io.netty:netty:3.6.2.Final")
     implementation "com.github.oshi:oshi-core:7.4.2"
     // Logging: Bridge everything to SLF4J + Logback

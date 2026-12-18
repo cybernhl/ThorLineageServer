@@ -5,10 +5,10 @@ import java.sql.Connection;
 /**
  * 資料庫存取入口介面（階段 B 第一步）。
  *
- * 呼叫端只依賴此介面取得 Connection，不直接依賴連線池實作
- * （目前為 c3p0，藏在 DatabaseFactory／DatabaseFactoryLogin 內）。
- * 後續步驟在此介面後加入 SQLite 開發模式實作（B2），
- * 並逐個 DataTable 抽 Repository（B3），呼叫端不需再改。
+ * 呼叫端只依賴此介面取得 Connection，不直接依賴實作：
+ * MySQL／MariaDB 為 C3p0Database、SQLite 開發模式為 SqliteDatabase
+ * （階段 B2，sql.properties 的 DB_TYPE 切換，預設 mysql）。
+ * 後續逐個 DataTable 抽 Repository（B3），呼叫端不需再改。
  */
 public interface Database {
 
