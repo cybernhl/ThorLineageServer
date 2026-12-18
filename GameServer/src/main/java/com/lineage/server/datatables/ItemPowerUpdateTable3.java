@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.ItemPowerUpdateTable3Storage;
+
 import com.lineage.DatabaseFactory;
 import com.lineage.config.Config;
 import com.lineage.server.templates.L1ItemPowerUpdate;
@@ -22,7 +24,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * @author loli
  *
  */
-public class ItemPowerUpdateTable3 {
+public class ItemPowerUpdateTable3 implements ItemPowerUpdateTable3Storage {
 
 	private static final Log _log = LogFactory.getLog(ItemPowerUpdateTable3.class);
 

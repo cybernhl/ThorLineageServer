@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.ShopCnStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,7 +24,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  * 
  */
-public class ShopCnTable {
+public class ShopCnTable implements ShopCnStorage {
 
 	private static final Log _log = LogFactory.getLog(ShopCnTable.class);
 

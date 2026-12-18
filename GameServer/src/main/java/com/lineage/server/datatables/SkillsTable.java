@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.SkillsStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -26,7 +28,7 @@ import com.lineage.server.model.skill.L1SkillId;
  * @author dexc
  *
  */
-public class SkillsTable {
+public class SkillsTable implements SkillsStorage {
 
 	private static final Log _log = LogFactory.getLog(SkillsTable.class);
 

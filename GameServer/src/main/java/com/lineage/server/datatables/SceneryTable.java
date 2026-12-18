@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.SceneryStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -23,7 +25,7 @@ import com.lineage.server.world.World;
  * @author dexc
  *
  */
-public class SceneryTable {
+public class SceneryTable implements SceneryStorage {
 
 	private static final Log _log = LogFactory.getLog(SceneryTable.class);
 

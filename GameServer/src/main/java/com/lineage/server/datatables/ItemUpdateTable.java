@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.ItemUpdateStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,7 +24,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author loli
  *
  */
-public class ItemUpdateTable {
+public class ItemUpdateTable implements ItemUpdateStorage {
 
 	private static final Log _log = LogFactory.getLog(ItemUpdateTable.class);
 
