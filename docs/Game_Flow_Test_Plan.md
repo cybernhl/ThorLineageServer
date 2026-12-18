@@ -94,6 +94,12 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
 4. **真客戶端未測**：本串是協定層模擬 client；真客戶端的版本握手細節、
    創角畫面互動、進遊戲後操作（移動／聊天／戰鬥）不在本串範圍，
    f-enter 只驗到進遊戲封包群到齊。
-5. bundle fat jar 與 repo source 有細部差異（例：帳號 auto-create 寫入失敗時
+5. **decoder 未擋長度切段（本串抓到、已修）**：`LineagePacketDecoder.doDecode`
+   直接讀 2 byte 長度，TCP 把長度切成 1+1 segment 時 `BufferUnderflowException`
+   經 `exceptionCaught` 關閉連線，表現為流程中隨機斷線（CI 前幾輪 mysql 分別卡
+   f-enter／d-create、sqlite 卡 e-list 形式不一）。修法：decoder 加
+   `remaining() < 2` 回傳 false 等下一段（進 overlay 讓 CI runtime 吃到），
+   測試 client 改整框單次 write。真客戶端同樣可能切段，此修對正式連線亦有效。
+6. bundle fat jar 與 repo source 有細部差異（例：帳號 auto-create 寫入失敗時
    bundle 仍回登入 OK，source 的 `AccountTable.create` 會回 null）；
    本串測的是 CI 實際跑的 bundle＋overlay runtime，seed 帳號避開 auto-create 差異。

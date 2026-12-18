@@ -213,7 +213,8 @@ jobs:
             $O/server/datatables/DropTable.java \
             $O/server/datatables/mappers/RowMapper.java \
             $O/server/datatables/mappers/DropMapper.java \
-            $O/TextMapReader.java
+            $O/TextMapReader.java \
+            $O/mina/LineagePacketDecoder.java
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 

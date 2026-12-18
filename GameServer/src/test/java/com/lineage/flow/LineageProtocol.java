@@ -235,9 +235,15 @@ public final class LineageProtocol {
             byte[] cipher = encryptClient(padded, sentPayload);
             sentPayload += padded.length;
             int wireLength = cipher.length + 2;
-            out.write(wireLength & 0xff);
-            out.write(wireLength >> 8 & 0xff);
-            out.write(cipher);
+            // Single write for the whole frame: separate writes for
+            // the length bytes can arrive as 1-byte TCP segments,
+            // which the server decoder historically did not survive
+            // (see LineagePacketDecoder remaining<2 guard).
+            byte[] frame = new byte[wireLength];
+            frame[0] = (byte) (wireLength & 0xff);
+            frame[1] = (byte) (wireLength >> 8 & 0xff);
+            System.arraycopy(cipher, 0, frame, 2, cipher.length);
+            out.write(frame);
             out.flush();
         }
 
