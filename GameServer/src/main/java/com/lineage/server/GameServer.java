@@ -471,7 +471,6 @@ public class GameServer {
 				new MinaCoreFactory(key).run();
 			}
 
-//			LineageServer.load();
 			
 			// 加載封包存放
 			OpcodesTable.get().load();

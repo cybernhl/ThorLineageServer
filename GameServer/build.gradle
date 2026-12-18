@@ -219,7 +219,7 @@ dependencies {
     // Stage B2: SQLite dev mode behind the Database interface
     // (sql.properties DB_TYPE=sqlite). MySQL stays the default.
     implementation ("org.xerial:sqlite-jdbc:3.49.1.0")
-    implementation ("io.netty:netty:3.6.2.Final")
+    // Stage H-3: netty 3 removed (dead path, see docs/Network_Boundary_Assessment.md)
     implementation "com.github.oshi:oshi-core:7.4.2"
     // Logging: Bridge everything to SLF4J + Logback
     implementation ("org.slf4j:slf4j-api:2.0.16")
