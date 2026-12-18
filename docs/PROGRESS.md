@@ -90,3 +90,6 @@
 - LicenseChecker 抽進 source（`0c2347e`）：介面＋HwidLicenseChecker（原行為）＋LicenseCheckers 工廠進 repo，Server.main 改走介面；dev 放行實作仍只在 patch jar，工廠反射載入、缺席 fallback HWID。Build run 50357666856 success。
 - Smoke 改跑 source jar（`3fbadc3`）：workflow 建 shadowJar、刪 bundle GameServer.jar（bundle 只供 Config/Data/maps 資料）、classpath 改 GameServer-source.jar 在前 patch 在後，overlay 步驟整段移除。首跑 Smoke 50357883611 雙模式 server 起得來、probe PASS，但 a-init loadLines=1 失敗——抓到真 bug：logback 1.2.13 綁 SLF4J 1.7，SLF4J 2.0 找不到 provider，commons-logging 輸出全被丟棄（bundle 帶真 log4j 掩蓋至今）。修 `db605ee` logback 升 1.5.13。
 - 驗證：Build run 50358358781 success（JDK 17/21）；Smoke run 50358365609 雙模式 success——source jar 31M/9,371 class，兩邊 SMOKE-SUMMARY errorTotal=0 loadLines=105、droplist 549、probe PASS、流程 a-db→f-enter 全 PASS。overlay 機制淘汰，之後每步改寫 CI 驗的是全部 source 編譯產物。未驗證：真客戶端、進遊戲後操作。
+
+- 第四輪 `05da7f7`：背包最大負重 `getMaxWeight()` → `PcWeightRules`，L1PcInstance 7,610→7,592 行，PcWeightRulesTest 6 邊界值 PASS，Build 50359030021／Smoke 50359035243 雙模式 success。
+- 第五輪 `f79d631`：技能冷卻判定（C_UseSkill／L1SkillUse／隱身延遲／skillHardDelay）→ `PcSkillCooldownRules`，L1PcInstance 7,592→7,593 行（+1 import，判定集中非瘦身），PcSkillCooldownRulesTest 11 邊界值 PASS，Build 50359595764／Smoke 50359601968 雙模式流程全串 success。tag `0.0.m`。累計 L1PcInstance 7,671→7,593（-78）。
