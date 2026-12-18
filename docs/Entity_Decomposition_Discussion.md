@@ -100,8 +100,60 @@
   流程全串 success。tag `0.0.m`。
 - Commit `f79d631`。
 
+### 第六輪設計（先行）：傷害減免狀態零件 PcArmorModifiers
+
+第一個狀態零件，先設計後抽取（設計與抽取分兩個 commit）。
+範圍只含傷害減免五個狀態欄位，不含相鄰的命中／傷害／弓系
+modifier（那是另一組，之後另輪），也不改任何公式與單位。
+
+狀態欄位清單（皆 private、初始 0、只經 add/get 存取，無 setter）：
+
+| 欄位 | 型別 | 語意 | 寫入者（add，卸下時傳負值） | 讀取者 |
+|---|---|---|---|---|
+| `_damageReductionByArmor` | int | 防具固定減免；讀取時 >10 走隨機：`10 + nextInt(v-10) + 1`（即 11..v），<=10（含負值）原值回傳 | L1EquipmentSlot（裝備 damage_reduction）、Effect_Reduction_dmg（套裝）、Doll_DmgDown、CardSet、AbilityData、L1WilliamEnchantOrginal(1) | L1AttackPc、L1AttackNpc、L1MagicPc、L1MagicNpc |
+| `_damageReductionByArmor1` | double | 強化減免比例；add 時 `+= i/100D` | 僅 L1EquipmentSlot，且傳入的 wldmgjm 目前恆為 0（死值，保留行為） | L1MagicNpc（`dmg -= dmg * v`） |
+| `_damageReductionByArmor2` | double | 強化減免（原始值）；add 時 `+= i`，與 Armor1 單位不對稱，原樣保留不「修正」 | 僅 L1EquipmentSlot，mfdmgjm 目前恆為 0（同上） | L1MagicPc（`dmg -= dmg * v`） |
+| `_reduction_dmg` | int | 套裝減免物理傷害 | 僅 ItemUseTable（add_reduction_dmg）；套裝 Effect_Reduction_dmg 實際走 addDamageReductionByArmor、歸第一欄 | L1AttackPc、L1AttackNpc（與 ByArmor 相加） |
+| `_magic_reduction_dmg` | int | 套裝減免魔法傷害 | Effect_Magic_reduction_dmg、CardSet、AbilityData、ItemUseTable | L1MagicMode（`dmg += v`，正負號原樣保留） |
+
+介面形狀（`com.lineage.server.model.PcArmorModifiers`，比照前五輪零件放 model 包）：
+
+- `final class implements Serializable`（serialVersionUID=1L）：
+  L1Object implements Serializable，零件不可破壞既有序列化鏈，
+  即使目前 grep 無 ObjectOutputStream 實際使用。
+- 方法與 L1PcInstance 舊方法一對一同名，舊方法只轉呼叫，
+  外部呼叫端（上表讀寫者）零改動：
+  `addDamageReductionByArmor(int)`、`addDamageReductionByArmor1(int)`、
+  `addDamageReductionByArmor2(int)`、`getDamageReductionByArmor1()`、
+  `getDamageReductionByArmor2()`、`addReductionDmg(int)`／`getReductionDmg()`
+  （對應舊 `add_reduction_dmg`／`get_reduction_dmg`）、
+  `addMagicReductionDmg(int)`／`getMagicReductionDmg()`
+  （對應舊 `add_magic_reduction_dmg`／`get_magic_reduction_dmg`）。
+- 唯一例外：`getDamageReductionByArmor(Random)` 把隨機源當參數傳入。
+  原公式用 L1PcInstance 的 static `_random`（全域共用、其他地方也用），
+  零件不自建 Random、不改變隨機序列來源；傳入也讓邊界測試可用
+  stub Random 驗 10/11 門檻與 11..v 區間上下界。
+- 不提供 setter、不提供 reset：現況沒有任何重置路徑，
+  加了就是新行為，不在本輪。
+
+與 L1PcInstance 生命週期關係：
+
+- 每個 L1PcInstance 持有一份 `private final PcArmorModifiers _armorModifiers`
+  （欄位初始化建立，與 Pc 同生共死；Pc 本身無明確 dispose 路徑觸及這五欄）。
+- 不進 DB：storage／datatables 無這五欄的存取（ArmorSetTable 的
+  reduction_dmg 是套裝模板欄位、ItemUseTable 是寫入者，皆非 Pc 存檔），
+  登入後由裝備／套裝／娃娃等效果重新 add 累積，與現況相同。
+- 執行緒：現況五欄皆無同步（add/get 裸存取），零件維持同樣語意，
+  不在本輪加鎖改變行為。
+
+邊界測試（PcArmorModifiersTest，進 CI Build 比照前五輪）：
+初始全 0；add/負值卸下對稱歸零；ByArmor 門檻 10 原值、11 恆 11、
+20 時 stub Random 下界 11／上界 20、負值原值；
+Armor1 加 50 得 0.5、Armor2 加 3 得 3.0（單位不對稱鎖定）；
+reduction／magic 兩欄獨立累積不互串。
+
 ### 下一輪候選
 
-- 傷害減免目前是狀態欄位（非純計算），屬「再狀態」階段，
-  需先設計狀態零件（PcArmorModifiers 之類）再抽。
+- 第六輪抽取 PcArmorModifiers（依上設計）。
+- 之後再掃 1–2 組純邏輯候選逐組抽取（掃描結果記錄於各輪）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
