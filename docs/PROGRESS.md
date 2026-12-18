@@ -34,6 +34,14 @@
 - CI：Build workflow 加 `compileTestJava` 編譯全部測試類，並實際執行不需 DB/server 的 `runEncryptionCoreTest`；需 DB/server 的只編譯驗證、不在 CI 跑，避免紅燈。
 - 狀態：完成。`4436ce6`，Build run 50327796924，JDK 17／21 兩 job 皆 success。tag `0.0.b`。
 
+### E. 連線 probe 測試
+
+- 做法：`GameServer/src/test/java/com/lineage/flow/` 新增 `LineageProtocol`（Mina 線路協定 client 端 codec：uint16le 長度前綴、payload 補齊 8 的倍數、依各方向累計 payload 位元組數為位移的鏈式 XOR；client 加密＝`LineagePacketEncoder.encrypt`、client 解密＝`LineagePacketDecoder.decrypt`，兩者互為反函數。Blowfish 的 `echo.encryptions.Encryption` 在 Mina 路徑未被呼叫，不是線路加密）與 `ConnectionProbe`（精簡 probe，不依賴 server 類別，CI 以 javac 獨立編譯）。
+- probe 驗三層：(1) 連上 2060 後 server 主動推的初始封包 `S_ServerVersion`：wire 長度 34（2＋32 補齊 payload）、opcode 0、允許登入 byte 0、SVer/CVer/AVer/NVer 與 `Config` 常數一致；(2) 送 `C_NewCharWin`(67, 騎士) 回 `S_CreateDice`(72) 六圍總和 75（免帳號，隔離驗 codec＋封包分派）；(3) 送登入封包 `C_AuthLogin`(1) 以含空白的密碼觸發字元集拒絕，回 `S_LoginResult`(2) reason 10 `EVENT_PASS_CHECK`（在 DB 存取前拒絕，不建帳號、不碰營運資料）。
+- CI：Smoke 雙模式（mysql／sqlite）server listening 後跑 probe，每步 `SMOKE-PROBE-RESULT` annotation，失敗 smoke 紅燈＋`::error::` 指出卡住步驟。
+- 狀態：完成。`ca77696`，Build run 50337516240 success、Smoke run 50337523252 雙模式皆 success（annotation 兩邊皆 `SMOKE-PROBE-SUMMARY result=PASS`、initial wire=34 opcode=0、dice sum=75、authlogin reason=10，SMOKE-SUMMARY errorTotal=0 loadLines=104 不變）。tag `0.0.f`。
+- 本機驗證：codec 以 Python 模擬兩支 Java 演算法往返驗證＋javac 編譯＋離線向量核對；同封包序列以 Python client 對本機 SQLite 模式 server 實跑通過（Java probe 本機因 VM Java loopback TCP 被擋改在 CI 跑）。未驗證：真客戶端、packet_crypt=true 的 XOR 表模式（出貨設定為 false，probe 假設 false，開啟時初始封包檢查會大聲失敗）。
+
 ## 待辦
 
 ### B. DatabaseFactory 抽介面
