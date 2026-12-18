@@ -47,8 +47,8 @@ public class OtherUserSellTable implements OtherUserSellStorage {
         PreparedStatement ps = null;
         try {
             co = DatabaseFactory.get().getConnection();
-            ps = co.prepareStatement("INSERT INTO `other_pcsell` SET " + "`itemname`=?,`itemobjid`=?,`itemadena`=?,`itemcount`=?," + "`pcobjid`=?,`pcname`=?,"
-                    + "`srcpcobjid`=?,`srcpcname`=?," + "`datetime`=SYSDATE()");
+            ps = co.prepareStatement("INSERT INTO `other_pcsell` (`itemname`,`itemobjid`,`itemadena`,`itemcount`,`pcobjid`,`pcname`," +
+            	"`srcpcobjid`,`srcpcname`,`datetime`) VALUES (?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)");
             int i = 0;
             ps.setString(++i, itemname);
             ps.setInt(++i, itemobjid);

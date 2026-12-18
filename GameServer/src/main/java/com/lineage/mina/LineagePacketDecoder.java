@@ -13,6 +13,13 @@ public class LineagePacketDecoder extends CumulativeProtocolDecoder {
 	protected boolean doDecode(IoSession session, IoBuffer in, ProtocolDecoderOutput out) throws Exception {
 		ClientExecutor client = (ClientExecutor) session.getAttribute(ClientExecutor.CLIENT_KEY);
 		if (!session.isClosing() && client!=null) {
+			// TCP may deliver the 2 length bytes in separate segments;
+			// wait for both instead of underflowing (which surfaced as
+			// exceptionCaught closing the session, found by the stage
+			// F flow test as random mid-flow disconnects).
+			if (in.remaining() < 2) {
+				return false;
+			}
 			in.mark();
 			byte hiByte = !ConfigOther.packet_crypt ? in.get() : (byte)((int) in.get() ^ xorValue[0]);
 			byte loByte = !ConfigOther.packet_crypt ? in.get() : (byte)((int) in.get() ^ xorValue[1]);

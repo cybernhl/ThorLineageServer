@@ -47,8 +47,8 @@ public class OtherUserTradeTable implements OtherUserTradeStorage {
         PreparedStatement ps = null;
         try {
             co = DatabaseFactory.get().getConnection();
-            ps = co.prepareStatement("INSERT INTO `other_pctrade` SET " + "`itemname`=?,`itemobjid`=?,`itemadena`=?,`itemcount`=?," + "`pcobjid`=?,`pcname`=?,"
-                    + "`srcpcobjid`=?,`srcpcname`=?," + "`datetime`=SYSDATE()");
+            ps = co.prepareStatement("INSERT INTO `other_pctrade` (`itemname`,`itemobjid`,`itemadena`,`itemcount`,`pcobjid`,`pcname`," +
+            	"`srcpcobjid`,`srcpcname`,`datetime`) VALUES (?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)");
 
             int i = 0;
             ps.setString(++i, itemname);

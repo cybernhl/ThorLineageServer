@@ -76,15 +76,12 @@ public class MySqlCharacterStorage implements CharacterStorage {
 			int i = 0;
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO characters SET account_name=?,objid=?," +
-					"char_name=?,level=?,HighLevel=?,Exp=?,MaxHp=?,CurHp=?," +
-					"MaxMp=?,CurMp=?,Ac=?,Str=?,Con=?,Dex=?,Cha=?,Intel=?," +
-					"Wis=?,Status=?,Class=?,Sex=?,Type=?,Heading=?,LocX=?," +
-					"LocY=?,MapID=?,Food=?,Lawful=?,Title=?,ClanID=?,Clanname=?," +
-					"ClanRank=?,BonusStatus=?,ElixirStatus=?,ElfAttr=?,PKcount=?," +
-					"PkCountForElf=?,ExpRes=?,PartnerID=?,AccessLevel=?,OnlineStatus=?," +
-					"HomeTownID=?,Contribution=?,Pay=?,HellTime=?,Banned=?,Karma=?," +
-					"LastPk=?,LastPkForElf=?,CreateTime=?"
+					"INSERT INTO characters (account_name,objid,char_name,level,HighLevel,Exp,MaxHp,CurHp,MaxMp,CurMp,Ac," +
+						"Str,Con,Dex,Cha,Intel,Wis,Status,Class,Sex,Type,Heading,LocX,LocY,MapID,Food,Lawful,Title,ClanID," +
+						"Clanname,ClanRank,BonusStatus,ElixirStatus,ElfAttr,PKcount,PkCountForElf,ExpRes,PartnerID," +
+						"AccessLevel,OnlineStatus,HomeTownID,Contribution,Pay,HellTime,Banned,Karma,LastPk,LastPkForElf," +
+						"CreateTime) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?," +
+						"?,?,?,?,?,?,?,?,?)"
 					);
 			pstm.setString(++i, pc.getAccountName());
 			pstm.setInt(++i, pc.getId());

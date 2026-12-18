@@ -96,7 +96,7 @@ public class AccountBankTable implements AccountBankStorage {
 
 				cn = DatabaseFactoryLogin.get().getConnection();
 				final String sqlstr =
-					"INSERT INTO `character_bank` SET `account_name`=?,`adena_count`=?,`pass`=?,`settime`=?";
+					"INSERT INTO `character_bank` (`account_name`,`adena_count`,`pass`,`settime`) VALUES (?,?,?,?)";
 				
 				ps = cn.prepareStatement(sqlstr);
 				int i = 0;

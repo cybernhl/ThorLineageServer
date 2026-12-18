@@ -273,10 +273,8 @@ public class NpcTeleportTable {
 		try {
 			cn = DatabaseFactory.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `npcaction_teleport` SET `name`=?,`orderid`=?," +
-					"`locx`=?,`locy`=?,`mapid`=?," +
-					"`itemid`=?,`price`=?,`time`=?,`user`=?,`min`=?,`max`=?," +
-					"`note`=?");
+					"INSERT INTO `npcaction_teleport` (`name`,`orderid`,`locx`,`locy`,`mapid`,`itemid`,`price`,`time`," +
+						"`user`,`min`,`max`,`note`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setString(++i, orderid);

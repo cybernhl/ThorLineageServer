@@ -1,7 +1,11 @@
 name: Smoke Test
 
 # Manual / test-branch only. Reproduces the local headless smoke test:
-# MariaDB service + private runtime bundle + GameServer startup check.
+# private runtime bundle + GameServer startup check, in two modes
+# (stage B2): mysql = MariaDB service + imported 182_user.sql;
+# sqlite = tools/mysql_to_sqlite.py converts the same dump to a file
+# DB and sql.properties switches DB_TYPE=sqlite (MariaDB service is
+# started but unused in that leg).
 #
 # Nothing private is committed to this public repo:
 # - RUNTIME_BUNDLE_URL (secret): direct-download URL of the private bundle
@@ -19,7 +23,12 @@ on:
 
 jobs:
   smoke:
+    name: smoke (${{ matrix.mode }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mysql, sqlite]
     services:
       mariadb:
         image: mariadb:10.11
@@ -64,7 +73,8 @@ jobs:
           unzip -q bundle.zip -d bundle
           find bundle -maxdepth 3 -type d | head -20
 
-      - name: Import schema
+      - name: Import schema (mysql mode)
+        if: matrix.mode == 'mysql'
         run: |
           SQL=$(find bundle -name 182_user.sql | head -1)
           echo "Schema: $SQL"
@@ -87,6 +97,8 @@ jobs:
             || { echo "::error::Table count query failed"; exit 1; }
 
       - name: Prepare runtime
+        env:
+          MODE: ${{ matrix.mode }}
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
@@ -111,11 +123,11 @@ jobs:
                           os.rename(src, dst)
                           print("renamed", src, "->", dst)
           PY
-          # Align sql.properties with the CI MariaDB service.
+          # Align sql.properties with the smoke mode.
           # NOTE: code reads Password/Password_LOGIN (not Pass=), and
           # Driver (not Driver_LOGIN); defaults would silently apply.
           python3 - <<'PY'
-          import pathlib, re
+          import os, pathlib, re
           p = pathlib.Path("Config/sql.properties")
           s = p.read_bytes().decode("utf-8-sig", errors="surrogateescape")
           def set_key(text, key, value):
@@ -123,49 +135,164 @@ jobs:
               if pat.search(text):
                   return pat.sub(key + " = " + value, text, count=1)
               return text + "\n" + key + " = " + value + "\n"
-          s = set_key(s, "URL1_LOGIN", "jdbc:mysql://127.0.0.1:3306/")
-          s = set_key(s, "URL2_LOGIN", "182_user")
-          s = set_key(s, "URL3_LOGIN", "?useUnicode=true&characterEncoding=utf8")
-          s = set_key(s, "Login_LOGIN", "root")
-          s = set_key(s, "Password_LOGIN", "smoke-root")
-          s = set_key(s, "URL1", "jdbc:mysql://127.0.0.1:3306/")
-          s = set_key(s, "URL2", "182_user")
-          s = set_key(s, "URL3", "?useUnicode=true&characterEncoding=utf8")
-          s = set_key(s, "Login", "root")
-          s = set_key(s, "Password", "smoke-root")
+          if os.environ["MODE"] == "sqlite":
+              s = set_key(s, "DB_TYPE", "sqlite")
+              s = set_key(s, "SQLite_Path", "./lineage-sqlite.db")
+          else:
+              s = set_key(s, "DB_TYPE", "mysql")
+              s = set_key(s, "URL1_LOGIN", "jdbc:mysql://127.0.0.1:3306/")
+              s = set_key(s, "URL2_LOGIN", "182_user")
+              s = set_key(s, "URL3_LOGIN", "?useUnicode=true&characterEncoding=utf8")
+              s = set_key(s, "Login_LOGIN", "root")
+              s = set_key(s, "Password_LOGIN", "smoke-root")
+              s = set_key(s, "URL1", "jdbc:mysql://127.0.0.1:3306/")
+              s = set_key(s, "URL2", "182_user")
+              s = set_key(s, "URL3", "?useUnicode=true&characterEncoding=utf8")
+              s = set_key(s, "Login", "root")
+              s = set_key(s, "Password", "smoke-root")
           p.write_bytes(s.encode("utf-8-sig", errors="surrogateescape"))
-          print("sql.properties aligned for CI")
+          print("sql.properties aligned for CI mode", os.environ["MODE"])
           PY
           ls
 
-      # Overlay the stage-D fixed classes, compiled against the bundle
+      - name: Convert schema to SQLite (sqlite mode)
+        if: matrix.mode == 'sqlite'
+        run: |
+          SQL=$(find bundle -name 182_user.sql | head -1)
+          echo "Schema: $SQL"
+          if [ -z "$SQL" ]; then
+            echo "::error::182_user.sql not found in bundle"
+            exit 1
+          fi
+          python3 tools/mysql_to_sqlite.py "$SQL" runtime-run/lineage-sqlite.db \
+            > convert.log 2>&1 || { tail -30 convert.log; exit 1; }
+          cat convert.log
+          grep -E "tables created|rows inserted|integrity_check" convert.log | \
+            while IFS= read -r line; do echo "::notice::SMOKE-SQLITE-CONVERT $line"; done
+          grep -A6 "orphan reference" convert.log | tail -6 | \
+            while IFS= read -r line; do echo "::notice::SMOKE-SQLITE-ORPHAN $line"; done
+
+      # Overlay the stage-D/B2/B3-1 classes, compiled against the bundle
       # fat jar, ahead of it on the classpath. The full source-built
       # jar cannot shadow the bundle jar: stage B1 changed
       # DatabaseFactory.get() to return the Database interface, which
       # is binary-incompatible with bundle-only classes compiled
       # against the old descriptor (NoSuchMethodError, smoke run
-      # 50332181860). Compiling just the fixed classes against the
-      # bundle jar keeps descriptors aligned with the runtime under
-      # test. Extend the file list when a stage needs smoke coverage
-      # for more classes; a fully source-built runtime is a later stage.
-      - name: Build stage-D overlay classes
+      # 50332181860). Compiling just these classes against the bundle
+      # jar keeps descriptors aligned with the runtime under test;
+      # for the two factories the overlay copy rewrites get()'s return
+      # type back to the concrete class (the factories implement
+      # Database and delegate, so only the descriptor differs from
+      # the committed source). The bundle fat jar already contains
+      # sqlite-jdbc + slf4j (Room), so SqliteDatabase runs as-is.
+      # Extend the file list when a stage needs smoke coverage for
+      # more classes; a fully source-built runtime is a later stage.
+      # B3-1 adds every class whose write SQL was de-dialected
+      # (INSERT ... SET / VALUE / SYSDATE -> standard SQL) plus the
+      # source-only mapper classes seven of them reference, so the
+      # sqlite leg exercises the fixed character/item writes.
+      - name: Build overlay classes (stage D + B2 + B3-1)
         run: |
           SRC=GameServer/src/main/java
-          mkdir -p overlay-classes
+          mkdir -p overlay-classes overlay-src
+          cp -r $SRC/com overlay-src/
+          sed -i 's/public static Database get() {/public static DatabaseFactory get() {/' \
+            overlay-src/com/lineage/DatabaseFactory.java
+          sed -i 's/public static Database get() throws SQLException {/public static DatabaseFactoryLogin get() throws SQLException {/' \
+            overlay-src/com/lineage/DatabaseFactoryLogin.java
+          grep -n "public static Database" overlay-src/com/lineage/DatabaseFactory.java \
+            overlay-src/com/lineage/DatabaseFactoryLogin.java
+          O=overlay-src/com/lineage
           javac -encoding UTF-8 \
             -cp "runtime-run/lineage-ci-patch.jar:runtime-run/GameServer.jar" \
             -sourcepath /nonexistent -d overlay-classes \
-            $SRC/com/lineage/server/datatables/DropTable.java \
-            $SRC/com/lineage/server/datatables/mappers/RowMapper.java \
-            $SRC/com/lineage/server/datatables/mappers/DropMapper.java \
-            $SRC/com/lineage/TextMapReader.java
+            $O/db/Database.java \
+            $O/db/C3p0Database.java \
+            $O/db/SqliteDatabase.java \
+            $O/db/Databases.java \
+            $O/config/ConfigSQL.java \
+            $O/DatabaseFactory.java \
+            $O/DatabaseFactoryLogin.java \
+            $O/server/datatables/sql/AuctionBoardTable.java \
+            $O/server/datatables/DropTable.java \
+            $O/server/datatables/mappers/RowMapper.java \
+            $O/server/datatables/mappers/DropMapper.java \
+            $O/TextMapReader.java \
+            $O/mina/LineagePacketDecoder.java \
+            $O/server/datatables/InnKeyTable.java \
+            $O/server/datatables/ItemBoxTable.java \
+            $O/server/datatables/NpcSpawnTable.java \
+            $O/server/datatables/NpcTeleportTable.java \
+            $O/server/datatables/RecordTable.java \
+            $O/server/datatables/SceneryTable.java \
+            $O/server/datatables/SkillsTable.java \
+            $O/server/datatables/SpawnTable.java \
+            $O/server/datatables/sql/AccountBankTable.java \
+            $O/server/datatables/sql/AccountTable.java \
+            $O/server/datatables/sql/BoardTable.java \
+            $O/server/datatables/sql/BuddyTable.java \
+            $O/server/datatables/sql/CharBookTable.java \
+            $O/server/datatables/sql/CharBuffTable.java \
+            $O/server/datatables/sql/CharGemTable.java \
+            $O/server/datatables/sql/CharItemsPowerTable.java \
+            $O/server/datatables/sql/CharItemsTable.java \
+            $O/server/datatables/sql/CharItemsTimeTable.java \
+            $O/server/datatables/sql/CharOtherTable.java \
+            $O/server/datatables/sql/CharShiftingTable.java \
+            $O/server/datatables/sql/CharSkillTable.java \
+            $O/server/datatables/sql/CharacterConfigTable.java \
+            $O/server/datatables/sql/CharacterQuestTable.java \
+            $O/server/datatables/sql/ClanEmblemTable.java \
+            $O/server/datatables/sql/ClanTable.java \
+            $O/server/datatables/sql/DwarfForClanTable.java \
+            $O/server/datatables/sql/DwarfForElfTable.java \
+            $O/server/datatables/sql/DwarfShopTable.java \
+            $O/server/datatables/sql/DwarfTable.java \
+            $O/server/datatables/sql/FurnitureSpawnTable.java \
+            $O/server/datatables/sql/GamblingTable.java \
+            $O/server/datatables/sql/IpTable.java \
+            $O/server/datatables/sql/LetterTable.java \
+            $O/server/datatables/sql/LogChatTable.java \
+            $O/server/datatables/sql/LogEnchantTable.java \
+            $O/server/datatables/sql/MailTable.java \
+            $O/server/datatables/sql/OtherUserBuyTable.java \
+            $O/server/datatables/sql/OtherUserSellTable.java \
+            $O/server/datatables/sql/OtherUserToPcTable.java \
+            $O/server/datatables/sql/OtherUserTradeTable.java \
+            $O/server/datatables/sql/PetTable.java \
+            $O/server/datatables/sql/ServerCnInfoTable.java \
+            $O/server/datatables/sql/ServerGmCommandTable.java \
+            $O/server/datatables/sql/ServerTable.java \
+            $O/server/datatables/sql/VIPTable.java \
+            $O/server/storage/mysql/MySqlCharacterStorage.java \
+            $O/server/datatables/mappers/SkillMapper.java \
+            $O/server/datatables/mappers/AccountMapper.java \
+            $O/server/datatables/mappers/BoardMapper.java \
+            $O/server/datatables/mappers/ClanMapper.java \
+            $O/server/datatables/mappers/MailMapper.java \
+            $O/server/datatables/mappers/PetMapper.java \
+            $O/server/datatables/mappers/CharacterMapper.java
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 
+      # Stage E/F probe + flow chain: standalone client codec, probe
+      # and game-flow test in src/test flow package, no server
+      # classes needed to compile. See docs/Game_Flow_Test_Plan.md.
+      - name: Build connection probe and flow test (stage E/F)
+        run: |
+          mkdir -p probe-classes
+          javac -encoding UTF-8 -d probe-classes \
+            GameServer/src/test/java/com/lineage/flow/LineageProtocol.java \
+            GameServer/src/test/java/com/lineage/flow/ConnectionProbe.java \
+            GameServer/src/test/java/com/lineage/flow/GameFlowTest.java
+          echo "::notice::probe classes: $(find probe-classes -name '*.class' | tr '\n' ' ')"
+
       - name: Run GameServer (smoke)
+        env:
+          MODE: ${{ matrix.mode }}
         run: |
           cd runtime-run
-          timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
+          timeout 300 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
             -Djava.security.manager=allow -Dlineage.license=dev \
             -Xms512m -Xmx1024m \
             -cp lineage-ci-patch.jar:GameServer-overlay.jar:GameServer.jar com.lineage.Server \
@@ -187,15 +314,83 @@ jobs:
           grep -E "ERROR|Exception" server_output.log | sort | uniq -c | head -20 || true
           # Surface counts as annotations so they are readable via the
           # check-runs API without downloading the log artifact.
-          ERR_TOTAL=$(grep -c "ERROR" server_output.log || true)
+          # Anchor at line start: the pre-existing missing-table stack
+          # trace contains SQLITE_ERROR, which is not an ERROR log line.
+          ERR_TOTAL=$(grep -c "^ERROR" server_output.log || true)
           ERR_BLESS=$(grep -c "Column 'bless' not found" server_output.log || true)
           ERR_MAP=$(grep -c "障礙數據異常" server_output.log || true)
           WARN_MAP=$(grep "地圖障礙數據檔缺失" server_output.log | head -1 || true)
           DROP_LINE=$(grep "載入掉落物品資料數量:" server_output.log | head -1 || true)
-          echo "::notice::SMOKE-SUMMARY errorTotal=$ERR_TOTAL blessError=$ERR_BLESS mapObstacleError=$ERR_MAP"
+          LOAD_COUNT=$(grep -c "載入" server_output.log || true)
+          echo "::notice::SMOKE-SUMMARY mode=$MODE errorTotal=$ERR_TOTAL blessError=$ERR_BLESS mapObstacleError=$ERR_MAP loadLines=$LOAD_COUNT"
           echo "::notice::SMOKE-DROPLIST $DROP_LINE"
           echo "::notice::SMOKE-MISSING-MAPS $WARN_MAP"
+          grep "^ERROR" server_output.log | head -5 | while IFS= read -r line; do echo "::notice::SMOKE-ERRORLINE $line"; done || true
+          # Stage E: real client-style connection probe against the
+          # listening server (initial S_ServerVersion + encrypted
+          # round-trips). Failure turns the smoke red below.
+          PROBE_RC=0
+          if [ "$OK" = "1" ]; then
+            set +e
+            java -cp ../probe-classes com.lineage.flow.ConnectionProbe 127.0.0.1 2060 \
+              > probe.log 2>&1
+            PROBE_RC=$?
+            set -e
+            cat probe.log
+            grep -E "^PROBE-" probe.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
+          fi
+          # Stage F: game-flow chain (a-db counts/orphans/seed ->
+          # a-init..f-enter packet flow -> g-db-verify). Both legs
+          # expect the full chain to PASS (B3-1 removed the MySQL
+          # write dialect that stopped sqlite at e-list), see
+          # docs/Game_Flow_Test_Plan.md. Any failure is red.
+          FLOW_RC=0
+          if [ "$OK" = "1" ] && [ "$PROBE_RC" = "0" ]; then
+            if [ "$MODE" = "sqlite" ]; then
+              DBARGS="--mode sqlite --db ./lineage-sqlite.db"
+              EXPECT=""
+              VERIFY_EXTRA=""
+            else
+              DBARGS="--mode mysql --mysql-host 127.0.0.1 --mysql-user root --mysql-pass smoke-root --mysql-db 182_user"
+              EXPECT=""
+              VERIFY_EXTRA=""
+            fi
+            set +e
+            python3 ../tools/flow_db_check.py init $DBARGS > flow-db-init.log 2>&1
+            FLOW_RC=$?
+            cat flow-db-init.log
+            if [ "$FLOW_RC" = "0" ]; then
+              java -cp ../probe-classes com.lineage.flow.GameFlowTest \
+                --host 127.0.0.1 --port 2060 --log server_output.log \
+                --mode "$MODE" $EXPECT > flow.log 2>&1
+              FLOW_RC=$?
+              cat flow.log
+              python3 ../tools/flow_db_check.py verify $DBARGS $VERIFY_EXTRA \
+                > flow-db-verify.log 2>&1
+              VERIFY_RC=$?
+              cat flow-db-verify.log
+              if [ "$FLOW_RC" = "0" ] && [ "$VERIFY_RC" != "0" ]; then
+                FLOW_RC=$VERIFY_RC
+              fi
+            fi
+            set -e
+            # One combined annotation: GitHub caps annotations per
+            # step (~10 notices), per-line FLOW annotations were
+            # silently dropped. Full FLOW-DB detail stays in logs.
+            echo "::notice::SMOKE-FLOW mode=$MODE $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-(RESULT|SUMMARY)' | tr '\n' '|' | cut -c1-1800)"
+          fi
+          SERVER_ALIVE=$(kill -0 $SERVER_PID 2>/dev/null && echo yes || echo no)
           kill $SERVER_PID 2>/dev/null || true
+          if [ "$OK" = "1" ] && [ "$PROBE_RC" != "0" ]; then
+            echo "::error::SMOKE-PROBE failed mode=$MODE rc=$PROBE_RC: $(grep -E '^PROBE-' probe.log | tail -2 | tr '\n' ' ')"
+            exit 1
+          fi
+          if [ "$OK" = "1" ] && [ "$FLOW_RC" != "0" ]; then
+            echo "::error::SMOKE-FLOW failed mode=$MODE rc=$FLOW_RC: $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-(RESULT.*status=FAIL|SUMMARY)' | tr '\n' ' ' | cut -c1-1200)"
+            echo "::error::SMOKE-FLOW-SERVERLOG mode=$MODE alive=$SERVER_ALIVE $(grep -aE 'ERROR|Exception|Caused by|離線|拒絕|未處理|中斷|關閉' server_output.log | tail -8 | tr '\n' '|' | cut -c1-1500)"
+            echo "::error::SMOKE-FLOW-SERVERTAIL mode=$MODE $(tail -5 server_output.log | tr '\n' '|' | cut -c1-1000)"
+            exit 1
+          fi
           if [ "$OK" != "1" ]; then
             echo "::error::GameServer did not reach port 2060 listening"
             grep -E "ERROR|Exception|Caused by|FAIL|fail" server_output.log | head -10 | while IFS= read -r line; do echo "::error::LOG: $line"; done
@@ -208,6 +403,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-server-log
-          path: runtime-run/server_output.log
+          name: smoke-server-log-${{ matrix.mode }}
+          path: |
+            runtime-run/server_output.log
+            runtime-run/probe.log
+            runtime-run/flow-db-init.log
+            runtime-run/flow.log
+            runtime-run/flow-db-verify.log
           retention-days: 7

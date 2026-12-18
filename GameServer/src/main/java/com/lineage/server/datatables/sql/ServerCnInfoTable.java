@@ -38,7 +38,7 @@ public class ServerCnInfoTable implements ServerCnInfoStorage {
             		System.currentTimeMillis());
 
             con = DatabaseFactory.get().getConnection();
-            final String sqlstr = "INSERT INTO `other_cn_shop` SET `itemname`=?,`itemid`=?,`selling_price`=?,`time`=?,`pcobjid`=?";
+            final String sqlstr = "INSERT INTO `other_cn_shop` (`itemname`,`itemid`,`selling_price`,`time`,`pcobjid`) VALUES (?,?,?,?,?)";
 
             pstm = con.prepareStatement(sqlstr);
             int i = 0;

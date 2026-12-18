@@ -371,10 +371,11 @@ public class CharItemsTable implements CharItemsStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_items` SET `id`=?,`item_id`=?,`char_id`=?," +
-					"`item_name`=?,`count`=?,`is_equipped`=?,`enchantlvl`=?,`is_id`=?," +
-					"`durability`=?,`charge_count`=?,`remaining_time`=?,`last_used`=?,`bless`=?," +
-					"`attr_enchant_kind`=?,`attr_enchant_level`=?,`gamno`=?, `attach_index`=?,proctect = ?,proctect_rom = ?,proctect_type = ?,gem_hole=?,gem_hole_index=?,special_stat=?,ability_pos_1=?,ability_pos_2=?,ability_pos_3=?,can_ability_type=?");
+					"INSERT INTO `character_items` (`id`,`item_id`,`char_id`,`item_name`,`count`,`is_equipped`," +
+						"`enchantlvl`,`is_id`,`durability`,`charge_count`,`remaining_time`,`last_used`,`bless`," +
+						"`attr_enchant_kind`,`attr_enchant_level`,`gamno`,`attach_index`,proctect,proctect_rom,proctect_type," +
+						"gem_hole,gem_hole_index,special_stat,ability_pos_1,ability_pos_2,ability_pos_3," +
+						"can_ability_type) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			int i = 0;
 			pstm.setInt(++i, item.getId());

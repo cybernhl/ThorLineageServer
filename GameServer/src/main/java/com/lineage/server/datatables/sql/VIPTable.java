@@ -194,7 +194,7 @@ public class VIPTable implements VIPStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `character_vip` SET `char_obj_id`=?,`overtime`=?");
+					"INSERT INTO `character_vip` (`char_obj_id`,`overtime`) VALUES (?,?)");
 			
 			int i = 0;
 			ps.setInt(++i, objId);

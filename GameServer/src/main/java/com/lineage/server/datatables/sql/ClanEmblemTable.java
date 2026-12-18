@@ -139,7 +139,7 @@ public class ClanEmblemTable implements ClanEmblemStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `clan_emblem` SET `clan_id`=?,`emblemicon`=?,`update`=?");
+					"INSERT INTO `clan_emblem` (`clan_id`,`emblemicon`,`update`) VALUES (?,?,?)");
 			int i = 0;
 			pstm.setInt(++i, clan_id);
 			pstm.setBytes(++i, icon);

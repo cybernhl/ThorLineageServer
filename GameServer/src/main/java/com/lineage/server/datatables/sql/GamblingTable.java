@@ -106,8 +106,7 @@ public class GamblingTable implements GamblingStorage {
 
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
-			ps = co.prepareStatement("INSERT INTO `character_gambling` SET " +
-					"`id`=?,`adena`=?,`rate`=?,`gamblingno`=?,`outcount`=?,`r`=?");
+			ps = co.prepareStatement("INSERT INTO `character_gambling` (`id`,`adena`,`rate`,`gamblingno`,`outcount`,`r`) VALUES (?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, id);

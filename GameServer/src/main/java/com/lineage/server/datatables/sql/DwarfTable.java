@@ -289,11 +289,11 @@ public class DwarfTable implements DwarfStorage {
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
 			ps = co.prepareStatement(
-					"INSERT INTO `character_warehouse` SET `id`=?," +
-					"`account_name`=?,`item_id`= ?,`item_name`=?,`count`=?," +
-					"`is_equipped`=0,`enchantlvl`=?,`is_id`=?,`durability`=?," +
-					"`charge_count`=?,`remaining_time`=?,`last_used`=?,`bless`=?," +
-					"`attr_enchant_kind`=?,`attr_enchant_level`=?,`gamno`=?, `attach_index`=?,proctect = ?,proctect_rom = ?,proctect_type = ?,gem_hole=?,gem_hole_index=?,special_stat=?,ability_pos_1=?,ability_pos_2=?,ability_pos_3=?,can_ability_type=?");
+					"INSERT INTO `character_warehouse` (`id`,`account_name`,`item_id`,`item_name`,`count`,`is_equipped`," +
+						"`enchantlvl`,`is_id`,`durability`,`charge_count`,`remaining_time`,`last_used`,`bless`," +
+						"`attr_enchant_kind`,`attr_enchant_level`,`gamno`,`attach_index`,proctect,proctect_rom,proctect_type," +
+						"gem_hole,gem_hole_index,special_stat,ability_pos_1,ability_pos_2,ability_pos_3," +
+						"can_ability_type) VALUES (?,?,?,?,?,0,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, item.getId());

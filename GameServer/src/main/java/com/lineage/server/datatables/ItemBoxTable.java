@@ -693,10 +693,8 @@ public class ItemBoxTable {
 		try {
 			cn = DatabaseFactory.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `etcitem_box` SET `box_item_id`=?,`get_item_id`=?," +
-					"`name`=?,`randomint`=?,`random`=?," +
-					"`min_count`=?,`max_count`=?," +
-					"`out`=?");
+					"INSERT INTO `etcitem_box` (`box_item_id`,`get_item_id`,`name`,`randomint`,`random`,`min_count`," +
+						"`max_count`,`out`) VALUES (?,?,?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, box_item_id);
@@ -731,8 +729,7 @@ public class ItemBoxTable {
 		try {
 			cn = DatabaseFactory.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `etcitem_boxs` SET `box_item_id`=?,`get_item_id`=?," +
-					"`name`=?,`count`=?");
+					"INSERT INTO `etcitem_boxs` (`box_item_id`,`get_item_id`,`name`,`count`) VALUES (?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, box_item_id);

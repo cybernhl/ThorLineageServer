@@ -112,7 +112,7 @@ public class SkillsTable {
 
 			con = DatabaseFactory.get().getConnection();
 			pstm = con
-					.prepareStatement("INSERT INTO character_skills SET char_obj_id=?, skill_id=?, skill_name=?, is_active=?, activetimeleft=?");
+					.prepareStatement("INSERT INTO character_skills (char_obj_id,skill_id,skill_name,is_active,activetimeleft) VALUES (?,?,?,?,?)");
 			pstm.setInt(1, playerobjid);
 			pstm.setInt(2, skillid);
 			pstm.setString(3, skillname);

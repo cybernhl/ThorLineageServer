@@ -196,14 +196,13 @@ public class CharacterQuestTable implements CharacterQuestStorage {
 		Connection co = null;
 		PreparedStatement pm = null;
 		try {
-			String add = "";
-			if (quest != null) {
-				add = ",`note`=?";;// 任務說明
-			}
+			// note 欄位有無兩種寫法（標準 INSERT，MySQL/SQLite 通用）
+			final String sql = (quest != null)
+					? "INSERT INTO `character_quests` (`char_id`,`quest_id`,`quest_step`,`note`) VALUES (?,?,?,?)"
+					: "INSERT INTO `character_quests` (`char_id`,`quest_id`,`quest_step`) VALUES (?,?,?)";
 			
 			co = DatabaseFactoryLogin.get().getConnection();
-			pm = co.prepareStatement(
-					"INSERT INTO `character_quests` SET `char_id`=?,`quest_id`=?,`quest_step`=?" + add);
+			pm = co.prepareStatement(sql);
 			
 			int i = 0;
 			pm.setInt(++i, char_id);// 人物OBJID
@@ -315,11 +314,8 @@ public class CharacterQuestTable implements CharacterQuestStorage {
 	    PreparedStatement pm = null;
 	    try
 	    {
-	      String add = "";
-	      
 	      co = DatabaseFactory.get().getConnection();
-	      pm = co.prepareStatement("INSERT INTO `character_quests` SET `char_id`=?,`quest_id`=?,`quest_step`=?" + 
-	        add);
+	      pm = co.prepareStatement("INSERT INTO `character_quests` (`char_id`,`quest_id`,`quest_step`) VALUES (?,?,?)");
 	      
 	      int i = 0;
 	      pm.setInt(++i, char_id);

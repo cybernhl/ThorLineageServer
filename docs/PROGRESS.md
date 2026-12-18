@@ -34,15 +34,42 @@
 - CI：Build workflow 加 `compileTestJava` 編譯全部測試類，並實際執行不需 DB/server 的 `runEncryptionCoreTest`；需 DB/server 的只編譯驗證、不在 CI 跑，避免紅燈。
 - 狀態：完成。`4436ce6`，Build run 50327796924，JDK 17／21 兩 job 皆 success。tag `0.0.b`。
 
+### E. 連線 probe 測試
+
+- 做法：`GameServer/src/test/java/com/lineage/flow/` 新增 `LineageProtocol`（Mina 線路協定 client 端 codec：uint16le 長度前綴、payload 補齊 8 的倍數、依各方向累計 payload 位元組數為位移的鏈式 XOR；client 加密＝`LineagePacketEncoder.encrypt`、client 解密＝`LineagePacketDecoder.decrypt`，兩者互為反函數。Blowfish 的 `echo.encryptions.Encryption` 在 Mina 路徑未被呼叫，不是線路加密）與 `ConnectionProbe`（精簡 probe，不依賴 server 類別，CI 以 javac 獨立編譯）。
+- probe 驗三層：(1) 連上 2060 後 server 主動推的初始封包 `S_ServerVersion`：wire 長度 34（2＋32 補齊 payload）、opcode 0、允許登入 byte 0、SVer/CVer/AVer/NVer 與 `Config` 常數一致；(2) 送 `C_NewCharWin`(67, 騎士) 回 `S_CreateDice`(72) 六圍總和 75（免帳號，隔離驗 codec＋封包分派）；(3) 送登入封包 `C_AuthLogin`(1) 以含空白的密碼觸發字元集拒絕，回 `S_LoginResult`(2) reason 10 `EVENT_PASS_CHECK`（在 DB 存取前拒絕，不建帳號、不碰營運資料）。
+- CI：Smoke 雙模式（mysql／sqlite）server listening 後跑 probe，每步 `SMOKE-PROBE-RESULT` annotation，失敗 smoke 紅燈＋`::error::` 指出卡住步驟。
+- 狀態：完成。`ca77696`，Build run 50337516240 success、Smoke run 50337523252 雙模式皆 success（annotation 兩邊皆 `SMOKE-PROBE-SUMMARY result=PASS`、initial wire=34 opcode=0、dice sum=75、authlogin reason=10，SMOKE-SUMMARY errorTotal=0 loadLines=104 不變）。tag `0.0.f`。
+- 本機驗證：codec 以 Python 模擬兩支 Java 演算法往返驗證＋javac 編譯＋離線向量核對；同封包序列以 Python client 對本機 SQLite 模式 server 實跑通過（Java probe 本機因 VM Java loopback TCP 被擋改在 CI 跑）。未驗證：真客戶端、packet_crypt=true 的 XOR 表模式（出貨設定為 false，probe 假設 false，開啟時初始封包檢查會大聲失敗）。
+
+### F. 遊戲流程測試串
+
+- 盤點與計畫：`docs/Game_Flow_Test_Plan.md`。協定結論：Mina 框格式 uint16le 長度＋8 補齊、鏈式 XOR 以各方向累計 payload 為位移（非 Blowfish，`Encryption` 在 Mina 路徑未被呼叫）；encoder 有 dummy opcode 51 注入、創角中間插 HP/MP 包，讀取須收集到目標 opcode；`OpcodesClient` 負值 opcode 在 `ClientUseOP` 的 `& 0xff` switch 永遠不命中（`C_ServerVersion`／自動登入為死路，未修）；同 IP 10 秒連線 ≥5 被擋，CI 每 leg 只開 probe＋flow 兩條。
+- 測試串（`flow.GameFlowTest`＋`tools/flow_db_check.py`，CI Smoke probe 後執行，前階失敗後階 SKIP 並指出卡住階段）：a-db 模板表筆數（etcitem 2548／weapon 167／armor 402／droplist 4724／npc_list 1483／spawnlist 8316）＋孤兒參照（droplist.itemId 131、mobId 6 已知孤兒明確列出容忍、其餘 0）＋seed 假測試帳號 `flowtest01` 到 CI 臨時 DB；a-init server log 載入 104 行／掉落 549／ERROR 0；b-connect 初始封包；c-login 登入→公告→人物列表 0 隻；d-create 擲骰總和 75→創 `FlowHero`；e-list 列表 1 隻＋CharPacks（驗人物列真持久化，創角回應先於 DB 寫入、不能只看回應）；f-enter 進遊戲封包群（EnterGame＋OwnCharStatus／MapID／OwnCharPack）；g-db-verify 帳號／人物／新手道具列。
+- 結果：mysql 全串 PASS（f-enter 47–51 包、opcode 集合含 7/11/12/40，g-db-verify 人物＋17 件新手道具）；sqlite 到 d-create PASS、e-list EXPECTED-FAIL、f-enter SKIP、g-db-verify EXPECTED-FAIL——人物／道具寫入走 MySQL `INSERT ... SET` 方言（B2 已知缺口、B3 處理），回應層創角 OK 但 characters 0 列，明確標記不假過，B3 修好時 runner 印 UNEXPECTED-PASS 提醒更新預期。
+- 本串抓到的真 bug：`LineagePacketDecoder` 未擋長度 byte 切段，TCP 只到 1 byte 時 underflow 經 exceptionCaught 關連線，CI 前幾輪隨機卡 f-enter／d-create（Smoke 50338456865／50338974194）；修 decoder `remaining()<2` 等下一段（進 overlay）＋測試 client 整框單次 write（`b799134`），真客戶端切段同樣受惠。
+- CI 過程：`1fede20` 首跑 sqlite 綠、mysql 卡 f-enter；annotation 合併修正 `77f6693`（GitHub 每 step annotation 上限會默默丟棄逐行 FLOW）；診斷 annotation `430e9d5`／`5a46c44` 兩輪 Smoke 皆 success；decoder 修復後 Build run 50340177759 success、Smoke run 50340184118 雙模式 success（mysql FLOW-SUMMARY PASS、sqlite EXPECTED-FAIL e-list，SMOKE-SUMMARY errorTotal=0 loadLines=104 不變）。tag `0.0.g`。
+- 未驗證：真客戶端、進遊戲後操作（移動／聊天／戰鬥）、packet_crypt=true、負值 opcode handler、sqlite 人物持久化（待 B3）。
+
 ## 待辦
 
 ### B. DatabaseFactory 抽介面
 
 - B1（完成）：新增 `com.lineage.db.Database` 介面（`getConnection`／`shutdown`），`DatabaseFactory`／`DatabaseFactoryLogin` 實作之，`get()` 回傳介面型別，c3p0 連線池藏在實作內。545 個呼叫點皆為 `get().getConnection()`，呼叫端零改動；不改 SQL、設定格式、連線行為。`e3af0ef`，Build run 50328332579（JDK 17／21 皆 success）、Smoke run 50328592091 success。tag `0.0.c`。
-- B2（待辦）：SQLite 開發模式——在 `Database` 介面後加 sqlite-jdbc 實作，設定切換 MySQL／SQLite，schema 轉換與方言差異（NOW()、AUTO_INCREMENT 等）逐項處理。
-- B3（待辦）：逐個 DataTable 抽 Repository，SQL 從 DataTable 搬到 Repository 層。
+- B2（完成）：SQLite 開發模式。tag `0.0.e`。
+  - 設計（`fb1cba4`）：`sql.properties` 加 `DB_TYPE=mysql|sqlite`（預設 mysql，未設時 Driver 含 sqlite 亦判 sqlite）與 `SQLite_Path`（預設 `./lineage-sqlite.db`）。`com.lineage.db.Databases` 依 DB_TYPE 建實作：`C3p0Database`（兩 Factory 原本複製的連線池邏輯合併，行為不變）或 `SqliteDatabase`（`org.xerial:sqlite-jdbc:3.49.1.0`、WAL＋busy_timeout 5s、foreign_keys OFF 對齊 MyISAM、每次取連線開新連線、開啟失敗 fail-fast 不無限重試）。`DatabaseFactory`／`DatabaseFactoryLogin` 改薄委派單例，呼叫端零改動；SQLite 模式登入與遊戲共用同一檔（182_user 本為同一庫）。
+  - Schema 轉換（`585e9d4`）：`tools/mysql_to_sqlite.py`（Python 標準庫、輸入輸出路徑參數化，說明見 `tools/README.md`），轉換產物與營運資料不 commit。方言處理：型別映射（int 家族→INTEGER、varchar/char/text/enum/set→TEXT、float/double/decimal→REAL、blob→BLOB、datetime/timestamp 保留存 ISO 文字）、單欄 PK 的 AUTO_INCREMENT→`INTEGER PRIMARY KEY AUTOINCREMENT`（81 欄）、ENGINE/CHARSET/COMMENT/unsigned/ON UPDATE 移除、KEY→載入後 CREATE INDEX（53 個全成功）、反引號與中文識別字→雙引號、MySQL 字串跳脫還原後參數綁定、zero-date→NULL。182_user.sql 實轉：165 表、162,233 列、integrity_check ok；etcitem 2548／weapon 167／armor 402／droplist 4724／npc_list 1483／spawnlist 8316，accounts／characters／character_items／clan_data 皆 0（未營運狀態），與 MariaDB smoke 筆數一致。
+  - 完整性／孤兒參照（轉換 script 預設輸出，唯讀回報不擋轉換）：droplist.itemId 不在 etcitem/weapon/armor 共 131 列（82 個 distinct id）、droplist.mobId 不在 npc_list/npc_monster 共 6 列（mobId=0 五列＋1 列）；characters→accounts、character_items→characters／物品模板、spawnlist→npc 模板皆 0。屬舊資料既有孤兒，載入未因此失敗（掉落載入 549 組與 MySQL 相同）。
+  - 載入路徑方言修正（`6c48283`）：`AuctionBoardTable` 的 `(Timestamp) rs.getObject("deadline")` 在 SQLite 回傳 String 拋 ClassCastException（非 SQLException，逃出 load 中斷 initialize、port 未開且 JVM 被 timer thread 吊住），改 `rs.getTimestamp`，MySQL 行為不變。本步只修載入路徑；runtime 寫入的 MySQL 方言（`INSERT ... SET` 約 50 處、`SYSDATE()` 14 處、單數 `VALUE` 8 處，分布 RecordTable／IpTable／Log*Table／AccountTable 等）未動，SQLite 模式下寫入路徑仍會失敗，留 B3 抽 Repository 時一併參數化。
+  - 本機驗證：轉換產出 SQLite DB＋runtime 副本切 DB_TYPE=sqlite＋patch jar＋overlay（D+B2 類別，factory 的 get() 回傳型別以 sed 橋接 bundle descriptor，與 CI 同法）JDK21 啟動：104 項 DataTables 載入 log（與 MySQL smoke 相同項數、關鍵筆數一致）、道具 2548+167+402、掉落 549、拍賣公告 58、開機完成、Mina port 2060 listening、Python 連線收到 34 bytes 初始封包（首 byte 0x22，與 MySQL 相同）、ERROR log 0 條、SIGTERM 乾淨關閉。唯一例外輸出是既有缺表 `custom_gem_hole_armor_data`（182_user.sql 本無此表，MySQL 模式同樣缺、只是例外文字不含 ERROR 字串）。
+  - CI（`1d77d67`／`d640c8d`／`ff0f13c`）：Smoke 改 matrix 雙模式（mysql／sqlite，sqlite leg 以 tools script 轉 bundle dump、annotation 印轉換筆數與孤兒檢查），overlay 擴充 D+B2 類別，MySQL leg 同時回歸驗證新 C3p0Database 委派路徑。Build runs 50333778276（fb1cba4）／50334064038（585e9d4）／50334623901（6c48283）／50334871106（1d77d67）JDK 17／21 皆 success；Smoke runs 50334881828／50335289000／50335632557（ff0f13c）雙模式皆 success，最終 annotation 兩邊皆 `SMOKE-SUMMARY errorTotal=0 blessError=0 mapObstacleError=0 loadLines=104`、droplist 549；Build run 50335625265（ff0f13c）亦 success。
+  - 未驗證：SQLite 模式 runtime 寫入（建角、存檔、交易等 INSERT ... SET 路徑，見上）、真客戶端登入、source-built 完整 runtime（仍 bundle＋overlay，完整 shadowJar 留後續階段）、Windows 上 SQLite_Path 路徑行為。
+- B3（進行中）：動手前先三輪獨立掃描評估（繼承／singleton／DataTable-SQL 邊界），結論與凍結定案見 `docs/Architecture_Assessment.md`。要點：繼承最深 3 層、耦合主因是 `L1PcInstance` fan-in（1,351 檔）與 singleton 入口（3,204 呼叫點），皆非 B3 範圍；Repository 形狀其實已存在（`lock/*Reading` 門面→`storage/*Storage` 介面 46 個→`sql/*Table` 實作），不重抽、不新增介面。B3-1 只清寫入方言（INSERT ... SET 50／SYSDATE() 14／VALUE 8，47 檔）讓 SQLite 流程全串 PASS；B3-2 SQL 漏網收斂、B3-3 根層 DataTable 補介面為後續未授權步驟。
+  - 退路分支：`preserve/pre-b3-dialect` 指向方言清理前標準版（`1cf0cd8`＝tag `0.0.g`）並已 push，B3 任何一步出問題可整段退回；每步以 `git diff preserve/pre-b3-dialect --stat` 核對改動範圍。
 
 ### D. 修地圖／bless 小錯誤
 
-- 做法：14 張地圖障礙數據異常、droplist 缺 `bless` 欄位，先查資料或 code 問題再修，讓啟動 log 乾淨。
-- 狀態：未開始。
+- 狀態：完成。tag `0.0.d`。Build run 50332781089（JDK 17／21 success）、Smoke run 50332787282 success，smoke annotation `SMOKE-SUMMARY errorTotal=0 blessError=0 mapObstacleError=0`（修前 15 條 ERROR：14 地圖＋1 bless）。
+- droplist 缺 `bless`（`73542b7`）：判斷為 code 未容錯舊 schema——`182_user.sql` 的 droplist 無 bless 欄位（套端舊版 182.sql／3c_src／dex352-1／min363 皆無），`rs.getInt("bless")` 第一列就拋 SQLException，整表掉落載入 0 筆（不只是 log 噪音）。修法：`DropTable` 先查 ResultSet metadata，缺欄預設 bless=0 並一行 WARN；0 為中性值（`SetDrop` 僅 bless>0 時強制物品 bless=0），物品保留模板 bless。`DropMapper` 同步防護。未改 bundle／schema；日後 DB 若加欄位照舊讀取。驗證：smoke `載入掉落物品資料數量: 549`（修前 0）。
+- 14 張地圖障礙數據異常（`054683e`）：判斷為資料缺失、非解析 bug——MapsTable 定義 176 張圖，套端 `runtime/maps` 缺 131–139、307–309、400、800 共 14 個 `<id>.txt`（整包搜尋無副本）。不硬造障礙資料、不 commit maps 資料；code 改為缺檔彙總一行 WARN 列出缺圖清單，其餘解析錯誤仍 ERROR 並附 exception。影響：該 14 張圖維持舊行為全 0 tile＝全域不可通行，待取得原圖檔再補資料。
+- Smoke 驗證方式調整（`1833941`／`1696442`／`ef2dc6e`）：smoke 原本只跑 bundle 預編 fat jar，source 修復驗不到。曾試把 source-built jar 放 classpath 前面，撞上 B1 的 binary incompatibility（`DatabaseFactory.get()` 回傳型別改為 `Database` 介面，bundle-only 類別以舊 descriptor 呼叫，`NoSuchMethodError`，Smoke run 50332181860）；改為 overlay：只把本階段修的類別（DropTable／DropMapper／RowMapper／TextMapReader）以 bundle jar 為 classpath 編譯後放前面，descriptor 與受測 runtime 對齊。後續階段要 smoke 覆蓋更多類別時擴充 overlay 清單；完整 source-built runtime（shadowJar＋非 source 類別盤點）留待後續階段。

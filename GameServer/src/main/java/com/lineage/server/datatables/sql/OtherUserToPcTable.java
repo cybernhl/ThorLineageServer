@@ -43,7 +43,8 @@ public class OtherUserToPcTable implements OtherUserToPcStorage {
         try {
             co = DatabaseFactory.get().getConnection();
             ps = co.prepareStatement(
-                    "INSERT INTO `other_topc` SET " + "`itemname`=?,`itemcount`=?," + "`pcobjid`=?,`pcname`=?," + "`srcpcobjid`=?,`srcpcname`=?," + "`datetime`=SYSDATE()");
+                    "INSERT INTO `other_topc` (`itemname`,`itemcount`,`pcobjid`,`pcname`,`srcpcobjid`,`srcpcname`," +
+                    	"`datetime`) VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)");
             int i = 0;
             ps.setString(++i, itemname);
             ps.setLong(++i, itemcount);

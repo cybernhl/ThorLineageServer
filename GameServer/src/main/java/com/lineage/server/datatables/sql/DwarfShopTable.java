@@ -342,11 +342,11 @@ public class DwarfShopTable implements DwarfShopStorage {
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
 			ps = co.prepareStatement(
-					"INSERT INTO `character_shopinfo` SET `id`=?," +
-					"`item_id`= ?,`item_name`=?,`count`=?," +
-					"`enchantlvl`=?,`is_id`=?,`durability`=?," +
-					"`charge_count`=?,`remaining_time`=?,`last_used`=?,`bless`=?," +
-					"`attr_enchant_kind`=?,`attr_enchant_level`=?,`gamno`=?, `attach_index`=?,proctect = ?,proctect_rom = ?,proctect_type = ?,gem_hole=?,gem_hole_index=?,special_stat=?,ability_pos_1=?,ability_pos_2=?,ability_pos_3=?,can_ability_type=?");
+					"INSERT INTO `character_shopinfo` (`id`,`item_id`,`item_name`,`count`,`enchantlvl`,`is_id`," +
+						"`durability`,`charge_count`,`remaining_time`,`last_used`,`bless`,`attr_enchant_kind`," +
+						"`attr_enchant_level`,`gamno`,`attach_index`,proctect,proctect_rom,proctect_type,gem_hole," +
+						"gem_hole_index,special_stat,ability_pos_1,ability_pos_2,ability_pos_3,can_ability_type) VALUES (?,?," +
+						"?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, item.getId());
@@ -398,9 +398,8 @@ public class DwarfShopTable implements DwarfShopStorage {
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
 			ps = co.prepareStatement(
-					"INSERT INTO `character_shop` SET `id`=?," +
-					"`item_obj_id`= ?,`user_obj_id`=?,`adena`=?," +
-					"`overtime`=?,`end`=?,`none`=?");
+					"INSERT INTO `character_shop` (`id`,`item_obj_id`,`user_obj_id`,`adena`,`overtime`,`end`," +
+						"`none`) VALUES (?,?,?,?,?,?,?)");
 
 			int i = 0;
 			ps.setInt(++i, shopS.get_id());

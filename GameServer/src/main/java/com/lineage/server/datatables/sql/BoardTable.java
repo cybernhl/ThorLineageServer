@@ -119,7 +119,7 @@ public class BoardTable implements BoardStorage {
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
 			ps = co.prepareStatement(
-					"INSERT INTO `server_board` SET `id`=?,`name`=?,`date`=?,`title`=?,`content`=?");
+					"INSERT INTO `server_board` (`id`,`name`,`date`,`title`,`content`) VALUES (?,?,?,?,?)");
 			ps.setInt(1, board.get_id());
 			ps.setString(2, board.get_name());
 			ps.setString(3, board.get_date());

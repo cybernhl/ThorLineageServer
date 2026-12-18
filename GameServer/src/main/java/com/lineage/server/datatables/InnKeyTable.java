@@ -17,7 +17,7 @@ public class InnKeyTable {
         PreparedStatement pstm = null;
         try {
             con = DatabaseFactory.get().getConnection();
-            pstm = con.prepareStatement("INSERT INTO inn_key SET item_obj_id=?, key_id=?, npc_id=?, hall=?, due_time=?");
+            pstm = con.prepareStatement("INSERT INTO inn_key (item_obj_id,key_id,npc_id,hall,due_time) VALUES (?,?,?,?,?)");
 
             pstm.setInt(1, item.getId());
             pstm.setInt(2, item.getKeyId());

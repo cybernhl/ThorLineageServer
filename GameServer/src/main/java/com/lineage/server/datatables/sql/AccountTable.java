@@ -110,10 +110,8 @@ public class AccountTable implements AccountStorage {
 			value.set_first_pay(0);
 			cn = DatabaseFactoryLogin.get().getConnection();
 			final String sqlstr =
-				"INSERT INTO `accounts` SET `login`=?,`password`=?," +
-				"`lastactive`=?,`access_level`=?,`ip`=?," +
-				"`host`=?,`character_slot`=?,`spw`=?,`server_no`=?,"
-				+ "`滿額紀錄`=?,`累儲紀錄`=?,`累消紀錄`=?,`累儲金額`=?,`累消金額`=?,`首儲紀錄`=?";
+				"INSERT INTO `accounts` (`login`,`password`,`lastactive`,`access_level`,`ip`,`host`,`character_slot`," +
+					"`spw`,`server_no`,`滿額紀錄`,`累儲紀錄`,`累消紀錄`,`累儲金額`,`累消金額`,`首儲紀錄`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 			
 			ps = cn.prepareStatement(sqlstr);
 			int i = 0;

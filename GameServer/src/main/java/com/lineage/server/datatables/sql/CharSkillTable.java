@@ -153,9 +153,8 @@ public class CharSkillTable implements CharSkillStorage {
 		try {
 
 			co = DatabaseFactoryLogin.get().getConnection();
-			ps = co.prepareStatement("INSERT INTO `character_skills` SET " + 
-					"`char_obj_id`=?,`skill_id`=?,`skill_name`=?," +
-					"`is_active`=?,`activetimeleft`=?");
+			ps = co.prepareStatement("INSERT INTO `character_skills` (`char_obj_id`,`skill_id`,`skill_name`,`is_active`," +
+				"`activetimeleft`) VALUES (?,?,?,?,?)");
 			ps.setInt(1, userSkill.get_char_obj_id());
 			ps.setInt(2, userSkill.get_skill_id());
 			ps.setString(3, userSkill.get_skill_name());

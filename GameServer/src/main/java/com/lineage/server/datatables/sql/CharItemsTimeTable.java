@@ -120,7 +120,7 @@ public class CharItemsTimeTable implements CharItemsTimeStorage {
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
 			ps = co.prepareStatement(
-					"INSERT INTO `character_items_time` SET `itemr_obj_id`=?,`usertime`=?");
+					"INSERT INTO `character_items_time` (`itemr_obj_id`,`usertime`) VALUES (?,?)");
 			
 			int i = 0;
 			ps.setInt(++i, itemr_obj_id);

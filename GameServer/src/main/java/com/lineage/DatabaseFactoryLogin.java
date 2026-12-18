@@ -3,24 +3,20 @@ package com.lineage;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
 import com.lineage.config.ConfigSQL;
 import com.lineage.db.Database;
-import com.mchange.v2.c3p0.ComboPooledDataSource;
+import com.lineage.db.Databases;
 
 /**
  * 登入資料庫連接設置管理
+ *
+ * 階段 B2：與 DatabaseFactory 共用同一套委派邏輯（Databases 依
+ * DB_TYPE 建 c3p0 或 SQLite 實作），不再各複製一份連線池程式碼。
+ * SQLite 模式下登入與遊戲共用同一檔案（182_user 本為同一庫）。
  */
 public class DatabaseFactoryLogin implements Database {
 
-	private static final Log _log = LogFactory.getLog(DatabaseFactoryLogin.class );
-
 	private static DatabaseFactoryLogin _instance;
-
-	// 連接池
-	private ComboPooledDataSource _source;
 
 	// 驅動程式
 	private static String _driver;
@@ -34,13 +30,10 @@ public class DatabaseFactoryLogin implements Database {
 	// 使用者密碼
 	private static String _password;
 
+	private Database _delegate;
+
 	/**
 	 * 初始化設置
-	 *
-	 * @param driver 驅動程式
-	 * @param url 資料庫位置
-	 * @param user 使用者名稱
-	 * @param password 使用者密碼
 	 */
 	public static void setDatabaseSettings() {
 		_driver = ConfigSQL.DB_DRIVER;
@@ -49,27 +42,12 @@ public class DatabaseFactoryLogin implements Database {
 		_password = ConfigSQL.DB_PASSWORD_LOGIN;
 	}
 
-	/**
-	 * 設置資料載入
-	 *
-	 * @throws SQLException
-	 */
 	public DatabaseFactoryLogin() throws SQLException {
-		try {
-			this._source = new ComboPooledDataSource();
-			this._source.setDriverClass(_driver);
-			this._source.setJdbcUrl(_url);
-			this._source.setUser(_user);
-			this._source.setPassword(_password);
+	}
 
-			this._source.getConnection().close();
-
-		} catch (final SQLException e) {
-			_log.fatal("資料庫讀取錯誤!", e);
-
-		} catch (final Exception e) {
-			_log.fatal("資料庫讀取錯誤!", e);
-
+	private synchronized void ensureDelegate() {
+		if (this._delegate == null) {
+			this._delegate = Databases.create(_driver, _url, _user, _password);
 		}
 	}
 
@@ -78,29 +56,21 @@ public class DatabaseFactoryLogin implements Database {
 	 */
 	@Override
 	public void shutdown() {
-		try {
-			this._source.close();
-			
-		} catch (final Exception e) {
-			_log.error(e.getLocalizedMessage(), e);
-		}
-		try {
-			this._source = null;
-			
-		} catch (final Exception e) {
-			_log.error(e.getLocalizedMessage(), e);
+		if (this._delegate != null) {
+			this._delegate.shutdown();
+			this._delegate = null;
 		}
 	}
 
 	/**
-	 * 
-	 * @return
+	 * @return Database
 	 * @throws SQLException
 	 */
 	public static Database get() throws SQLException {
 		if (_instance == null) {
 			_instance = new DatabaseFactoryLogin();
 		}
+		_instance.ensureDelegate();
 		return _instance;
 	}
 
@@ -108,20 +78,10 @@ public class DatabaseFactoryLogin implements Database {
 	 * 傳回資料庫連接
 	 *
 	 * @return Connection
-	 * @throws SQLException
 	 */
 	@Override
 	public Connection getConnection() {
-		Connection con = null;
-
-		while (con == null) {
-			try {
-				con = this._source.getConnection();
-				
-			} catch (final SQLException e) {
-				_log.error(e.getLocalizedMessage(), e);
-			}
-		}
-		return con;
+		ensureDelegate();
+		return this._delegate.getConnection();
 	}
 }

@@ -56,7 +56,10 @@ public class AuctionBoardTable implements AuctionBoardStorage {
 				final int houseId = rs.getInt("house_id");
 				String house_name = rs.getString("house_name");
 				final int house_area = rs.getInt("house_area");
-				final Calendar deadline = this.timestampToCalendar((Timestamp) rs.getObject("deadline"));
+				// B2: getTimestamp instead of (Timestamp) getObject --
+				// SQLite returns datetime columns as String, so the cast
+				// throws ClassCastException and aborts startup loading.
+				final Calendar deadline = this.timestampToCalendar(rs.getTimestamp("deadline"));
 				String location = rs.getString("location");
 				final long price = rs.getLong("price");
 				final String old_owner = rs.getString("old_owner");
@@ -138,10 +141,8 @@ public class AuctionBoardTable implements AuctionBoardStorage {
 		PreparedStatement pstm = null;
 		try {
 			con = DatabaseFactory.get().getConnection();
-			pstm = con.prepareStatement("INSERT INTO `server_board_auction` SET " +
-					"`house_id`=?,`house_name`=?,`house_area`=?," + 
-					"`deadline`=?,`price`=?,`location`=?,`old_owner`=?," +
-					"`old_owner_id`=?,`bidder`=?,`bidder_id`=?");
+			pstm = con.prepareStatement("INSERT INTO `server_board_auction` (`house_id`,`house_name`,`house_area`,`deadline`,`price`," +
+				"`location`,`old_owner`,`old_owner_id`,`bidder`,`bidder_id`) VALUES (?,?,?,?,?,?,?,?,?,?)");
 			pstm.setInt(1, board.getHouseId());
 			pstm.setString(2, board.getHouseName());
 			pstm.setInt(3, board.getHouseArea());
