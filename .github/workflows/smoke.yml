@@ -101,8 +101,11 @@ jobs:
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
-          cp GameServer/build/libs/GameServer-*.jar runtime-run/GameServer-built.jar
-          ls -la runtime-run/*.jar
+          echo "::notice::built libs: $(ls GameServer/build/libs/ 2>&1 | tr '\n' ' ')"
+          BUILT=$(find GameServer/build/libs -name 'GameServer*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -1)
+          if [ -z "$BUILT" ]; then echo "::error::built GameServer jar not found"; exit 1; fi
+          cp "$BUILT" runtime-run/GameServer-built.jar
+          echo "::notice::smoke jars: $(ls runtime-run/*.jar | tr '\n' ' ')" 
           # Bundle lineage.db is a stale Room pre-packaged DB (invalid schema
           # vs fat jar entities). Local smoke excluded it; Room recreates it.
           rm -f runtime-run/lineage.db runtime-run/lineage.db-shm runtime-run/lineage.db-wal runtime-run/lineage.db.lck
