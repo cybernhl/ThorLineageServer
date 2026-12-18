@@ -79,6 +79,7 @@ import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
+import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.L1ChatParty;
 import com.lineage.server.model.L1Clan;
@@ -4115,7 +4116,7 @@ public int getrenwu5() {
 	private int invisDelayCounter = 0;
 
 	public boolean isInvisDelay() {
-		return (this.invisDelayCounter > 0);
+		return PcSkillCooldownRules.invisDelayActive(this.invisDelayCounter);
 	}
 
 	private Object _invisTimerMonitor = new Object();
@@ -4126,7 +4127,7 @@ public int getrenwu5() {
 		}
 	}
 
-	private static final long DELAY_INVIS = 3000L;
+	private static final long DELAY_INVIS = PcSkillCooldownRules.INVIS_DELAY_MILLIS;
 
 	/**
 	 * 啟用隱身時間軸設置

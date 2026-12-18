@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.ActionCodes;
 import com.lineage.server.datatables.SkillsTable;
+import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.L1Magic;
@@ -1782,7 +1783,7 @@ public class L1SkillUse {
 
 	// 技能使用延遲的設定
 	private void setDelay() {
-		if (this._skill.getReuseDelay() > 0) {
+		if (PcSkillCooldownRules.shouldStartReuseDelay(this._skill.getReuseDelay())) {
 			L1SkillDelay.onSkillUse(_user, _skill.getReuseDelay(), _skill.getSkillId());
 		}
 	}

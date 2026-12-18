@@ -4,6 +4,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.thread.GeneralThreadPool;
 
 /**
@@ -15,7 +16,7 @@ import com.lineage.server.thread.GeneralThreadPool;
 public class skillHardDelay {
 
     private static final Log _log = LogFactory.getLog(skillHardDelay.class);
-    final static int time = 400; //動作停滯400毫秒 
+    final static int time = PcSkillCooldownRules.HARD_DELAY_MILLIS; //動作停滯400毫秒 
 
     /**
      * 動作延遲使用
