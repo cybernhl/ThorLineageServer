@@ -35,6 +35,12 @@ task runEncryptionCoreTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.EncryptionCoreTest"
 }
+task runPcCombatStatsTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcCombatStatsTest (ER pure-calc boundary values, no DB/server needed)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcCombatStatsTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

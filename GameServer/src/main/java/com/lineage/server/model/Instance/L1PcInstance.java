@@ -3203,45 +3203,13 @@ public int getrenwu5() {
 	}
 
 	public int getEr() {
-		if (this.hasSkillEffect(STRIKER_GALE)) {
-			return 0;
-		}
-
-		int er = 0;
-		if (this.isKnight()) {
-			er = this.getLevel() >> 2;// /4 // 
-		
-		} else if (this.isCrown() || this.isElf()) {
-			er = this.getLevel() >> 3;// / 8; // 君主・
-					
-		} else if (this.isDarkelf()) {
-			er = this.getLevel() / 6; // 
-			
-		} else if (this.isWizard()) {
-			er = this.getLevel() / 10; // 
-			
-		}
-
-		er += (this.getDex() - 8) >> 1;/// 2;
-					
-		er += this.getOriginalEr();
-
-		if (this.hasSkillEffect(DRESS_EVASION)) {// 閃避提升
-			er += 12;
-		}
-		
-		if (this.hasSkillEffect(SOLID_CARRIAGE)) {// 堅固防護
-			er += 15;
-		}
-		
-		if (this.hasSkillEffect(ADLV80_1)) {// 卡瑞的祝福(地龍副本)
-			er += 30;
-		}
-		
-		if (this.hasSkillEffect(ADLV80_2)) {// 莎爾的祝福(水龍副本)
-			er += 15;
-		}
-		return er;
+		return com.lineage.server.model.PcCombatStats.er(
+				this.hasSkillEffect(STRIKER_GALE), this.isKnight(),
+				this.isCrown(), this.isElf(), this.isDarkelf(), this.isWizard(),
+				this.getLevel(), this.getDex(), this.getOriginalEr(),
+				this.hasSkillEffect(DRESS_EVASION),
+				this.hasSkillEffect(SOLID_CARRIAGE),
+				this.hasSkillEffect(ADLV80_1), this.hasSkillEffect(ADLV80_2));
 	}
 
 	/**
