@@ -76,9 +76,32 @@
   Smoke run 50356160130 雙模式流程全串 success。tag `0.0.k`。
 - Commit `8e97094`。
 
+### 第四輪（完成）：背包最大負重純計算
+
+- 抽出：`getMaxWeight()` 公式 → `PcWeightRules.maxWeight(...)`
+  （STR/CON 基準、weightUP、裝甲減重、減重術 +180、原始能力減重、
+  伺服器倍率），狀態讀取仍留 L1PcInstance，舊方法轉呼叫。
+- L1PcInstance：7,610 → 7,592 行（-18，累計 -79）。
+- 測試：`PcWeightRulesTest` 6 個邊界值 PASS；
+  Build run 50359030021 success、Smoke run 50359035243 雙模式
+  （source jar，階段 G 後）流程全串 success。
+- Commit `05da7f7`。
+
+### 第五輪（完成）：技能冷卻判定
+
+- 抽出：散在四處的冷卻判定 → `PcSkillCooldownRules`
+  （C_UseSkill 延遲擋施法、L1SkillUse reuseDelay>0 啟動延遲、
+  L1PcInstance 隱身延遲計數與 3000ms、skillHardDelay 400ms），
+  狀態與排程仍留原呼叫端。
+- L1PcInstance：7,592 → 7,593 行（+1 import；本輪是判定集中，
+  不是瘦身）。
+- 測試：`PcSkillCooldownRulesTest` 11 個邊界值 PASS；
+  Build run 50359595764 success、Smoke run 50359601968 雙模式
+  流程全串 success。tag `0.0.m`。
+- Commit `f79d631`。
+
 ### 下一輪候選
 
-- 背包重量/負重百分比等純計算；技能冷卻時間判定；
-  傷害減免目前是狀態欄位（非純計算），屬「再狀態」階段，
+- 傷害減免目前是狀態欄位（非純計算），屬「再狀態」階段，
   需先設計狀態零件（PcArmorModifiers 之類）再抽。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
