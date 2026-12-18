@@ -64,7 +64,8 @@
   - 本機驗證：轉換產出 SQLite DB＋runtime 副本切 DB_TYPE=sqlite＋patch jar＋overlay（D+B2 類別，factory 的 get() 回傳型別以 sed 橋接 bundle descriptor，與 CI 同法）JDK21 啟動：104 項 DataTables 載入 log（與 MySQL smoke 相同項數、關鍵筆數一致）、道具 2548+167+402、掉落 549、拍賣公告 58、開機完成、Mina port 2060 listening、Python 連線收到 34 bytes 初始封包（首 byte 0x22，與 MySQL 相同）、ERROR log 0 條、SIGTERM 乾淨關閉。唯一例外輸出是既有缺表 `custom_gem_hole_armor_data`（182_user.sql 本無此表，MySQL 模式同樣缺、只是例外文字不含 ERROR 字串）。
   - CI（`1d77d67`／`d640c8d`／`ff0f13c`）：Smoke 改 matrix 雙模式（mysql／sqlite，sqlite leg 以 tools script 轉 bundle dump、annotation 印轉換筆數與孤兒檢查），overlay 擴充 D+B2 類別，MySQL leg 同時回歸驗證新 C3p0Database 委派路徑。Build runs 50333778276（fb1cba4）／50334064038（585e9d4）／50334623901（6c48283）／50334871106（1d77d67）JDK 17／21 皆 success；Smoke runs 50334881828／50335289000／50335632557（ff0f13c）雙模式皆 success，最終 annotation 兩邊皆 `SMOKE-SUMMARY errorTotal=0 blessError=0 mapObstacleError=0 loadLines=104`、droplist 549；Build run 50335625265（ff0f13c）亦 success。
   - 未驗證：SQLite 模式 runtime 寫入（建角、存檔、交易等 INSERT ... SET 路徑，見上）、真客戶端登入、source-built 完整 runtime（仍 bundle＋overlay，完整 shadowJar 留後續階段）、Windows 上 SQLite_Path 路徑行為。
-- B3（待辦）：逐個 DataTable 抽 Repository，SQL 從 DataTable 搬到 Repository 層；一併處理 runtime 寫入方言（INSERT ... SET／SYSDATE()／VALUE）。
+- B3（進行中）：動手前先三輪獨立掃描評估（繼承／singleton／DataTable-SQL 邊界），結論與凍結定案見 `docs/Architecture_Assessment.md`。要點：繼承最深 3 層、耦合主因是 `L1PcInstance` fan-in（1,351 檔）與 singleton 入口（3,204 呼叫點），皆非 B3 範圍；Repository 形狀其實已存在（`lock/*Reading` 門面→`storage/*Storage` 介面 46 個→`sql/*Table` 實作），不重抽、不新增介面。B3-1 只清寫入方言（INSERT ... SET 50／SYSDATE() 14／VALUE 8，47 檔）讓 SQLite 流程全串 PASS；B3-2 SQL 漏網收斂、B3-3 根層 DataTable 補介面為後續未授權步驟。
+  - 退路分支：`preserve/pre-b3-dialect` 指向方言清理前標準版（`1cf0cd8`＝tag `0.0.g`）並已 push，B3 任何一步出問題可整段退回；每步以 `git diff preserve/pre-b3-dialect --stat` 核對改動範圍。
 
 ### D. 修地圖／bless 小錯誤
 
