@@ -79,6 +79,7 @@ import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
+import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.L1ChatParty;
 import com.lineage.server.model.L1Clan;
 import com.lineage.server.model.L1DwarfForElfInventory;
@@ -4058,30 +4059,10 @@ public int getrenwu5() {
 	}
 
 	public double getMaxWeight() {
-		final int str = getStr();
-		final int con = getCon();
-		double maxWeight = (150 * (Math.floor(0.6 * str + 0.4 * con + 1))) * get_weightUP();
-
-		double weightReductionByArmor = getWeightReduction(); // 減重設置
-		weightReductionByArmor /= 100;
-
-		int weightReductionByMagic = 0;
-		if (hasSkillEffect(DECREASE_WEIGHT)) { // 
-			weightReductionByMagic = 180;
-		}
-
-		double originalWeightReduction = 0; // 重量輕減
-		originalWeightReduction += 0.04 * (getOriginalStrWeightReduction() + getOriginalConWeightReduction());
-
-		final double weightReduction = 1 + weightReductionByArmor + originalWeightReduction;
-
-		maxWeight *= weightReduction;
-
-		maxWeight += weightReductionByMagic;
-
-		maxWeight *= ConfigRate.RATE_WEIGHT_LIMIT; // 服務器提高設置
-
-		return maxWeight;
+		return PcWeightRules.maxWeight(getStr(), getCon(), get_weightUP(),
+				getWeightReduction(), hasSkillEffect(DECREASE_WEIGHT),
+				getOriginalStrWeightReduction(), getOriginalConWeightReduction(),
+				ConfigRate.RATE_WEIGHT_LIMIT);
 	}
 
 	/**
