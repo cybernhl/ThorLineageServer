@@ -12,6 +12,8 @@ CI 會編譯全部（`compileTestJava`），並實際執行不需外部環境的
 | `AccountLifecycleTest` | 帳號建立／更新／改密碼持久化 | DB 已匯入 schema，設定同上 |
 | `DataMappingStabilityTest` | mapids／weapon 欄位型態映射 | DB 同上 |
 | `DatabaseConcurrencyTest` | c3p0 連線池 20 執行緒併發壓力 | DB 同上 |
+| `flow.ConnectionProbe` | 連線 probe：初始封包 S_ServerVersion 驗證＋加密往返（C_NewCharWin／C_AuthLogin 拒絕路徑），不建帳號、不碰 DB | server 已啟動監聽 2060；CI Smoke 雙模式皆跑，失敗紅燈 |
+| `flow.LineageProtocol` | Mina 線路協定 client 端 codec（長度前綴＋累計位移鏈式 XOR，非 Blowfish），probe 與流程測試串共用 | 無（純 codec） |
 
 手動執行方式（在 runtime 目錄、設定對齊後）：
 
