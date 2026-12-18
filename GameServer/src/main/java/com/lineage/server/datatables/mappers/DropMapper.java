@@ -1,5 +1,6 @@
 package com.lineage.server.datatables.mappers;
 
+import com.lineage.server.datatables.DropTable;
 import com.lineage.server.templates.L1Drop;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -23,7 +24,8 @@ public class DropMapper implements RowMapper<L1Drop> {
             rs.getInt("min"),
             rs.getInt("max"),
             rs.getInt("chance"),
-            rs.getInt("bless")
+            // droplist 缺 bless 欄位時預設 0（不強制祝福），同 DropTable
+            DropTable.hasColumn(rs, "bless") ? rs.getInt("bless") : 0
         );
     }
 }
