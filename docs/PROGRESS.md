@@ -39,8 +39,15 @@
 ### B. DatabaseFactory 抽介面
 
 - B1（完成）：新增 `com.lineage.db.Database` 介面（`getConnection`／`shutdown`），`DatabaseFactory`／`DatabaseFactoryLogin` 實作之，`get()` 回傳介面型別，c3p0 連線池藏在實作內。545 個呼叫點皆為 `get().getConnection()`，呼叫端零改動；不改 SQL、設定格式、連線行為。`e3af0ef`，Build run 50328332579（JDK 17／21 皆 success）、Smoke run 50328592091 success。tag `0.0.c`。
-- B2（待辦）：SQLite 開發模式——在 `Database` 介面後加 sqlite-jdbc 實作，設定切換 MySQL／SQLite，schema 轉換與方言差異（NOW()、AUTO_INCREMENT 等）逐項處理。
-- B3（待辦）：逐個 DataTable 抽 Repository，SQL 從 DataTable 搬到 Repository 層。
+- B2（完成）：SQLite 開發模式。tag `0.0.e`。
+  - 設計（`fb1cba4`）：`sql.properties` 加 `DB_TYPE=mysql|sqlite`（預設 mysql，未設時 Driver 含 sqlite 亦判 sqlite）與 `SQLite_Path`（預設 `./lineage-sqlite.db`）。`com.lineage.db.Databases` 依 DB_TYPE 建實作：`C3p0Database`（兩 Factory 原本複製的連線池邏輯合併，行為不變）或 `SqliteDatabase`（`org.xerial:sqlite-jdbc:3.49.1.0`、WAL＋busy_timeout 5s、foreign_keys OFF 對齊 MyISAM、每次取連線開新連線、開啟失敗 fail-fast 不無限重試）。`DatabaseFactory`／`DatabaseFactoryLogin` 改薄委派單例，呼叫端零改動；SQLite 模式登入與遊戲共用同一檔（182_user 本為同一庫）。
+  - Schema 轉換（`585e9d4`）：`tools/mysql_to_sqlite.py`（Python 標準庫、輸入輸出路徑參數化，說明見 `tools/README.md`），轉換產物與營運資料不 commit。方言處理：型別映射（int 家族→INTEGER、varchar/char/text/enum/set→TEXT、float/double/decimal→REAL、blob→BLOB、datetime/timestamp 保留存 ISO 文字）、單欄 PK 的 AUTO_INCREMENT→`INTEGER PRIMARY KEY AUTOINCREMENT`（81 欄）、ENGINE/CHARSET/COMMENT/unsigned/ON UPDATE 移除、KEY→載入後 CREATE INDEX（53 個全成功）、反引號與中文識別字→雙引號、MySQL 字串跳脫還原後參數綁定、zero-date→NULL。182_user.sql 實轉：165 表、162,233 列、integrity_check ok；etcitem 2548／weapon 167／armor 402／droplist 4724／npc_list 1483／spawnlist 8316，accounts／characters／character_items／clan_data 皆 0（未營運狀態），與 MariaDB smoke 筆數一致。
+  - 完整性／孤兒參照（轉換 script 預設輸出，唯讀回報不擋轉換）：droplist.itemId 不在 etcitem/weapon/armor 共 131 列（82 個 distinct id）、droplist.mobId 不在 npc_list/npc_monster 共 6 列（mobId=0 五列＋1 列）；characters→accounts、character_items→characters／物品模板、spawnlist→npc 模板皆 0。屬舊資料既有孤兒，載入未因此失敗（掉落載入 549 組與 MySQL 相同）。
+  - 載入路徑方言修正（`6c48283`）：`AuctionBoardTable` 的 `(Timestamp) rs.getObject("deadline")` 在 SQLite 回傳 String 拋 ClassCastException（非 SQLException，逃出 load 中斷 initialize、port 未開且 JVM 被 timer thread 吊住），改 `rs.getTimestamp`，MySQL 行為不變。本步只修載入路徑；runtime 寫入的 MySQL 方言（`INSERT ... SET` 約 50 處、`SYSDATE()` 14 處、單數 `VALUE` 8 處，分布 RecordTable／IpTable／Log*Table／AccountTable 等）未動，SQLite 模式下寫入路徑仍會失敗，留 B3 抽 Repository 時一併參數化。
+  - 本機驗證：轉換產出 SQLite DB＋runtime 副本切 DB_TYPE=sqlite＋patch jar＋overlay（D+B2 類別，factory 的 get() 回傳型別以 sed 橋接 bundle descriptor，與 CI 同法）JDK21 啟動：104 項 DataTables 載入 log（與 MySQL smoke 相同項數、關鍵筆數一致）、道具 2548+167+402、掉落 549、拍賣公告 58、開機完成、Mina port 2060 listening、Python 連線收到 34 bytes 初始封包（首 byte 0x22，與 MySQL 相同）、ERROR log 0 條、SIGTERM 乾淨關閉。唯一例外輸出是既有缺表 `custom_gem_hole_armor_data`（182_user.sql 本無此表，MySQL 模式同樣缺、只是例外文字不含 ERROR 字串）。
+  - CI（`1d77d67`／`d640c8d`／`ff0f13c`）：Smoke 改 matrix 雙模式（mysql／sqlite，sqlite leg 以 tools script 轉 bundle dump、annotation 印轉換筆數與孤兒檢查），overlay 擴充 D+B2 類別，MySQL leg 同時回歸驗證新 C3p0Database 委派路徑。Build runs 50333778276（fb1cba4）／50334064038（585e9d4）／50334623901（6c48283）／50334871106（1d77d67）JDK 17／21 皆 success；Smoke runs 50334881828／50335289000／50335632557（ff0f13c）雙模式皆 success，最終 annotation 兩邊皆 `SMOKE-SUMMARY errorTotal=0 blessError=0 mapObstacleError=0 loadLines=104`、droplist 549；Build run 50335625265（ff0f13c）亦 success。
+  - 未驗證：SQLite 模式 runtime 寫入（建角、存檔、交易等 INSERT ... SET 路徑，見上）、真客戶端登入、source-built 完整 runtime（仍 bundle＋overlay，完整 shadowJar 留後續階段）、Windows 上 SQLite_Path 路徑行為。
+- B3（待辦）：逐個 DataTable 抽 Repository，SQL 從 DataTable 搬到 Repository 層；一併處理 runtime 寫入方言（INSERT ... SET／SYSDATE()／VALUE）。
 
 ### D. 修地圖／bless 小錯誤
 
