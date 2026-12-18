@@ -301,24 +301,25 @@ jobs:
             python3 ../tools/flow_db_check.py init $DBARGS > flow-db-init.log 2>&1
             FLOW_RC=$?
             cat flow-db-init.log
-            grep -E "^FLOW-" flow-db-init.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
             if [ "$FLOW_RC" = "0" ]; then
               java -cp ../probe-classes com.lineage.flow.GameFlowTest \
                 --host 127.0.0.1 --port 2060 --log server_output.log \
                 --mode "$MODE" $EXPECT > flow.log 2>&1
               FLOW_RC=$?
               cat flow.log
-              grep -E "^FLOW-" flow.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
               python3 ../tools/flow_db_check.py verify $DBARGS $VERIFY_EXTRA \
                 > flow-db-verify.log 2>&1
               VERIFY_RC=$?
               cat flow-db-verify.log
-              grep -E "^FLOW-" flow-db-verify.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
               if [ "$FLOW_RC" = "0" ] && [ "$VERIFY_RC" != "0" ]; then
                 FLOW_RC=$VERIFY_RC
               fi
             fi
             set -e
+            # One combined annotation: GitHub caps annotations per
+            # step (~10 notices), per-line FLOW annotations were
+            # silently dropped. Full FLOW-DB detail stays in logs.
+            echo "::notice::SMOKE-FLOW mode=$MODE $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-(RESULT|SUMMARY)' | tr '\n' '|' | cut -c1-1800)"
           fi
           kill $SERVER_PID 2>/dev/null || true
           if [ "$OK" = "1" ] && [ "$PROBE_RC" != "0" ]; then
@@ -326,7 +327,7 @@ jobs:
             exit 1
           fi
           if [ "$OK" = "1" ] && [ "$FLOW_RC" != "0" ]; then
-            echo "::error::SMOKE-FLOW failed mode=$MODE rc=$FLOW_RC: $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-' | tail -3 | tr '\n' ' ')"
+            echo "::error::SMOKE-FLOW failed mode=$MODE rc=$FLOW_RC: $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-(RESULT.*status=FAIL|SUMMARY)' | tr '\n' ' ' | cut -c1-1200)"
             exit 1
           fi
           if [ "$OK" != "1" ]; then
@@ -342,5 +343,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: smoke-server-log-${{ matrix.mode }}
-          path: runtime-run/server_output.log
+          path: |
+            runtime-run/server_output.log
+            runtime-run/probe.log
+            runtime-run/flow-db-init.log
+            runtime-run/flow.log
+            runtime-run/flow-db-verify.log
           retention-days: 7
