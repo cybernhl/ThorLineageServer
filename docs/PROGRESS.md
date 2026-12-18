@@ -93,3 +93,7 @@
 
 - 第四輪 `05da7f7`：背包最大負重 `getMaxWeight()` → `PcWeightRules`，L1PcInstance 7,610→7,592 行，PcWeightRulesTest 6 邊界值 PASS，Build 50359030021／Smoke 50359035243 雙模式 success。
 - 第五輪 `f79d631`：技能冷卻判定（C_UseSkill／L1SkillUse／隱身延遲／skillHardDelay）→ `PcSkillCooldownRules`，L1PcInstance 7,592→7,593 行（+1 import，判定集中非瘦身），PcSkillCooldownRulesTest 11 邊界值 PASS，Build 50359595764／Smoke 50359601968 雙模式流程全串 success。tag `0.0.m`。累計 L1PcInstance 7,671→7,593（-78）。
+
+### H. 網路邊界（進行中）
+
+- 盤點與決策 `docs/Network_Boundary_Assessment.md`：Mina 為唯一活路徑（啟動 `GameServer.java:471`、codec/handler/送包全走 Mina，CI Smoke 驗證中）；netty 3 為死路徑（啟動呼叫註解、包外零參照、`toSender` 只寫 Mina session 故取消註解也送不出包），定案整包移除；封包 codec 抽傳輸層中立介面 `com.lineage.network.PacketCodec`（鏈式 XOR／框／dummy／packet_crypt 遮罩），Mina encoder/decoder 改委派、行為不變；Blowfish 未在線路上、本階段不動。步驟 H-1 盤點文件→H-2 codec 介面＋單元測試→H-3 netty 移除→H-4 PROGRESS＋tag `0.0.n`，每步 CI Build（JDK 17/21）＋Smoke 雙模式流程全串綠才下一步。
