@@ -83,3 +83,10 @@
 - 第一輪 `a8aa68d`：`getEr()` → `PcCombatStats.er`，L1PcInstance 7,671→7,639 行，PcCombatStatsTest CI 執行 PASS，Build 50353897776／Smoke 50354291021 雙模式 success。
 - 第二輪 `c42aab5`：HP/MP 回復判定 → `PcRegenRules`，7,639→7,610 行，PcRegenRulesTest PASS。過程 Build JDK21 job 兩次因未使用 Android plugin 解析失敗（50354770014／50355200504，同 commit JDK17 綠），以移除 root 未使用 plugin alias 修復 `7330feb`，Build 50355588318 雙綠。
 - 第三輪 `8e97094`：正義值階級 → `PcLawfulTier`，PcLawfulTierTest 區間邊界 PASS，Smoke 50356160130 雙模式流程全串 success。tag `0.0.k`。累計 L1PcInstance -61 行，外部介面零改動。下一輪候選：背包負重純計算、技能冷卻判定；傷害減免屬狀態零件階段。
+
+### G. 原始碼編譯 runtime（完成，tag `0.0.l`）
+
+- 盤點 `docs/Source_Built_Runtime_Inventory.md`（`b14c77a`）：bundle fat jar 23,925 class、top-level 13,469，僅 1,955 有 source；非 source 11,514 幾乎全第三方（Kotlin/Ktor/Room/JavaFX 等 source 未 import 的舊實驗相依）。com.lineage 非 source 僅 6 個：4 個同檔 package-private 類＋2 個無參照 Room 實驗殘留，source 完整不缺類。shadowJar 設定（Main-Class manifest、mergeServiceFiles、簽名排除、-all classifier），Build workflow 加跑 shadowJar，Build run 50357230721 success。
+- LicenseChecker 抽進 source（`0c2347e`）：介面＋HwidLicenseChecker（原行為）＋LicenseCheckers 工廠進 repo，Server.main 改走介面；dev 放行實作仍只在 patch jar，工廠反射載入、缺席 fallback HWID。Build run 50357666856 success。
+- Smoke 改跑 source jar（`3fbadc3`）：workflow 建 shadowJar、刪 bundle GameServer.jar（bundle 只供 Config/Data/maps 資料）、classpath 改 GameServer-source.jar 在前 patch 在後，overlay 步驟整段移除。首跑 Smoke 50357883611 雙模式 server 起得來、probe PASS，但 a-init loadLines=1 失敗——抓到真 bug：logback 1.2.13 綁 SLF4J 1.7，SLF4J 2.0 找不到 provider，commons-logging 輸出全被丟棄（bundle 帶真 log4j 掩蓋至今）。修 `db605ee` logback 升 1.5.13。
+- 驗證：Build run 50358358781 success（JDK 17/21）；Smoke run 50358365609 雙模式 success——source jar 31M/9,371 class，兩邊 SMOKE-SUMMARY errorTotal=0 loadLines=105、droplist 549、probe PASS、流程 a-db→f-enter 全 PASS。overlay 機制淘汰，之後每步改寫 CI 驗的是全部 source 編譯產物。未驗證：真客戶端、進遊戲後操作。
