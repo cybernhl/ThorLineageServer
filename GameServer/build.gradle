@@ -72,6 +72,12 @@ task runPcWeightRulesTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcWeightRulesTest"
 }
+task runPcSkillCooldownRulesTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcSkillCooldownRulesTest (skill cooldown boundary values)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcSkillCooldownRulesTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

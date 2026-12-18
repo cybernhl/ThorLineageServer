@@ -11,6 +11,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.PolyTable;
 import com.lineage.server.model.L1Object;
+import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.L1PolyMorph;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.model.Instance.L1PetInstance;
@@ -85,7 +86,7 @@ public class C_UseSkill extends ClientBasePacket {
 			}
 
 			// 技能延遲狀態
-			if (pc.isSkillDelay()) {
+			if (PcSkillCooldownRules.blocksSkillUse(pc.isSkillDelay())) {
 				return;
 			}
 
