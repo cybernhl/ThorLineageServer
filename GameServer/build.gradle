@@ -66,6 +66,12 @@ task runPcLawfulTierTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcLawfulTierTest"
 }
+task runPcWeightRulesTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcWeightRulesTest (max weight pure-calc boundary values)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcWeightRulesTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
