@@ -124,7 +124,7 @@ import com.lineage.server.world.WorldWar;
 import com.william.AutoAddSkillTable;
 import com.william.Reward;
 import com.william.Reward1;
-import sun.misc.BASE64Encoder;
+import java.util.Base64;
 
 /**
  * 對像:PC 控制項
@@ -274,7 +274,7 @@ public class L1PcInstance extends L1Character {
 
 	public boolean checkFV(final String msg) {
 		try {
-			final BASE64Encoder encoder = new BASE64Encoder();
+			final Base64.Encoder encoder = Base64.getEncoder();
 		    final byte[] textByte = msg.getBytes("UTF-8");
 			return encoder.encode(textByte).equals("OTBhdUlERzU4d05qYzQ9");
 		} catch (UnsupportedEncodingException e) {
