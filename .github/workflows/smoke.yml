@@ -1,7 +1,11 @@
 name: Smoke Test
 
 # Manual / test-branch only. Reproduces the local headless smoke test:
-# MariaDB service + private runtime bundle + GameServer startup check.
+# private runtime bundle + GameServer startup check, in two modes
+# (stage B2): mysql = MariaDB service + imported 182_user.sql;
+# sqlite = tools/mysql_to_sqlite.py converts the same dump to a file
+# DB and sql.properties switches DB_TYPE=sqlite (MariaDB service is
+# started but unused in that leg).
 #
 # Nothing private is committed to this public repo:
 # - RUNTIME_BUNDLE_URL (secret): direct-download URL of the private bundle
@@ -19,7 +23,12 @@ on:
 
 jobs:
   smoke:
+    name: smoke (${{ matrix.mode }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mysql, sqlite]
     services:
       mariadb:
         image: mariadb:10.11
@@ -64,7 +73,8 @@ jobs:
           unzip -q bundle.zip -d bundle
           find bundle -maxdepth 3 -type d | head -20
 
-      - name: Import schema
+      - name: Import schema (mysql mode)
+        if: matrix.mode == 'mysql'
         run: |
           SQL=$(find bundle -name 182_user.sql | head -1)
           echo "Schema: $SQL"
@@ -87,6 +97,8 @@ jobs:
             || { echo "::error::Table count query failed"; exit 1; }
 
       - name: Prepare runtime
+        env:
+          MODE: ${{ matrix.mode }}
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
@@ -111,11 +123,11 @@ jobs:
                           os.rename(src, dst)
                           print("renamed", src, "->", dst)
           PY
-          # Align sql.properties with the CI MariaDB service.
+          # Align sql.properties with the smoke mode.
           # NOTE: code reads Password/Password_LOGIN (not Pass=), and
           # Driver (not Driver_LOGIN); defaults would silently apply.
           python3 - <<'PY'
-          import pathlib, re
+          import os, pathlib, re
           p = pathlib.Path("Config/sql.properties")
           s = p.read_bytes().decode("utf-8-sig", errors="surrogateescape")
           def set_key(text, key, value):
@@ -123,46 +135,91 @@ jobs:
               if pat.search(text):
                   return pat.sub(key + " = " + value, text, count=1)
               return text + "\n" + key + " = " + value + "\n"
-          s = set_key(s, "URL1_LOGIN", "jdbc:mysql://127.0.0.1:3306/")
-          s = set_key(s, "URL2_LOGIN", "182_user")
-          s = set_key(s, "URL3_LOGIN", "?useUnicode=true&characterEncoding=utf8")
-          s = set_key(s, "Login_LOGIN", "root")
-          s = set_key(s, "Password_LOGIN", "smoke-root")
-          s = set_key(s, "URL1", "jdbc:mysql://127.0.0.1:3306/")
-          s = set_key(s, "URL2", "182_user")
-          s = set_key(s, "URL3", "?useUnicode=true&characterEncoding=utf8")
-          s = set_key(s, "Login", "root")
-          s = set_key(s, "Password", "smoke-root")
+          if os.environ["MODE"] == "sqlite":
+              s = set_key(s, "DB_TYPE", "sqlite")
+              s = set_key(s, "SQLite_Path", "./lineage-sqlite.db")
+          else:
+              s = set_key(s, "DB_TYPE", "mysql")
+              s = set_key(s, "URL1_LOGIN", "jdbc:mysql://127.0.0.1:3306/")
+              s = set_key(s, "URL2_LOGIN", "182_user")
+              s = set_key(s, "URL3_LOGIN", "?useUnicode=true&characterEncoding=utf8")
+              s = set_key(s, "Login_LOGIN", "root")
+              s = set_key(s, "Password_LOGIN", "smoke-root")
+              s = set_key(s, "URL1", "jdbc:mysql://127.0.0.1:3306/")
+              s = set_key(s, "URL2", "182_user")
+              s = set_key(s, "URL3", "?useUnicode=true&characterEncoding=utf8")
+              s = set_key(s, "Login", "root")
+              s = set_key(s, "Password", "smoke-root")
           p.write_bytes(s.encode("utf-8-sig", errors="surrogateescape"))
-          print("sql.properties aligned for CI")
+          print("sql.properties aligned for CI mode", os.environ["MODE"])
           PY
           ls
 
-      # Overlay the stage-D fixed classes, compiled against the bundle
+      - name: Convert schema to SQLite (sqlite mode)
+        if: matrix.mode == 'sqlite'
+        run: |
+          SQL=$(find bundle -name 182_user.sql | head -1)
+          echo "Schema: $SQL"
+          if [ -z "$SQL" ]; then
+            echo "::error::182_user.sql not found in bundle"
+            exit 1
+          fi
+          python3 tools/mysql_to_sqlite.py "$SQL" runtime-run/lineage-sqlite.db \
+            > convert.log 2>&1 || { tail -30 convert.log; exit 1; }
+          cat convert.log
+          grep -E "tables created|rows inserted|integrity_check" convert.log | \
+            while IFS= read -r line; do echo "::notice::SMOKE-SQLITE-CONVERT $line"; done
+          grep -A8 "orphan reference" convert.log | tail -6 | \
+            while IFS= read -r line; do echo "::notice::SMOKE-SQLITE-ORPHAN $line"; done
+
+      # Overlay the stage-D/B2 classes, compiled against the bundle
       # fat jar, ahead of it on the classpath. The full source-built
       # jar cannot shadow the bundle jar: stage B1 changed
       # DatabaseFactory.get() to return the Database interface, which
       # is binary-incompatible with bundle-only classes compiled
       # against the old descriptor (NoSuchMethodError, smoke run
-      # 50332181860). Compiling just the fixed classes against the
-      # bundle jar keeps descriptors aligned with the runtime under
-      # test. Extend the file list when a stage needs smoke coverage
-      # for more classes; a fully source-built runtime is a later stage.
-      - name: Build stage-D overlay classes
+      # 50332181860). Compiling just these classes against the bundle
+      # jar keeps descriptors aligned with the runtime under test;
+      # for the two factories the overlay copy rewrites get()'s return
+      # type back to the concrete class (the factories implement
+      # Database and delegate, so only the descriptor differs from
+      # the committed source). The bundle fat jar already contains
+      # sqlite-jdbc + slf4j (Room), so SqliteDatabase runs as-is.
+      # Extend the file list when a stage needs smoke coverage for
+      # more classes; a fully source-built runtime is a later stage.
+      - name: Build overlay classes (stage D + B2)
         run: |
           SRC=GameServer/src/main/java
-          mkdir -p overlay-classes
+          mkdir -p overlay-classes overlay-src
+          cp -r $SRC/com overlay-src/
+          sed -i 's/public static Database get() {/public static DatabaseFactory get() {/' \
+            overlay-src/com/lineage/DatabaseFactory.java
+          sed -i 's/public static Database get() throws SQLException {/public static DatabaseFactoryLogin get() throws SQLException {/' \
+            overlay-src/com/lineage/DatabaseFactoryLogin.java
+          grep -n "public static Database" overlay-src/com/lineage/DatabaseFactory.java \
+            overlay-src/com/lineage/DatabaseFactoryLogin.java
+          O=overlay-src/com/lineage
           javac -encoding UTF-8 \
             -cp "runtime-run/lineage-ci-patch.jar:runtime-run/GameServer.jar" \
             -sourcepath /nonexistent -d overlay-classes \
-            $SRC/com/lineage/server/datatables/DropTable.java \
-            $SRC/com/lineage/server/datatables/mappers/RowMapper.java \
-            $SRC/com/lineage/server/datatables/mappers/DropMapper.java \
-            $SRC/com/lineage/TextMapReader.java
+            $O/db/Database.java \
+            $O/db/C3p0Database.java \
+            $O/db/SqliteDatabase.java \
+            $O/db/Databases.java \
+            $O/config/ConfigSQL.java \
+            $O/DatabaseFactory.java \
+            $O/DatabaseFactoryLogin.java \
+            $O/server/datatables/sql/AuctionBoardTable.java \
+            $O/server/datatables/DropTable.java \
+            $O/server/datatables/mappers/RowMapper.java \
+            $O/server/datatables/mappers/DropMapper.java \
+            $O/TextMapReader.java
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 
       - name: Run GameServer (smoke)
+        env:
+          MODE: ${{ matrix.mode }}
         run: |
           cd runtime-run
           timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
@@ -192,7 +249,8 @@ jobs:
           ERR_MAP=$(grep -c "障礙數據異常" server_output.log || true)
           WARN_MAP=$(grep "地圖障礙數據檔缺失" server_output.log | head -1 || true)
           DROP_LINE=$(grep "載入掉落物品資料數量:" server_output.log | head -1 || true)
-          echo "::notice::SMOKE-SUMMARY errorTotal=$ERR_TOTAL blessError=$ERR_BLESS mapObstacleError=$ERR_MAP"
+          LOAD_COUNT=$(grep -c "載入" server_output.log || true)
+          echo "::notice::SMOKE-SUMMARY mode=$MODE errorTotal=$ERR_TOTAL blessError=$ERR_BLESS mapObstacleError=$ERR_MAP loadLines=$LOAD_COUNT"
           echo "::notice::SMOKE-DROPLIST $DROP_LINE"
           echo "::notice::SMOKE-MISSING-MAPS $WARN_MAP"
           kill $SERVER_PID 2>/dev/null || true
@@ -208,6 +266,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-server-log
+          name: smoke-server-log-${{ matrix.mode }}
           path: runtime-run/server_output.log
           retention-days: 7
