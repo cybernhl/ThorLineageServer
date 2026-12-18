@@ -35,24 +35,13 @@ buildscript {
 }
 
 plugins {
-    alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.android.kotlin.multiplatform.library) apply false
-
-    alias(libs.plugins.kotlin.jvm) apply false
-    alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.kotlin.multiplatform) apply false
-    alias(libs.plugins.kotlin.compose) apply false
-
-    alias(libs.plugins.jetbrains.compose) apply false
-    // alias(libs.plugins.compose.compiler) apply false
-
-    alias(libs.plugins.kotlin.serialization) apply false
-
-    alias(libs.plugins.ksp) apply false
-
-    alias(libs.plugins.de.ktorfit) apply false
-    alias(libs.plugins.room) apply false
+    // Only the shadow plugin (used by GameServer) is declared here.
+    // Unused apply-false plugin aliases (android/kotlin/compose/ksp/ktorfit/room
+    // inherited from another project template) forced Gradle to resolve every
+    // plugin on each build and intermittently broke CI plugin resolution
+    // (Build runs 50354770014 / 50355200504, JDK 21 job). Re-add an alias
+    // when a module actually applies that plugin.
+    alias(libs.plugins.shadow) apply false
 }
 
 allprojects {
