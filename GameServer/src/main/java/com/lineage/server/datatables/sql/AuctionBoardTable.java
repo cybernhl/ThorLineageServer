@@ -141,10 +141,8 @@ public class AuctionBoardTable implements AuctionBoardStorage {
 		PreparedStatement pstm = null;
 		try {
 			con = DatabaseFactory.get().getConnection();
-			pstm = con.prepareStatement("INSERT INTO `server_board_auction` SET " +
-					"`house_id`=?,`house_name`=?,`house_area`=?," + 
-					"`deadline`=?,`price`=?,`location`=?,`old_owner`=?," +
-					"`old_owner_id`=?,`bidder`=?,`bidder_id`=?");
+			pstm = con.prepareStatement("INSERT INTO `server_board_auction` (`house_id`,`house_name`,`house_area`,`deadline`,`price`," +
+				"`location`,`old_owner`,`old_owner_id`,`bidder`,`bidder_id`) VALUES (?,?,?,?,?,?,?,?,?,?)");
 			pstm.setInt(1, board.getHouseId());
 			pstm.setString(2, board.getHouseName());
 			pstm.setInt(3, board.getHouseArea());

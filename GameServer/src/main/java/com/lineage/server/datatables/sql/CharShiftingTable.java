@@ -46,13 +46,9 @@ public class CharShiftingTable implements CharShiftingStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `other_shifting` SET " +
-					"`srcObjid`=?,`srcItemid`=?,`srcName`=?," +
-					"`newObjid`=?,`newItemid`=?,`newName`=?," +
-					"`enchantLevel`=?,`attrEnchant`=?,`weaponSkill`=?," +
-					"`pcObjid`=?,`pcName`=?," +
-					"`tgPcObjid`=?,`tgPcName`=?," +
-					"`time`=?,`note`=?");
+					"INSERT INTO `other_shifting` (`srcObjid`,`srcItemid`,`srcName`,`newObjid`,`newItemid`,`newName`," +
+						"`enchantLevel`,`attrEnchant`,`weaponSkill`,`pcObjid`,`pcName`,`tgPcObjid`,`tgPcName`,`time`," +
+						"`note`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 			
 			int i = 0;
 			if (srcItem != null) {

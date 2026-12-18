@@ -234,9 +234,8 @@ public class CharOtherTable implements CharOtherStorage {
 
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `character_other` SET `char_obj_id`=?,`hpup`=?," +
-					"`mpup`=?,`score`=?,`color`=?,`usemap`=?,`usemaptime`=?," +
-					"`clanskill`=?,`killCount`=?,`deathCount`=?");
+					"INSERT INTO `character_other` (`char_obj_id`,`hpup`,`mpup`,`score`,`color`,`usemap`,`usemaptime`," +
+						"`clanskill`,`killCount`,`deathCount`) VALUES (?,?,?,?,?,?,?,?,?,?)");
 			
 			int i = 0;
 			ps.setInt(++i, oid);

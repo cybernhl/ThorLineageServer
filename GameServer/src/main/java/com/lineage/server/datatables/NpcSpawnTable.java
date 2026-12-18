@@ -118,8 +118,8 @@ public class NpcSpawnTable {
 
 			con = DatabaseFactory.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `spawnlist_npc` SET `location`=?,`count`=?," +
-					"`npc_templateid`=?,`locx`=?,`locy`=?,`heading`=?,`mapid`=?");
+					"INSERT INTO `spawnlist_npc` (`location`,`count`,`npc_templateid`,`locx`,`locy`,`heading`," +
+						"`mapid`) VALUES (?,?,?,?,?,?,?)");
 			pstm.setString(1, note);
 			pstm.setInt(2, count);
 			pstm.setInt(3, npc.get_npcId());
@@ -148,8 +148,8 @@ public class NpcSpawnTable {
 
 			con = DatabaseFactory.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `spawnlist_npc` SET `location`=?,`count`=?," +
-							"`npc_templateid`=?,`locx`=?,`locy`=?,`heading`=?,`mapid`=?");
+					"INSERT INTO `spawnlist_npc` (`location`,`count`,`npc_templateid`,`locx`,`locy`,`heading`," +
+						"`mapid`) VALUES (?,?,?,?,?,?,?)");
 			pstm.setString(1, note);
 			pstm.setInt(2, count);
 			pstm.setInt(3, npc.get_npcId());

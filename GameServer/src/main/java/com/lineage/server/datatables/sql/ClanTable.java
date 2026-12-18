@@ -144,9 +144,8 @@ public class ClanTable implements ClanStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `clan_data` SET `clan_id`=?,`clan_name`=?," +
-					"`leader_id`=?,`leader_name`=?,`hascastle`=?,`hashouse`=?," +
-					"`clanskill`=?,`skilltime`=?,`level`=?"
+					"INSERT INTO `clan_data` (`clan_id`,`clan_name`,`leader_id`,`leader_name`,`hascastle`,`hashouse`," +
+						"`clanskill`,`skilltime`,`level`) VALUES (?,?,?,?,?,?,?,?,?)"
 					);
 			int i = 0;
 			ps.setInt(++i, clan.getClanId());

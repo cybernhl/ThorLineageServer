@@ -91,8 +91,7 @@ public class ServerTable implements ServerStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			final String sqlstr =
-				"INSERT INTO `server_info` SET `id`=?,`minid`=?," +
-				"`maxid`=?,`start`=?";
+				"INSERT INTO `server_info` (`id`,`minid`,`maxid`,`start`) VALUES (?,?,?,?)";
 			ps = cn.prepareStatement(sqlstr);
 			
 			int i = 0;

@@ -154,7 +154,7 @@ public class IpTable implements IpStorage {
 			try {
 				// 建立禁止資料
 				con = DatabaseFactoryLogin.get().getConnection();
-				pstm = con.prepareStatement("INSERT INTO `ban_ip` SET `ip`=?,`info`=?,`datetime`=SYSDATE()");
+				pstm = con.prepareStatement("INSERT INTO `ban_ip` (`ip`,`info`,`datetime`) VALUES (?,?,CURRENT_TIMESTAMP)");
 				int i = 0;
 				pstm.setString(++i, key);
 				pstm.setString(++i, info);

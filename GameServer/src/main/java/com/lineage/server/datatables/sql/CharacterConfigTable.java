@@ -121,7 +121,7 @@ public class CharacterConfigTable implements CharacterConfigStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_config` SET `object_id`=?,`length`=?,`data`=?");
+					"INSERT INTO `character_config` (`object_id`,`length`,`data`) VALUES (?,?,?)");
 			
 			int i = 0;
 			pstm.setInt(++i, configl.getObjid());

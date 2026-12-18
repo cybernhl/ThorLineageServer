@@ -119,9 +119,8 @@ public class PetTable implements PetStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_pets` SET `item_obj_id`=?," +
-					"`objid`=?,`npcid`=?,`name`=?," +
-					"`lvl`=?,`hp`=?,`mp`=?,`exp`=?,`lawful`=?");
+					"INSERT INTO `character_pets` (`item_obj_id`,`objid`,`npcid`,`name`,`lvl`,`hp`,`mp`,`exp`," +
+						"`lawful`) VALUES (?,?,?,?,?,?,?,?,?)");
 			pstm.setInt(1, l1pet.get_itemobjid());
 			pstm.setInt(2, l1pet.get_objid());
 			pstm.setInt(3, l1pet.get_npcid());
@@ -163,9 +162,8 @@ public class PetTable implements PetStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_pets` SET `item_obj_id`=?," +
-							"`objid`=?,`npcid`=?,`name`=?," +
-							"`lvl`=?,`hp`=?,`mp`=?,`exp`=?,`lawful`=?");
+					"INSERT INTO `character_pets` (`item_obj_id`,`objid`,`npcid`,`name`,`lvl`,`hp`,`mp`,`exp`," +
+						"`lawful`) VALUES (?,?,?,?,?,?,?,?,?)");
 			pstm.setInt(1, l1pet.get_itemobjid());
 			pstm.setInt(2, l1pet.get_objid());
 			pstm.setInt(3, l1pet.get_npcid());

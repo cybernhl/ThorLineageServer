@@ -468,7 +468,7 @@ public class CharBuffTable implements CharBuffStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `character_buff` SET `char_obj_id`=?,`skill_id`=?,`remaining_time`=?,`poly_id`=?");
+					"INSERT INTO `character_buff` (`char_obj_id`,`skill_id`,`remaining_time`,`poly_id`) VALUES (?,?,?,?)");
 			ps.setInt(1, buffTmp.get_char_obj_id());
 			ps.setInt(2, buffTmp.get_skill_id());
 			ps.setInt(3, buffTmp.get_remaining_time());

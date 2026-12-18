@@ -267,7 +267,7 @@ public class CharBookTable implements CharBookStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_teleport` SET `id`=?,`char_id`=?,`name`=?,`locx`=?,`locy`=?,`mapid`=?");
+					"INSERT INTO `character_teleport` (`id`,`char_id`,`name`,`locx`,`locy`,`mapid`) VALUES (?,?,?,?,?,?)");
 			pstm.setInt(1, book.getId());
 			pstm.setInt(2, book.getCharId());
 			pstm.setString(3, book.getName());

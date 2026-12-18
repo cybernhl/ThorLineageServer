@@ -172,7 +172,7 @@ jobs:
           grep -A6 "orphan reference" convert.log | tail -6 | \
             while IFS= read -r line; do echo "::notice::SMOKE-SQLITE-ORPHAN $line"; done
 
-      # Overlay the stage-D/B2 classes, compiled against the bundle
+      # Overlay the stage-D/B2/B3-1 classes, compiled against the bundle
       # fat jar, ahead of it on the classpath. The full source-built
       # jar cannot shadow the bundle jar: stage B1 changed
       # DatabaseFactory.get() to return the Database interface, which
@@ -187,7 +187,11 @@ jobs:
       # sqlite-jdbc + slf4j (Room), so SqliteDatabase runs as-is.
       # Extend the file list when a stage needs smoke coverage for
       # more classes; a fully source-built runtime is a later stage.
-      - name: Build overlay classes (stage D + B2)
+      # B3-1 adds every class whose write SQL was de-dialected
+      # (INSERT ... SET / VALUE / SYSDATE -> standard SQL) plus the
+      # source-only mapper classes seven of them reference, so the
+      # sqlite leg exercises the fixed character/item writes.
+      - name: Build overlay classes (stage D + B2 + B3-1)
         run: |
           SRC=GameServer/src/main/java
           mkdir -p overlay-classes overlay-src
@@ -214,7 +218,60 @@ jobs:
             $O/server/datatables/mappers/RowMapper.java \
             $O/server/datatables/mappers/DropMapper.java \
             $O/TextMapReader.java \
-            $O/mina/LineagePacketDecoder.java
+            $O/mina/LineagePacketDecoder.java \
+            $O/server/datatables/InnKeyTable.java \
+            $O/server/datatables/ItemBoxTable.java \
+            $O/server/datatables/NpcSpawnTable.java \
+            $O/server/datatables/NpcTeleportTable.java \
+            $O/server/datatables/RecordTable.java \
+            $O/server/datatables/SceneryTable.java \
+            $O/server/datatables/SkillsTable.java \
+            $O/server/datatables/SpawnTable.java \
+            $O/server/datatables/sql/AccountBankTable.java \
+            $O/server/datatables/sql/AccountTable.java \
+            $O/server/datatables/sql/BoardTable.java \
+            $O/server/datatables/sql/BuddyTable.java \
+            $O/server/datatables/sql/CharBookTable.java \
+            $O/server/datatables/sql/CharBuffTable.java \
+            $O/server/datatables/sql/CharGemTable.java \
+            $O/server/datatables/sql/CharItemsPowerTable.java \
+            $O/server/datatables/sql/CharItemsTable.java \
+            $O/server/datatables/sql/CharItemsTimeTable.java \
+            $O/server/datatables/sql/CharOtherTable.java \
+            $O/server/datatables/sql/CharShiftingTable.java \
+            $O/server/datatables/sql/CharSkillTable.java \
+            $O/server/datatables/sql/CharacterConfigTable.java \
+            $O/server/datatables/sql/CharacterQuestTable.java \
+            $O/server/datatables/sql/ClanEmblemTable.java \
+            $O/server/datatables/sql/ClanTable.java \
+            $O/server/datatables/sql/DwarfForClanTable.java \
+            $O/server/datatables/sql/DwarfForElfTable.java \
+            $O/server/datatables/sql/DwarfShopTable.java \
+            $O/server/datatables/sql/DwarfTable.java \
+            $O/server/datatables/sql/FurnitureSpawnTable.java \
+            $O/server/datatables/sql/GamblingTable.java \
+            $O/server/datatables/sql/IpTable.java \
+            $O/server/datatables/sql/LetterTable.java \
+            $O/server/datatables/sql/LogChatTable.java \
+            $O/server/datatables/sql/LogEnchantTable.java \
+            $O/server/datatables/sql/MailTable.java \
+            $O/server/datatables/sql/OtherUserBuyTable.java \
+            $O/server/datatables/sql/OtherUserSellTable.java \
+            $O/server/datatables/sql/OtherUserToPcTable.java \
+            $O/server/datatables/sql/OtherUserTradeTable.java \
+            $O/server/datatables/sql/PetTable.java \
+            $O/server/datatables/sql/ServerCnInfoTable.java \
+            $O/server/datatables/sql/ServerGmCommandTable.java \
+            $O/server/datatables/sql/ServerTable.java \
+            $O/server/datatables/sql/VIPTable.java \
+            $O/server/storage/mysql/MySqlCharacterStorage.java \
+            $O/server/datatables/mappers/SkillMapper.java \
+            $O/server/datatables/mappers/AccountMapper.java \
+            $O/server/datatables/mappers/BoardMapper.java \
+            $O/server/datatables/mappers/ClanMapper.java \
+            $O/server/datatables/mappers/MailMapper.java \
+            $O/server/datatables/mappers/PetMapper.java \
+            $O/server/datatables/mappers/CharacterMapper.java
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 
@@ -283,16 +340,16 @@ jobs:
             grep -E "^PROBE-" probe.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
           fi
           # Stage F: game-flow chain (a-db counts/orphans/seed ->
-          # a-init..f-enter packet flow -> g-db-verify). Sqlite leg
-          # expects to stop at e-list: character persistence uses
-          # MySQL INSERT ... SET dialect (known gap, stage B3), see
-          # docs/Game_Flow_Test_Plan.md. Any other failure is red.
+          # a-init..f-enter packet flow -> g-db-verify). Both legs
+          # expect the full chain to PASS (B3-1 removed the MySQL
+          # write dialect that stopped sqlite at e-list), see
+          # docs/Game_Flow_Test_Plan.md. Any failure is red.
           FLOW_RC=0
           if [ "$OK" = "1" ] && [ "$PROBE_RC" = "0" ]; then
             if [ "$MODE" = "sqlite" ]; then
               DBARGS="--mode sqlite --db ./lineage-sqlite.db"
-              EXPECT="--expect-fail-stage e-list"
-              VERIFY_EXTRA="--allow-missing-char"
+              EXPECT=""
+              VERIFY_EXTRA=""
             else
               DBARGS="--mode mysql --mysql-host 127.0.0.1 --mysql-user root --mysql-pass smoke-root --mysql-db 182_user"
               EXPECT=""

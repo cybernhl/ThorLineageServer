@@ -8,9 +8,9 @@ Subcommands:
           test account into the CI temp DB (standard INSERT syntax,
           works in both modes; no operational data involved).
   verify  Stage g-db-verify: after the flow run, the test account,
-          character and beginner items must exist in the DB. In
-          sqlite mode character persistence is a known gap (MySQL
-          INSERT ... SET dialect, stage B3), so --allow-missing-char
+          character and beginner items must exist in the DB, in both
+          modes (B3-1 removed the MySQL write dialect).
+          --allow-missing-char remains for a future known gap and
           reports EXPECTED-FAIL instead of failing.
 
 Modes:

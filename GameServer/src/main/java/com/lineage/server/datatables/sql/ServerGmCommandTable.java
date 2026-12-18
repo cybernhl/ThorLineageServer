@@ -35,7 +35,7 @@ public class ServerGmCommandTable implements ServerGmCommandStorage {
 
 			cn = DatabaseFactoryLogin.get().getConnection();
 			final String sqlstr =
-				"INSERT INTO `other_gmcommand` SET `gmobjid`=?,`gmname`=?,`cmd`=?,`time`=?";
+				"INSERT INTO `other_gmcommand` (`gmobjid`,`gmname`,`cmd`,`time`) VALUES (?,?,?,?)";
 			
 			ps = cn.prepareStatement(sqlstr);
 			

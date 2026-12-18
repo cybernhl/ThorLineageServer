@@ -215,9 +215,8 @@ public class MailTable implements MailStorage {
 		PreparedStatement pstm2 = null;
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
-			pstm2 = con.prepareStatement("INSERT INTO `character_mail` SET "
-					+ "`id`=?,`type`=?,`sender`=?,`receiver`=?,"
-					+ "`date`=?,`read_status`=?,`subject`=?,`content`=?");
+			pstm2 = con.prepareStatement("INSERT INTO `character_mail` (`id`,`type`,`sender`,`receiver`,`date`,`read_status`,`subject`," +
+				"`content`) VALUES (?,?,?,?,?,?,?,?)");
 			final int id = IdFactory.get().nextId();
 			pstm2.setInt(1, id);
 			pstm2.setInt(2, type);

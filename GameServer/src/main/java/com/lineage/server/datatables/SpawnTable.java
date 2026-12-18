@@ -189,10 +189,9 @@ public class SpawnTable {
 
 			con = DatabaseFactory.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `spawnlist` SET `location`=?,`count`=?," +
-					"`npc_templateid`=?,`group_id`=?,`locx`=?,`locy`=?,`randomx`=?," +
-					"`randomy`=?,`heading`=?,`min_respawn_delay`=?," +
-					"`max_respawn_delay`=?,`mapid`=?");
+					"INSERT INTO `spawnlist` (`location`,`count`,`npc_templateid`,`group_id`,`locx`,`locy`,`randomx`," +
+						"`randomy`,`heading`,`min_respawn_delay`,`max_respawn_delay`,`mapid`) VALUES (?,?,?,?,?,?,?,?,?,?,?," +
+						"?)");
 			pstm.setString(1, note);
 			pstm.setInt(2, count);
 			pstm.setInt(3, npc.get_npcId());

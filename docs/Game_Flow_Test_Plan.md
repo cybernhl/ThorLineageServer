@@ -68,10 +68,10 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
 | a-init | server log：載入行數（基準 104）、掉落載入 549、ERROR 行 0；DB：etcitem 2548／weapon 167／armor 402／droplist 4724／npc_list 1483／spawnlist 8316 筆數，孤兒參照 droplist.itemId 131、droplist.mobId 6 為已知孤兒（明確列出、容忍），其餘孤兒檢查為 0 | PASS | PASS |
 | b-connect | 初始封包 wire 34／opcode 0／版本 dword（同 probe） | PASS | PASS |
 | c-login | seed 測試帳號 `flowtest01` 登入 → LoginResult OK → 公告（若有）→ CommonClick → CharAmount 已創 0 | PASS | PASS |
-| d-create | NewCharWin 擲骰總和 75 → CreateChar `FlowHero`（騎士、六圍 17/13/15/9/12/9=75）→ CharCreateStatus OK＋NewCharPacket 名字／職業核對 | PASS | PASS（僅回應層） |
-| e-list | CommonClick → CharAmount 已創 1＋CharPacks 含 FlowHero | PASS | **EXPECTED-FAIL**（見缺口） |
-| f-enter | LoginToServer FlowHero → 收到 EnterGame op7，續收集至 OwnCharStatus op12／MapID op40／OwnCharPack op11，統計封包數與 opcode 集合 | PASS | SKIP（e 已卡住） |
-| g-db-verify | DB 事後驗證：accounts 有 flowtest01、characters 有 FlowHero 且 account_name 正確、character_items 有該人物新手道具 ≥1 | PASS | 報告列出缺列（已知缺口，不另紅燈） |
+| d-create | NewCharWin 擲骰總和 75 → CreateChar `FlowHero`（騎士、六圍 17/13/15/9/12/9=75）→ CharCreateStatus OK＋NewCharPacket 名字／職業核對 | PASS | PASS |
+| e-list | CommonClick → CharAmount 已創 1＋CharPacks 含 FlowHero | PASS | PASS（B3-1 方言清理後） |
+| f-enter | LoginToServer FlowHero → 收到 EnterGame op7，續收集至 OwnCharStatus op12／MapID op40／OwnCharPack op11，統計封包數與 opcode 集合 | PASS | PASS |
+| g-db-verify | DB 事後驗證：accounts 有 flowtest01、characters 有 FlowHero 且 account_name 正確、character_items 有該人物新手道具 ≥1 | PASS | PASS |
 
 測試帳號／人物只建在 CI 臨時 DB（mysql service／sqlite 轉換檔），不 commit 任何營運資料；
 帳密是寫死在測試碼的假帳號（`flowtest01`／`flowpass01`），不是真帳密。
@@ -79,14 +79,12 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
 
 ## 已知缺口（不硬湊假測試）
 
-1. **SQLite 寫入方言（B2 已知、B3 處理）**：創角與新手道具走 MySQL 的
-   `INSERT INTO ... SET ...`（`MySqlCharacterStorage.createCharacter`、背包增加），
-   SQLite 直接 syntax error。實測（本機 SQLite 模式）：登入與創角回應都 OK，
-   但 characters／character_items 0 列，人物列表只有 CharAmount=1（記憶體計數）
-   而無 CharPacks，進遊戲因 DB 載不到人物被 kick。
-   所以 sqlite leg 明確標記 e-list 為 EXPECTED-FAIL、f-enter SKIP；
-   若哪天 e-list 通過（B3 修好），runner 印 UNEXPECTED-PASS 提醒更新本文件與預期。
-   帳號 seed 用標準 INSERT 語法寫入，不受此缺口影響，c-login 在 sqlite 是真通過。
+1. **SQLite 寫入方言（已於 B3-1 修復）**：創角與新手道具原走 MySQL 的
+   `INSERT INTO ... SET ...`，SQLite 直接 syntax error，sqlite leg 曾標記
+   e-list EXPECTED-FAIL、f-enter SKIP。B3-1 把全部寫入方言
+   （`INSERT ... SET` 50 處、`SYSDATE()` 14 處、單數 `VALUE` 8 處）改為
+   MySQL／SQLite 通用標準 SQL，兩 leg 皆預期全串 PASS，任一階失敗即紅燈。
+   評估與定案見 `docs/Architecture_Assessment.md`。
 2. **負值 client opcode 死路**（見上）：`C_ServerVersion`／自動登入等無法經分派到達，
    本串不測、不修。
 3. **packet_crypt=true 未測**：出貨設定 false；開啟時 decoder 的 XOR 表與 encoder 不對稱，

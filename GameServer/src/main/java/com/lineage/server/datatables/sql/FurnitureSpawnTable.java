@@ -157,7 +157,7 @@ public class FurnitureSpawnTable implements FurnitureSpawnStorage {
 			
 			cn = DatabaseFactory.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `spawnlist_furniture` SET `item_obj_id`=?,`npcid`=?,`locx`=?,`locy`=?,`mapid`=?");
+					"INSERT INTO `spawnlist_furniture` (`item_obj_id`,`npcid`,`locx`,`locy`,`mapid`) VALUES (?,?,?,?,?)");
 			ps.setInt(1, item_obj_id);
 			ps.setInt(2, npcid);
 			ps.setInt(3, locx);

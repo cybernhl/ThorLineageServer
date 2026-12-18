@@ -136,7 +136,8 @@ public class CharItemsPowerTable implements CharItemsPowerStorage {
 		try {
 			con = DatabaseFactoryLogin.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_item_power` SET `item_obj_id`=?,`hole_count`=?,`hole_1`=?,`hole_2`=?,`hole_3`=?,`hole_4`=?,`hole_5`=?");
+					"INSERT INTO `character_item_power` (`item_obj_id`,`hole_count`,`hole_1`,`hole_2`,`hole_3`,`hole_4`," +
+						"`hole_5`) VALUES (?,?,?,?,?,?,?)");
 
 			int i = 0;
 			pstm.setInt(++i, item_obj_id);

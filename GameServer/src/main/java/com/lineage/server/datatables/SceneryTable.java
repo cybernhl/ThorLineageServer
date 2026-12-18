@@ -125,8 +125,7 @@ public class SceneryTable {
 		try {
 			con = DatabaseFactory.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `spawnlist_scenery` SET `note`=?,`gfxid`=?," +
-					"`locx`=?,`locy`=?,`heading`=?,`mapid`=?,`html`=?");
+					"INSERT INTO `spawnlist_scenery` (`note`,`gfxid`,`locx`,`locy`,`heading`,`mapid`,`html`) VALUES (?,?,?,?,?,?,?)");
 			int i = 0;
 			pstm.setString(++i, note);
 			pstm.setInt(++i, gfxid);

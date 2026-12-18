@@ -32,12 +32,12 @@ import java.util.function.Predicate;
  *   f-enter   C_LoginToServer FlowHero -> S_EnterGame, then collect
  *             until S_OwnCharStatus + S_MapID + S_OwnCharPack arrive
  *
- * --expect-fail-stage e-list is used by the sqlite CI leg: character
- * persistence there is a known gap (MySQL INSERT ... SET dialect,
- * stage B3), so failing exactly at e-list is reported as
- * EXPECTED-FAIL and exits 0, failing earlier still exits 1, and
- * passing everything prints UNEXPECTED-PASS so the expectation gets
- * updated. The test account/character only ever exist in the CI temp
+ * Both CI legs (mysql/sqlite) expect the full chain to PASS since
+ * B3-1 removed the MySQL write dialect. --expect-fail-stage remains
+ * available for a future known gap: failing exactly at that stage is
+ * reported as EXPECTED-FAIL and exits 0, failing earlier still exits
+ * 1, and passing everything prints UNEXPECTED-PASS so the expectation
+ * gets updated. The test account/character only ever exist in the CI temp
  * DB; credentials here are fake test values, not operational ones.
  *
  * Usage: GameFlowTest [--host H] [--port P] [--log server.log]

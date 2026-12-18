@@ -33,13 +33,10 @@ public class LogEnchantTable implements LogEnchantStorage {
 		try {
 			cn = DatabaseFactoryLogin.get().getConnection();
 			ps = cn.prepareStatement(
-					"INSERT INTO `other_enchant` SET " +
-					"`id`=?,`item_id`=?,`char_id`=?," +
-					"`item_name`=?,`count`=?,`is_equipped`=?," +
-					"`enchantlvl`=?,`is_id`=?,`durability`=?," +
-					"`charge_count`=?,`remaining_time`=?,`last_used`=?," +
-					"`bless`=?,`attr_enchant_kind`=?,`attr_enchant_level`=?," +
-					"`datetime`=SYSDATE(),`ipmac`=?");
+					"INSERT INTO `other_enchant` (`id`,`item_id`,`char_id`,`item_name`,`count`,`is_equipped`," +
+						"`enchantlvl`,`is_id`,`durability`,`charge_count`,`remaining_time`,`last_used`,`bless`," +
+						"`attr_enchant_kind`,`attr_enchant_level`,`datetime`,`ipmac`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?," +
+						"CURRENT_TIMESTAMP,?)");
 			
 			int i = 0;
 			ps.setInt(++i, item.getId());

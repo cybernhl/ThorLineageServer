@@ -142,7 +142,8 @@ public class CharGemTable implements CharGemStorage {
 		try {
 			con = DatabaseFactory.get().getConnection();
 			pstm = con.prepareStatement(
-					"INSERT INTO `character_gem` SET `item_obj_id`=?,`dmg`=?,`dmgew`=?,`hit`=?,`punchcount`=?,`itemname`=?,`pcname`=?");
+					"INSERT INTO `character_gem` (`item_obj_id`,`dmg`,`dmgew`,`hit`,`punchcount`,`itemname`," +
+						"`pcname`) VALUES (?,?,?,?,?,?,?)");
 
 			int i = 0;
 			pstm.setInt(++i, item_obj_id);

@@ -181,8 +181,7 @@ public class BuddyTable implements BuddyStorage {
 		PreparedStatement ps = null;
 		try {
 			co = DatabaseFactoryLogin.get().getConnection();
-			ps = co.prepareStatement("INSERT INTO `character_buddys` SET " +
-					"`char_id`=?,`buddy_id`=?,`buddy_name`=?");
+			ps = co.prepareStatement("INSERT INTO `character_buddys` (`char_id`,`buddy_id`,`buddy_name`) VALUES (?,?,?)");
 			ps.setInt(1, buffTmp.get_char_id());
 			ps.setInt(2, buffTmp.get_buddy_id());
 			ps.setString(3, buffTmp.get_buddy_name());
