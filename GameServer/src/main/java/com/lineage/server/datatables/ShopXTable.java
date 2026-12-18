@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.ShopXStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,7 +23,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class ShopXTable {
+public class ShopXTable implements ShopXStorage {
 
 	private static final Log _log = LogFactory.getLog(ShopXTable.class);
 

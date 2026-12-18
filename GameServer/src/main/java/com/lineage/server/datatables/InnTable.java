@@ -10,6 +10,8 @@
  */
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.InnStorage;
+
 import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.L1Inn;
 import com.lineage.server.utils.PerformanceTimer;
@@ -26,7 +28,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class InnTable {
+public class InnTable implements InnStorage {
 
 	private static Logger _log = Logger.getLogger(InnTable.class.getName());
 

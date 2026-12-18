@@ -2,7 +2,7 @@ package com.william;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
-import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.StringTokenizer;
 
@@ -269,8 +269,9 @@ public class Reward
     Connection con = null;
     try {
       con = DatabaseFactory.get().getConnection();
-      Statement stat = con.createStatement();
-      ResultSet rset = stat.executeQuery("SELECT * FROM william_reward");
+      PreparedStatement stat = con
+          .prepareStatement("SELECT * FROM william_reward");
+      ResultSet rset = stat.executeQuery();
       ArrayList<Object> arraylist = null;
 
       if (rset != null)

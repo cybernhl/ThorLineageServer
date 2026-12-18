@@ -11,7 +11,7 @@ import java.sql.Connection;
 
 import java.sql.ResultSet;
 
-import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 import java.util.ArrayList;
 
@@ -23,9 +23,9 @@ public class PayBonus
 	Connection conn = null;
 		try {
 			conn = DatabaseFactory.get().getConnection();
-			Statement stat = conn.createStatement();
-			ResultSet rs = stat
-					.executeQuery("SELECT * FROM william_PayBonus");
+			PreparedStatement stat = conn
+					.prepareStatement("SELECT * FROM william_PayBonus");
+			ResultSet rs = stat.executeQuery();
 			ArrayList arraylist = null;
 			
 			int nowb = pc.get_other().get_getbonus();

@@ -5,11 +5,12 @@
 
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.RecordStorage;
+
 import com.lineage.server.utils.L1QueryUtil;
 import java.sql.Timestamp;
 
-public class RecordTable
-{
+public class RecordTable implements RecordStorage {
 
 	private static RecordTable _instance;
 

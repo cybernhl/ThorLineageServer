@@ -1,5 +1,7 @@
 package com.lineage.server.datatables;
 
+import com.lineage.server.datatables.storage.SpawnStorage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -26,7 +28,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class SpawnTable {
+public class SpawnTable implements SpawnStorage {
 
 	private static final Log _log = LogFactory.getLog(SpawnTable.class);
 
