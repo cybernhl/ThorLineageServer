@@ -53,3 +53,18 @@ character_items→characters／物品模板、spawnlist→npc 模板。
 view 不處理（182_user.sql 沒有）。Java 查詢裡的 MySQL 方言
 （`SYSDATE()`、`INSERT ... SET`、`VALUE` 單數）不在本 script 範圍，
 B2 另以參數化時間與標準語法修正，見 PROGRESS.md。
+
+## flow_db_check.py — 遊戲流程測試串 DB 檢查（階段 F）
+
+配合 `docs/Game_Flow_Test_Plan.md` 的流程測試串，CI Smoke 在 server
+listening 後執行：`init` 驗模板表筆數與孤兒參照（droplist 已知孤兒
+itemId 131／mobId 6 明確列出容忍、其餘須為 0）並 seed 假測試帳號
+`flowtest01` 到 CI 臨時 DB；`verify` 在流程跑完後驗帳號／人物／新手
+道具列存在（sqlite 模式人物持久化是已知缺口，加 `--allow-missing-char`
+回報 EXPECTED-FAIL）。mysql 模式需 `mariadb` client 在 PATH。
+
+```sh
+python3 tools/flow_db_check.py init   --mode sqlite --db ./lineage-sqlite.db
+python3 tools/flow_db_check.py verify --mode sqlite --db ./lineage-sqlite.db --allow-missing-char
+python3 tools/flow_db_check.py init   --mode mysql --mysql-pass <ci-temp-password>
+```

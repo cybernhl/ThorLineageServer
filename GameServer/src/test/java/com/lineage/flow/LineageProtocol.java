@@ -186,6 +186,10 @@ public final class LineageProtocol {
             out = socket.getOutputStream();
         }
 
+        public void setReadTimeout(int timeoutMillis) throws IOException {
+            socket.setSoTimeout(timeoutMillis);
+        }
+
         /** Wire length (incl. 2 length bytes) of the last frame read. */
         public int lastWireLength() {
             return lastWireLength;

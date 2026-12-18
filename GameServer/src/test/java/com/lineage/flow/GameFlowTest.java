@@ -1,0 +1,411 @@
+package com.lineage.flow;
+
+import java.io.IOException;
+import java.net.SocketTimeoutException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeSet;
+import java.util.function.Predicate;
+
+/**
+ * Game-flow test chain (stage F, tag 0.0.g). See
+ * docs/Game_Flow_Test_Plan.md for the protocol inventory and the
+ * per-stage expectations per DB mode.
+ *
+ * Stages run in order on one connection; the first failure skips the
+ * rest and the report names the stuck stage:
+ *   a-init    server log: DataTables load lines, droplist 549, no
+ *             ERROR lines (DB counts/orphans/seed are the a-db stage
+ *             in tools/flow_db_check.py, run by CI before this)
+ *   b-connect initial S_ServerVersion packet (wire 34, opcode 0)
+ *   c-login   C_AuthLogin with the seeded test account ->
+ *             S_LoginResult OK -> (S_CommonNews) -> C_CommonClick ->
+ *             S_CharAmount with 0 characters
+ *   d-create  C_NewCharWin dice (sum 75) -> C_CreateChar FlowHero ->
+ *             S_CharCreateStatus OK + S_NewCharPacket
+ *   e-list    C_CommonClick -> S_CharAmount 1 + S_CharPacks FlowHero
+ *             (proves the character row really persisted; the create
+ *             response alone does not, it is sent before the DB write)
+ *   f-enter   C_LoginToServer FlowHero -> S_EnterGame, then collect
+ *             until S_OwnCharStatus + S_MapID + S_OwnCharPack arrive
+ *
+ * --expect-fail-stage e-list is used by the sqlite CI leg: character
+ * persistence there is a known gap (MySQL INSERT ... SET dialect,
+ * stage B3), so failing exactly at e-list is reported as
+ * EXPECTED-FAIL and exits 0, failing earlier still exits 1, and
+ * passing everything prints UNEXPECTED-PASS so the expectation gets
+ * updated. The test account/character only ever exist in the CI temp
+ * DB; credentials here are fake test values, not operational ones.
+ *
+ * Usage: GameFlowTest [--host H] [--port P] [--log server.log]
+ *                     [--mode mysql|sqlite] [--expect-fail-stage S]
+ */
+public final class GameFlowTest {
+
+    private static final String TEST_ACCOUNT = "flowtest01";
+    private static final String TEST_PASSWORD = "flowpass01";
+    private static final String TEST_CHAR = "FlowHero";
+
+    // Client opcodes (OpcodesClient)
+    private static final int C_LOGINPACKET = 1;
+    private static final int C_LOGINTOSERVER = 5;
+    private static final int C_COMMONCLICK = 51;
+    private static final int C_NEWCHARWIN = 67;
+    private static final int C_NEWCHAR = 112;
+
+    // Server opcodes (OpcodesServer)
+    private static final int S_SERVERVERSION = 0;
+    private static final int S_LOGINRESULT = 2; // also CharCreateStatus
+    private static final int S_CHARAMOUNT = 3;
+    private static final int S_CHARLIST = 4;
+    private static final int S_NEWCHARPACK = 5;
+    private static final int S_ENTERGAME = 7;
+    private static final int S_CHARPACK = 11;
+    private static final int S_OWNCHARSTATUS = 12;
+    private static final int S_MAPID = 40;
+    private static final int S_COMMONNEWS = 56;
+    private static final int S_CREATEDICE = 72;
+
+    private static final String[] STAGES =
+            {"a-init", "b-connect", "c-login", "d-create", "e-list", "f-enter"};
+
+    private GameFlowTest() {
+    }
+
+    private static final class StageFailure extends Exception {
+        final String stage;
+
+        StageFailure(String stage, String message) {
+            super(message);
+            this.stage = stage;
+        }
+    }
+
+    public static void main(String[] args) {
+        String host = "127.0.0.1";
+        int port = 2060;
+        String logPath = null;
+        String mode = "unknown";
+        String expectFailStage = null;
+        for (int i = 0; i + 1 < args.length; i += 2) {
+            switch (args[i]) {
+                case "--host": host = args[i + 1]; break;
+                case "--port": port = Integer.parseInt(args[i + 1]); break;
+                case "--log": logPath = args[i + 1]; break;
+                case "--mode": mode = args[i + 1]; break;
+                case "--expect-fail-stage": expectFailStage = args[i + 1]; break;
+                default:
+                    System.out.println("FLOW-SUMMARY result=FAIL stage=args error=unknown arg " + args[i]);
+                    System.exit(2);
+            }
+        }
+
+        String current = STAGES[0];
+        try {
+            current = "a-init";
+            checkInitLog(logPath);
+
+            try (LineageProtocol.Session session =
+                         new LineageProtocol.Session(host, port, 10000)) {
+                current = "b-connect";
+                checkInitial(session);
+
+                current = "c-login";
+                login(session);
+
+                current = "d-create";
+                createChar(session);
+
+                current = "e-list";
+                charList(session);
+
+                current = "f-enter";
+                enterGame(session);
+            }
+            if (expectFailStage != null) {
+                System.out.println("FLOW-RESULT stage=" + expectFailStage
+                        + " status=UNEXPECTED-PASS note=update-expectation-and-plan-doc");
+            }
+            System.out.println("FLOW-SUMMARY result=PASS mode=" + mode);
+        } catch (StageFailure e) {
+            reportFailure(e.stage, e.getMessage(), expectFailStage, mode);
+        } catch (Exception e) {
+            reportFailure(current,
+                    e.getClass().getSimpleName() + ": " + e.getMessage(),
+                    expectFailStage, mode);
+        }
+    }
+
+    private static void reportFailure(String stage, String message,
+                                      String expectFailStage, String mode) {
+        boolean expected = stage.equals(expectFailStage);
+        System.out.println("FLOW-RESULT stage=" + stage + " status="
+                + (expected ? "EXPECTED-FAIL" : "FAIL") + " error=" + message);
+        boolean past = false;
+        for (String s : STAGES) {
+            if (past) {
+                System.out.println("FLOW-RESULT stage=" + s + " status=SKIP");
+            }
+            if (s.equals(stage)) {
+                past = true;
+            }
+        }
+        System.out.println("FLOW-SUMMARY result="
+                + (expected ? "EXPECTED-FAIL" : "FAIL")
+                + " stage=" + stage + " mode=" + mode);
+        System.exit(expected ? 0 : 1);
+    }
+
+    private static void pass(String stage, String detail) {
+        System.out.println("FLOW-RESULT stage=" + stage + " status=PASS " + detail);
+    }
+
+    // ---- a-init ----------------------------------------------------
+
+    private static void checkInitLog(String logPath) throws Exception {
+        if (logPath == null) {
+            pass("a-init", "log=skipped-no-path");
+            return;
+        }
+        List<String> lines = Files.readAllLines(Paths.get(logPath), StandardCharsets.UTF_8);
+        long loadLines = lines.stream().filter(l -> l.contains("載入")).count();
+        long errorLines = lines.stream().filter(l -> l.startsWith("ERROR")).count();
+        boolean droplist549 = lines.stream()
+                .anyMatch(l -> l.contains("載入掉落物品資料數量: 549"));
+        if (loadLines < 100 || !droplist549 || errorLines != 0) {
+            throw new StageFailure("a-init", "loadLines=" + loadLines
+                    + " droplist549=" + droplist549 + " errorLines=" + errorLines);
+        }
+        pass("a-init", "loadLines=" + loadLines + " droplist=549 errorLines=0");
+    }
+
+    // ---- packet collection helpers ---------------------------------
+
+    /**
+     * Read packets until one matches, skipping others (dummy opcode-51
+     * injections, HP/MP updates, broadcasts). Fails with the seen
+     * opcode list so the stuck stage is diagnosable from CI annotations.
+     */
+    private static byte[] collectUntil(LineageProtocol.Session session, String stage,
+                                       Predicate<byte[]> match, String what,
+                                       int timeoutMillis) throws Exception {
+        List<Integer> seen = new ArrayList<>();
+        long deadline = System.currentTimeMillis() + timeoutMillis;
+        while (true) {
+            long remain = deadline - System.currentTimeMillis();
+            if (remain <= 0) {
+                throw new StageFailure(stage, "timeout waiting " + what + " seen=" + seen);
+            }
+            session.setReadTimeout((int) Math.max(remain, 1));
+            byte[] packet;
+            try {
+                packet = session.readPacket();
+            } catch (SocketTimeoutException e) {
+                throw new StageFailure(stage, "timeout waiting " + what + " seen=" + seen);
+            }
+            if (packet == null) {
+                throw new StageFailure(stage, "server closed connection waiting "
+                        + what + " seen=" + seen);
+            }
+            seen.add(LineageProtocol.opcode(packet));
+            if (match.test(packet)) {
+                return packet;
+            }
+        }
+    }
+
+    private static String readStringAt(byte[] packet, int offset) {
+        int end = offset;
+        while (end < packet.length && packet[end] != 0) {
+            end++;
+        }
+        return new String(packet, offset, end - offset, LineageProtocol.CLIENT_CHARSET);
+    }
+
+    // ---- b-connect ---------------------------------------------------
+
+    private static void checkInitial(LineageProtocol.Session session) throws Exception {
+        session.setReadTimeout(10000);
+        byte[] p = session.readPacket();
+        if (p == null) {
+            throw new StageFailure("b-connect", "server closed connection");
+        }
+        int wire = session.lastWireLength();
+        if (wire != 34 || LineageProtocol.opcode(p) != S_SERVERVERSION
+                || (p[1] & 0xff) != 0) {
+            throw new StageFailure("b-connect", "wire=" + wire + " opcode="
+                    + LineageProtocol.opcode(p) + " hex=" + LineageProtocol.hex(p, 32));
+        }
+        pass("b-connect", "wire=34 opcode=0 sver="
+                + Integer.toHexString(LineageProtocol.readD(p, 3)));
+    }
+
+    // ---- c-login -----------------------------------------------------
+
+    private static void login(LineageProtocol.Session session) throws Exception {
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_LOGINPACKET).writeS(TEST_ACCOUNT).writeS(TEST_PASSWORD)
+                .bytes());
+        byte[] result = collectUntil(session, "c-login",
+                p -> LineageProtocol.opcode(p) == S_LOGINRESULT,
+                "S_LoginResult", 10000);
+        int reason = result.length > 1 ? result[1] & 0xff : -1;
+        if (reason != 0) {
+            throw new StageFailure("c-login", "login reason=" + reason
+                    + " (8=no-account 10=bad-password 22=in-use)");
+        }
+        // News=true: S_CommonNews arrives and the client must click
+        // through (C_CommonClick) to get the character list.
+        // News=false: server goes straight to the list. Handle both:
+        // wait briefly for CharAmount, click if it does not come.
+        boolean newsSeen = false;
+        byte[] amount = null;
+        long deadline = System.currentTimeMillis() + 3000;
+        while (System.currentTimeMillis() < deadline && amount == null) {
+            session.setReadTimeout((int) Math.max(
+                    deadline - System.currentTimeMillis(), 1));
+            try {
+                byte[] p = session.readPacket();
+                if (p == null) {
+                    throw new StageFailure("c-login", "server closed after login OK");
+                }
+                if (LineageProtocol.opcode(p) == S_COMMONNEWS) {
+                    newsSeen = true;
+                } else if (LineageProtocol.opcode(p) == S_CHARAMOUNT) {
+                    amount = p;
+                }
+            } catch (SocketTimeoutException e) {
+                break;
+            }
+        }
+        if (amount == null) {
+            session.sendPacket(new LineageProtocol.PacketWriter()
+                    .writeC(C_COMMONCLICK).bytes());
+            amount = collectUntil(session, "c-login",
+                    p -> LineageProtocol.opcode(p) == S_CHARAMOUNT,
+                    "S_CharAmount after CommonClick", 10000);
+        }
+        int chars = amount[1] & 0xff;
+        int max = amount[2] & 0xff;
+        if (chars != 0 || max < 1) {
+            throw new StageFailure("c-login", "charAmount=" + chars + " max=" + max
+                    + " (fresh test account expects 0)");
+        }
+        pass("c-login", "account=" + TEST_ACCOUNT + " news=" + newsSeen
+                + " charAmount=0 max=" + max);
+    }
+
+    // ---- d-create ----------------------------------------------------
+
+    private static void createChar(LineageProtocol.Session session) throws Exception {
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_NEWCHARWIN).writeC(1).bytes());
+        byte[] dice = collectUntil(session, "d-create",
+                p -> LineageProtocol.opcode(p) == S_CREATEDICE,
+                "S_CreateDice", 10000);
+        int sum = 0;
+        for (int i = 1; i <= 6; i++) {
+            sum += dice[i] & 0xff;
+        }
+        if (sum != 75) {
+            throw new StageFailure("d-create", "dice sum=" + sum);
+        }
+        // Knight (type 1), male, stats 17/13/15/9/12/9 = 75, each at
+        // or above the knight originals 16/12/14/9/12/8.
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_NEWCHAR).writeS(TEST_CHAR)
+                .writeC(1).writeC(0)
+                .writeC(17).writeC(13).writeC(15)
+                .writeC(9).writeC(12).writeC(9)
+                .bytes());
+        byte[] status = collectUntil(session, "d-create",
+                p -> LineageProtocol.opcode(p) == S_LOGINRESULT,
+                "S_CharCreateStatus", 10000);
+        int reason = status.length > 1 ? status[1] & 0xff : -1;
+        if (reason != 2) {
+            throw new StageFailure("d-create", "create reason=" + reason
+                    + " (2=ok 6=name-exists 9=invalid-name 21=amount/stats)");
+        }
+        byte[] pack = collectUntil(session, "d-create",
+                p -> LineageProtocol.opcode(p) == S_NEWCHARPACK,
+                "S_NewCharPacket", 10000);
+        String name = readStringAt(pack, 1);
+        if (!TEST_CHAR.equals(name)) {
+            throw new StageFailure("d-create", "newCharPacket name=" + name);
+        }
+        pass("d-create", "char=" + TEST_CHAR + " type=1 diceSum=75");
+    }
+
+    // ---- e-list ------------------------------------------------------
+
+    private static void charList(LineageProtocol.Session session) throws Exception {
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_COMMONCLICK).bytes());
+        // Skip any stale CharAmount=0 left over from the login stage;
+        // the amount that matters here is the post-create count.
+        byte[] amount = collectUntil(session, "e-list",
+                p -> LineageProtocol.opcode(p) == S_CHARAMOUNT && (p[1] & 0xff) >= 1,
+                "S_CharAmount>=1", 10000);
+        byte[] pack = collectUntil(session, "e-list",
+                p -> LineageProtocol.opcode(p) == S_CHARLIST,
+                "S_CharPacks (character row persisted?)", 10000);
+        String name = readStringAt(pack, 1);
+        if (!TEST_CHAR.equals(name)) {
+            throw new StageFailure("e-list", "charPacks name=" + name);
+        }
+        pass("e-list", "charAmount=" + (amount[1] & 0xff) + " char=" + name);
+    }
+
+    // ---- f-enter -----------------------------------------------------
+
+    private static void enterGame(LineageProtocol.Session session) throws Exception {
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_LOGINTOSERVER).writeS(TEST_CHAR).bytes());
+        byte[] enter = collectUntil(session, "f-enter",
+                p -> LineageProtocol.opcode(p) == S_ENTERGAME,
+                "S_EnterGame", 15000);
+        if ((enter[1] & 0xff) != 3) {
+            throw new StageFailure("f-enter", "enterGame byte=" + (enter[1] & 0xff));
+        }
+        TreeSet<Integer> seen = new TreeSet<>();
+        seen.add(S_ENTERGAME);
+        int packets = 1;
+        long deadline = System.currentTimeMillis() + 15000;
+        while (!(seen.contains(S_OWNCHARSTATUS) && seen.contains(S_MAPID)
+                && seen.contains(S_CHARPACK))) {
+            long remain = deadline - System.currentTimeMillis();
+            if (remain <= 0) {
+                throw new StageFailure("f-enter", "enter packet set incomplete seen="
+                        + seen + " packets=" + packets);
+            }
+            session.setReadTimeout((int) Math.max(remain, 1));
+            byte[] p;
+            try {
+                p = session.readPacket();
+            } catch (SocketTimeoutException e) {
+                throw new StageFailure("f-enter", "timeout collecting enter packets seen="
+                        + seen + " packets=" + packets);
+            }
+            if (p == null) {
+                throw new StageFailure("f-enter", "server closed during enter seen=" + seen);
+            }
+            packets++;
+            seen.add(LineageProtocol.opcode(p));
+        }
+        // Drain briefly to report the full enter burst size.
+        session.setReadTimeout(2000);
+        try {
+            byte[] p;
+            while ((p = session.readPacket()) != null) {
+                packets++;
+                seen.add(LineageProtocol.opcode(p));
+            }
+        } catch (IOException ignored) {
+            // timeout (or close) ends the burst; counts already gathered
+        }
+        pass("f-enter", "char=" + TEST_CHAR + " packets=" + packets + " opcodes=" + seen);
+    }
+}

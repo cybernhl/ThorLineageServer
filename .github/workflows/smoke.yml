@@ -217,14 +217,16 @@ jobs:
           jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
           echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
 
-      # Stage E connection probe: standalone client codec + probe in
-      # src/test flow package, no server classes needed to compile.
-      - name: Build connection probe (stage E)
+      # Stage E/F probe + flow chain: standalone client codec, probe
+      # and game-flow test in src/test flow package, no server
+      # classes needed to compile. See docs/Game_Flow_Test_Plan.md.
+      - name: Build connection probe and flow test (stage E/F)
         run: |
           mkdir -p probe-classes
           javac -encoding UTF-8 -d probe-classes \
             GameServer/src/test/java/com/lineage/flow/LineageProtocol.java \
-            GameServer/src/test/java/com/lineage/flow/ConnectionProbe.java
+            GameServer/src/test/java/com/lineage/flow/ConnectionProbe.java \
+            GameServer/src/test/java/com/lineage/flow/GameFlowTest.java
           echo "::notice::probe classes: $(find probe-classes -name '*.class' | tr '\n' ' ')"
 
       - name: Run GameServer (smoke)
@@ -232,7 +234,7 @@ jobs:
           MODE: ${{ matrix.mode }}
         run: |
           cd runtime-run
-          timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
+          timeout 300 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
             -Djava.security.manager=allow -Dlineage.license=dev \
             -Xms512m -Xmx1024m \
             -cp lineage-ci-patch.jar:GameServer-overlay.jar:GameServer.jar com.lineage.Server \
@@ -279,9 +281,52 @@ jobs:
             cat probe.log
             grep -E "^PROBE-" probe.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
           fi
+          # Stage F: game-flow chain (a-db counts/orphans/seed ->
+          # a-init..f-enter packet flow -> g-db-verify). Sqlite leg
+          # expects to stop at e-list: character persistence uses
+          # MySQL INSERT ... SET dialect (known gap, stage B3), see
+          # docs/Game_Flow_Test_Plan.md. Any other failure is red.
+          FLOW_RC=0
+          if [ "$OK" = "1" ] && [ "$PROBE_RC" = "0" ]; then
+            if [ "$MODE" = "sqlite" ]; then
+              DBARGS="--mode sqlite --db ./lineage-sqlite.db"
+              EXPECT="--expect-fail-stage e-list"
+              VERIFY_EXTRA="--allow-missing-char"
+            else
+              DBARGS="--mode mysql --mysql-host 127.0.0.1 --mysql-user root --mysql-pass smoke-root --mysql-db 182_user"
+              EXPECT=""
+              VERIFY_EXTRA=""
+            fi
+            set +e
+            python3 ../tools/flow_db_check.py init $DBARGS > flow-db-init.log 2>&1
+            FLOW_RC=$?
+            cat flow-db-init.log
+            grep -E "^FLOW-" flow-db-init.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
+            if [ "$FLOW_RC" = "0" ]; then
+              java -cp ../probe-classes com.lineage.flow.GameFlowTest \
+                --host 127.0.0.1 --port 2060 --log server_output.log \
+                --mode "$MODE" $EXPECT > flow.log 2>&1
+              FLOW_RC=$?
+              cat flow.log
+              grep -E "^FLOW-" flow.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
+              python3 ../tools/flow_db_check.py verify $DBARGS $VERIFY_EXTRA \
+                > flow-db-verify.log 2>&1
+              VERIFY_RC=$?
+              cat flow-db-verify.log
+              grep -E "^FLOW-" flow-db-verify.log | while IFS= read -r line; do echo "::notice::SMOKE-$line"; done || true
+              if [ "$FLOW_RC" = "0" ] && [ "$VERIFY_RC" != "0" ]; then
+                FLOW_RC=$VERIFY_RC
+              fi
+            fi
+            set -e
+          fi
           kill $SERVER_PID 2>/dev/null || true
           if [ "$OK" = "1" ] && [ "$PROBE_RC" != "0" ]; then
             echo "::error::SMOKE-PROBE failed mode=$MODE rc=$PROBE_RC: $(grep -E '^PROBE-' probe.log | tail -2 | tr '\n' ' ')"
+            exit 1
+          fi
+          if [ "$OK" = "1" ] && [ "$FLOW_RC" != "0" ]; then
+            echo "::error::SMOKE-FLOW failed mode=$MODE rc=$FLOW_RC: $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-' | tail -3 | tr '\n' ' ')"
             exit 1
           fi
           if [ "$OK" != "1" ]; then
