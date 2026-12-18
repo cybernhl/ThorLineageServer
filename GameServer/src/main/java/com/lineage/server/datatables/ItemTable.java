@@ -403,7 +403,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 				final String typeStr = rs.getString("type");
 				// 處理 Type 映射
 				if (_armorTypes.containsKey(typeStr)) {
-					armor.setType((_armorTypes.get(typeStr))).intValue();
+					armor.setType((_armorTypes.get(typeStr)).intValue());
 				} else {
 					if (typeStr.contains("aid_custom_")) {
 						armor.setType(Integer.parseInt(typeStr.replaceAll("aid_custom_", "")) + 0x7FFF);
@@ -412,7 +412,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 				
 				// 處理 UseType 映射
 				if (_useTypes.containsKey(typeStr)) {
-					armor.setUseType((_useTypes.get(typeStr))).intValue();
+					armor.setUseType((_useTypes.get(typeStr)).intValue());
 				} else {
 					if (typeStr.contains("aid_custom_")) {
 						armor.setUseType(Integer.parseInt(typeStr.replaceAll("aid_custom_", "")) + 0x7FFF);
@@ -455,7 +455,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 				final String typeStr = rs.getString("type");
 				// 處理 Type 映射
 				if (_armorTypes.containsKey(typeStr)) {
-					armor.setType((_armorTypes.get(typeStr))).intValue();
+					armor.setType((_armorTypes.get(typeStr)).intValue());
 				} else {
 					if (typeStr.contains("aid_custom_")) {
 						armor.setType(Integer.parseInt(typeStr.replaceAll("aid_custom_", "")) + 0x7FFF);
@@ -464,7 +464,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 				
 				// 處理 UseType 映射
 				if (_useTypes.containsKey(typeStr)) {
-					armor.setUseType((_useTypes.get(typeStr))).intValue();
+					armor.setUseType((_useTypes.get(typeStr)).intValue());
 				} else {
 					if (typeStr.contains("aid_custom_")) {
 						armor.setUseType(Integer.parseInt(typeStr.replaceAll("aid_custom_", "")) + 0x7FFF);
