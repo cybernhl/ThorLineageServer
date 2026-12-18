@@ -718,7 +718,7 @@ public int getrenwu5() {
 	private void lawfulUpdate() {
 		int l = getLawful();
 		
-		if (l >= 10000 && l <= 19999) {
+		if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L1) {
 			if (!_jl1) {
 				overUpdate();
 				_jl1 = true;
@@ -727,7 +727,7 @@ public int getrenwu5() {
 				sendPackets(new S_SPMR(this));
 			}
 			
-		} else if (l >= 20000 && l <= 29999) {
+		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L2) {
 			if (!_jl2) {
 				overUpdate();
 				_jl2 = true;
@@ -736,7 +736,7 @@ public int getrenwu5() {
 				sendPackets(new S_SPMR(this));
 			}
 			
-		} else if (l >= 30000 && l <= 39999) {
+		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L3) {
 			if (!_jl3) {
 				overUpdate();
 				_jl3 = true;
@@ -745,7 +745,7 @@ public int getrenwu5() {
 				sendPackets(new S_SPMR(this));
 			}
 			
-		} else if (l >= -19999 && l <= -10000) {
+		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L1) {
 			if (!_el1) {
 				overUpdate();
 				_el1 = true;
@@ -753,7 +753,7 @@ public int getrenwu5() {
 				sendPackets(new S_SPMR(this));
 			}
 			
-		} else if (l >= -29999 && l <= -20000) {
+		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L2) {
 			if (!_el2) {
 				overUpdate();
 				_el2 = true;
@@ -761,7 +761,7 @@ public int getrenwu5() {
 				sendPackets(new S_SPMR(this));
 			}
 			
-		} else if (l >= -39999 && l <= -30000) {
+		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L3) {
 			if (!_el3) {
 				overUpdate();
 				_el3 = true;
