@@ -161,6 +161,8 @@ jobs:
           kill $SERVER_PID 2>/dev/null || true
           if [ "$OK" != "1" ]; then
             echo "::error::GameServer did not reach port 2060 listening"
+            grep -E "ERROR|Exception|Caused by|FAIL|fail" server_output.log | head -10 | while IFS= read -r line; do echo "::error::LOG: $line"; done
+            echo "::error::LOGTAIL: $(tail -5 server_output.log | tr '\n' ' ' | cut -c1-800)"
             exit 1
           fi
           grep -q "182" server_output.log && echo "banner/version present"
