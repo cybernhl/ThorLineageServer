@@ -1,0 +1,163 @@
+name: Smoke Test
+
+# Manual / test-branch only. Reproduces the local headless smoke test:
+# MariaDB service + private runtime bundle + GameServer startup check.
+#
+# Nothing private is committed to this public repo:
+# - RUNTIME_BUNDLE_URL (secret): direct-download URL of the private bundle
+#   zip (Lineage/runtime/* + 182_user.sql). Schema/operational data stay out.
+# - CI_PATCH_URL (secret): direct-download URL of lineage-ci-patch.jar, the
+#   locally built shadow classes (LicenseChecker extraction + dev license
+#   implementation). The dev-license logic itself is intentionally NOT in
+#   this repo; CI only puts the private patch jar first on the classpath
+#   and passes -Dlineage.license=dev.
+# Delete this branch and both secrets when done testing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci-smoke-test]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: smoke-root
+          MARIADB_DATABASE: 182_user
+          MARIADB_CHARACTER_SET_SERVER: utf8mb4
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download private runtime bundle and CI patch
+        env:
+          BUNDLE_URL: ${{ secrets.RUNTIME_BUNDLE_URL }}
+          PATCH_URL: ${{ secrets.CI_PATCH_URL }}
+        run: |
+          if [ -z "$BUNDLE_URL" ]; then
+            echo "::error::Secret RUNTIME_BUNDLE_URL is not set. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if [ -z "$PATCH_URL" ]; then
+            echo "::error::Secret CI_PATCH_URL is not set (private lineage-ci-patch.jar download URL)."
+            exit 1
+          fi
+          curl -sL -o bundle.zip "$BUNDLE_URL"
+          curl -sL -o lineage-ci-patch.jar "$PATCH_URL"
+          file bundle.zip lineage-ci-patch.jar
+          mkdir -p bundle
+          unzip -q bundle.zip -d bundle
+          find bundle -maxdepth 3 -type d | head -20
+
+      - name: Import schema
+        run: |
+          SQL=$(find bundle -name 182_user.sql | head -1)
+          echo "Schema: $SQL"
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client
+          mariadb -h127.0.0.1 -uroot -psmoke-root \
+            -e "SET GLOBAL lower_case_table_names=1;" || true
+          mariadb -h127.0.0.1 -uroot -psmoke-root 182_user < "$SQL"
+          mariadb -h127.0.0.1 -uroot -psmoke-root \
+            -e "SELECT COUNT(*) AS tables_in_182_user FROM information_schema.tables WHERE table_schema='182_user';"
+
+      - name: Prepare runtime
+        run: |
+          cp -r bundle/Lineage/runtime ./runtime-run
+          cp lineage-ci-patch.jar runtime-run/
+          cd runtime-run
+          # Linux is case-sensitive; the pack was built on Windows
+          [ -d Config ] && [ ! -e config ] && ln -s Config config || true
+          [ -d Data ] && [ ! -e data ] && ln -s Data data || true
+          # Zip extraction mangles Chinese names to #Uxxxx; restore them
+          python3 - <<'PY'
+          import os, re
+          def decode(name):
+              return re.sub(r"#U([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), name)
+          for root, dirs, files in os.walk(".", topdown=False):
+              for name in files + dirs:
+                  if "#U" in name:
+                      src = os.path.join(root, name)
+                      dst = os.path.join(root, decode(name))
+                      if not os.path.exists(dst):
+                          os.rename(src, dst)
+                          print("renamed", src, "->", dst)
+          PY
+          # Align sql.properties with the CI MariaDB service.
+          # NOTE: code reads Password/Password_LOGIN (not Pass=), and
+          # Driver (not Driver_LOGIN); defaults would silently apply.
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("Config/sql.properties")
+          s = p.read_bytes().decode("utf-8-sig", errors="surrogateescape")
+          def set_key(text, key, value):
+              pat = re.compile(r"^" + re.escape(key) + r"\s*=.*$", re.M)
+              if pat.search(text):
+                  return pat.sub(key + " = " + value, text, count=1)
+              return text + "\n" + key + " = " + value + "\n"
+          s = set_key(s, "URL1_LOGIN", "jdbc:mysql://127.0.0.1:3306/")
+          s = set_key(s, "URL2_LOGIN", "182_user")
+          s = set_key(s, "URL3_LOGIN", "?useUnicode=true&characterEncoding=utf8")
+          s = set_key(s, "Login_LOGIN", "root")
+          s = set_key(s, "Password_LOGIN", "smoke-root")
+          s = set_key(s, "URL1", "jdbc:mysql://127.0.0.1:3306/")
+          s = set_key(s, "URL2", "182_user")
+          s = set_key(s, "URL3", "?useUnicode=true&characterEncoding=utf8")
+          s = set_key(s, "Login", "root")
+          s = set_key(s, "Password", "smoke-root")
+          p.write_bytes(s.encode("utf-8-sig", errors="surrogateescape"))
+          print("sql.properties aligned for CI")
+          PY
+          ls
+
+      - name: Run GameServer (smoke)
+        run: |
+          cd runtime-run
+          timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
+            -Djava.security.manager=allow -Dlineage.license=dev \
+            -Xms512m -Xmx1024m \
+            -cp lineage-ci-patch.jar:GameServer.jar com.lineage.Server \
+            > server_output.log 2>&1 &
+          SERVER_PID=$!
+          OK=0
+          for i in $(seq 1 24); do
+            sleep 5
+            if ss -tln | grep -qE ':2060 '; then
+              echo "Game port 2060 listening"
+              OK=1
+              break
+            fi
+            kill -0 $SERVER_PID 2>/dev/null || { echo "Server exited early"; break; }
+          done
+          echo "===== server_output.log (tail) ====="
+          tail -80 server_output.log || true
+          echo "===== error summary ====="
+          grep -E "ERROR|Exception" server_output.log | sort | uniq -c | head -20 || true
+          kill $SERVER_PID 2>/dev/null || true
+          if [ "$OK" != "1" ]; then
+            echo "::error::GameServer did not reach port 2060 listening"
+            exit 1
+          fi
+          grep -q "182" server_output.log && echo "banner/version present"
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-server-log
+          path: runtime-run/server_output.log
+          retention-days: 7
