@@ -145,7 +145,7 @@ tag `0.0.g`），任何一步出問題可整段退回，不必逐 commit 救火�
 | 步 | 內容 | 涉及 class | 驗證 |
 |---|---|---|---|
 | B3-1 | 清寫入方言：`INSERT…SET` 50→標準 `INSERT (cols) VALUES`、`VALUE` 8→`VALUES`、`SYSDATE()` 14→`CURRENT_TIMESTAMP`；參數順序不變；流程測試 sqlite 移除 EXPECTED-FAIL、改全串 PASS 預期；改動類別全進 smoke overlay | 47 檔（datatables/sql/ 38、datatables/ 根層 8、storage/mysql 1）＋smoke.yml | 本機：轉換 script 核對每處 `?` 數不變、全部 INSERT 以 SQLite dummy schema 實跑語法；overlay 類別對 bundle jar 編譯。CI：Build 雙 JDK＋Smoke 雙模式流程全串 PASS |
-| B3-2（後續，未授權先不做） | SQL 漏網收斂：`com/william`、`data/npc/shop`、`com/add`、`custom/ability`、`L1Search` 等非 datatables 的 prepareStatement 逐處評估搬入 Storage 或留原地註記 | 約 20 檔 | 同上＋逐處 diff 對照 preserve |
+| B3-2（已完成，tag `0.0.i`） | SQL 漏網收斂：非資料層的 prepareStatement／createStatement 逐處評估搬入 Storage 或留原地註記。**修訂**：實測活碼 32 檔／69 處（定案估約 20 檔，少算 bless／clan／hole／mina／GameServer／IdFactory／C_CommonClick／L1CheckPcItem／L1PcOtherList／L1QueryUtil）；評估後無一處適合搬移（唯讀設定載入同根層 DataTable 形狀、功能內嵌寫入需先拆功能邊界、執行期查詢搬移需新介面，皆違反「不新增介面」或屬 B3-3），處置為留原地記錄理由＋修實際缺陷：`L1Search` 12 處名稱串接參數化、`com/william` 5 處 createStatement 統一 PreparedStatement；方言殘留複掃為 0。盤點與逐檔處置見 `docs/B3-2_SQL_Leak_Inventory.md` | 32 檔盤點、6 檔改 code＋smoke.yml | 同上＋逐處 diff 對照 preserve |
 | B3-3（後續，未授權先不做） | 根層 DataTable 有寫入者比照 Reading/Storage 補介面；零使用者 mapper 清理或接上 | 待 B3-2 後重掃定數 | 同上 |
 
 每步共同紀律：`git diff preserve/pre-b3-dialect --stat` 核對改動範圍
