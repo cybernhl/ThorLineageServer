@@ -328,6 +328,8 @@ jobs:
           fi
           if [ "$OK" = "1" ] && [ "$FLOW_RC" != "0" ]; then
             echo "::error::SMOKE-FLOW failed mode=$MODE rc=$FLOW_RC: $(cat flow-db-init.log flow.log flow-db-verify.log 2>/dev/null | grep -E '^FLOW-(RESULT.*status=FAIL|SUMMARY)' | tr '\n' ' ' | cut -c1-1200)"
+            echo "::error::SMOKE-FLOW-SERVERLOG mode=$MODE alive=$(kill -0 $SERVER_PID 2>/dev/null && echo yes || echo no) $(grep -aE 'ERROR|Exception|Caused by|離線|拒絕|未處理|中斷|關閉' server_output.log | tail -8 | tr '\n' '|' | cut -c1-1500)"
+            echo "::error::SMOKE-FLOW-SERVERTAIL mode=$MODE $(tail -5 server_output.log | tr '\n' '|' | cut -c1-1000)"
             exit 1
           fi
           if [ "$OK" != "1" ]; then
