@@ -44,5 +44,7 @@
 
 ### D. 修地圖／bless 小錯誤
 
-- 做法：14 張地圖障礙數據異常、droplist 缺 `bless` 欄位，先查資料或 code 問題再修，讓啟動 log 乾淨。
-- 狀態：未開始。
+- 狀態：完成。tag `0.0.d`。Build run 50332781089（JDK 17／21 success）、Smoke run 50332787282 success，smoke annotation `SMOKE-SUMMARY errorTotal=0 blessError=0 mapObstacleError=0`（修前 15 條 ERROR：14 地圖＋1 bless）。
+- droplist 缺 `bless`（`73542b7`）：判斷為 code 未容錯舊 schema——`182_user.sql` 的 droplist 無 bless 欄位（套端舊版 182.sql／3c_src／dex352-1／min363 皆無），`rs.getInt("bless")` 第一列就拋 SQLException，整表掉落載入 0 筆（不只是 log 噪音）。修法：`DropTable` 先查 ResultSet metadata，缺欄預設 bless=0 並一行 WARN；0 為中性值（`SetDrop` 僅 bless>0 時強制物品 bless=0），物品保留模板 bless。`DropMapper` 同步防護。未改 bundle／schema；日後 DB 若加欄位照舊讀取。驗證：smoke `載入掉落物品資料數量: 549`（修前 0）。
+- 14 張地圖障礙數據異常（`054683e`）：判斷為資料缺失、非解析 bug——MapsTable 定義 176 張圖，套端 `runtime/maps` 缺 131–139、307–309、400、800 共 14 個 `<id>.txt`（整包搜尋無副本）。不硬造障礙資料、不 commit maps 資料；code 改為缺檔彙總一行 WARN 列出缺圖清單，其餘解析錯誤仍 ERROR 並附 exception。影響：該 14 張圖維持舊行為全 0 tile＝全域不可通行，待取得原圖檔再補資料。
+- Smoke 驗證方式調整（`1833941`／`1696442`／`ef2dc6e`）：smoke 原本只跑 bundle 預編 fat jar，source 修復驗不到。曾試把 source-built jar 放 classpath 前面，撞上 B1 的 binary incompatibility（`DatabaseFactory.get()` 回傳型別改為 `Database` 介面，bundle-only 類別以舊 descriptor 呼叫，`NoSuchMethodError`，Smoke run 50332181860）；改為 overlay：只把本階段修的類別（DropTable／DropMapper／RowMapper／TextMapReader）以 bundle jar 為 classpath 編譯後放前面，descriptor 與受測 runtime 對齊。後續階段要 smoke 覆蓋更多類別時擴充 overlay 清單；完整 source-built runtime（shadowJar＋非 source 類別盤點）留待後續階段。
