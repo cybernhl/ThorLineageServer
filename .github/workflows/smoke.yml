@@ -44,6 +44,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # Build the current source and put its jar ahead of the bundle's
+      # prebuilt fat jar on the classpath, so smoke actually exercises
+      # the code under test (bundle jar only supplies dependencies and
+      # classes not in source). Without this, code fixes are invisible
+      # to smoke.
+      - name: Build GameServer jar from source
+        run: |
+          chmod +x gradlew
+          ./gradlew :GameServer:jar --no-daemon -q
+          ls GameServer/build/libs/
+
       - name: Download private runtime bundle and CI patch
         env:
           BUNDLE_URL: ${{ secrets.RUNTIME_BUNDLE_URL }}
@@ -90,6 +101,8 @@ jobs:
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
+          cp GameServer/build/libs/GameServer-*.jar runtime-run/GameServer-built.jar
+          ls -la runtime-run/*.jar
           # Bundle lineage.db is a stale Room pre-packaged DB (invalid schema
           # vs fat jar entities). Local smoke excluded it; Room recreates it.
           rm -f runtime-run/lineage.db runtime-run/lineage.db-shm runtime-run/lineage.db-wal runtime-run/lineage.db.lck
@@ -144,7 +157,7 @@ jobs:
           timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
             -Djava.security.manager=allow -Dlineage.license=dev \
             -Xms512m -Xmx1024m \
-            -cp lineage-ci-patch.jar:GameServer.jar com.lineage.Server \
+            -cp lineage-ci-patch.jar:GameServer-built.jar:GameServer.jar com.lineage.Server \
             > server_output.log 2>&1 &
           SERVER_PID=$!
           OK=0
@@ -161,6 +174,16 @@ jobs:
           tail -80 server_output.log || true
           echo "===== error summary ====="
           grep -E "ERROR|Exception" server_output.log | sort | uniq -c | head -20 || true
+          # Surface counts as annotations so they are readable via the
+          # check-runs API without downloading the log artifact.
+          ERR_TOTAL=$(grep -c "ERROR" server_output.log || true)
+          ERR_BLESS=$(grep -c "Column 'bless' not found" server_output.log || true)
+          ERR_MAP=$(grep -c "障礙數據異常" server_output.log || true)
+          WARN_MAP=$(grep "地圖障礙數據檔缺失" server_output.log | head -1 || true)
+          DROP_LINE=$(grep "載入掉落物品資料數量:" server_output.log | head -1 || true)
+          echo "::notice::SMOKE-SUMMARY errorTotal=$ERR_TOTAL blessError=$ERR_BLESS mapObstacleError=$ERR_MAP"
+          echo "::notice::SMOKE-DROPLIST $DROP_LINE"
+          echo "::notice::SMOKE-MISSING-MAPS $WARN_MAP"
           kill $SERVER_PID 2>/dev/null || true
           if [ "$OK" != "1" ]; then
             echo "::error::GameServer did not reach port 2060 listening"

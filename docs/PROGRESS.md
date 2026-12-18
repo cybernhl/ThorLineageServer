@@ -38,8 +38,9 @@
 
 ### B. DatabaseFactory 抽介面
 
-- 做法：第一步抽 `DataSource` 介面，`DatabaseFactory`／`DatabaseFactoryLogin` 回傳介面型別、行為不變；第二步加 SQLite 開發模式；第三步逐個 DataTable 抽 Repository。每步一 commit，smoke 驗證。
-- 狀態：未開始。
+- B1（完成）：新增 `com.lineage.db.Database` 介面（`getConnection`／`shutdown`），`DatabaseFactory`／`DatabaseFactoryLogin` 實作之，`get()` 回傳介面型別，c3p0 連線池藏在實作內。545 個呼叫點皆為 `get().getConnection()`，呼叫端零改動；不改 SQL、設定格式、連線行為。`e3af0ef`，Build run 50328332579（JDK 17／21 皆 success）、Smoke run 50328592091 success。tag `0.0.c`。
+- B2（待辦）：SQLite 開發模式——在 `Database` 介面後加 sqlite-jdbc 實作，設定切換 MySQL／SQLite，schema 轉換與方言差異（NOW()、AUTO_INCREMENT 等）逐項處理。
+- B3（待辦）：逐個 DataTable 抽 Repository，SQL 從 DataTable 搬到 Repository 層。
 
 ### D. 修地圖／bless 小錯誤
 
