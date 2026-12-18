@@ -56,7 +56,10 @@ public class AuctionBoardTable implements AuctionBoardStorage {
 				final int houseId = rs.getInt("house_id");
 				String house_name = rs.getString("house_name");
 				final int house_area = rs.getInt("house_area");
-				final Calendar deadline = this.timestampToCalendar((Timestamp) rs.getObject("deadline"));
+				// B2: getTimestamp instead of (Timestamp) getObject --
+				// SQLite returns datetime columns as String, so the cast
+				// throws ClassCastException and aborts startup loading.
+				final Calendar deadline = this.timestampToCalendar(rs.getTimestamp("deadline"));
 				String location = rs.getString("location");
 				final long price = rs.getLong("price");
 				final String old_owner = rs.getString("old_owner");
