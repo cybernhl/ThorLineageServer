@@ -10,7 +10,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.logging.LogManager;
 
-import custom.ServerHWID;
+import custom.LicenseChecker;
+import custom.LicenseCheckers;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.log4j.PropertyConfigurator;
@@ -51,12 +52,12 @@ public class Server {
 	 * @throws Exception
 	 */
 	public static void main(final String[] args) throws Exception {
-		final String hwid = ServerHWID.getHWID();
-		if (hwid.isEmpty()) {
+		final LicenseChecker license = LicenseCheckers.create();
+		if (license.identifier().isEmpty()) {
 			return;
 		}
-		if (!ServerHWID.checkHwid(ServerHWID.getHWID())) { // 機碼綁定
-			System.out.println("HWID: " + ServerHWID.getHWID());
+		if (!license.check()) { // 機碼綁定
+			System.out.println("HWID: " + license.identifier());
 			try {
 				System.in.read();
 			} catch (Exception ex) {
