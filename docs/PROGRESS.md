@@ -42,6 +42,15 @@
 - 狀態：完成。`ca77696`，Build run 50337516240 success、Smoke run 50337523252 雙模式皆 success（annotation 兩邊皆 `SMOKE-PROBE-SUMMARY result=PASS`、initial wire=34 opcode=0、dice sum=75、authlogin reason=10，SMOKE-SUMMARY errorTotal=0 loadLines=104 不變）。tag `0.0.f`。
 - 本機驗證：codec 以 Python 模擬兩支 Java 演算法往返驗證＋javac 編譯＋離線向量核對；同封包序列以 Python client 對本機 SQLite 模式 server 實跑通過（Java probe 本機因 VM Java loopback TCP 被擋改在 CI 跑）。未驗證：真客戶端、packet_crypt=true 的 XOR 表模式（出貨設定為 false，probe 假設 false，開啟時初始封包檢查會大聲失敗）。
 
+### F. 遊戲流程測試串
+
+- 盤點與計畫：`docs/Game_Flow_Test_Plan.md`。協定結論：Mina 框格式 uint16le 長度＋8 補齊、鏈式 XOR 以各方向累計 payload 為位移（非 Blowfish，`Encryption` 在 Mina 路徑未被呼叫）；encoder 有 dummy opcode 51 注入、創角中間插 HP/MP 包，讀取須收集到目標 opcode；`OpcodesClient` 負值 opcode 在 `ClientUseOP` 的 `& 0xff` switch 永遠不命中（`C_ServerVersion`／自動登入為死路，未修）；同 IP 10 秒連線 ≥5 被擋，CI 每 leg 只開 probe＋flow 兩條。
+- 測試串（`flow.GameFlowTest`＋`tools/flow_db_check.py`，CI Smoke probe 後執行，前階失敗後階 SKIP 並指出卡住階段）：a-db 模板表筆數（etcitem 2548／weapon 167／armor 402／droplist 4724／npc_list 1483／spawnlist 8316）＋孤兒參照（droplist.itemId 131、mobId 6 已知孤兒明確列出容忍、其餘 0）＋seed 假測試帳號 `flowtest01` 到 CI 臨時 DB；a-init server log 載入 104 行／掉落 549／ERROR 0；b-connect 初始封包；c-login 登入→公告→人物列表 0 隻；d-create 擲骰總和 75→創 `FlowHero`；e-list 列表 1 隻＋CharPacks（驗人物列真持久化，創角回應先於 DB 寫入、不能只看回應）；f-enter 進遊戲封包群（EnterGame＋OwnCharStatus／MapID／OwnCharPack）；g-db-verify 帳號／人物／新手道具列。
+- 結果：mysql 全串 PASS（f-enter 47–51 包、opcode 集合含 7/11/12/40，g-db-verify 人物＋17 件新手道具）；sqlite 到 d-create PASS、e-list EXPECTED-FAIL、f-enter SKIP、g-db-verify EXPECTED-FAIL——人物／道具寫入走 MySQL `INSERT ... SET` 方言（B2 已知缺口、B3 處理），回應層創角 OK 但 characters 0 列，明確標記不假過，B3 修好時 runner 印 UNEXPECTED-PASS 提醒更新預期。
+- 本串抓到的真 bug：`LineagePacketDecoder` 未擋長度 byte 切段，TCP 只到 1 byte 時 underflow 經 exceptionCaught 關連線，CI 前幾輪隨機卡 f-enter／d-create（Smoke 50338456865／50338974194）；修 decoder `remaining()<2` 等下一段（進 overlay）＋測試 client 整框單次 write（`b799134`），真客戶端切段同樣受惠。
+- CI 過程：`1fede20` 首跑 sqlite 綠、mysql 卡 f-enter；annotation 合併修正 `77f6693`（GitHub 每 step annotation 上限會默默丟棄逐行 FLOW）；診斷 annotation `430e9d5`／`5a46c44` 兩輪 Smoke 皆 success；decoder 修復後 Build run 50340177759 success、Smoke run 50340184118 雙模式 success（mysql FLOW-SUMMARY PASS、sqlite EXPECTED-FAIL e-list，SMOKE-SUMMARY errorTotal=0 loadLines=104 不變）。tag `0.0.g`。
+- 未驗證：真客戶端、進遊戲後操作（移動／聊天／戰鬥）、packet_crypt=true、負值 opcode handler、sqlite 人物持久化（待 B3）。
+
 ## 待辦
 
 ### B. DatabaseFactory 抽介面
