@@ -379,13 +379,7 @@ public class L1PcInstance extends L1Character {
 	}
 
 	private int regenMax() {
-		final int lvlTable[] = new int[] { 30, 25, 20, 16, 14, 12, 11, 10, 9, 3, 2 };
-
-		int regenLvl = Math.min(10, getLevel());
-		if ((30 <= getLevel()) && isKnight()) {
-			regenLvl = 11;
-		}
-		return lvlTable[regenLvl - 1] << 2;
+		return com.lineage.server.model.PcRegenRules.hpRegenMax(getLevel(), isKnight());
 	}
 
 	/**
@@ -393,19 +387,10 @@ public class L1PcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean isRegenHp() {
-		if (!_hpRegenActive) {
-			return false;
-		}
-		if (hasSkillEffect(EXOTIC_VITALIZE) || hasSkillEffect(ADDITIONAL_FIRE)) {
-			return _hpRegenType >= regenMax();
-		}
-		if(120 <= _inventory.getWeight182()) {
-			return false;
-		}
-		if ((_food < 3)) {
-			return false;
-		}
-		return _hpRegenType >= regenMax();
+		return com.lineage.server.model.PcRegenRules.isRegenHp(_hpRegenActive,
+				hasSkillEffect(EXOTIC_VITALIZE), hasSkillEffect(ADDITIONAL_FIRE),
+				_hpRegenType, getLevel(), isKnight(),
+				_inventory.getWeight182(), _food);
 	}
 
 	private int _mpRegenType = 0;
@@ -428,23 +413,9 @@ public class L1PcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean isRegenMp() {
-		if (!this._mpRegenActive) {
-			return false;
-		}
-		if (this.hasSkillEffect(EXOTIC_VITALIZE) || this.hasSkillEffect(ADDITIONAL_FIRE)) {
-			return this._mpRegenType >= 64;
-		}
-		if(120 <= this._inventory.getWeight182()) {
-			return false;
-		}
-		if ((this._food < 3)) {
-			return false;
-		}
-		// 法師加速
-//		if (this.isWizard()) {
-//			return this._mpRegenType >= 40;
-//		}
-		return this._mpRegenType >= 64;
+		return com.lineage.server.model.PcRegenRules.isRegenMp(this._mpRegenActive,
+				this.hasSkillEffect(EXOTIC_VITALIZE), this.hasSkillEffect(ADDITIONAL_FIRE),
+				this._mpRegenType, this._inventory.getWeight182(), this._food);
 	}
 
 	// HP自然回復 MP自然回復
