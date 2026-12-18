@@ -76,3 +76,10 @@
 - droplist 缺 `bless`（`73542b7`）：判斷為 code 未容錯舊 schema——`182_user.sql` 的 droplist 無 bless 欄位（套端舊版 182.sql／3c_src／dex352-1／min363 皆無），`rs.getInt("bless")` 第一列就拋 SQLException，整表掉落載入 0 筆（不只是 log 噪音）。修法：`DropTable` 先查 ResultSet metadata，缺欄預設 bless=0 並一行 WARN；0 為中性值（`SetDrop` 僅 bless>0 時強制物品 bless=0），物品保留模板 bless。`DropMapper` 同步防護。未改 bundle／schema；日後 DB 若加欄位照舊讀取。驗證：smoke `載入掉落物品資料數量: 549`（修前 0）。
 - 14 張地圖障礙數據異常（`054683e`）：判斷為資料缺失、非解析 bug——MapsTable 定義 176 張圖，套端 `runtime/maps` 缺 131–139、307–309、400、800 共 14 個 `<id>.txt`（整包搜尋無副本）。不硬造障礙資料、不 commit maps 資料；code 改為缺檔彙總一行 WARN 列出缺圖清單，其餘解析錯誤仍 ERROR 並附 exception。影響：該 14 張圖維持舊行為全 0 tile＝全域不可通行，待取得原圖檔再補資料。
 - Smoke 驗證方式調整（`1833941`／`1696442`／`ef2dc6e`）：smoke 原本只跑 bundle 預編 fat jar，source 修復驗不到。曾試把 source-built jar 放 classpath 前面，撞上 B1 的 binary incompatibility（`DatabaseFactory.get()` 回傳型別改為 `Database` 介面，bundle-only 類別以舊 descriptor 呼叫，`NoSuchMethodError`，Smoke run 50332181860）；改為 overlay：只把本階段修的類別（DropTable／DropMapper／RowMapper／TextMapReader）以 bundle jar 為 classpath 編譯後放前面，descriptor 與受測 runtime 對齊。後續階段要 smoke 覆蓋更多類別時擴充 overlay 清單；完整 source-built runtime（shadowJar＋非 source 類別盤點）留待後續階段。
+
+### 實體拆解試做（絞殺者模式，進行中）
+
+- 討論文件 `docs/Entity_Decomposition_Discussion.md`（`6949cab`）：量測數字、使用者疑問（上層拆崩繼承、下層拆改千參照）、絞殺者方案（內部抽零件→參照端換小介面→繼承最後；先純邏輯、再狀態、最後繼承）。
+- 第一輪 `a8aa68d`：`getEr()` → `PcCombatStats.er`，L1PcInstance 7,671→7,639 行，PcCombatStatsTest CI 執行 PASS，Build 50353897776／Smoke 50354291021 雙模式 success。
+- 第二輪 `c42aab5`：HP/MP 回復判定 → `PcRegenRules`，7,639→7,610 行，PcRegenRulesTest PASS。過程 Build JDK21 job 兩次因未使用 Android plugin 解析失敗（50354770014／50355200504，同 commit JDK17 綠），以移除 root 未使用 plugin alias 修復 `7330feb`，Build 50355588318 雙綠。
+- 第三輪 `8e97094`：正義值階級 → `PcLawfulTier`，PcLawfulTierTest 區間邊界 PASS，Smoke 50356160130 雙模式流程全串 success。tag `0.0.k`。累計 L1PcInstance -61 行，外部介面零改動。下一輪候選：背包負重純計算、技能冷卻判定；傷害減免屬狀態零件階段。

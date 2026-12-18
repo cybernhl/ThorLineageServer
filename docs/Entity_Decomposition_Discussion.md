@@ -46,3 +46,39 @@
 ## 試做紀錄
 
 （每輪完成後填：抽了什麼、L1PcInstance 行數變化、測試結果、下一輪候選）
+
+### 第一輪（完成）：ER 純計算
+
+- 抽出：`getEr()` 公式 → `com.lineage.server.model.PcCombatStats.er(...)`
+  （值輸入：職業旗標/等級/DEX/originalEr/技能旗標），舊方法轉呼叫。
+- L1PcInstance：7,671 → 7,639 行（-32）。
+- 測試：`PcCombatStatsTest` 8 個邊界值 CI 執行 PASS；
+  Build run 50353897776 success、Smoke run 50354291021 雙模式 success。
+- Commit `a8aa68d`。
+
+### 第二輪（完成）：HP/MP 回復判定
+
+- 抽出：`regenMax/isRegenHp/isRegenMp` → `PcRegenRules`
+  （等級門檻表、負重/飽食門、技能 bypass、MP 門檻 64）。
+- L1PcInstance：7,639 → 7,610 行（-29，累計 -61）。
+- 測試：`PcRegenRulesTest` 17 個邊界值 PASS。
+- 過程：Build run 50354770014 JDK21 job 因未使用 Android plugin
+  解析失敗（同 commit JDK17 綠），第三輪後以移除 root 未使用
+  plugin alias 修復（`7330feb`），Build run 50355588318 雙綠。
+- Commit `c42aab5`。
+
+### 第三輪（完成）：正義值階級判定
+
+- 抽出：`lawfulUpdate` 區間檢查 → `PcLawfulTier.tier(lawful)`
+  （JUSTICE/EVIL L1-L3 與 NONE），封包與旗標仍留 L1PcInstance。
+- L1PcInstance：7,610 行（區間改呼叫，行數不變，累計 -61）。
+- 測試：`PcLawfulTierTest` 19 個區間邊界（含 32767/-32768）PASS；
+  Smoke run 50356160130 雙模式流程全串 success。tag `0.0.k`。
+- Commit `8e97094`。
+
+### 下一輪候選
+
+- 背包重量/負重百分比等純計算；技能冷卻時間判定；
+  傷害減免目前是狀態欄位（非純計算），屬「再狀態」階段，
+  需先設計狀態零件（PcArmorModifiers 之類）再抽。
+- 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
