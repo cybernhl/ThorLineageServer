@@ -146,7 +146,7 @@ tag `0.0.g`），任何一步出問題可整段退回，不必逐 commit 救火�
 |---|---|---|---|
 | B3-1 | 清寫入方言：`INSERT…SET` 50→標準 `INSERT (cols) VALUES`、`VALUE` 8→`VALUES`、`SYSDATE()` 14→`CURRENT_TIMESTAMP`；參數順序不變；流程測試 sqlite 移除 EXPECTED-FAIL、改全串 PASS 預期；改動類別全進 smoke overlay | 47 檔（datatables/sql/ 38、datatables/ 根層 8、storage/mysql 1）＋smoke.yml | 本機：轉換 script 核對每處 `?` 數不變、全部 INSERT 以 SQLite dummy schema 實跑語法；overlay 類別對 bundle jar 編譯。CI：Build 雙 JDK＋Smoke 雙模式流程全串 PASS |
 | B3-2（已完成，tag `0.0.i`） | SQL 漏網收斂：非資料層的 prepareStatement／createStatement 逐處評估搬入 Storage 或留原地註記。**修訂**：實測活碼 32 檔／69 處（定案估約 20 檔，少算 bless／clan／hole／mina／GameServer／IdFactory／C_CommonClick／L1CheckPcItem／L1PcOtherList／L1QueryUtil）；評估後無一處適合搬移（唯讀設定載入同根層 DataTable 形狀、功能內嵌寫入需先拆功能邊界、執行期查詢搬移需新介面，皆違反「不新增介面」或屬 B3-3），處置為留原地記錄理由＋修實際缺陷：`L1Search` 12 處名稱串接參數化、`com/william` 5 處 createStatement 統一 PreparedStatement；方言殘留複掃為 0。盤點與逐檔處置見 `docs/B3-2_SQL_Leak_Inventory.md` | 32 檔盤點、6 檔改 code＋smoke.yml | 同上＋逐處 diff 對照 preserve |
-| B3-3（後續，未授權先不做） | 根層 DataTable 有寫入者比照 Reading/Storage 補介面；零使用者 mapper 清理或接上 | 待 B3-2 後重掃定數 | 同上 |
+| B3-3（已授權，2026-12-19） | 根層 DataTable 有寫入者比照 Reading/Storage 補介面；零使用者 mapper 清理或接上 | 重掃定數見文末 B3-3 節：寫入者 26 類（25 補介面、InnKeyTable 純 static 不補）、零使用者 mapper 11 個 | 同上 |
 
 每步共同紀律：`git diff preserve/pre-b3-dialect --stat` 核對改動範圍
 只含該步檔案；一步一 commit、message 寫清楚；PROGRESS.md 同步；
@@ -161,3 +161,44 @@ tag 字母遞增。
 方言清乾淨的直接證據，不是宣稱；（4）有 `preserve/pre-b3-dialect`
 分支可整段退回，定案錯了成本有上限；（5）實作中發現定案錯誤，
 先修訂本文件記錄理由再改 code，修訂本身進版控可稽核。
+
+## B3-3 重掃定數（2026-12-19，使用者已授權）
+
+掃法：根層 `datatables/*.java` 逐檔計寫入 SQL（INSERT/UPDATE/DELETE
+關鍵字）、singleton 入口、其他檔案參照數；`datatables/mappers/*.java`
+逐個計 main 原始碼使用者（排除自身，RowMapper 為基底介面）。
+
+- 根層 DataTable 共 **74** 類，**無一 implements 介面**。含寫入 SQL 者
+  **26** 類：ItemBoxTable、NpcSpawnTable、ShopTable、WeaponPowerTable、
+  ItemUpdateTable、RecordTable、SpawnTable、EventSpawnTable、FishingTable、
+  ItemPowerUpdateTable/2/3、NPCTalkDataTable、NpcTeleportTable、
+  QuesttSpawnTable、ShopCnTable、ShopXTable、SpawnTimeTable、UBSpawnTable、
+  DropItemTable、DropMapTable、DropTable、InnKeyTable、InnTable、
+  SceneryTable、SkillsTable。其中 InnKeyTable 為純 static 工具類（無實例
+  方法），其餘 25 類皆 singleton 入口（get/getInstance）＋公開實例方法。
+  多數「寫入」是 load 時 DELETE 後重灌的快取重載；真執行期寫入集中在
+  RecordTable、NpcSpawnTable、InnTable、SceneryTable、ShopTable/ShopCnTable
+  （restshop）、ItemBoxTable（set_box）、NpcTeleportTable（set）。
+- 零使用者 mapper **11** 個（先前估約 13，實測修正）：BankMapper、
+  CastleMapper、DollMapper、DropMapper、EventMapper、HouseMapper、
+  MapDataMapper、QuestMapper、ShopMapper、TownMapper、TrapMapper。
+  有使用者 10 個：Account/Board/Character/Clan/Exp/Item/Mail/Npc/Pet/
+  SkillMapper（各 1 個使用者）＋ RowMapper（19 個 mapper 實作）。
+  DropMapper 另被 smoke.yml overlay 編譯清單引用，刪除時須同步移除該行。
+- 截圖映射核對（docs/1.PNG、2.PNG、3.PNG，Templates(POJO) 與
+  DataTable(DAO) 對照表）：圖中 51 個 Table 類別名在 code 中**全部存在**。
+  差異在位置：圖未區分根層與 sql/ 子層，實際 32 個在根層
+  `datatables/`、19 個在 `datatables/sql/`（CharacterTable、CharOtherTable、
+  CharItems*、SpawnBossTable、CharacterQuestTable、DwarfShopTable、PetTable、
+  Account*、EzpayTable、ClanTable、MailTable、BoardTable、AuctionBoardTable、
+  CastleTable、HouseTable、GamblingTable、FurnitureSpawnTable）——後者已有
+  storage/*Storage 介面覆蓋，正是 B3-3 只需補根層的證據。圖中模組對照
+  與實際 code 一致，無圖有 code 無、或模組歸屬錯誤的項目。
+
+B3-3 定案做法：25 類實例型寫入者比照 storage/*Storage 形狀在
+`datatables/storage/` 補介面（公開實例方法全集），實作類加 implements，
+`get()` 回傳型別維持具體類（不改 descriptor，避免 bundle fat jar
+binary incompatibility，呼叫端可逐步改宣告為介面型別）；InnKeyTable
+純 static 不補介面，記錄理由。零使用者 mapper 11 個刪除（含 smoke.yml
+overlay 清單同步）。分批 commit，每批 CI Build 雙 JDK＋Smoke 雙模式
+流程全串 PASS 才下一步。
