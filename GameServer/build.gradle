@@ -41,6 +41,18 @@ task runPcCombatStatsTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcCombatStatsTest"
 }
+task runPcRegenRulesTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcRegenRulesTest (HP/MP regen pure-logic boundary values)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcRegenRulesTest"
+}
+task runPcLawfulTierTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcLawfulTierTest (lawful tier boundary values)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcLawfulTierTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
