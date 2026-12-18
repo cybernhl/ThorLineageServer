@@ -90,6 +90,9 @@ jobs:
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
+          # Bundle lineage.db is a stale Room pre-packaged DB (invalid schema
+          # vs fat jar entities). Local smoke excluded it; Room recreates it.
+          rm -f runtime-run/lineage.db runtime-run/lineage.db-shm runtime-run/lineage.db-wal runtime-run/lineage.db.lck
           cd runtime-run
           # Linux is case-sensitive; the pack was built on Windows
           [ -d Config ] && [ ! -e config ] && ln -s Config config || true

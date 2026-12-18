@@ -14,17 +14,22 @@ jobs:
       # obfuscation task, not for compilation, so they are not checked out.
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
 
       - name: Compile GameServer
         run: |
           chmod +x gradlew
-          ./gradlew :GameServer:jar --no-daemon --stacktrace
+          if ! ./gradlew :GameServer:jar --no-daemon --stacktrace > build.log 2>&1; then
+            grep -E "error:|FAILED|Could not|What went wrong" -A2 build.log | head -20 | while IFS= read -r line; do echo "::error::BUILD: $line"; done
+            tail -60 build.log
+            exit 1
+          fi
+          tail -20 build.log
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
