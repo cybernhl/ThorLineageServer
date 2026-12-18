@@ -78,6 +78,12 @@ task runPcSkillCooldownRulesTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcSkillCooldownRulesTest"
 }
+task runPacketCodecTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PacketCodecTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
