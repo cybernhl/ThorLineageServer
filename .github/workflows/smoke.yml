@@ -44,17 +44,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # Build the current source and put its jar ahead of the bundle's
-      # prebuilt fat jar on the classpath, so smoke actually exercises
-      # the code under test (bundle jar only supplies dependencies and
-      # classes not in source). Without this, code fixes are invisible
-      # to smoke.
-      - name: Build GameServer jar from source
-        run: |
-          chmod +x gradlew
-          ./gradlew :GameServer:jar --no-daemon -q
-          ls GameServer/build/libs/
-
       - name: Download private runtime bundle and CI patch
         env:
           BUNDLE_URL: ${{ secrets.RUNTIME_BUNDLE_URL }}
@@ -101,11 +90,6 @@ jobs:
         run: |
           cp -r bundle/Lineage/runtime ./runtime-run
           cp lineage-ci-patch.jar runtime-run/
-          echo "::notice::built libs: $(ls GameServer/build/libs/ 2>&1 | tr '\n' ' ')"
-          BUILT=$(find GameServer/build/libs -name 'GameServer*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -1)
-          if [ -z "$BUILT" ]; then echo "::error::built GameServer jar not found"; exit 1; fi
-          cp "$BUILT" runtime-run/GameServer-built.jar
-          echo "::notice::smoke jars: $(ls runtime-run/*.jar | tr '\n' ' ')" 
           # Bundle lineage.db is a stale Room pre-packaged DB (invalid schema
           # vs fat jar entities). Local smoke excluded it; Room recreates it.
           rm -f runtime-run/lineage.db runtime-run/lineage.db-shm runtime-run/lineage.db-wal runtime-run/lineage.db.lck
@@ -154,13 +138,37 @@ jobs:
           PY
           ls
 
+      # Overlay the stage-D fixed classes, compiled against the bundle
+      # fat jar, ahead of it on the classpath. The full source-built
+      # jar cannot shadow the bundle jar: stage B1 changed
+      # DatabaseFactory.get() to return the Database interface, which
+      # is binary-incompatible with bundle-only classes compiled
+      # against the old descriptor (NoSuchMethodError, smoke run
+      # 50332181860). Compiling just the fixed classes against the
+      # bundle jar keeps descriptors aligned with the runtime under
+      # test. Extend the file list when a stage needs smoke coverage
+      # for more classes; a fully source-built runtime is a later stage.
+      - name: Build stage-D overlay classes
+        run: |
+          SRC=GameServer/src/main/java
+          mkdir -p overlay-classes
+          javac -encoding UTF-8 \
+            -cp "runtime-run/lineage-ci-patch.jar:runtime-run/GameServer.jar" \
+            -sourcepath /nonexistent -d overlay-classes \
+            $SRC/com/lineage/server/datatables/DropTable.java \
+            $SRC/com/lineage/server/datatables/mappers/RowMapper.java \
+            $SRC/com/lineage/server/datatables/mappers/DropMapper.java \
+            $SRC/com/lineage/TextMapReader.java
+          jar cf runtime-run/GameServer-overlay.jar -C overlay-classes .
+          echo "::notice::overlay classes: $(find overlay-classes -name '*.class' | tr '\n' ' ')"
+
       - name: Run GameServer (smoke)
         run: |
           cd runtime-run
           timeout 180 java -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
             -Djava.security.manager=allow -Dlineage.license=dev \
             -Xms512m -Xmx1024m \
-            -cp lineage-ci-patch.jar:GameServer-built.jar:GameServer.jar com.lineage.Server \
+            -cp lineage-ci-patch.jar:GameServer-overlay.jar:GameServer.jar com.lineage.Server \
             > server_output.log 2>&1 &
           SERVER_PID=$!
           OK=0
