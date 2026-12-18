@@ -61,7 +61,7 @@ jobs:
           curl -sL -o lineage-ci-patch.jar "$PATCH_URL"
           file bundle.zip lineage-ci-patch.jar
           mkdir -p bundle
-          unzip -q bundle.zip "Lineage/runtime/*" "Lineage/old_ref/*/182_user.sql" -d bundle || unzip -q bundle.zip -d bundle
+          unzip -q bundle.zip -d bundle
           find bundle -maxdepth 3 -type d | head -20
 
       - name: Import schema
