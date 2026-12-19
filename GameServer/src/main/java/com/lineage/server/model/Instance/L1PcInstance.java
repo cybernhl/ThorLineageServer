@@ -106,6 +106,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
+import com.lineage.server.model.PcTempAdenaState;
 import com.lineage.server.model.PcTradeState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
@@ -5212,7 +5213,8 @@ public int getrenwu5() {
 		}
 	}
 	
-	private int _temp_adena = 0;// 本次使用貨幣類型 2018阿豪 新增商店可用多種貨幣
+	// 商店貨幣暫存零件（實體拆解第三十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTempAdenaState _tempAdenaState = new PcTempAdenaState();
 
 	/**
 	 * 本次使用貨幣類型
@@ -5220,7 +5222,7 @@ public int getrenwu5() {
 	 * @param itemid
 	 */
 	public void set_temp_adena(int itemid) {
-		_temp_adena = itemid;
+		this._tempAdenaState.set_temp_adena(itemid);
 	}
 
 	/**
@@ -5229,17 +5231,16 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int get_temp_adena() {
-		return _temp_adena;
+		return this._tempAdenaState.get_temp_adena();
 	}
 	
-	private long _shopAdenaRecord;
 
 	public final long getShopAdenaRecord() {
-		return _shopAdenaRecord;
+		return this._tempAdenaState.getShopAdenaRecord();
 	}
 
 	public final void setShopAdenaRecord(final long i) {
-		_shopAdenaRecord = i;
+		this._tempAdenaState.setShopAdenaRecord(i);
 	}
 
 	// 媽祖祝福狀態零件（實體拆解第二十九輪抽出）；舊方法轉呼叫，外部介面不變。
