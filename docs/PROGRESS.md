@@ -123,4 +123,5 @@
 - 第二十二輪 fishing/cooking 組 `5545fc8`：`PcFishingCookingState`（_isFishing/_fishX/_fishY 初始 -1＋_cookingId/_dessertId；setFishing flag=false 座標照寫不歸 -1），L1PcInstance 7,025→7,017（wc -l，累計 -654），PcFishingCookingStateTest 17 邊界值 PASS，Build 50447328400（JDK 17/21）／Smoke 50447482231 雙模式流程全串 success。tag `0.a.e`。
 - 第二十三輪 renwu 任務計數組 `b6bed5c`：`PcRenwuState`（_renwu1..5；無 setrenwu5、_renwu5 恆 0 的不對稱保留），L1PcInstance 7,017→7,015（累計 -656），PcRenwuStateTest 14 邊界值 PASS，Build 50448085677（JDK 17/21）／Smoke 50448229473 雙模式流程全串 success。tag `0.a.f`。
 - 第二十四輪正義/邪惡守護旗標組 `098d523`：`PcGuardianState`（_jl1..3/_el1..3；guardianIndex 優先序與 clearFirstActive 一次只清一個的 else-if 鏈逐字，封包留原處），L1PcInstance 7,015→6,986（累計 -685），PcGuardianStateTest 20 邊界值 PASS，Build 50448834173（JDK 17/21）／Smoke 50448974454 雙模式流程全串 success。tag `0.a.g`。
+- 第二十五輪 rocksPrison 計時組 `6e26c17`：`PcRocksPrisonState`（_rocksPrisonActive 死欄位照搬＋Time/Time2/Time3），L1PcInstance 6,986→6,985（累計 -686），PcRocksPrisonStateTest 13 邊界值 PASS，Build 50449526677（JDK 17/21）／Smoke 50449676030 雙模式流程全串 success。tag `0.a.h`。
 - 下一候選：fishing/cooking、renwu、守護旗標、rocksPrison、spr 時間、private shop/trade、mazu、adven 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
