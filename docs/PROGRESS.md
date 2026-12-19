@@ -114,4 +114,5 @@
 - 第十三輪套裝/鄰近 modifier 組 `9d1e4c1`：`PcSetModifiers`（_magic_modifier_dmg＋_dmgDown＋_evasion＋_expadd；set_dmgDown 賦值、set_evasion/set_expadd 累加的不一致原樣保留），L1PcInstance 7,376→7,348（累計 -323），PcSetModifiersTest 17 邊界值 PASS，Build 50440996783（JDK 17/21）／Smoke 50440999428 雙模式流程全串 success。tag `0.0.v`。
 - 第十四輪機率 modifier 組 `1d8fc06`：`PcChanceModifiers`（dmgAdd/dmgDowe 擲骰判定，roll 回 Integer 保留 doll 副作用時機），L1PcInstance 7,348→7,323（累計 -348），PcChanceModifiersTest 14 邊界值 PASS，Build 50441572554（JDK 17/21）／Smoke 50441576414 雙模式流程全串 success。tag `0.0.w`。
 - 第十五輪 original 能力補正組 `f02afcf`：`PcOriginalStats`（19 欄，BowHitup 疊加怪癖保留，public _originalHpr/Mpr 不動），L1PcInstance 7,323→7,224（累計 -447），PcOriginalStatsTest 40 邊界值 PASS，Build 50442246660（JDK 17/21）／Smoke 50442249834 雙模式流程全串 success。tag `0.0.x`。
-- 下一候選：base 能力組、regen 狀態組、ghost/teleport/doll/chat 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
+- 第十六輪 base 能力組 `a3a76ff`：`PcBaseStats`（14 欄＋clamp 公式，六圍上限 254、MaxMp short 繞回怪癖保留），L1PcInstance 7,224→7,084（累計 -587），PcBaseStatsTest 41 邊界值 PASS，Build 50442717450（JDK 17/21）／Smoke 50442720893 雙模式流程全串 success。tag `0.0.y`。
+- 下一候選：regen 狀態組、ghost/teleport/doll/chat 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
