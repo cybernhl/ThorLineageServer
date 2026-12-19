@@ -180,6 +180,12 @@ task runPcFishingCookingStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcFishingCookingStateTest"
 }
+task runPcRenwuStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcRenwuStateTest (renwu quest counter boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcRenwuStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

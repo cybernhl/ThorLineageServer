@@ -93,6 +93,7 @@ import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcRegenState;
+import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcTeleportState;
@@ -552,7 +553,8 @@ public class L1PcInstance extends L1Character {
 /**
  * 任务1
  */
-private int _renwu1;
+// 任務計數狀態零件（實體拆解第二十三輪抽出）；舊方法轉呼叫，外部介面不變。
+private final PcRenwuState _renwuState = new PcRenwuState();
 
 /**
  * 任务1
@@ -560,7 +562,7 @@ private int _renwu1;
  * @return
  */
 public int getrenwu1() {
-	return this._renwu1;
+	return this._renwuState.getrenwu1();
 }
 
 /**
@@ -569,12 +571,11 @@ public int getrenwu1() {
  * @param time 时间
  */
 public void setrenwu1(final int time) {
-	this._renwu1 = time;
+	this._renwuState.setrenwu1(time);
 }
 /**
  * 任务2
  */
-private int _renwu2;
 
 /**
  * 任务2
@@ -582,7 +583,7 @@ private int _renwu2;
  * @return
  */
 public int getrenwu2() {
-	return this._renwu2;
+	return this._renwuState.getrenwu2();
 }
 
 /**
@@ -591,12 +592,11 @@ public int getrenwu2() {
  * @param time 时间
  */
 public void setrenwu2(final int time) {
-	this._renwu2 = time;
+	this._renwuState.setrenwu2(time);
 }
 /**
  * 任务3
  */
-private int _renwu3;
 
 /**
  * 任务3
@@ -604,7 +604,7 @@ private int _renwu3;
  * @return
  */
 public int getrenwu3() {
-	return this._renwu3;
+	return this._renwuState.getrenwu3();
 }
 
 /**
@@ -613,12 +613,11 @@ public int getrenwu3() {
  * @param time 时间
  */
 public void setrenwu3(final int time) {
-	this._renwu3 = time;
+	this._renwuState.setrenwu3(time);
 }	
 /**
  * 任务4
  */
-private int _renwu4;
 
 /**
  * 任务4
@@ -626,7 +625,7 @@ private int _renwu4;
  * @return
  */
 public int getrenwu4() {
-	return this._renwu4;
+	return this._renwuState.getrenwu4();
 }
 
 /**
@@ -635,12 +634,11 @@ public int getrenwu4() {
  * @param time 时间
  */
 public void setrenwu4(final int time) {
-	this._renwu4 = time;
+	this._renwuState.setrenwu4(time);
 }
 /**
  * 任务5
  */
-private int _renwu5;
 
 /**
  * 任务5
@@ -648,7 +646,7 @@ private int _renwu5;
  * @return
  */
 public int getrenwu5() {
-	return this._renwu5;
+	return this._renwuState.getrenwu5();
 }
 
 
