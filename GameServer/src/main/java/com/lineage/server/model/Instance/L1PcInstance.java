@@ -86,6 +86,7 @@ import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcBoardState;
 import com.lineage.server.model.PcCardLimitState;
 import com.lineage.server.model.PcChanceModifiers;
+import com.lineage.server.model.PcChangeTrackState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDollTimerState;
@@ -683,22 +684,22 @@ public int getrenwu5() {
         this._guajiState.setgongji(i);
     }
 
-	private int _old_lawful;
+	// Lawful/EXP 變更追蹤零件（實體拆解第四十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcChangeTrackState _changeTrackState = new PcChangeTrackState();
 	
 	/**
 	 * 原始Lawful
 	 * @return
 	 */
 	public int getLawfulo() {
-		return _old_lawful;
+		return this._changeTrackState.getLawfulo();
 	}
 	
 	/**
 	 * 更新Lawful
 	 */
 	public void onChangeLawful() {
-		if (_old_lawful != getLawful()) {
-			_old_lawful = getLawful();
+		if (this._changeTrackState.markLawfulChanged(getLawful())) {
 			sendPacketsAll(new S_Lawful(this));
 			// 戰鬥特化效果
 			lawfulUpdate();
@@ -829,22 +830,20 @@ public int getrenwu5() {
 		return this._guardianState.guardianIndex();
 	}
 
-	private long _old_exp;
 	
 	/**
 	 * 原始Lawful
 	 * @return
 	 */
 	public long getExpo() {
-		return _old_exp;
+		return this._changeTrackState.getExpo();
 	}
 	
 	/**
 	 * 更新EXP
 	 */
 	public void onChangeExp() {
-		if (_old_exp != getExp()) {
-			_old_exp = getExp();
+		if (this._changeTrackState.markExpChanged(getExp())) {
 			
 			final int level = ExpTable.getLevelByExp(getExp());
 			final int char_level = getLevel();

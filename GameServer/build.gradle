@@ -288,6 +288,12 @@ task runPcCardLimitStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcCardLimitStateTest"
 }
+task runPcChangeTrackStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcChangeTrackStateTest (lawful exp change track boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcChangeTrackStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
