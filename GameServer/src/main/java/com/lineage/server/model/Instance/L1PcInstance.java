@@ -93,6 +93,7 @@ import com.lineage.server.model.PcChaoticState;
 import com.lineage.server.model.PcCharResetState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcCheckGameState;
+import com.lineage.server.model.PcComponentRefState;
 import com.lineage.server.model.PcCraftState;
 import com.lineage.server.model.PcCustomRefState;
 import com.lineage.server.model.PcDamageRecordState;
@@ -1192,11 +1193,11 @@ public int getrenwu5() {
 		_inventory = new L1PcInventory(this);
 		_dwarf = new L1DwarfInventory(this);
 		_dwarfForElf = new L1DwarfForElfInventory(this);
-		_quest = new L1PcQuest(this);
-		_action = new L1ActionPc(this);
-		_actionPet = new L1ActionPet(this);
-		_actionSummon = new L1ActionSummon(this);
-		_equipSlot = new L1EquipmentSlot(this);
+		this._componentRefState.setQuest(new L1PcQuest(this));
+		this._componentRefState.setAction(new L1ActionPc(this));
+		this._componentRefState.setActionPet(new L1ActionPet(this));
+		this._componentRefState.setActionSummon(new L1ActionSummon(this));
+		this._componentRefState.setEquipSlot(new L1EquipmentSlot(this));
 	}
 
 	/**
@@ -3014,7 +3015,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public L1PcQuest getQuest() {
-		return this._quest;
+		return this._componentRefState.getQuest();
 	}
 
 	/**
@@ -3022,7 +3023,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public L1ActionPc getAction() {
-		return this._action;
+		return this._componentRefState.getAction();
 	}
 
 	/**
@@ -3030,7 +3031,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public L1ActionPet getActionPet() {
-		return this._actionPet;
+		return this._componentRefState.getActionPet();
 	}
 
 	/**
@@ -3038,7 +3039,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public L1ActionSummon getActionSummon() {
-		return this._actionSummon;
+		return this._componentRefState.getActionSummon();
 	}
 
 	/**
@@ -3105,12 +3106,9 @@ public int getrenwu5() {
 	private final PcTradeState _tradeState = new PcTradeState();
 	// 暫存 objid/狀態旗標零件（實體拆解第五十七輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcTempFlagState _tempFlagState = new PcTempFlagState();
-	private L1PcQuest _quest;
-	private L1ActionPc _action;
-	private L1ActionPet _actionPet;
-	private L1ActionSummon _actionSummon;
+	// 元件參照零件（實體拆解第六十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcComponentRefState _componentRefState = new PcComponentRefState();
 
-	private L1EquipmentSlot _equipSlot;
 	
 	private String _accountName; // ● 
 
@@ -3561,7 +3559,7 @@ public int getrenwu5() {
 	}
 
 	public L1EquipmentSlot getEquipSlot() {
-		return this._equipSlot;
+		return this._componentRefState.getEquipSlot();
 	}
 
 	/**
