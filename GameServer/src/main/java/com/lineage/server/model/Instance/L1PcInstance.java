@@ -91,6 +91,7 @@ import com.lineage.server.model.PcChangeTrackState;
 import com.lineage.server.model.PcChaoticState;
 import com.lineage.server.model.PcCharResetState;
 import com.lineage.server.model.PcChatState;
+import com.lineage.server.model.PcCraftState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDeathPotionState;
 import com.lineage.server.model.PcDollTimerState;
@@ -6800,23 +6801,23 @@ public int getrenwu5() {
 		}
 		return false;
 	}
-	private int _fwgj;
+	// 合成相關零件（實體拆解第五十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcCraftState _craftState = new PcCraftState();
  	public void set_fwgj(final int fwgj) {
- 		_fwgj = fwgj;
+ 		this._craftState.set_fwgj(fwgj);
  	}
 
  	public int get_fwgj() {
- 		return _fwgj;
+ 		return this._craftState.get_fwgj();
  	}
 	// TODO 道具合成系統
-	private String _craftkey = null;
 
 	public void set_craftkey(String craftkey) {
-		_craftkey = craftkey;
+		this._craftState.set_craftkey(craftkey);
 	}
 
 	public String get_craftkey() {
-		return _craftkey;
+		return this._craftState.get_craftkey();
 	}
 	private double _dmgbl = 1.0D;// 经验值增加
 
