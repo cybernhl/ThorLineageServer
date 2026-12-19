@@ -114,3 +114,12 @@ private 欄位仍約 234 個（多為 DB 持久化核心欄位與流程狀態，
 外部介面）。L1PcInstance 零件抽取估計再 10–25 輪到 facade 化；
 全程合計估計修正為約 55–120 輪（原 65–130，扣本批 10 輪），
 之後才進 Kotlin 階段。估計隨掃描修正。
+
+第五十一輪後更新（2026-12-19）：L1PcInstance 7,671 → 6,913 行
+（wc -l，累計 -758，本批四十二～五十一輪 -25），已抽 51 個零件；
+剩餘多為核心欄位（classId/type/exp/inventory/weapon/party 等）、
+連線/執行緒參照、public/package-private 欄位（需先處理外部介面）
+與少數小狀態組（charReset 組、mode/check/global 組等）。
+L1PcInstance 零件抽取估計再 5–15 輪到 facade 化；
+全程合計估計修正為約 45–110 輪（原 55–120，扣本批 10 輪），
+之後才進 Kotlin 階段。估計隨掃描修正。
