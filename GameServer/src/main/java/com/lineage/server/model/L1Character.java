@@ -1357,15 +1357,16 @@ public class L1Character extends L1Object {
 		this.setWis(this._trueWis + i);
 	}
 
-	private int _wind = 0; // ● 風防禦（-128～127）
-	private int _trueWind = 0; // ● 本當風防禦
+
+	// 元素抗性零件（實體拆解第七十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterElementalResistState _elementalResistState = new CharacterElementalResistState();
 
 	/**
 	 * 風屬性
 	 * @return
 	 */
 	public int getWind() {
-		return this._wind;
+		return this._elementalResistState.getWind();
 	} // 使用
 
 	/**
@@ -1373,25 +1374,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addWind(final int i) {
-		this._trueWind += i;
-		if (this._trueWind >= 127) {
-			this._wind = 127;
-		} else if (this._trueWind <= -128) {
-			this._wind = -128;
-		} else {
-			this._wind = this._trueWind;
-		}
+		this._elementalResistState.addWind(i);
 	}
 
-	private int _water = 0; // ● 水防禦（-128～127）
-	private int _trueWater = 0; // ● 本當水防禦
 
 	/**
 	 * 水屬性
 	 * @return
 	 */
 	public int getWater() {
-		return this._water;
+		return this._elementalResistState.getWater();
 	} // 使用
 
 	/**
@@ -1399,25 +1391,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addWater(final int i) {
-		this._trueWater += i;
-		if (this._trueWater >= 127) {
-			this._water = 127;
-		} else if (this._trueWater <= -128) {
-			this._water = -128;
-		} else {
-			this._water = this._trueWater;
-		}
+		this._elementalResistState.addWater(i);
 	}
 
-	private int _fire = 0; // ● 火防禦（-128～127）
-	private int _trueFire = 0; // ● 本當火防禦
 
 	/**
 	 * 火屬性
 	 * @return
 	 */
 	public int getFire() {
-		return this._fire;
+		return this._elementalResistState.getFire();
 	} // 使用
 
 	/**
@@ -1425,25 +1408,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addFire(final int i) {
-		this._trueFire += i;
-		if (this._trueFire >= 127) {
-			this._fire = 127;
-		} else if (this._trueFire <= -128) {
-			this._fire = -128;
-		} else {
-			this._fire = this._trueFire;
-		}
+		this._elementalResistState.addFire(i);
 	}
 
-	private int _earth = 0; // ● 地防禦（-128～127）
-	private int _trueEarth = 0; // ● 本當地防禦
 
 	/**
 	 * 地屬性
 	 * @return
 	 */
 	public int getEarth() {
-		return this._earth;
+		return this._elementalResistState.getEarth();
 	} // 使用
 
 	/**
@@ -1451,26 +1425,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addEarth(final int i) {
-		this._trueEarth += i;
-		if (this._trueEarth >= 127) {
-			this._earth = 127;
-			
-		} else if (this._trueEarth <= -128) {
-			this._earth = -128;
-			
-		} else {
-			this._earth = this._trueEarth;
-		}
+		this._elementalResistState.addEarth(i);
 	}
 
-	private int _addAttrKind; // 減少屬性種類
 
 	public int getAddAttrKind() {
-		return this._addAttrKind;
+		return this._elementalResistState.getAddAttrKind();
 	}
 
 	public void setAddAttrKind(final int i) {
-		this._addAttrKind = i;
+		this._elementalResistState.setAddAttrKind(i);
 	}
 
 	// 暈眩耐性
