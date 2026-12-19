@@ -759,6 +759,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterLawfulHeadingStateTest 13 邊界值 PASS。Commit `03d9eb0`，
   Build 50512363981（JDK 17/21，含新測試）／
   Smoke 50512374329 雙模式流程全串 success。tag `0.c.m`。
+- 第八十三輪（完成）：L1Character 速度/外型/亮度組
+  → `CharacterSpeedGfxState`。L1Character 2,411 → 2,407 行。
+  CharacterSpeedGfxStateTest 16 邊界值 PASS。Commit `cd83f1c`，
+  Build 50512948418（JDK 17/21，含新測試）／
+  Smoke 50512951781 雙模式流程全串 success。tag `0.c.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
