@@ -85,6 +85,7 @@ import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcMagicDamageReductionRules;
+import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
@@ -3034,11 +3035,8 @@ public int getrenwu5() {
 		return exp;
 	}
 
-	private int _originalEr = 0; // ● DEX ER補正
-
 	public int getOriginalEr() {
-
-		return this._originalEr;
+		return this._originalStats.getOriginalEr();
 	}
 
 	public int getEr() {
@@ -3267,10 +3265,8 @@ public int getrenwu5() {
 		return this._baseAc;
 	}
 
-	private int _originalAc = 0; // ● DEX ＡＣ補正
-
 	public int getOriginalAc() {
-		return this._originalAc;
+		return this._originalStats.getOriginalAc();
 	}
 
 	private int _baseStr = 0; // ● ＳＴＲ（1～127）
@@ -3431,194 +3427,99 @@ public int getrenwu5() {
 
 	////////////////////////////////////////////////////////////////////////////////////////
 	
-	private int _originalStr = 0; // ●  STR
+	// original 能力/補正狀態零件（實體拆解第十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcOriginalStats _originalStats = new PcOriginalStats();
 
-	/**
-	 * 原始力量(人物出生)
-	 * @return
-	 */
 	public int getOriginalStr() {
-		return this._originalStr;
+		return this._originalStats.getOriginalStr();
 	}
 
-	/**
-	 * 原始力量(人物出生)
-	 * @param i
-	 */
 	public void setOriginalStr(final int i) {
-		this._originalStr = i;
+		this._originalStats.setOriginalStr(i);
 	}
 
-	private int _originalCon = 0; // ●  CON
-
-	/**
-	 * 原始體質(人物出生)
-	 * @return
-	 */
 	public int getOriginalCon() {
-		return this._originalCon;
+		return this._originalStats.getOriginalCon();
 	}
 
-	/**
-	 * 原始體質(人物出生)
-	 * @param i
-	 */
 	public void setOriginalCon(final int i) {
-		this._originalCon = i;
+		this._originalStats.setOriginalCon(i);
 	}
 
-	private int _originalDex = 0; // ●  DEX
-
-	/**
-	 * 原始敏捷(人物出生)
-	 * @return
-	 */
 	public int getOriginalDex() {
-		return this._originalDex;
+		return this._originalStats.getOriginalDex();
 	}
 
-	/**
-	 * 原始敏捷(人物出生)
-	 * @param i
-	 */
 	public void setOriginalDex(final int i) {
-		this._originalDex = i;
+		this._originalStats.setOriginalDex(i);
 	}
 
-	private int _originalCha = 0; // ●  CHA
-
-	/**
-	 * 原始魅力(人物出生)
-	 * @return
-	 */
 	public int getOriginalCha() {
-		return this._originalCha;
+		return this._originalStats.getOriginalCha();
 	}
 
-	/**
-	 * 原始魅力(人物出生)
-	 * @param i
-	 */
 	public void setOriginalCha(final int i) {
-		this._originalCha = i;
+		this._originalStats.setOriginalCha(i);
 	}
 
-	private int _originalInt = 0; // ●  INT
-
-	/**
-	 * 原始智力(人物出生)
-	 * @return
-	 */
 	public int getOriginalInt() {
-		return this._originalInt;
+		return this._originalStats.getOriginalInt();
 	}
 
-	/**
-	 * 原始智力(人物出生)
-	 * @param i
-	 */
 	public void setOriginalInt(final int i) {
-		this._originalInt = i;
+		this._originalStats.setOriginalInt(i);
 	}
 
-	private int _originalWis = 0; // ●  WIS
-
-	/**
-	 * 原始精神(人物出生)
-	 * @return
-	 */
 	public int getOriginalWis() {
-		return this._originalWis;
+		return this._originalStats.getOriginalWis();
 	}
 
-	/**
-	 * 原始精神(人物出生)
-	 * @param i
-	 */
 	public void setOriginalWis(final int i) {
-		this._originalWis = i;
+		this._originalStats.setOriginalWis(i);
 	}
-
-	private int _originalDmgup = 0; // ● STR 補正
 
 	public int getOriginalDmgup() {
-		return this._originalDmgup;
+		return this._originalStats.getOriginalDmgup();
 	}
-
-	private int _originalBowDmgup = 0; // ● DEX 弓補正
 
 	public int getOriginalBowDmgup() {
-		return this._originalBowDmgup;
+		return this._originalStats.getOriginalBowDmgup();
 	}
-
-	private int _originalHitup = 0; // ● STR 命中補正
 
 	public int getOriginalHitup() {
-		return this._originalHitup;
+		return this._originalStats.getOriginalHitup();
 	}
-
-	private int _originalBowHitup = 0; // ● DEX 命中補正
 
 	public int getOriginalBowHitup() {
-		return this._originalHitup + this._originalBowHitup;
+		return this._originalStats.getOriginalBowHitup();
 	}
-
-	private int _originalMr = 0; // ● WIS 魔法防禦
 
 	public int getOriginalMr() {
-		return this._originalMr;
+		return this._originalStats.getOriginalMr();
 	}
 
-	private int _originalMagicHit = 0; // ● INT 魔法命中
-
-	/**
-	 * 智力(依職業)附加魔法命中
-	 * @return
-	 */
 	public int getOriginalMagicHit() {
-		return this._originalMagicHit;
+		return this._originalStats.getOriginalMagicHit();
 	}
-
-	private int _originalMagicCritical = 0; // ● INT 魔法
 
 	public int getOriginalMagicCritical() {
-		return this._originalMagicCritical;
+		return this._originalStats.getOriginalMagicCritical();
 	}
-
-	private int _originalMagicConsumeReduction = 0; // ● INT 消費MP輕減
 
 	public int getOriginalMagicConsumeReduction() {
-		return this._originalMagicConsumeReduction;
+		return this._originalStats.getOriginalMagicConsumeReduction();
 	}
 
-	private int _originalMagicDamage = 0; // ● INT 魔法
-
-	/**
-	 * 魔攻
-	 * @return
-	 */
 	public int getOriginalMagicDamage() {
-		return this._originalMagicDamage;
+		return this._originalStats.getOriginalMagicDamage();
 	}
 
-	private int _originalHpup = 0; // ● CON HP上升值補正
-
-	/**
-	 * 體質 HP上升值補正
-	 * @return
-	 */
 	public int getOriginalHpup() {
-		return this._originalHpup;
+		return this._originalStats.getOriginalHpup();
 	}
 
-	private int _originalMpup = 0; // ● WIS MP上升值補正
-
-	/**
-	 * 精神 MP上升值補正
-	 * @return
-	 */
 	public int getOriginalMpup() {
-		return this._originalMpup;
+		return this._originalStats.getOriginalMpup();
 	}
 
 	private int _baseDmgup = 0; // ● 補正（-128～127）
@@ -4789,11 +4690,11 @@ public int getrenwu5() {
 	 * 初期現在再計算設定 初期設定時、再配分時呼出
 	 */
 	public void resetOriginalHpup() {
-		this._originalHpup = L1PcOriginal.resetOriginalHpup(this);
+		this._originalStats.setOriginalHpup(L1PcOriginal.resetOriginalHpup(this));
 	}
 
 	public void resetOriginalMpup() {
-		this._originalMpup = L1PcOriginal.resetOriginalMpup(this);
+		this._originalStats.setOriginalMpup(L1PcOriginal.resetOriginalMpup(this));
 	}
 
 	public void resetOriginalStrWeightReduction() {
@@ -4801,7 +4702,7 @@ public int getrenwu5() {
 	}
 
 	public void resetOriginalDmgup() {
-		this._originalDmgup = L1PcOriginal.resetOriginalDmgup(this);
+		this._originalStats.setOriginalDmgup(L1PcOriginal.resetOriginalDmgup(this));
 	}
 
 	public void resetOriginalConWeightReduction() {
@@ -4809,46 +4710,46 @@ public int getrenwu5() {
 	}
 
 	public void resetOriginalBowDmgup() {
-		this._originalBowDmgup = L1PcOriginal.resetOriginalBowDmgup(this);
+		this._originalStats.setOriginalBowDmgup(L1PcOriginal.resetOriginalBowDmgup(this));
 	}
 
 	public void resetOriginalHitup() {
-		this._originalHitup = L1PcOriginal.resetOriginalHitup(this);
+		this._originalStats.setOriginalHitup(L1PcOriginal.resetOriginalHitup(this));
 	}
 
 	public void resetOriginalBowHitup() {
-		this._originalBowHitup = L1PcOriginal.resetOriginalBowHitup(this);
+		this._originalStats.setOriginalBowHitup(L1PcOriginal.resetOriginalBowHitup(this));
 	}
 
 	public void resetOriginalMr() {
-		this._originalMr = L1PcOriginal.resetOriginalMr(this);
-		this.addMr(this._originalMr);
+		this._originalStats.setOriginalMr(L1PcOriginal.resetOriginalMr(this));
+		this.addMr(this.getOriginalMr());
 	}
 
 	public void resetOriginalMagicHit() {
-		this._originalMagicHit = L1PcOriginal.resetOriginalMagicHit(this);
+		this._originalStats.setOriginalMagicHit(L1PcOriginal.resetOriginalMagicHit(this));
 	}
 
 	public void resetOriginalMagicCritical() {
-		this._originalMagicCritical = L1PcOriginal.resetOriginalMagicCritical(this);
+		this._originalStats.setOriginalMagicCritical(L1PcOriginal.resetOriginalMagicCritical(this));
 	}
 
 	public void resetOriginalMagicConsumeReduction() {
-		this._originalMagicConsumeReduction = L1PcOriginal.resetOriginalMagicConsumeReduction(this);
+		this._originalStats.setOriginalMagicConsumeReduction(L1PcOriginal.resetOriginalMagicConsumeReduction(this));
 	}
 
 	public void resetOriginalMagicDamage() {
-		this._originalMagicDamage = L1PcOriginal.resetOriginalMagicDamage(this);
+		this._originalStats.setOriginalMagicDamage(L1PcOriginal.resetOriginalMagicDamage(this));
 	}
 
 	public void resetOriginalAc() {
-		this._originalAc = L1PcOriginal.resetOriginalAc(this);
+		this._originalStats.setOriginalAc(L1PcOriginal.resetOriginalAc(this));
 		//System.out.println("_originalAc:"+_originalAc);
-		this.addAc(0 - this._originalAc);
+		this.addAc(0 - this.getOriginalAc());
 	}
 
 	public void resetOriginalEr() {
-		this._originalEr = L1PcOriginal.resetOriginalEr(this);
+		this._originalStats.setOriginalEr(L1PcOriginal.resetOriginalEr(this));
 	}
 
 	public void resetOriginalHpr() {
