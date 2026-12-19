@@ -81,6 +81,7 @@ import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcActionState;
 import com.lineage.server.model.PcAdvenStatsState;
+import com.lineage.server.model.PcAiState;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
@@ -6022,7 +6023,8 @@ public int getrenwu5() {
 	   }
 	   protected final L1HateList _hateList = new L1HateList();// 目標清單
 		   protected NpcMoveExecutor _pcMove = null;// XXX
-	   private int move = 0;
+	   // PC AI 狀態零件（實體拆解第六十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	   private final PcAiState _aiState = new PcAiState();
 	   /**
 	    * 啟用PC AI
 	    */
@@ -6053,14 +6055,13 @@ public int getrenwu5() {
 	       npcai.startAI();
 	   }
 
-	   private boolean _aiRunning = false; //PC AI時間軸 正在運行 
 	   /**
 	    * PC AI時間軸 正在運行
 	    * 
 	    * @param aiRunning
 	    */
 	   protected void setAiRunning(final boolean aiRunning) {
-	       this._aiRunning = aiRunning;
+	       this._aiState.setAiRunning(aiRunning);
 	   }
 
 	   /**
@@ -6069,7 +6070,7 @@ public int getrenwu5() {
 	    * @return
 	    */
 	   protected boolean isAiRunning() {
-	       return this._aiRunning;
+	       return this._aiState.isAiRunning();
 	   }
 
 	   /**
@@ -6409,9 +6410,9 @@ public int getrenwu5() {
 	       }
 	       _target = _hateList.getMaxHateCharacter();
 //	   	System.out.println("AI啟動666 _target==:" + _target);
-	   	if (move>=50) { //地圖可瞬移身上有白瞬卷 QQ:759347094
+	   	if (this._aiState.getMove()>=50) { //地圖可瞬移身上有白瞬卷 QQ:759347094
 	   		L1Teleport.randomTeleport(this, true);
-	   		move=0;
+	   		this._aiState.setMove(0);
 	   		try {
 	   			Thread.sleep(500);
 	   		} catch (InterruptedException e) {
@@ -6523,7 +6524,7 @@ public int getrenwu5() {
 	       if (isAttackPosition(target.getX(), target.getY(), attack_Range)) {// 已經到達可以攻擊的距離
 	           setHeading(targetDirection(target.getX(), target.getY()));
 	           attackTarget(target);
-	           move = 0;
+	           this._aiState.setMove(0);
 	           // XXX
 	           if (_pcMove != null) {
 	               _pcMove.clear();
@@ -6548,8 +6549,6 @@ public int getrenwu5() {
 	   }
 
 
-	   private boolean _actived = false; // 掛機激活
-	   private boolean _Pathfinding = false; //尋路中.. QQ:759347094
 	   /**
 	    * PC已經激活
 	    * 
@@ -6557,7 +6556,7 @@ public int getrenwu5() {
 	    *            true:激活 false:無
 	    */
 	   public void setActived(final boolean actived) {
-	       this._actived = actived;
+	       this._aiState.setActived(actived);
 	   }
 
 	   /**
@@ -6566,7 +6565,7 @@ public int getrenwu5() {
 	    * @return true:激活 false:無
 	    */
 	   public boolean isActived() {
-	       return this._actived;
+	       return this._aiState.isActived();
 	   }
 
 	   protected void setFirstAttack(final boolean firstAttack) {
@@ -6608,21 +6607,20 @@ public int getrenwu5() {
 	    * @return
 	    */
 	   public boolean isPathfinding() {
-	   	return this._Pathfinding;
+	   	return this._aiState.isPathfinding();
 	   }
 	   public void setPathfinding(final boolean fla) {
-	   	this._Pathfinding = fla;
+	   	this._aiState.setPathfinding(fla);
 	   }
 	   // 隨機移動距離
 	   //private int _randomMoveDistance = 0;
 	   // 隨機移動方向
-	   private int _randomMoveDirection = 0;
 	   public int getrandomMoveDirection() {
-	   	return _randomMoveDirection;
+	   	return this._aiState.getrandomMoveDirection();
 	   }
 
 	   public void setrandomMoveDirection(int randomMoveDirection) {
-	   	this._randomMoveDirection = randomMoveDirection;
+	   	this._aiState.setrandomMoveDirection(randomMoveDirection);
 	   }
 
 	   /**
@@ -6647,25 +6645,25 @@ public int getrenwu5() {
 //	       } else {
 //	           _randomMoveDistance--;
 //	       }
-	   	if (!_Pathfinding) {
-	       	_Pathfinding = true; //設置尋路中 
+	   	if (!isPathfinding()) {
+	       	setPathfinding(true); //設置尋路中 
 	   	}
-	   	if (_randomMoveDirection > 7) {
-	   		_randomMoveDirection = 0;
+	   	if (getrandomMoveDirection() > 7) {
+	   		setrandomMoveDirection(0);
 	   	}
 	       //System.out.println("_randomMoveDirection=:" + _randomMoveDirection);
 	       if (_pcMove != null) {
 	           if (getrandomMoveDirection() < 8) {
 	               int dir = _pcMove
-	                       .checkObject(_randomMoveDirection);
+	                       .checkObject(getrandomMoveDirection());
 	               dir = _pcMove.openDoor(dir);
 
 	               if (dir != -1) {
 	                   _pcMove.setDirectionMove(dir); 
-	                   move++;
+	                   this._aiState.incMove();
 	               } else {
-	               	_randomMoveDirection = _random.nextInt(8); 
-	               	move++;
+	               	setrandomMoveDirection(_random.nextInt(8)); 
+	               	this._aiState.incMove();
 	               }
 	           }
 	       }
