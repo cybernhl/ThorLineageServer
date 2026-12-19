@@ -116,4 +116,5 @@
 - 第十五輪 original 能力補正組 `f02afcf`：`PcOriginalStats`（19 欄，BowHitup 疊加怪癖保留，public _originalHpr/Mpr 不動），L1PcInstance 7,323→7,224（累計 -447），PcOriginalStatsTest 40 邊界值 PASS，Build 50442246660（JDK 17/21）／Smoke 50442249834 雙模式流程全串 success。tag `0.0.x`。
 - 第十六輪 base 能力組 `a3a76ff`：`PcBaseStats`（14 欄＋clamp 公式，六圍上限 254、MaxMp short 繞回怪癖保留），L1PcInstance 7,224→7,084（累計 -587），PcBaseStatsTest 41 邊界值 PASS，Build 50442717450（JDK 17/21）／Smoke 50442720893 雙模式流程全串 success。tag `0.0.y`。
 - 第十七輪 regen 狀態組 `1a79fd6`：`PcRegenState`（hpr/mpr true 值、hpr_add、regen active/type/state，死欄位照搬），L1PcInstance 7,084→7,061（累計 -610），PcRegenStateTest 30 邊界值 PASS，Build 50443250372（JDK 17/21）／Smoke 50443253031 雙模式流程全串 success。tag `0.0.z`。（更正第十二～十四輪測試數為 15/16/13。）
-- 下一候選：ghost/teleport/doll/chat 組、fishing/cooking 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
+- 第十八輪 ghost 狀態組 `d332949`：`PcGhostState`（鬼魂旗標/時間/canTalk/reserve＋保存座標），L1PcInstance 7,061→7,053（累計 -618），PcGhostStateTest 21 邊界值 PASS，Build 50443810296（JDK 17/21）／Smoke 50443813661 雙模式流程全串 success。tag `0.a.a`。
+- 下一候選：teleport/doll/chat 組、fishing/cooking 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
