@@ -45,9 +45,10 @@
 - 驗證：每個功能搬移附行為測試或假客戶端場景；無公開對照的商業邏輯以現有 code 為規格。
 - 完成標準：新功能不再需要繼承舊實體類別；耦合點（static singleton）逐個收斂到介面後面。
 
-### 階段 5：Kotlin 漸進導入
+### 階段 5：Kotlin 漸進導入（延後，2026-12-19 使用者定案）
 
-- 範圍：新模組用 Kotlin 寫（設定、封包 codec、Repository 等邊界先行），Java/Kotlin 混編，舊 Java 逐步退場。不做機械式全檔轉換。
+- **順序定案（2026-12-19）**：先 Java 逐步全部拆解驗證——實體零件抽取、參照端換小介面、singleton 背後抽介面、模組化邊界，每步驗證（CI Build 雙 JDK＋Smoke 雙模式＋零件邊界測試）；全部拆完、架構化、現代模組化、穩定通過測試後，才轉 Kotlin。J Kotlin 進場延後到拆解完成之後，不與拆解並行，避免語言轉換與架構變動互相干擾、行為差異無從歸因。
+- 範圍（進場後）：新模組用 Kotlin 寫（設定、封包 codec、Repository 等邊界先行），Java/Kotlin 混編，舊 Java 逐步退場。不做機械式全檔轉換。
 - 驗證：每模組編譯＋既有驗證全過；null 行為差異逐處核對。
 - 完成標準：邊界模組 Kotlin 化，核心邏輯有明確的遷移清單與順序。
 
@@ -62,3 +63,31 @@
 - 每個階段再切成可獨立 push 的小步（一個介面、一個 dependency、一個模組），每步附驗證結果。
 - 遇到「shadow 版是否真的能 work」的疑慮（目前僅 Python 連線驗證，未用真客戶端進遊戲）：優先補假客戶端封包驗證，逐步逼近真實行為；若證據顯示 shadow 基礎不可靠，再評估整個 repo rebase 重來的成本，不先假設。
 - reference 原碼不進 repo；需要比對時用清單、字串與 checksum 對照（見 `Reference_Code_Comparison.md` 未知數一節）。
+
+## 拆解全程剩餘清單估計（2026-12-19 掃描，第九輪後）
+
+量測（GameServer/src/main/java，wc -l／grep 參照檔數）：
+
+| 熱點 | 行數 | 參照檔數 | 性質 |
+|---|---:|---:|---|
+| L1PcInstance | 7,415 | 1,363 | 實體零件抽取進行中（第九輪），private 欄位約 246、public 方法約 537 |
+| C_NPCAction | 4,290 | 3 | 封包 handler 巨型 switch，fan-in 低、內部複雜 |
+| L1SkillUse | 3,126 | 29 | 技能施放流程 |
+| L1NpcInstance | 2,779 | 437 | NPC 實體，繼承 L1Character |
+| L1Character | 2,580 | 218 | 繼承鏈中層，最後處理 |
+| L1ItemStatus | 2,251 | — | 物品狀態封包組裝 |
+| L1AttackPc | 2,037 | 21 | 玩家攻擊計算 |
+| L1MerchantInstance／L1ItemInstance | 各 1,958 | L1ItemInstance 638 | 商人／物品實體 |
+| L1MonsterInstance | 1,206 | — | 怪物實體 |
+| L1Inventory／L1PcInventory | 1,152／1,118 | 40／— | 背包 |
+| L1SpawnUtil／L1MagicPc／World | 1,142／1,140／1,102 | World 297 | 刷怪／魔法／世界 singleton |
+| L1Item／C_ItemUSe／L1PcOriginal／L1EquipmentSlot／L1PetInstance | 1,099／1,090／1,052／1,044／1,035 | — | 模板／封包／原始能力／裝備槽／寵物 |
+| singleton 入口 | — | `.get()` 呼叫約 3,327 處 | 入口保留、背後逐個抽介面（B1/B3-3 形狀） |
+
+輪次估計（以每輪一個零件／一個邊界、CI 雙綠為單位，僅估計）：
+L1PcInstance 零件抽取約再 25–40 輪到 facade 化；其他大類別
+（Npc/Item/Merchant/Monster/Pet/Inventory/Attack/Magic/SkillUse/
+NPCAction/ItemStatus）各約 3–10 輪，合計約 40–70 輪；參照端換小介面
+與 singleton 背後介面約 15–30 輪；繼承鏈（L1Character/L1Object）
+收尾約 5–10 輪。拆解全程合計約 85–150 輪，之後才進 Kotlin 階段。
+估計隨每輪掃描修正，不作承諾。
