@@ -93,6 +93,7 @@ import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
+import com.lineage.server.model.PcPrivateShopState;
 import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcRocksPrisonState;
@@ -515,8 +516,8 @@ public class L1PcInstance extends L1Character {
 		
 		// 清空清單資料
 		ListMapUtil.clear(_skillList);
-		ListMapUtil.clear(_sellList);
-		ListMapUtil.clear(_buyList);
+		ListMapUtil.clear(this.getSellList());
+		ListMapUtil.clear(this.getBuyList());
 		ListMapUtil.clear(_trade_items);
 	}
 	
@@ -1660,46 +1661,42 @@ public int getrenwu5() {
 		this._isPinkName = flag;
 	}
 
-	// 賣出物品清單
-	private ArrayList<L1PrivateShopSellList> _sellList = new ArrayList<L1PrivateShopSellList>();
+	// 個人商店狀態零件（實體拆解第二十七輪抽出）；清單回傳本體等既有行為保留，外部介面不變。
+	private final PcPrivateShopState _privateShopState = new PcPrivateShopState();
 
 	/**
 	 * 傳回賣出物品清單
 	 * @return
 	 */
 	public ArrayList<L1PrivateShopSellList> getSellList() {
-		return this._sellList;
+		return this._privateShopState.getSellList();
 	}
 
-	// 回收物品清單
-	private ArrayList<L1PrivateShopBuyList> _buyList = new ArrayList<L1PrivateShopBuyList>();
 
 	/**
 	 * 傳回回收物品清單
 	 * @return
 	 */
 	public ArrayList<L1PrivateShopBuyList> getBuyList() {
-		return this._buyList;
+		return this._privateShopState.getBuyList();
 	}
 
-	private byte[] _shopChat;
 
 	public void setShopChat(final byte[] chat) {
-		this._shopChat = chat;
+		this._privateShopState.setShopChat(chat);
 	}
 
 	public byte[] getShopChat() {
-		return this._shopChat;
+		return this._privateShopState.getShopChat();
 	}
 
-	private boolean _isPrivateShop = false;
 
 	/**
 	 * 傳回商店模式
 	 * @return
 	 */
 	public boolean isPrivateShop() {
-		return this._isPrivateShop;
+		return this._privateShopState.isPrivateShop();
 	}
 
 	/**
@@ -1707,18 +1704,16 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	public void setPrivateShop(final boolean flag) {
-		this._isPrivateShop = flag;
+		this._privateShopState.setPrivateShop(flag);
 	}
 
-	// 正在執行個人商店交易
-	private boolean _isTradingInPrivateShop = false;
 
 	/**
 	 * 正在執行個人商店交易
 	 * @return
 	 */
 	public boolean isTradingInPrivateShop() {
-		return this._isTradingInPrivateShop;
+		return this._privateShopState.isTradingInPrivateShop();
 	}
 
 	/**
@@ -1726,17 +1721,16 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	public void setTradingInPrivateShop(final boolean flag) {
-		this._isTradingInPrivateShop = flag;
+		this._privateShopState.setTradingInPrivateShop(flag);
 	}
 
-	private int _partnersPrivateShopItemCount = 0; // 出售物品種類數量
 
 	/**
 	 * 傳回出售物品種類數量
 	 * @return
 	 */
 	public int getPartnersPrivateShopItemCount() {
-		return this._partnersPrivateShopItemCount;
+		return this._privateShopState.getPartnersPrivateShopItemCount();
 	}
 
 	/**
@@ -1744,7 +1738,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setPartnersPrivateShopItemCount(final int i) {
-		this._partnersPrivateShopItemCount = i;
+		this._privateShopState.setPartnersPrivateShopItemCount(i);
 	}
 	
 	private ClientExecutor _out;// 封包加密管理
