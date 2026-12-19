@@ -91,11 +91,10 @@ public class L1SkillUse {
 	private int _skillId;
 	// 技能時間零件（實體拆解第八十八輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseDurationState _durationState = new SkillUseDurationState();
-	private int _targetID;
 	// 技能消耗零件（實體拆解第八十七輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseConsumeState _consumeState = new SkillUseConsumeState();
-	private int _targetX = 0;
-	private int _targetY = 0;
+	// 技能目標座標零件（實體拆解第九十六輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseTargetCoordState _targetCoordState = new SkillUseTargetCoordState();
 	private int _dmg = 0;// 傷害
 	private int _type = 0;
 	private boolean _isPK = false;
@@ -183,8 +182,8 @@ public class L1SkillUse {
 			return false;
 		}
 		_skillId = skillid;
-		_targetX = x;
-		_targetY = y;
+		this._targetCoordState.setTargetX(x);
+		this._targetCoordState.setTargetY(y);
 		this._durationState.setSkillTime(time);
 		_type = type;
 		boolean checkedResult = true;
@@ -201,12 +200,12 @@ public class L1SkillUse {
 		}
 
 		if (_skill.getTarget().equals("none")) {
-			_targetID = _user.getId();
-			_targetX = _user.getX();
-			_targetY = _user.getY();
+			this._targetCoordState.setTargetID(_user.getId());
+			this._targetCoordState.setTargetX(_user.getX());
+			this._targetCoordState.setTargetY(_user.getY());
 			
 		} else {
-			_targetID = target_id;
+			this._targetCoordState.setTargetID(target_id);
 		}
 
 		switch (type) {
@@ -234,7 +233,7 @@ public class L1SkillUse {
 			return true;
 		}
 
-		final L1Object object = World.get().findObject(_targetID);
+		final L1Object object = World.get().findObject(this._targetCoordState.getTargetID());
 		if (object instanceof L1ItemInstance) {
 			return false;
 		}
@@ -1501,7 +1500,7 @@ public class L1SkillUse {
 			if ((_skillId == FIRE_WALL) || (_skillId == LIFE_STREAM)) {
 				final L1PcInstance pc = (L1PcInstance) _user;
 				if (_skillId == FIRE_WALL) {
-					pc.setHeading(pc.targetDirection(_targetX, _targetY));
+					pc.setHeading(pc.targetDirection(this._targetCoordState.getTargetX(), this._targetCoordState.getTargetY()));
 					pc.sendPacketsAll(new S_ChangeHeading(pc));
 				}
 				pc.sendPacketsAll(new S_DoActionGFX(pc.getId(), actionId));
@@ -1565,8 +1564,8 @@ public class L1SkillUse {
 										_player, 
 										0, 
 										castgfx, 
-										_targetX, 
-										_targetY, 
+										this._targetCoordState.getTargetX(), 
+										this._targetCoordState.getTargetY(), 
 										actionId,
 										_dmg
 										));
@@ -1583,8 +1582,8 @@ public class L1SkillUse {
 										_player,
 										targetid,
 										castgfx,
-										_targetX,
-										_targetY,
+										this._targetCoordState.getTargetX(),
+										this._targetCoordState.getTargetY(),
 										actionId,
 										_dmg, false
 								));
@@ -1594,8 +1593,8 @@ public class L1SkillUse {
 										_player,
 										targetid,
 										castgfx,
-										_targetX,
-										_targetY,
+										this._targetCoordState.getTargetX(),
+										this._targetCoordState.getTargetY(),
 										actionId,
 										_dmg, true
 								));
@@ -1690,8 +1689,8 @@ public class L1SkillUse {
 									this._user, 
 									targetid, 
 									castgfx, 
-									this._targetX, 
-									this._targetY, 
+									this._targetCoordState.getTargetX(), 
+									this._targetCoordState.getTargetY(), 
 									actionId,
 									this._dmg
 									));
@@ -1789,13 +1788,13 @@ public class L1SkillUse {
 		switch (_skillId) {
 		case LIFE_STREAM:// 法師技能(治癒能量風暴)
 			L1SpawnUtil.spawnEffect(81169,
-					_skill.getBuffDuration(), _targetX, _targetY,
+					_skill.getBuffDuration(), this._targetCoordState.getTargetX(), this._targetCoordState.getTargetY(),
 					_user.getMapId(), _user, 0);
 			return;
 			
 		case FIRE_WALL:// 法師技能(火牢)
-			//System.out.println("法師技能(火牢):"+_targetX+"/"+_targetY);
-			L1SpawnUtil.doSpawnFireWall(_user, _targetX, _targetY);
+			//System.out.println("法師技能(火牢):"+this._targetCoordState.getTargetX()+"/"+this._targetCoordState.getTargetY());
+			L1SpawnUtil.doSpawnFireWall(_user, this._targetCoordState.getTargetX(), this._targetCoordState.getTargetY());
 			return;
 		}
 
@@ -1973,7 +1972,7 @@ public class L1SkillUse {
 							
 						case CALL_CLAN:// 呼喚盟友
 						case RUN_CLAN:// 援護盟友118
-							this._dmg = mode.start(this._player, cha, magic, this._targetID);
+							this._dmg = mode.start(this._player, cha, magic, this._targetCoordState.getTargetID());
 							break;
 							
 						default:
