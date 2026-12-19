@@ -1035,8 +1035,8 @@ public class L1Character extends L1Object {
 	}
 
 	// ■■■■■■■■■■ L1PcInstance移動 ■■■■■■■■■■
-	private final List<L1Object> _knownObjects = new CopyOnWriteArrayList<L1Object>();
-	private final List<L1PcInstance> _knownPlayer = new CopyOnWriteArrayList<L1PcInstance>();
+	// 角色認識物件零件（實體拆解第九十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterKnownState _knownState = new CharacterKnownState();
 
 	/**
 	 * 是否為已認識物件
@@ -1045,7 +1045,7 @@ public class L1Character extends L1Object {
 	 * @return true:是 false:不是
 	 */
 	public boolean knownsObject(final L1Object obj) {
-		return this._knownObjects.contains(obj);
+		return this._knownState.knownsObject(obj);
 	}
 
 	/**
@@ -1054,7 +1054,7 @@ public class L1Character extends L1Object {
 	 * @return 全部認識物件(L1Object)清單
 	 */
 	public List<L1Object> getKnownObjects() {
-		return this._knownObjects;
+		return this._knownState.getKnownObjects();
 	}
 
 	/**
@@ -1063,7 +1063,7 @@ public class L1Character extends L1Object {
 	 * @return 全部認識物件(PC)清單
 	 */
 	public List<L1PcInstance> getKnownPlayers() {
-		return this._knownPlayer;
+		return this._knownState.getKnownPlayers();
 	}
 
 	/**
@@ -1072,12 +1072,7 @@ public class L1Character extends L1Object {
 	 * @param obj 加入對像
 	 */
 	public void addKnownObject(final L1Object obj) {
-		if (!this._knownObjects.contains(obj)) {
-			this._knownObjects.add(obj);
-			if (obj instanceof L1PcInstance) {
-				this._knownPlayer.add((L1PcInstance) obj);
-			}
-		}
+		this._knownState.addKnownObject(obj);
 	}
 
 	/**
@@ -1086,18 +1081,14 @@ public class L1Character extends L1Object {
 	 * @param obj 移出對像
 	 */
 	public void removeKnownObject(final L1Object obj) {
-		this._knownObjects.remove(obj);
-		if (obj instanceof L1PcInstance) {
-			this._knownPlayer.remove(obj);
-		}
+		this._knownState.removeKnownObject(obj);
 	}
 
 	/**
 	 * 全部認識對像移除
 	 */
 	public void removeAllKnownObjects() {
-		this._knownObjects.clear();
-		this._knownPlayer.clear();
+		this._knownState.removeAllKnownObjects();
 	}
 
 	// ■■■■■■■■■■  ■■■■■■■■■■
