@@ -744,22 +744,32 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   World 1,102 → 1,101 行。WorldFlagStateTest 8 邊界值 PASS。
   Commit `5eca4ed`，Build 50508423142（JDK 17/21，含新測試）／
   Smoke 50508429928 雙模式流程全串 success。tag `0.c.k`。
+- 第八十一輪（完成）：L1SkillUse 旗標組
+  → `SkillUseFlagState`。L1SkillUse 3,126 → 3,122 行。
+  SkillUseFlagStateTest 13 邊界值 PASS。Commit `eb2af53`，
+  Build 50509099781（JDK 17/21，含新測試）／
+  Smoke 50509103031 雙模式流程全串 success。tag `0.c.l`。
+  本批七十二～八十一輪（轉其他大類別）：L1Character
+  2,580 → 2,417（-163，4 零件）、L1ItemInstance 1,958 →
+  1,955（2 零件）、L1NpcInstance 2,779 → 2,774（2 零件）、
+  World 1,102 → 1,101、L1SkillUse 3,126 → 3,122，新增
+  邊界測試 146 檢查全進 CI Build。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第七十一輪後掃描）：L1PcInstance 小狀態/參照組已抽完，
-  剩餘為核心欄位（_classId/_type/_exp/_inventory/_dwarf/
-  _dwarfForElf/_weapon/_accountName/_classFeature）與連線/執行緒
-  參照（_out/_netConnection/_speed/_hardin/_showGm/
-  _invisTimerMonitor/_hateList/_pcMove），為 facade 化評估點；
-  其他大類別 C_NPCAction（4,290 行）、L1SkillUse（3,126）、
-  L1NpcInstance（2,779）、L1Character（2,580）、
-  L1ItemInstance（1,958）邊界清楚者可穿插，轉目標前先掃描
-  欄位/方法/參照數；跳過：public _originalHpr/_originalMpr、
-  public _oldTime、package-private _venom_resist/_punch/
-  lvup 組/deathchance 組（需先處理外部介面）。
+- 之後候選（第八十一輪後掃描）：本批轉其他大類別完成
+  L1Character 4 零件（2,580→2,417）、L1ItemInstance 2 零件
+  （1,958→1,955）、L1NpcInstance 2 零件（2,779→2,774）、
+  World 1 零件（1,102→1,101）、L1SkillUse 1 零件
+  （3,126→3,122）。下一批候選：L1Character 清單/lawful/
+  heading/speed/gfx 組、L1NpcInstance spawn/randomMove/
+  nameId 組、L1ItemInstance attach/gem/ability 與 enchant 組、
+  L1SkillUse consume/duration/target 組、World 集合邊界、
+  L1AttackPc 2,037 行掃描、C_NPCAction 4,290 行行為拆分
+  評估（無狀態欄位）、L1PcInstance facade 化評估；跳過
+  public/protected/package-private 欄位。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
