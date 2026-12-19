@@ -486,6 +486,12 @@ task runCharacterRegistStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterRegistStateTest"
 }
+task runCharacterCombatModifierStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterCombatModifierStateTest (combat modifier boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterCombatModifierStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
