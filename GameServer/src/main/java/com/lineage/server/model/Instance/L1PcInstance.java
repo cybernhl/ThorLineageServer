@@ -92,6 +92,7 @@ import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
+import com.lineage.server.model.PcTeleportState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
 import com.lineage.server.model.L1ChatParty;
@@ -4628,14 +4629,15 @@ public int getrenwu5() {
 		return this._excludingList;
 	}
 
-	private int _teleportX = 0;// 傳送目的座標X
+	// 傳送目的地狀態零件（實體拆解第十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTeleportState _teleportState = new PcTeleportState();
 
 	/**
 	 * 傳送目的座標X
 	 * @return
 	 */
 	public int getTeleportX() {
-		return this._teleportX;
+		return this._teleportState.getTeleportX();
 	}
 
 	/**
@@ -4643,17 +4645,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTeleportX(final int i) {
-		this._teleportX = i;
+		this._teleportState.setTeleportX(i);
 	}
 
-	private int _teleportY = 0;// 傳送目的座標Y
 
 	/**
 	 * 傳送目的座標Y
 	 * @return
 	 */
 	public int getTeleportY() {
-		return this._teleportY;
+		return this._teleportState.getTeleportY();
 	}
 
 	/**
@@ -4661,17 +4662,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTeleportY(final int i) {
-		this._teleportY = i;
+		this._teleportState.setTeleportY(i);
 	}
 
-	private short _teleportMapId = 0;// 傳送目的座標MAP
 
 	/**
 	 * 傳送目的座標MAP
 	 * @return
 	 */
 	public short getTeleportMapId() {
-		return this._teleportMapId;
+		return this._teleportState.getTeleportMapId();
 	}
 
 	/**
@@ -4679,17 +4679,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTeleportMapId(final short i) {
-		this._teleportMapId = i;
+		this._teleportState.setTeleportMapId(i);
 	}
 
-	private int _teleportHeading = 0;// 傳送後面向
 
 	/**
 	 * 傳送後面向
 	 * @return
 	 */
 	public int getTeleportHeading() {
-		return this._teleportHeading;
+		return this._teleportState.getTeleportHeading();
 	}
 
 	/**
@@ -4697,7 +4696,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTeleportHeading(final int i) {
-		this._teleportHeading = i;
+		this._teleportState.setTeleportHeading(i);
 	}
 
 	private int _tempCharGfxAtDead;// 死亡時外型代號
