@@ -588,6 +588,12 @@ task runAttackPcStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.AttackPcStateTest"
 }
+task runCharacterKnownStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterKnownStateTest (character known objects boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterKnownStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
