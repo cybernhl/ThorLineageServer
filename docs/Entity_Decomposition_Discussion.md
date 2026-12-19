@@ -381,6 +381,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcRocksPrisonStateTest 13 邊界值 PASS。Commit `6e26c17`，
   Build 50449526677（JDK 17/21，含新測試）／
   Smoke 50449676030 雙模式流程全串 success。tag `0.a.h`。
+- 第二十六輪（完成）：spr 封包時間組 → `PcSprTimeState`
+  （_spr_move_time/_spr_attack_time/_spr_skill_time，long 初始 0
+  原值存取；與 SprTable 的速度判定留呼叫端，C_MoveChar/
+  C_UseSkill 現為註解死碼，零件只存時間戳）。
+  L1PcInstance 6,985 → 6,985 行（累計自 7,671 起 -686）。
+  PcSprTimeStateTest 10 邊界值 PASS。Commit `4300210`，
+  Build 50450296490（JDK 17/21，含新測試）／
+  Smoke 50450484788 雙模式流程全串 success。tag `0.a.i`。
 - 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
