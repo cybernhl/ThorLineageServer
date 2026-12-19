@@ -345,6 +345,16 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcChatStateTest 24 邊界值 PASS。Commit `98d7ca5`＋`117fd11`，
   Build 50445706398（JDK 17/21，含新測試）／
   Smoke 50445709844 雙模式流程全串 success。tag `0.a.d`。
+- 第二十二輪（完成）：fishing/cooking 組 → `PcFishingCookingState`
+  （_isFishing/_fishX/_fishY 初始 -1、_cookingId 與緊鄰的
+  _dessertId；setFishing 一次寫旗標＋座標，flag=false 座標照寫
+  不歸 -1 的既有行為保留；onPerceive 內部直讀改走 isFishing()，
+  釣魚封包副作用留原處）。
+  L1PcInstance 7,025 → 7,017 行（wc -l，累計自 7,671 起 -654；
+  先前文件 7,026 為含尾行差異）。
+  PcFishingCookingStateTest 17 邊界值 PASS。Commit `5545fc8`，
+  Build 50447328400（JDK 17/21，含新測試）／
+  Smoke 50447482231 雙模式流程全串 success。tag `0.a.e`。
 - 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證

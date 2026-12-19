@@ -120,4 +120,5 @@
 - 第十九輪 teleport 目的地組 `ed16464`：`PcTeleportState`，L1PcInstance 7,053→7,052（累計 -619），PcTeleportStateTest 12 邊界值 PASS，Build 50444363435（JDK 17/21）／Smoke 50444366523 雙模式流程全串 success。tag `0.a.b`。
 - 第二十輪 doll 計時組 `1b18629`：`PcDollTimerState`，L1PcInstance 7,052→7,045（累計 -626），PcDollTimerStateTest 23 邊界值 PASS，Build 50444906436（JDK 17/21）／Smoke 50444909864 雙模式流程全串 success。tag `0.a.c`。
 - 第二十一輪 chat 組 `98d7ca5`＋測試修正 `117fd11`：`PcChatState`（頻道接收旗標＋洗畫面判定，間隔以第一則為基準），L1PcInstance 7,045→7,026（累計 -645；本批十二～二十一輪 -370），PcChatStateTest 24 邊界值 PASS，Build 50445706398（JDK 17/21）／Smoke 50445709844 雙模式流程全串 success。tag `0.a.d`。
+- 第二十二輪 fishing/cooking 組 `5545fc8`：`PcFishingCookingState`（_isFishing/_fishX/_fishY 初始 -1＋_cookingId/_dessertId；setFishing flag=false 座標照寫不歸 -1），L1PcInstance 7,025→7,017（wc -l，累計 -654），PcFishingCookingStateTest 17 邊界值 PASS，Build 50447328400（JDK 17/21）／Smoke 50447482231 雙模式流程全串 success。tag `0.a.e`。
 - 下一候選：fishing/cooking、renwu、守護旗標、rocksPrison、spr 時間、private shop/trade、mazu、adven 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
