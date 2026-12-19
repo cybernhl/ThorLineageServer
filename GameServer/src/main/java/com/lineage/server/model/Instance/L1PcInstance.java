@@ -87,6 +87,7 @@ import com.lineage.server.model.PcBoardState;
 import com.lineage.server.model.PcCardLimitState;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcChangeTrackState;
+import com.lineage.server.model.PcChaoticState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDollTimerState;
@@ -1090,14 +1091,15 @@ public int getrenwu5() {
 		this.sendVisualEffect();
 	}
 
-	private boolean _isCHAOTIC = false;
-	
+	// 混亂旗標零件（實體拆解第四十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcChaoticState _chaoticState = new PcChaoticState();
+
 	public boolean isCHAOTIC() {
-		return this._isCHAOTIC;
+		return this._chaoticState.isCHAOTIC();
 	}
 
 	public void setCHAOTIC(final boolean flag) {
-		this._isCHAOTIC = flag;
+		this._chaoticState.setCHAOTIC(flag);
 	}
 	
 	public void sendVisualEffectAtTeleport() {
