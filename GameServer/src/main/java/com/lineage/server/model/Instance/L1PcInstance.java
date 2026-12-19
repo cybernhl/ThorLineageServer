@@ -104,6 +104,7 @@ import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcMobDropState;
+import com.lineage.server.model.PcOleLocState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
@@ -5021,14 +5022,15 @@ public int getrenwu5() {
 		return _otherList;
 	}
 
-	private int _oleLocX;// 移動前座標暫存X
+	// 移動前座標暫存零件（實體拆解第四十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcOleLocState _oleLocState = new PcOleLocState();
 	
 	/**
 	 * 移動前座標暫存X
 	 * @param oleLocx
 	 */
 	public void setOleLocX(final int oleLocx) {
-		this._oleLocX = oleLocx;
+		this._oleLocState.setOleLocX(oleLocx);
 	}
 
 	/**
@@ -5036,17 +5038,16 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int getOleLocX() {
-		return this._oleLocX;
+		return this._oleLocState.getOleLocX();
 	}
 
-	private int _oleLocY;// 移動前座標暫存Y
 	
 	/**
 	 * 移動前座標暫存Y
 	 * @param oleLocy
 	 */
 	public void setOleLocY(final int oleLocy) {
-		this._oleLocY = oleLocy;
+		this._oleLocState.setOleLocY(oleLocy);
 	}
 
 	/**
@@ -5054,7 +5055,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int getOleLocY() {
-		return this._oleLocY;
+		return this._oleLocState.getOleLocY();
 	}
 
 	private L1Character _target = null;

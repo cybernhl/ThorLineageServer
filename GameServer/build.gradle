@@ -336,6 +336,12 @@ task runPcLastPkStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcLastPkStateTest"
 }
+task runPcOleLocStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcOleLocStateTest (ole loc boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcOleLocStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
