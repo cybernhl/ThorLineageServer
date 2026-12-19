@@ -82,6 +82,7 @@ import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
+import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.L1ChatParty;
@@ -2718,48 +2719,13 @@ public int getrenwu5() {
 					// （PK側LV依存、高LV高）
 					// 48-8k DK時點10k強
 					// 60約20k強 6530k弱
-					int lawful;
-
-					if (fightPc.getLevel() < 50) {
-						//lawful = -1 * (int) ((Math.pow(fightPc.getLevel(), 2) * 4));
-						lawful = -1 * (((int) Math.pow(fightPc.getLevel(), 2)) << 2);
-						
-					} else {
-						lawful = -1 * (int) ((Math.pow(fightPc.getLevel(), 3) * 0.08));
-					}
-					// (元-1000)計算後低場合
-					// 元-1000值
-					// （連續PK值變記憶）
-					// 上式自信度低覺
-					// 明！場合修正願
-					if ((fightPc.getLawful() - 1000) < lawful) {
-						lawful = fightPc.getLawful() - 1000;
-					}
-
-					if (lawful <= -32768) {
-						lawful = -32768;
-					}
-					if (this.pinkName && lawful < 0) {
-						lawful = 0;
-					}
+					final int lawful = PcPkLawfulRules.pkLawful(fightPc.getLevel(),
+							fightPc.getLawful(), this.pinkName);
 					fightPc.setLawful(lawful);
 					fightPc.sendPacketsAll(new S_Lawful(fightPc));
 					if (lastAttacker instanceof L1PetInstance) {
-						if (lastAttacker.getLevel() < 50) {
-							//lawful = -1 * (int) ((Math.pow(fightPc.getLevel(), 2) * 4));
-							lawful = -1 * (((int) Math.pow(lastAttacker.getLevel(), 2)) << 2);
-
-						} else {
-							lawful = -1 * (int) ((Math.pow(lastAttacker.getLevel(), 3) * 0.08));
-						}
-						if ((lastAttacker.getLawful() - 1000) < lawful) {
-							lawful = lastAttacker.getLawful() - 1000;
-						}
-
-						if (lawful <= -32768) {
-							lawful = -32768;
-						}
-						lastAttacker.setLawful(lawful);
+						lastAttacker.setLawful(PcPkLawfulRules.pkLawful(
+								lastAttacker.getLevel(), lastAttacker.getLawful()));
 					}
 
 					if (ConfigAlt.ALT_PUNISHMENT) {
