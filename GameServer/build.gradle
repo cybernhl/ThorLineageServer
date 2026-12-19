@@ -612,6 +612,12 @@ task runItemDurabilityChargeStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemDurabilityChargeStateTest"
 }
+task runSkillUseTargetCoordStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseTargetCoordStateTest (skill use target coord boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseTargetCoordStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
