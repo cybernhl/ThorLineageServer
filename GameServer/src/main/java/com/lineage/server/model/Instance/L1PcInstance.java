@@ -96,6 +96,7 @@ import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
+import com.lineage.server.model.PcProfileState;
 import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcRocksPrisonState;
@@ -403,7 +404,7 @@ public class L1PcInstance extends L1Character {
 		return com.lineage.server.model.PcRegenRules.isRegenHp(this._regenState.getHpRegeneration(),
 				hasSkillEffect(EXOTIC_VITALIZE), hasSkillEffect(ADDITIONAL_FIRE),
 				this._regenState.hpRegenType(), getLevel(), isKnight(),
-				_inventory.getWeight182(), _food);
+				_inventory.getWeight182(), this.get_food());
 	}
 
 
@@ -426,7 +427,7 @@ public class L1PcInstance extends L1Character {
 	public boolean isRegenMp() {
 		return com.lineage.server.model.PcRegenRules.isRegenMp(this._regenState.getMpRegeneration(),
 				this.hasSkillEffect(EXOTIC_VITALIZE), this.hasSkillEffect(ADDITIONAL_FIRE),
-				this._regenState.mpRegenType(), this._inventory.getWeight182(), this._food);
+				this._regenState.mpRegenType(), this._inventory.getWeight182(), this.get_food());
 	}
 
 	// HP自然回復 MP自然回復
@@ -3451,48 +3452,46 @@ public int getrenwu5() {
 		this._advenStatsState.setElixirStats(i);
 	}
 
-	private int _elfAttr; // ● エルフの属性
+	// 人物檔案雜項狀態零件（實體拆解第三十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcProfileState _profileState = new PcProfileState();
 
 	/**
 	 * 精靈屬性
 	 * @return
 	 */
 	public int getElfAttr() {
-		return this._elfAttr;
+		return this._profileState.getElfAttr();
 	}
 
 	public void setElfAttr(final int i) {
-		this._elfAttr = i;
+		this._profileState.setElfAttr(i);
 	}
 
-	private int _expRes; // ● EXP復舊
 
 	public int getExpRes() {
-		return this._expRes;
+		return this._profileState.getExpRes();
 	}
 
 	public void setExpRes(final int i) {
-		this._expRes = i;
+		this._profileState.setExpRes(i);
 	}
 
-	private int _partnerId; // ● 結婚相手
 
 	public int getPartnerId() {
-		return this._partnerId;
+		return this._profileState.getPartnerId();
 	}
 
 	public void setPartnerId(final int i) {
-		_partnerId = i;
+		this._profileState.setPartnerId(i);
 	}
 
-	private int _onlineStatus; // 人物連線狀態
 
 	/**
 	 * 人物連線狀態
 	 * @return
 	 */
 	public int getOnlineStatus() {
-		return _onlineStatus;
+		return this._profileState.getOnlineStatus();
 	}
 
 	/**
@@ -3500,27 +3499,25 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setOnlineStatus(final int i) {
-		_onlineStatus = i;
+		this._profileState.setOnlineStatus(i);
 	}
 
-	private int _homeTownId; // ● 
 
 	public int getHomeTownId() {
-		return _homeTownId;
+		return this._profileState.getHomeTownId();
 	}
 
 	public void setHomeTownId(final int i) {
-		_homeTownId = i;
+		this._profileState.setHomeTownId(i);
 	}
 
-	private int _contribution; // 貢獻度
 
 	/**
 	 * 貢獻度
 	 * @return
 	 */
 	public int getContribution() {
-		return this._contribution;
+		return this._profileState.getContribution();
 	}
 
 	/**
@@ -3528,17 +3525,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setContribution(final int i) {
-		this._contribution = i;
+		this._profileState.setContribution(i);
 	}
 
-	private int _hellTime;// 地獄滯留時間
 
 	/**
 	 * 地獄滯留時間
 	 * @return
 	 */
 	public int getHellTime() {
-		return this._hellTime;
+		return this._profileState.getHellTime();
 	}
 
 	/**
@@ -3546,27 +3542,25 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setHellTime(final int i) {
-		this._hellTime = i;
+		this._profileState.setHellTime(i);
 	}
 
-	private boolean _banned; // ● 凍結
 
 	public boolean isBanned() {
-		return this._banned;
+		return this._profileState.isBanned();
 	}
 
 	public void setBanned(final boolean flag) {
-		this._banned = flag;
+		this._profileState.setBanned(flag);
 	}
 
-	private int _food; // ● 滿腹度
 
 	/**
 	 * 傳回滿腹度
 	 * @return
 	 */
 	public int get_food() {
-		return _food;
+		return this._profileState.get_food();
 	}
 
 	/**
@@ -3574,10 +3568,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void set_food(int i) {
-		if (i > 225) {
-			i = 225;
-		}
-		_food = i;
+		this._profileState.set_food(i);
 	}
 
 	public L1EquipmentSlot getEquipSlot() {
@@ -3719,7 +3710,7 @@ public int getrenwu5() {
 	 * @param contribution
 	 */
 	public synchronized void addContribution(final int contribution) {
-		_contribution += contribution;
+		this._profileState.addContribution(contribution);
 	}
 
 	/**
