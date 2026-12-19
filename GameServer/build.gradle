@@ -600,6 +600,12 @@ task runCharacterCurrentHpMpStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterCurrentHpMpStateTest"
 }
+task runNpcRandomMoveStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcRandomMoveStateTest (npc random move boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcRandomMoveStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

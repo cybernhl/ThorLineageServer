@@ -94,11 +94,8 @@ public class L1NpcInstance extends L1Character {
 	// 對像初發見。（用）
 	private boolean firstFound = true;
 
-	// 隨機移動距離
-	private int _randomMoveDistance = 0;
-
-	// 隨機移動方向
-	private int _randomMoveDirection = 0;
+	// NPC 隨機移動零件（實體拆解第九十四輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final NpcRandomMoveState _randomMoveState = new NpcRandomMoveState();
 
 	/**
 	 * NPC對話判斷
@@ -816,20 +813,20 @@ public class L1NpcInstance extends L1Character {
 				if ((mobGroupInfo == null) || ((mobGroupInfo != null) && mobGroupInfo.isLeader(this))) {
 
 					// 如果移動距離已經為0 重新定義隨機移動
-					if (_randomMoveDistance == 0) {
+					if (this._randomMoveState.getRandomMoveDistance() == 0) {
 						// 產生移動距離
-						_randomMoveDistance = _random.nextInt(3) + 1;
+						this._randomMoveState.setRandomMoveDistance(_random.nextInt(3) + 1);
 						
 						// 產生移動方向(隨機數值超出7物件會暫停移動)
-						_randomMoveDirection = _random.nextInt(40);
+						this._randomMoveState.setRandomMoveDirection(_random.nextInt(40));
 						
 						// 返回出生點的判斷
 						if ((getHomeX() != 0) && (getHomeY() != 0)// 具有出生點設置
-								&& (_randomMoveDirection < 8)// 具有移動方向
+								&& (this._randomMoveState.getRandomMoveDirection() < 8)// 具有移動方向
 								/*&& (_random.nextInt(3) == 0)*/) {// 隨機產生0
 							if (_npcMove != null) {
-								_randomMoveDirection = _npcMove.moveDirection(getHomeX(), getHomeY());
-								if (_randomMoveDirection == -1) {
+								this._randomMoveState.setRandomMoveDirection(_npcMove.moveDirection(getHomeX(), getHomeY()));
+								if (this._randomMoveState.getRandomMoveDirection() == -1) {
 									if (getLocation().getLineDistance(new Point(getHomeX(), getHomeY())) > 30D) {
 										teleport(getHomeX(), getHomeY(), getHeading());
 										return true;
@@ -839,12 +836,12 @@ public class L1NpcInstance extends L1Character {
 						}
 						
 					} else {
-						_randomMoveDistance--;
+						this._randomMoveState.decrementRandomMoveDistance();
 					}
 					
 					if (_npcMove != null) {
-						if (_randomMoveDirection < 8) {
-							int dir = _npcMove.checkObject(_randomMoveDirection);
+						if (this._randomMoveState.getRandomMoveDirection() < 8) {
+							int dir = _npcMove.checkObject(this._randomMoveState.getRandomMoveDirection());
 							dir = _npcMove.openDoor(dir);
 							
 							if (dir != -1) {
