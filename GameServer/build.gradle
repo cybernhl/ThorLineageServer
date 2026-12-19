@@ -354,6 +354,12 @@ task runPcDeathPotionStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcDeathPotionStateTest"
 }
+task runPcCharResetStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcCharResetStateTest (char reset boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcCharResetStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
