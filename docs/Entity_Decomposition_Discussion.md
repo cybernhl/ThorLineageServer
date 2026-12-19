@@ -577,12 +577,22 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcActionStateTest 9 邊界值 PASS。Commit `e6bb694`，
   Build 50469973231（JDK 17/21，含新測試）／
   Smoke 50470146698 雙模式流程全串 success。tag `0.b.g`。
+- 第五十一輪（完成）：delete_time/up_hp_potion 組 → `PcDeathPotionState`
+  （死亡時間＋藥水 HP 恢復增加，原值存取無夾取）。
+  L1PcInstance 6,912 → 6,913 行（累計自 7,671 起 -758，
+  邊界隔離輪；本批四十二～五十一輪 6,938 → 6,913，-25，
+  Pc 零件 41→51 個，新增邊界測試 124 檢查全進 CI Build）。
+  PcDeathPotionStateTest 10 邊界值 PASS。Commit `728da96`；
+  首跑 Build 50470803044 JDK21 因 Maven Central 429 紅
+  （JDK17 綠，commons-codec pom），空 commit `5dae454`
+  重觸發 Build 50470963508（JDK 17/21，含新測試）／
+  Smoke 50471081011 雙模式流程全串 success。tag `0.b.h`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第五十輪後掃描）：_delete_time/_up_hp_potion、_isInCharReset/_tempLevel/_tempMaxLevel/_isSummonMonster/_isShapeChange 組、OtherName、_mode_id/_check_item/_global_time、_OtherExpByItem、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
+- 之後候選（第五十一輪後掃描）：_isInCharReset/_tempLevel/_tempMaxLevel/_isSummonMonster/_isShapeChange 組、_mode_id/_check_item/_global_time、_OtherExpByItem、OtherName、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage、_tempID/_isTeleport/_isDrink/_isGres/_isPinkName 組、invisDelayCounter、_hasteItemEquipped、_gresValid、_tempCharGfxAtDead、isLoginToServer、_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party/_accountName 等）、連線/執行緒參照（_out/_netConnection/_speed/_hardin/_showGm/AI 組）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
