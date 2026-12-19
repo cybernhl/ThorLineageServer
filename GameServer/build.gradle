@@ -246,6 +246,12 @@ task runPcBoardStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcBoardStateTest"
 }
+task runPcTempAdenaStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcTempAdenaStateTest (temp adena shop currency boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcTempAdenaStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
