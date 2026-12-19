@@ -282,6 +282,12 @@ task runPcFafurionStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcFafurionStateTest"
 }
+task runPcCardLimitStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcCardLimitStateTest (card limit no-lose boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcCardLimitStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

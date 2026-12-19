@@ -84,6 +84,7 @@ import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcBoardState;
+import com.lineage.server.model.PcCardLimitState;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDamageRecordState;
@@ -5747,34 +5748,33 @@ public int getrenwu5() {
 	}	
 	
 	/**特殊卡片限量张数**/
-	private int _CardUseCount = 0;
+	// 卡片/死亡不掉落限制零件（實體拆解第四十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcCardLimitState _cardLimitState = new PcCardLimitState();
 	/**特殊卡片限量张数**/
 	public int getCardUseCount() {
-		return _CardUseCount;
+		return this._cardLimitState.getCardUseCount();
 	}
 	/**特殊卡片限量张数**/
 	public void setCardUseCount(int i) {
-		_CardUseCount = i;
+		this._cardLimitState.setCardUseCount(i);
 	}
 	/**死亡经验值不掉落-不储存**/
-	private int _ExpNotLose = 0;
 	/**死亡经验值不掉落-不储存**/
 	public int getExpNotLose() {
-		return _ExpNotLose;
+		return this._cardLimitState.getExpNotLose();
 	}
 	/**死亡经验值不掉落-不储存**/
 	public void setExpNotLose(int i) {
-		_ExpNotLose = i;
+		this._cardLimitState.setExpNotLose(i);
 	}
 	/**死亡物品不掉落-不储存**/
-	private int _ItemNotLose = 0;
 	/**死亡物品不掉落-不储存**/
 	public int getItemNotLose() {
-		return _ItemNotLose;
+		return this._cardLimitState.getItemNotLose();
 	}
 	/**死亡物品不掉落-不储存**/
 	public void setItemNotLose(int i) {
-		_ItemNotLose = i;
+		this._cardLimitState.setItemNotLose(i);
 	}
 	/**
 	 * 取回聲望數量
