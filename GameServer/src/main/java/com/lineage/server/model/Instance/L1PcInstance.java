@@ -139,6 +139,7 @@ import com.lineage.server.model.PcTopFlagState;
 import com.lineage.server.model.PcTempAdenaState;
 import com.lineage.server.model.PcTextState;
 import com.lineage.server.model.PcTradeState;
+import com.lineage.server.model.PcWeaponPartyState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
 import com.lineage.server.model.L1ChatParty;
@@ -1190,7 +1191,6 @@ public int getrenwu5() {
 	 */
 	public L1PcInstance(ClientExecutor client) {
 		this._out = client;
-		_currentWeapon = 0;
 		_inventory = new L1PcInventory(this);
 		_dwarf = new L1DwarfInventory(this);
 		_dwarfForElf = new L1DwarfForElfInventory(this);
@@ -1287,7 +1287,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int getCurrentWeapon() {
-		return this._currentWeapon;
+		return this._weaponPartyState.getCurrentWeapon();
 	}
 
 	/**
@@ -1295,7 +1295,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setCurrentWeapon(final int i) {
-		this._currentWeapon = i;
+		this._weaponPartyState.setCurrentWeapon(i);
 	}
 
 	/**
@@ -1568,11 +1568,11 @@ public int getrenwu5() {
 	}
 
 	public int getPartyID() {
-		return this._partyID;
+		return this._weaponPartyState.getPartyID();
 	}
 
 	public void setPartyID(final int partyID) {
-		this._partyID = partyID;
+		this._weaponPartyState.setPartyID(partyID);
 	}
 
 	public int getTradeID() {
@@ -3095,14 +3095,14 @@ public int getrenwu5() {
 	private final L1Karma _karma = new L1Karma();
 	// GM 旗標零件（實體拆解第六十四輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcGmState _gmState = new PcGmState();
-	private int _currentWeapon;
+	// 武器類型/隊伍編號零件（實體拆解第六十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcWeaponPartyState _weaponPartyState = new PcWeaponPartyState();
 	private final L1PcInventory _inventory;
 	private final L1DwarfInventory _dwarf;
 	private final L1DwarfForElfInventory _dwarfForElf;
 	private L1ItemInstance _weapon;
 	private L1Party _party;
 	private L1ChatParty _chatParty;
-	private int _partyID;
 	// 交易狀態零件（實體拆解第二十八輪抽出）；上限 16 與清單本體等既有行為保留，外部介面不變。
 	private final PcTradeState _tradeState = new PcTradeState();
 	// 暫存 objid/狀態旗標零件（實體拆解第五十七輪抽出）；舊方法轉呼叫，外部介面不變。
