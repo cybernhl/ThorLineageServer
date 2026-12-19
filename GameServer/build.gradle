@@ -294,6 +294,12 @@ task runPcChangeTrackStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcChangeTrackStateTest"
 }
+task runPcTopFlagStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcTopFlagStateTest (top flag group boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcTopFlagStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

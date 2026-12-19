@@ -113,6 +113,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
+import com.lineage.server.model.PcTopFlagState;
 import com.lineage.server.model.PcTempAdenaState;
 import com.lineage.server.model.PcTradeState;
 import com.lineage.server.model.PcWeightRules;
@@ -202,33 +203,20 @@ public class L1PcInstance extends L1Character {
 
 	private static Random _random = new Random();
 	
-	private boolean _isKill = false;
+	// 頂部旗標組零件（實體拆解第四十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTopFlagState _topFlagState = new PcTopFlagState();
 
 	public boolean is_isKill() {
-		return _isKill;
+		return this._topFlagState.is_isKill();
 	}
-	
-    private boolean charSelect;
-    /** 回溯錯誤次數. */
-    private int moveErrorCount;
-    /** 回溯錯誤(正常狀態). */
-    private boolean moveStatus;
 
 	public void set_isKill(boolean _isKill) {
-		this._isKill = _isKill;
+		this._topFlagState.set_isKill(_isKill);
 	}
 
 	// HP/MP 回復狀態零件（實體拆解第十七輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcRegenState _regenState = new PcRegenState();
 
-
-	private long useSkillPacketTick = 0;
-
-	private int shopObjectId = -1;
-	private boolean isFV = false;
-
-	private boolean dropPartyMsg = false;
-	private boolean superFlyRing = false;
 	// 怪物掉落查詢零件（實體拆解第三十六輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcMobDropState _mobDropState = new PcMobDropState();
 	private LookPlayerInstance lookPlayerInstance;
@@ -271,29 +259,28 @@ public class L1PcInstance extends L1Character {
 		this._regenState.addHprAdd(add);
 	}
 	public boolean isSuprtFlyRing() {
-		return superFlyRing;
+		return this._topFlagState.isSuprtFlyRing();
 	}
 	public void setSuperFlyRing(boolean set) {
-		this.superFlyRing = set;
+		this._topFlagState.setSuperFlyRing(set);
 	}
 	public void setDropPartyMsg() {
-		this.dropPartyMsg = !this.dropPartyMsg;
-		if (this.dropPartyMsg) {
+		if (this._topFlagState.toggleDropPartyMsg()) {
 			sendPackets(new S_SystemMessage("組隊掉落訊息已經關閉"));
 		} else {
 			sendPackets(new S_SystemMessage("組隊掉落訊息已經開啟。"));
 		}
 	}
 	public final boolean isDropPartyMsg() {
-		return this.dropPartyMsg;
+		return this._topFlagState.isDropPartyMsg();
 	}
 
 	public void setFV(final boolean set) {
-		this.isFV = set;
+		this._topFlagState.setFV(set);
 	}
 
 	public boolean isFV() {
-		return this.isFV;
+		return this._topFlagState.isFV();
 	}
 
 	public boolean checkFV(final String msg) {
@@ -307,20 +294,15 @@ public class L1PcInstance extends L1Character {
 	}
 
 	public final void setShopObjectId(final int id) {
-		this.shopObjectId = id;
+		this._topFlagState.setShopObjectId(id);
 	}
-	
+
 	public final int getShopObjectId() {
-		return this.shopObjectId;
+		return this._topFlagState.getShopObjectId();
 	}
 
 	public boolean checkUseSkillPacketTick() {
-		final long now = System.currentTimeMillis();
-		if ((now - useSkillPacketTick) < 150) {
-			return false;
-		}
-		useSkillPacketTick = now;
-		return true;
+		return this._topFlagState.checkUseSkillPacketTick(System.currentTimeMillis());
 	}
 
 	public short getHpr() {
@@ -5100,7 +5082,7 @@ public int getrenwu5() {
      * @return
      */
     public int getMoveErrorCount() {
-        return moveErrorCount;
+        return this._topFlagState.getMoveErrorCount();
     }
 
     /**
@@ -5110,7 +5092,7 @@ public int getrenwu5() {
      *            - 要設置的
      */
     public void setMoveErrorCount(int moveErrorCount) {
-        this.moveErrorCount = moveErrorCount;
+        this._topFlagState.setMoveErrorCount(moveErrorCount);
     }
 
     /**
@@ -5119,7 +5101,7 @@ public int getrenwu5() {
      * @return
      */
     public boolean isMoveStatus() {
-        return moveStatus;
+        return this._topFlagState.isMoveStatus();
     }
 
     /**
@@ -5129,7 +5111,7 @@ public int getrenwu5() {
      *            - 要設置的
      */
     public void setMoveStatus(boolean moveStatus) {
-        this.moveStatus = moveStatus;
+        this._topFlagState.setMoveStatus(moveStatus);
     }
 
 	/**
@@ -5988,7 +5970,7 @@ public int getrenwu5() {
 	}
 	
 	   public boolean isCharSelect() {
-	        return charSelect;
+	        return this._topFlagState.isCharSelect();
 	    }
 	
 	   /**
