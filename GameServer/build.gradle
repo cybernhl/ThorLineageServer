@@ -78,6 +78,12 @@ task runPcSkillCooldownRulesTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcSkillCooldownRulesTest"
 }
+task runPcArmorModifiersTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcArmorModifiersTest (damage-reduction state part boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcArmorModifiersTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

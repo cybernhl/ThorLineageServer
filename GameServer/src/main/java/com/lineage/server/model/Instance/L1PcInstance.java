@@ -79,6 +79,7 @@ import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
+import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.L1ChatParty;
@@ -4718,86 +4719,34 @@ public int getrenwu5() {
 		}
 	}
 
-	private int _damageReductionByArmor = 0; // 防具增加傷害減免
+	// 傷害減免狀態零件（實體拆解第六輪抽出，設計見
+	// docs/Entity_Decomposition_Discussion.md）；舊方法轉呼叫，外部介面不變。
+	private final PcArmorModifiers _armorModifiers = new PcArmorModifiers();
 
 	public int getDamageReductionByArmor() {
-		int damageReduction = 0;
-		if (_damageReductionByArmor > 10) {
-			damageReduction = 10 + (_random.nextInt((_damageReductionByArmor - 10)) + 1);
-			
-		} else {
-			damageReduction = _damageReductionByArmor;
-		}
-		return damageReduction;
+		return this._armorModifiers.getDamageReductionByArmor(_random);
 	}
 
 	public void addDamageReductionByArmor(final int i) {
-		this._damageReductionByArmor += i;
+		this._armorModifiers.addDamageReductionByArmor(i);
 	}
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    private double _damageReductionByArmor1 = 0.0D; // 防具增加伤害减免
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    public double getDamageReductionByArmor1() {
-//        int damageReduction = 0;
-//        if (_damageReductionByArmor > 10) {
-//            damageReduction = 10 + (_random
-//                    .nextInt((_damageReductionByArmor - 10)) + 1);
-//
-//        } else {
-//            damageReduction = _damageReductionByArmor;
-//        }
-//        return damageReduction;
-    	//修正减伤不正确 QQ：403471355
-    	return this._damageReductionByArmor1;
-    }
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    public void addDamageReductionByArmor1(final int i) {
-        this._damageReductionByArmor1 += (i / 100D);
-    }
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    private double _damageReductionByArmor2 = 0.0D; // 防具增加伤害减免
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    public double getDamageReductionByArmor2() {
-//        int damageReduction = 0;
-//        if (_damageReductionByArmor > 10) {
-//            damageReduction = 10 + (_random
-//                    .nextInt((_damageReductionByArmor - 10)) + 1);
-//
-//        } else {
-//            damageReduction = _damageReductionByArmor;
-//        }
-//        return damageReduction;
-    	//修正减伤不正确 QQ：403471355
-    	return this._damageReductionByArmor2;
-    }
-    /**
-     * 强化伤害减免
-     * 
-     * @param i
-     */
-    public void addDamageReductionByArmor2(final int i) {
-        this._damageReductionByArmor2 += i;
-    }
+
+	public double getDamageReductionByArmor1() {
+		return this._armorModifiers.getDamageReductionByArmor1();
+	}
+
+	public void addDamageReductionByArmor1(final int i) {
+		this._armorModifiers.addDamageReductionByArmor1(i);
+	}
+
+	public double getDamageReductionByArmor2() {
+		return this._armorModifiers.getDamageReductionByArmor2();
+	}
+
+	public void addDamageReductionByArmor2(final int i) {
+		this._armorModifiers.addDamageReductionByArmor2(i);
+	}
+
 	private int _hitModifierByArmor = 0; // 防具增加物理命中
 	
 	public int getHitModifierByArmor() {
@@ -5999,24 +5948,21 @@ public int getrenwu5() {
 		return _magic_modifier_dmg;
 	}
 	
-	private int _reduction_dmg = 0;// 套裝減免物理傷害
-
+	// 套裝減免物理/魔法傷害狀態在 _armorModifiers（第六輪抽出），舊方法轉呼叫。
 	public void add_reduction_dmg(int add) {
-		_reduction_dmg += add;
+		this._armorModifiers.addReductionDmg(add);
 	}
 
 	public int get_reduction_dmg() {
-		return _reduction_dmg;
+		return this._armorModifiers.getReductionDmg();
 	}
 
-	private int _magic_reduction_dmg = 0;// 套裝減免魔法傷害
-	
 	public void add_magic_reduction_dmg(int add) {
-		_magic_reduction_dmg += add;
+		this._armorModifiers.addMagicReductionDmg(add);
 	}
-	
+
 	public int get_magic_reduction_dmg() {
-		return _magic_reduction_dmg;
+		return this._armorModifiers.getMagicReductionDmg();
 	}
 
 	private boolean _rname = false;// 重設名稱
