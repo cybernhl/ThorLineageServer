@@ -85,6 +85,7 @@ import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
+import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
@@ -3923,7 +3924,8 @@ public int getrenwu5() {
 		}
 	}
 
-	private boolean _ghost = false; // 鬼魂狀態
+	// 鬼魂模式狀態零件（實體拆解第十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcGhostState _ghostState = new PcGhostState();
 	
 	/**获取经验增加--不永久储存**/
 	private int _OtherExpByItem = 0;
@@ -3941,7 +3943,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isGhost() {
-		return this._ghost;
+		return this._ghostState.isGhost();
 	}
 	
 	/**
@@ -3949,17 +3951,16 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	private void setGhost(final boolean flag) {
-		this._ghost = flag;
+		this._ghostState.setGhost(flag);
 	}
 
-	private int _ghostTime = -1; // 鬼魂狀態時間
 
 	/**
 	 * 鬼魂狀態時間
 	 * @return
 	 */
 	public int get_ghostTime() {
-		return this._ghostTime;
+		return this._ghostState.get_ghostTime();
 	}
 	
 	/**
@@ -3967,17 +3968,16 @@ public int getrenwu5() {
 	 * @param ghostTime
 	 */
 	public void set_ghostTime(final int ghostTime) {
-		this._ghostTime = ghostTime;
+		this._ghostState.set_ghostTime(ghostTime);
 	}
 
-	private boolean _ghostCanTalk = true; // 鬼魂狀態NPC對話允許
 
 	/**
 	 * 鬼魂狀態NPC對話允許
 	 * @return
 	 */
 	public boolean isGhostCanTalk() {
-		return this._ghostCanTalk;
+		return this._ghostState.isGhostCanTalk();
 	}
 
 	/**
@@ -3985,17 +3985,16 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	private void setGhostCanTalk(final boolean flag) {
-		this._ghostCanTalk = flag;
+		this._ghostState.setGhostCanTalk(flag);
 	}
 
-	private boolean _isReserveGhost = false; // 準備鬼魂狀態解除
 
 	/**
 	 * 準備鬼魂狀態解除
 	 * @return
 	 */
 	public boolean isReserveGhost() {
-		return this._isReserveGhost;
+		return this._ghostState.isReserveGhost();
 	}
 
 	/**
@@ -4003,7 +4002,7 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	private void setReserveGhost(final boolean flag) {
-		this._isReserveGhost = flag;
+		this._ghostState.setReserveGhost(flag);
 	}
 
 	/**
@@ -4031,10 +4030,7 @@ public int getrenwu5() {
 			return;
 		}
 		this.setGhost(true);
-		this._ghostSaveLocX = this.getX();
-		this._ghostSaveLocY = this.getY();
-		this._ghostSaveMapId = this.getMapId();
-		this._ghostSaveHeading = this.getHeading();
+		this._ghostState.saveLocation(this.getX(), this.getY(), this.getMapId(), this.getHeading());
 		this.setGhostCanTalk(canTalk);
 		L1Teleport.teleport(this, locx, locy, mapid, 5, true);
 		if (sec > 0) {
@@ -4047,8 +4043,8 @@ public int getrenwu5() {
 	 */
 	public void makeReadyEndGhost() {
 		this.setReserveGhost(true);
-		L1Teleport.teleport(this, this._ghostSaveLocX, this._ghostSaveLocY,
-				this._ghostSaveMapId, this._ghostSaveHeading, true);
+		L1Teleport.teleport(this, this._ghostState.getGhostSaveLocX(), this._ghostState.getGhostSaveLocY(),
+				this._ghostState.getGhostSaveMapId(), this._ghostState.getGhostSaveHeading(), true);
 	}
 
 	/**
@@ -4061,10 +4057,6 @@ public int getrenwu5() {
 		this.setReserveGhost(false);
 	}
 
-	private int _ghostSaveLocX = 0;
-	private int _ghostSaveLocY = 0;
-	private short _ghostSaveMapId = 0;
-	private int _ghostSaveHeading = 0;
 
 	/**
 	 * 地獄以外居地獄強制移動
