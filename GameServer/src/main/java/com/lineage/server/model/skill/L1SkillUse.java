@@ -2350,7 +2350,7 @@ public class L1SkillUse {
 						final L1ItemInstance item = pc.getInventory().getItem(
 								this._typeState.getItemObjId());
 						if ((item != null) && (item.getItem().getType2() == 1)) {
-							final int itemthis._typeState.setType(item.getItem().getType2());
+							final int item_type = item.getItem().getType2();
 							final int safe_enchant = item.getItem().get_safeenchant();
 							final int enchant_level = item.getEnchantLevel();
 							String item_name = item.getName();
@@ -2360,7 +2360,7 @@ public class L1SkillUse {
 							} else if (safe_enchant == 0) { // 安全圈+0
 								pc.sendPackets( // \f1何起。
 										new S_ServerMessage(79));
-							} else if ((itemthis._typeState.getType() == 1) && (enchant_level == 0)) {
+							} else if ((item_type == 1) && (enchant_level == 0)) {
 								if (!item.isIdentified()) {// 未鑒定
 									pc.sendPackets( // \f1%0%2%1光。
 											new S_ServerMessage(161, item_name,
