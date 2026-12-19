@@ -171,8 +171,12 @@ reduction／magic 兩欄獨立累積不互串。
 
 ### 下一輪候選（掃描結果）
 
-- 第七輪：經驗懲罰/恢復比率表（deathPenalty/resExp 的等級 switch，
-  純函數 level+needExp→exp，邊界 10/11、44/45…49/50 清楚）→ PcExpPenaltyRules。
+- 第七輪（完成）：經驗懲罰/恢復比率表 → `PcExpPenaltyRules`
+  （deathPenaltyExp/resExpAmount(level, needExp)，ExpTable 查詢與 addExp
+  留 L1PcInstance；兩表低等級不對稱——懲罰 1-10 為 0、恢復 1-44 為 5%——原樣保留）。
+  L1PcInstance 7,538 → 7,462 行（-76，累計 -209）。
+  PcExpPenaltyRulesTest 23 邊界值 PASS。Commit `5ed4b70`，
+  Build 50416377445／Smoke 50416381125 雙模式 success。tag `0.0.p`。
 - 第八輪：屬性抗性係數（receiveDamage(attr) 的 resist→coefficient，
   純函數，含係數 <=0 不套用的既有行為）→ PcElementalResistRules。
 - 之後候選：PK 正義值懲罰公式（兩處重複、嵌在死亡處理內）、
