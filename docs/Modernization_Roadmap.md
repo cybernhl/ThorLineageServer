@@ -153,7 +153,7 @@ L1ItemInstance 1,958。估計隨掃描修正。
 L1Character 2,580 → 2,417 行（-163，4 零件）、
 L1ItemInstance 1,958 → 1,955（2 零件）、L1NpcInstance
 2,779 → 2,774（2 零件）、World 1,102 → 1,101、
-L1SkillUse 3,126 → 3,122，新增邊界測試 146 檢查；
+L1SkillUse 3,126 → 3,122，新增邊界測試 159 檢查；
 L1PcInstance 維持 6,909 行（71 零件，facade 化評估點）。
 C_NPCAction 4,290 行無狀態欄位、屬封包分派，需行為
 拆分評估而非狀態零件。全程合計估計修正為約 15–80 輪
