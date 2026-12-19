@@ -90,6 +90,12 @@ task runPcExpPenaltyRulesTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcExpPenaltyRulesTest"
 }
+task runPcElementalResistRulesTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcElementalResistRulesTest (elemental resist coefficient boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcElementalResistRulesTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

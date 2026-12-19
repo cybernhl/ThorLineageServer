@@ -80,6 +80,7 @@ import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcArmorModifiers;
+import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
@@ -2165,21 +2166,7 @@ public int getrenwu5() {
 			break;
 		}
 		
-		int resistFloor = (int) (0.32 * Math.abs(resist));
-		if (resist >= 0) {
-			resistFloor *= 1;
-
-		} else {
-			resistFloor *= -1;
-		}
-		
-		final double attrDeffence = resistFloor / 32.0;
-		
-		double coefficient = (1.0 - attrDeffence + 3.0 / 32.0);//0.09375
-
-		if (coefficient > 0) {
-			damage *= coefficient;
-		}
+		damage = PcElementalResistRules.applyResist(damage, resist);
 		this.receiveDamage(attacker, damage, false, false);
 	}
 
