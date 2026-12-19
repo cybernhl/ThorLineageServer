@@ -770,6 +770,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Maven Central 429 紅、空 commit `8aa4bda` 重觸發。
   Commit `9a02c95`，Build 50513776037（JDK 17/21，含新測試）／
   Smoke 50513780116 雙模式流程全串 success。tag `0.c.o`。
+- 第八十五輪（完成）：L1NpcInstance spawn 組
+  → `NpcSpawnState`。L1NpcInstance 2,774 → 2,770 行。
+  NpcSpawnStateTest 16 邊界值 PASS。Commit `d3a9f0d`，
+  Build 50514439173（JDK 17/21，含新測試）／
+  Smoke 50514443598 雙模式流程全串 success。tag `0.c.p`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
