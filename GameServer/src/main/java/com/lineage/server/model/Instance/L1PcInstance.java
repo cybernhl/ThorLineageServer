@@ -126,6 +126,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
+import com.lineage.server.model.PcTempFlagState;
 import com.lineage.server.model.PcTopFlagState;
 import com.lineage.server.model.PcTempAdenaState;
 import com.lineage.server.model.PcTextState;
@@ -1588,7 +1589,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int getTempID() {
-		return this._tempID;
+		return this._tempFlagState.getTempID();
 	}
 
 	/**
@@ -1596,7 +1597,7 @@ public int getrenwu5() {
 	 * @param tempID
 	 */
 	public void setTempID(final int tempID) {
-		this._tempID = tempID;
+		this._tempFlagState.setTempID(tempID);
 	}
 
 	/**
@@ -1604,7 +1605,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isTeleport() {
-		return this._isTeleport;
+		return this._tempFlagState.isTeleport();
 	}
 
 	/**
@@ -1615,7 +1616,7 @@ public int getrenwu5() {
 		if (flag) {
 			this.setNowTarget(null);// 解除目前攻擊目標設置
 		}
-		this._isTeleport = flag;
+		this._tempFlagState.setTeleport(flag);
 	}
 
 	/**
@@ -1623,7 +1624,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isDrink() {
-		return this._isDrink;
+		return this._tempFlagState.isDrink();
 	}
 
 	/**
@@ -1631,15 +1632,15 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	public void setDrink(final boolean flag) {
-		this._isDrink = flag;
+		this._tempFlagState.setDrink(flag);
 	}
 
 	public boolean isGres() {
-		return this._isGres;
+		return this._tempFlagState.isGres();
 	}
 
 	public void setGres(final boolean flag) {
-		this._isGres = flag;
+		this._tempFlagState.setGres(flag);
 	}
 
 	/**
@@ -1647,7 +1648,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isPinkName() {
-		return this._isPinkName;
+		return this._tempFlagState.isPinkName();
 	}
 
 	/**
@@ -1655,7 +1656,7 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	public void setPinkName(final boolean flag) {
-		this._isPinkName = flag;
+		this._tempFlagState.setPinkName(flag);
 	}
 
 	// 個人商店狀態零件（實體拆解第二十七輪抽出）；清單回傳本體等既有行為保留，外部介面不變。
@@ -3099,11 +3100,8 @@ public int getrenwu5() {
 	private int _partyID;
 	// 交易狀態零件（實體拆解第二十八輪抽出）；上限 16 與清單本體等既有行為保留，外部介面不變。
 	private final PcTradeState _tradeState = new PcTradeState();
-	private int _tempID;
-	private boolean _isTeleport = false;
-	private boolean _isDrink = false;
-	private boolean _isGres = false;
-	private boolean _isPinkName = false;
+	// 暫存 objid/狀態旗標零件（實體拆解第五十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTempFlagState _tempFlagState = new PcTempFlagState();
 	private L1PcQuest _quest;
 	private L1ActionPc _action;
 	private L1ActionPet _actionPet;
