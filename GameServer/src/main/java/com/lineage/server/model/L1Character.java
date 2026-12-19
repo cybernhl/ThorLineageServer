@@ -1548,23 +1548,23 @@ public class L1Character extends L1Object {
 		this._registState.addRegistBlind(i);
 	}
 
-	private double chit = 0.0;
+	// 戰鬥修正零件（實體拆解第七十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterCombatModifierState _combatModifierState = new CharacterCombatModifierState();
+
 	public final double getChit() {
-		return this.chit;
+		return this._combatModifierState.getChit();
 	}
 	public final void addChit(final double add) {
-		this.chit += add;
+		this._combatModifierState.addChit(add);
 	}
 
-	private int _dmgup = 0; // ● 補正（-128～127）
-	private int _trueDmgup = 0; // ● 本當補正
 
 	/**
 	 * 傷害增加
 	 * @return
 	 */
 	public int getDmgup() {
-		return this._dmgup;
+		return this._combatModifierState.getDmgup();
 	} // 使用
 
 	/**
@@ -1572,25 +1572,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addDmgup(final int i) {
-		this._trueDmgup += i;
-		if (this._trueDmgup >= 127) {
-			this._dmgup = 127;
-		} else if (this._trueDmgup <= -128) {
-			this._dmgup = -128;
-		} else {
-			this._dmgup = this._trueDmgup;
-		}
+		this._combatModifierState.addDmgup(i);
 	}
 
-	private int _bowDmgup = 0; // ● 弓補正（-128～127）
-	private int _trueBowDmgup = 0; // ● 本當弓補正
 
 	/**
 	 * 遠距離傷害增加
 	 * @return
 	 */
 	public int getBowDmgup() {
-		return this._bowDmgup;
+		return this._combatModifierState.getBowDmgup();
 	} // 使用
 
 	/**
@@ -1598,25 +1589,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addBowDmgup(final int i) {
-		this._trueBowDmgup += i;
-		if (this._trueBowDmgup >= 127) {
-			this._bowDmgup = 127;
-		} else if (this._trueBowDmgup <= -128) {
-			this._bowDmgup = -128;
-		} else {
-			this._bowDmgup = this._trueBowDmgup;
-		}
+		this._combatModifierState.addBowDmgup(i);
 	}
 
-	private int _hitup = 0; // ● 命中補正（-128～127）
-	private int _trueHitup = 0; // ● 本當命中補正
 
 	/**
 	 * 命中增加
 	 * @return
 	 */
 	public int getHitup() {
-		return this._hitup;
+		return this._combatModifierState.getHitup();
 	} // 使用
 
 	/**
@@ -1624,25 +1606,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addHitup(final int i) {
-		this._trueHitup += i;
-		if (this._trueHitup >= 127) {
-			this._hitup = 127;
-		} else if (this._trueHitup <= -128) {
-			this._hitup = -128;
-		} else {
-			this._hitup = this._trueHitup;
-		}
+		this._combatModifierState.addHitup(i);
 	}
 
-	private int _bowHitup = 0; // ● 弓命中補正（-128～127）
-	private int _trueBowHitup = 0; // ● 本當弓命中補正
 
 	/**
 	 * 遠距離命中增加
 	 * @return
 	 */
 	public int getBowHitup() {
-		return this._bowHitup;
+		return this._combatModifierState.getBowHitup();
 	} // 使用
 
 	/**
@@ -1650,18 +1623,9 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addBowHitup(final int i) {
-		this._trueBowHitup += i;
-		if (this._trueBowHitup >= 127) {
-			this._bowHitup = 127;
-		} else if (this._trueBowHitup <= -128) {
-			this._bowHitup = -128;
-		} else {
-			this._bowHitup = this._trueBowHitup;
-		}
+		this._combatModifierState.addBowHitup(i);
 	}
 
-	private int _mr = 0; // ● 魔法防禦（0～）
-	private int _trueMr = 0; // ● 本當魔法防禦
 
 	/**
 	 * 魔防
@@ -1669,14 +1633,14 @@ public class L1Character extends L1Object {
 	 */
 	public int getMr() {
 		if (this.hasSkillEffect(ERASE_MAGIC) == true) {// 魔法消除
-			return this._mr >> 2;// / 4;
+			return this._combatModifierState.getMr() >> 2;// / 4;
 		} else {
-			return this._mr;
+			return this._combatModifierState.getMr();
 		}
 	} // 使用
 
 	public int getTrueMr() {
-		return this._trueMr;
+		return this._combatModifierState.getTrueMr();
 	} // 
 
 	/**
@@ -1684,22 +1648,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addMr(final int i) {
-		this._trueMr += i;
-		if (this._trueMr <= 0) {
-			this._mr = 0;
-		} else {
-			this._mr = this._trueMr;
-		}
+		this._combatModifierState.addMr(i);
 	}
 
-	private int _sp = 0; // ● 增加ＳＰ
 
 	/**
 	 * 魔功
 	 * @return
 	 */
 	public int getSp() {
-		return this.getTrueSp() + this._sp;
+		return this.getTrueSp() + this._combatModifierState.getSpAdd();
 	}
 
 	/**
@@ -1715,7 +1673,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addSp(final int i) {
-		this._sp += i;
+		this._combatModifierState.addSp(i);
 	}
 
 	private boolean _isDead; // 死亡狀態
@@ -2126,12 +2084,7 @@ public class L1Character extends L1Object {
 	}
 
 	public void setMr(final int i) {
-		this._trueMr = i;
-		if (this._trueMr <= 0) {
-			this._mr = 0;
-		} else {
-			this._mr = this._trueMr;
-		}
+		this._combatModifierState.setMr(i);
 	}
 
 	/**
