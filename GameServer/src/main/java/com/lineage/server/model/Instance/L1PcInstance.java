@@ -79,6 +79,7 @@ import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
+import com.lineage.server.model.PcActionState;
 import com.lineage.server.model.PcAdvenStatsState;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
@@ -5295,14 +5296,15 @@ public int getrenwu5() {
 		return proc;
 	}
 
-	private int _actionId = -1;// 角色表情動作代號
+	// 表情動作/解除卡點零件（實體拆解第五十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcActionState _actionState = new PcActionState();
 	
 	/**
 	 * 角色表情動作代號
 	 * @param actionId
 	 */
 	public void set_actionId(int actionId) {
-		_actionId = actionId;
+		this._actionState.set_actionId(actionId);
 	}
 	
 	/**
@@ -5310,7 +5312,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int get_actionId() {
-		return _actionId;
+		return this._actionState.get_actionId();
 	}
 
 	private Chapter01R _hardin = null;// 哈汀副本線程
@@ -5331,14 +5333,13 @@ public int getrenwu5() {
 		return _hardin;
 	}
 
-	private int _unfreezingTime = 0;// 解除人物卡點
 	
 	public void set_unfreezingTime(int i) {
-		_unfreezingTime = i;
+		this._actionState.set_unfreezingTime(i);
 	}
 	
 	public int get_unfreezingTime() {
-		return _unfreezingTime;
+		return this._actionState.get_unfreezingTime();
 	}
 
 	public void add_magic_modifier_dmg(int add) {
