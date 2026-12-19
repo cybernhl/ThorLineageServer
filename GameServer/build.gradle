@@ -594,6 +594,12 @@ task runCharacterKnownStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterKnownStateTest"
 }
+task runCharacterCurrentHpMpStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterCurrentHpMpStateTest (character current hp/mp boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterCurrentHpMpStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
