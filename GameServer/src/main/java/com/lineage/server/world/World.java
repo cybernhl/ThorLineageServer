@@ -1023,7 +1023,8 @@ public class World {
 		return _visibleObjects.get(new Integer(mapId));
 	}
 
-	private int _weather = 4;// 世界天氣狀況
+	// 世界旗標零件（實體拆解第八十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final WorldFlagState _flagState = new WorldFlagState();
 
 	/**
 	 * 世界天氣狀況
@@ -1031,7 +1032,7 @@ public class World {
 	 * @param weather
 	 */
 	public void setWeather(final int weather) {
-		_weather = weather;
+		this._flagState.setWeather(weather);
 	}
 
 	/**
@@ -1040,10 +1041,9 @@ public class World {
 	 * @return
 	 */
 	public int getWeather() {
-		return _weather;
+		return this._flagState.getWeather();
 	}
 
-	private boolean _worldChatEnabled = true;// 允許廣播
 
 	/**
 	 * 允許廣播
@@ -1051,7 +1051,7 @@ public class World {
 	 * @param flag
 	 */
 	public void set_worldChatElabled(final boolean flag) {
-		_worldChatEnabled = flag;
+		this._flagState.set_worldChatElabled(flag);
 	}
 
 	/**
@@ -1060,17 +1060,16 @@ public class World {
 	 * @return true允許 false不允許
 	 */
 	public boolean isWorldChatElabled() {
-		return _worldChatEnabled;
+		return this._flagState.isWorldChatElabled();
 	}
 
-	private boolean _processingContributionTotal = false;// 計算貢獻度
 
 	/**
 	 * 計算貢獻度
 	 * @param flag
 	 */
 	public void setProcessingContributionTotal(final boolean flag) {
-		_processingContributionTotal = flag;
+		this._flagState.setProcessingContributionTotal(flag);
 	}
 
 	/**
@@ -1078,7 +1077,7 @@ public class World {
 	 * @return
 	 */
 	public boolean isProcessingContributionTotal() {
-		return _processingContributionTotal;
+		return this._flagState.isProcessingContributionTotal();
 	}
 
 	/**
