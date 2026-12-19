@@ -131,6 +131,7 @@ import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcRocksPrisonState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
+import com.lineage.server.model.PcSkillListState;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
 import com.lineage.server.model.PcTempCharGfxState;
@@ -526,7 +527,7 @@ public class L1PcInstance extends L1Character {
 		OnlineGiftSet.remove(this);
 		
 		// 清空清單資料
-		ListMapUtil.clear(_skillList);
+		ListMapUtil.clear(this._skillListState.getSkillList());
 		ListMapUtil.clear(this.getSellList());
 		ListMapUtil.clear(this.getBuyList());
 		ListMapUtil.clear(this.get_trade_items());
@@ -1135,8 +1136,8 @@ public int getrenwu5() {
 		this.sendVisualEffect();
 	}
 
-	// 可用技能編號列表
-	private ArrayList<Integer> _skillList = new ArrayList<Integer>();
+	// 可用技能編號列表零件（實體拆解第六十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcSkillListState _skillListState = new PcSkillListState();
 
 	/**
 	 * 加入技能編號列表
@@ -1155,9 +1156,7 @@ public int getrenwu5() {
 //				}
 //				break;
 //		}
-		if (!this._skillList.contains(new Integer(new_skill_id))) {
-			this._skillList.add(new Integer(new_skill_id));
-		}
+		this._skillListState.setSkillMastery(new_skill_id);
 	}
 
 	/**
@@ -1165,9 +1164,7 @@ public int getrenwu5() {
 	 * @param skillid
 	 */
 	public void removeSkillMastery(final int skillid) {
-		if (this._skillList.contains(new Integer(skillid))) {
-			this._skillList.remove(new Integer(skillid));
-		}
+		this._skillListState.removeSkillMastery(skillid);
 	}
 
 	/**
@@ -1176,14 +1173,14 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isSkillMastery(final int skillid) {
-		return this._skillList.contains(new Integer(skillid));
+		return this._skillListState.isSkillMastery(skillid);
 	}
 
 	/**
 	 * 清空
 	 */
 	public void clearSkillMastery() {
-		this._skillList.clear();
+		this._skillListState.clearSkillMastery();
 	}
 
 	/**
@@ -2762,7 +2759,7 @@ public int getrenwu5() {
 		 */
 		private void lostSkillRate() {
 			// 人物擁有技能數量
-			int skillCount = _skillList.size();
+			int skillCount = this._skillListState.size();
 			
 			// 技能數量大於0
 			if (skillCount > 0) {
@@ -2833,11 +2830,11 @@ public int getrenwu5() {
 	private void delSkill(final int count) {
 		for (int i = 0; i < count; i++) {
 			// 隨機取得 INDEX 位置點
-			int index = _random.nextInt(this._skillList.size());
+			int index = _random.nextInt(this._skillListState.size());
 			// 取回隨機位置點技能編號
-			Integer skillid = _skillList.get(index);
+			Integer skillid = this._skillListState.get(index);
 			
-			if (this._skillList.remove(skillid)) {
+			if (this._skillListState.removeSkillId(skillid)) {
 				final L1Skills skill = SkillsTable.get().getTemplate(skillid);
 				if (skill != null) {
 					WriteLogTxt.OtherLog("死亡處罰技能掉落", "玩家" + ":【 " + L1PcInstance.this.getName() + " 】 " + "死亡遺失技能" + "【 "
