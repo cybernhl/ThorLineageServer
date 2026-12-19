@@ -101,6 +101,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
+import com.lineage.server.model.PcTradeState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
 import com.lineage.server.model.L1ChatParty;
@@ -518,7 +519,7 @@ public class L1PcInstance extends L1Character {
 		ListMapUtil.clear(_skillList);
 		ListMapUtil.clear(this.getSellList());
 		ListMapUtil.clear(this.getBuyList());
-		ListMapUtil.clear(_trade_items);
+		ListMapUtil.clear(this.get_trade_items());
 	}
 	
 	/**时间地图状态*/
@@ -1571,19 +1572,19 @@ public int getrenwu5() {
 	}
 
 	public int getTradeID() {
-		return this._tradeID;
+		return this._tradeState.getTradeID();
 	}
 
 	public void setTradeID(final int tradeID) {
-		this._tradeID = tradeID;
+		this._tradeState.setTradeID(tradeID);
 	}
 
 	public void setTradeOk(final boolean tradeOk) {
-		this._tradeOk = tradeOk;
+		this._tradeState.setTradeOk(tradeOk);
 	}
 
 	public boolean getTradeOk() {
-		return this._tradeOk;
+		return this._tradeState.getTradeOk();
 	}
 
 	/**
@@ -3105,8 +3106,8 @@ public int getrenwu5() {
 	private L1Party _party;
 	private L1ChatParty _chatParty;
 	private int _partyID;
-	private int _tradeID;
-	private boolean _tradeOk;
+	// 交易狀態零件（實體拆解第二十八輪抽出）；上限 16 與清單本體等既有行為保留，外部介面不變。
+	private final PcTradeState _tradeState = new PcTradeState();
 	private int _tempID;
 	private boolean _isTeleport = false;
 	private boolean _isDrink = false;
@@ -5476,18 +5477,13 @@ public int getrenwu5() {
 		_repass = b;
 	}
 	
-	// 交易物品暫存
-	private ArrayList<L1TradeItem> _trade_items = new ArrayList<L1TradeItem>();
 	
 	/**
 	 * 加入交易物品暫存
 	 * @param info
 	 */
 	public void add_trade_item(L1TradeItem info) {
-		if (_trade_items.size() == 16) {
-			return;
-		}
-		_trade_items.add(info);
+		this._tradeState.add_trade_item(info);
 	}
 	
 	/**
@@ -5495,15 +5491,14 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public ArrayList<L1TradeItem> get_trade_items() {
-		return _trade_items;
+		return this._tradeState.get_trade_items();
 	}
 	
 	/**
 	 * 清空交易物品暫存
 	 */
 	public void get_trade_clear() {
-		_tradeID = 0;
-		_trade_items.clear();
+		this._tradeState.get_trade_clear();
 	}
 
 	private int _mode_id = 0;// 記錄選取位置
