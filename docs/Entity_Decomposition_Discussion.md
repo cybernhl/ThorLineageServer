@@ -512,12 +512,22 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcChangeTrackStateTest 17 邊界值 PASS。Commit `f0b2c47`，
   Build 50461634208（JDK 17/21，含新測試）／
   Smoke 50461637566 雙模式流程全串 success。tag `0.a.x`。
+- 第四十二輪（完成）：頂部旗標組 → `PcTopFlagState`
+  （_isKill/charSelect/moveErrorCount/moveStatus/
+  useSkillPacketTick/shopObjectId/isFV/dropPartyMsg/superFlyRing；
+  charSelect 無 setter 恆 false、shopObjectId 初始 -1、
+  技能封包間隔 <150ms 擋且不更新、dropPartyMsg toggle
+  封包留原處、isSuprtFlyRing 拼字保留）。
+  L1PcInstance 6,938 → 6,920 行（累計自 7,671 起 -751）。
+  PcTopFlagStateTest 27 邊界值 PASS。Commit `d4182a1`，
+  Build 50463501636（JDK 17/21，含新測試）／
+  Smoke 50463663674 雙模式流程全串 success。tag `0.a.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第四十一輪後掃描）：頂部旗標組（_isKill/charSelect/moveErrorCount/moveStatus/useSkillPacketTick/shopObjectId/isFV/dropPartyMsg/superFlyRing）、_isCHAOTIC、fight/callClan 組（_fightId/_callClanId/_callClanHeading）、_isInCharReset/_tempLevel、_text/_textByte、_oleLocX/Y、_actionId/_unfreezingTime、rname/retitle/repass 組、_delete_time/_up_hp_potion、OtherName、_check_item/_global_time、_pvp、_OtherExpByItem、_lastPk/_lastPkForElf、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
+- 之後候選（第四十二輪後掃描）：_isCHAOTIC、fight/callClan 組（_fightId/_callClanId/_callClanHeading）、_text/_textByte、rname/retitle/repass 組、_pvp、_lastPk/_lastPkForElf、_oleLocX/Y、_actionId/_unfreezingTime、_delete_time/_up_hp_potion、_isInCharReset/_tempLevel/_tempMaxLevel/_isSummonMonster/_isShapeChange 組、OtherName、_mode_id/_check_item/_global_time、_OtherExpByItem、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
