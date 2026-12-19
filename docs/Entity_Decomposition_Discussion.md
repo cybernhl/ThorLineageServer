@@ -840,6 +840,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   11 邊界值 PASS。Commit `7660e24`，Build 50523679751
   （JDK 17/21，含新測試）／Smoke 50523683043 雙模式流程
   全串 success。tag `0.d.a`。
+- 第九十七輪（完成）：L1SkillUse 施放類型組
+  → `SkillUseTypeState`。L1SkillUse 3,119 → 3,117 行。
+  SkillUseTypeStateTest 13 邊界值 PASS；首跑正則誤改
+  item_type 致 Build/Smoke 紅，修正 `2f92043` 後
+  Build 50526748207（JDK 17/21，含新測試）／
+  Smoke 50526752210 雙模式流程全串 success。tag `0.d.b`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
