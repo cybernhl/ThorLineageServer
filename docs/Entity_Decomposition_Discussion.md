@@ -255,11 +255,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   2000/1901/1900/100/99/1 表階梯、0/負/>2000 查無值、負傷害原樣）。
   Commit `ed5d53d`，Build 50421679601（JDK 17/21，含新測試）／
   Smoke 50421880233 雙模式流程全串 success。tag `0.0.t`。
-- 之後候選：負重狀態組（_weightUP 比例＋_weightReduction＋
-  original Str/Con 減重，比照狀態零件形狀）、_magic_modifier_dmg
-  與套裝 modifier 鄰近組、original/base 能力 reset 組
-  （L1PcOriginal 相關，邊界需先掃描）、regen 狀態組；
-  L1Character 的屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十二輪（完成）：負重狀態組 → `PcWeightState`
+  （_weightUP 比例初始 1.0、add 以 i/100 累加；_weightReduction；
+  original Str/Con 減重由 resetOriginal*WeightReduction 依
+  L1PcOriginal 計算後 set 回零件。舊方法轉呼叫，
+  L1EquipmentSlot/Doll_Weight/技能寫入與 getMaxWeight 讀取零改動）。
+  L1PcInstance 7,396 → 7,376 行（-20，累計自 7,671 起 -295）。
+  PcWeightStateTest 17 邊界值 PASS（初始、比例加卸、負值無夾取、
+  減重疊加、original 兩欄獨立）。Commit `87ee01b`，
+  Build 50440441345（JDK 17/21，含新測試）／
+  Smoke 50440443871 雙模式流程全串 success。tag `0.0.u`。
+- 之後候選：_magic_modifier_dmg 鄰近組（套裝魔傷/副助減免/迴避/經驗增加）、機率 modifier 組（dmgAdd/dmgDowe）、original 能力補正組、base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
