@@ -632,12 +632,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcTempCharGfxStateTest 5 邊界值 PASS（setter 仍 private；commit message 誤記 6,914 更正於此）。Commit `e532205`，
   Build 50488455358（JDK 17/21，含新測試）／
   Smoke 50488458739 雙模式流程全串 success。tag `0.b.q`。
+- 第六十一輪（完成）：isLoginToServer/isBigChat 組 → `PcLoginChatState`。
+  L1PcInstance 6,915 → 6,915 行（累計自 7,671 起 -756，邊界隔離輪）。
+  PcLoginChatStateTest 11 邊界值 PASS（本批五十二～六十一輪 6,913→6,915，+2，邊界隔離為主，Pc 零件 51→61 個，新增邊界測試 120 檢查全進 CI Build）。Commit `d5ebde0`，
+  Build 50489009911（JDK 17/21，含新測試）／
+  Smoke 50489013365 雙模式流程全串 success。tag `0.b.r`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第六十輪後掃描）：isLoginToServer/_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
+- 之後候選（第六十一輪後掃描）：_dmgbl、lookPlayerInstance/clanStatData 參照組、_gm/removePcShop/_monitor/_gmInvis/_accessLevel 組、AI 組（move/_aiRunning/_actived/_Pathfinding/_randomMoveDirection）、_currentWeapon/_partyID；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party/_accountName 等）、連線/執行緒參照（_out/_netConnection/_speed/_hardin/_showGm/_target/_tomb/_lastAttackObj）與繼承鏈中層排零件之後；其他大類別 C_NPCAction（4,290 行）、L1SkillUse（3,126）、L1NpcInstance（2,779）、L1Character（2,580）、L1ItemInstance（1,958）邊界清楚者可穿插；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
