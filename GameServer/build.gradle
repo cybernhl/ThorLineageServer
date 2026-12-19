@@ -270,6 +270,12 @@ task runPcDamageRecordStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcDamageRecordStateTest"
 }
+task runPcHardDelayStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcHardDelayStateTest (hard delay flag boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcHardDelayStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

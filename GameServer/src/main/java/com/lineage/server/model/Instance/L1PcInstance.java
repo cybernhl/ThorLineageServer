@@ -94,6 +94,7 @@ import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
+import com.lineage.server.model.PcHardDelayState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcMobDropState;
@@ -6001,7 +6002,8 @@ public int getrenwu5() {
 	   /**
 	    * 動作延時 QQ:759347094 防變檔
 	    */
-	   private boolean _isHardDelay = false;
+	   // 動作延時旗標零件（實體拆解第三十八輪抽出）；舊方法轉呼叫，外部介面不變。
+   private final PcHardDelayState _hardDelayState = new PcHardDelayState();
 
 	   /**
 	    * 設定動作延遲中
@@ -6010,7 +6012,7 @@ public int getrenwu5() {
 	    *            true:是 false:否
 	    */
 	   public void setHardDelay(final boolean flag) {
-	       _isHardDelay = flag;
+	       this._hardDelayState.setHardDelay(flag);
 	   }
 
 	   /**
@@ -6019,14 +6021,13 @@ public int getrenwu5() {
 	    * @return true:是 false:否
 	    */
 	   public boolean isHardDelay() {
-	       return _isHardDelay;
+	       return this._hardDelayState.isHardDelay();
 	   }
 
 	   /**
 	    * 技能動作延時 QQ:759347094 防變檔
 	    */
-	   private boolean _isskillHardDelay = false;
-
+	
 	   /**
 	    * 設定技能動作延遲中
 	    * 
@@ -6034,7 +6035,7 @@ public int getrenwu5() {
 	    *            true:是 false:否
 	    */
 	   public void setskillHardDelay(final boolean flag) {
-	       _isskillHardDelay = flag;
+	       this._hardDelayState.setskillHardDelay(flag);
 	       if (flag == true) {
 	       	skillHardDelay.onHardUse(this);
 	       }
@@ -6046,11 +6047,10 @@ public int getrenwu5() {
 	    * @return true:是 false:否
 	    */
 	   public boolean isskillHardDelay() {
-	       return _isskillHardDelay;
+	       return this._hardDelayState.isskillHardDelay();
 	   }
 	   protected final L1HateList _hateList = new L1HateList();// 目標清單
-	   private boolean _firstAttack = false; 
-	   protected NpcMoveExecutor _pcMove = null;// XXX
+		   protected NpcMoveExecutor _pcMove = null;// XXX
 	   private int move = 0;
 	   /**
 	    * 啟用PC AI
@@ -6599,11 +6599,11 @@ public int getrenwu5() {
 	   }
 
 	   protected void setFirstAttack(final boolean firstAttack) {
-	       this._firstAttack = firstAttack;
+	       this._hardDelayState.setFirstAttack(firstAttack);
 	   }
 
 	   protected boolean isFirstAttack() {
-	       return this._firstAttack;
+	       return this._hardDelayState.isFirstAttack();
 	   }
 
 	   /**
