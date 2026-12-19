@@ -637,6 +637,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcLoginChatStateTest 11 邊界值 PASS（本批五十二～六十一輪 6,913→6,915，+2，邊界隔離為主，Pc 零件 51→61 個，新增邊界測試 120 檢查全進 CI Build）。Commit `d5ebde0`，
   Build 50489009911（JDK 17/21，含新測試）／
   Smoke 50489013365 雙模式流程全串 success。tag `0.b.r`。
+- 第六十二輪（完成）：_dmgbl → `PcDmgblState`。
+  L1PcInstance 6,915 → 6,917 行（累計自 7,671 起 -754，邊界隔離輪）。
+  PcDmgblStateTest 6 邊界值 PASS。Commit `25fbfeb`，
+  Build 50489905978（JDK 17/21，含新測試）／
+  Smoke 50489910156 雙模式流程全串 success。tag `0.b.s`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
