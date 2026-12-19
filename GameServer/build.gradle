@@ -210,6 +210,12 @@ task runPcPrivateShopStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPrivateShopStateTest"
 }
+task runPcTradeStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcTradeStateTest (trade state boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcTradeStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
