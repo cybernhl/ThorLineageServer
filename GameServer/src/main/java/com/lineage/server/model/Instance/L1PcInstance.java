@@ -91,6 +91,7 @@ import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
+import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
@@ -5255,14 +5256,15 @@ public int getrenwu5() {
 		_shopAdenaRecord = i;
 	}
 
-	private boolean _mazu = false;// 媽祖祝福
+	// 媽祖祝福狀態零件（實體拆解第二十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcMazuState _mazuState = new PcMazuState();
 	
 	/**
 	 * 媽祖祝福
 	 * @param b
 	 */
 	public void set_mazu(boolean b) {
-		_mazu = b;
+		this._mazuState.set_mazu(b);
 	}
 
 	/**
@@ -5270,17 +5272,16 @@ public int getrenwu5() {
 	 * @return 
 	 */
 	public boolean is_mazu() {
-		return _mazu;
+		return this._mazuState.is_mazu();
 	}
 
-	private long _mazu_time = 0;// 媽祖祝福時間
 	
 	/**
 	 * 媽祖祝福時間
 	 * @return
 	 */
 	public long get_mazu_time() {
-		return _mazu_time;
+		return this._mazuState.get_mazu_time();
 	}
 	
 	/**
@@ -5288,7 +5289,7 @@ public int getrenwu5() {
 	 * @param time
 	 */
 	public void set_mazu_time(long time) {
-		_mazu_time = time;
+		this._mazuState.set_mazu_time(time);
 	}
 
 	// 機率 modifier 狀態零件（實體拆解第十四輪抽出）；擲骰判定在零件，
