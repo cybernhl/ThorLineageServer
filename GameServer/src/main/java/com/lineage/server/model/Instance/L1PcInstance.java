@@ -83,6 +83,7 @@ import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcChanceModifiers;
+import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
@@ -4718,14 +4719,15 @@ public int getrenwu5() {
 		this._tempCharGfxAtDead = i;
 	}
 
-	private boolean _isCanWhisper = true;// 全秘密語(收聽)
+	// 聊天接收/洗畫面檢查狀態零件（實體拆解第二十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcChatState _chatState = new PcChatState();
 
 	/**
 	 * 全秘密語(收聽)
 	 * @return flag true:接收 false:拒絕
 	 */
 	public boolean isCanWhisper() {
-		return this._isCanWhisper;
+		return this._chatState.isCanWhisper();
 	}
 
 	/**
@@ -4733,17 +4735,16 @@ public int getrenwu5() {
 	 * @param flag flag true:接收 false:拒絕
 	 */
 	public void setCanWhisper(final boolean flag) {
-		this._isCanWhisper = flag;
+		this._chatState.setCanWhisper(flag);
 	}
 
-	private boolean _isShowTradeChat = true;// 買賣頻道(收聽)
 
 	/**
 	 * 買賣頻道(收聽)
 	 * @return flag true:接收 false:拒絕
 	 */
 	public boolean isShowTradeChat() {
-		return this._isShowTradeChat;
+		return this._chatState.isShowTradeChat();
 	}
 
 	/**
@@ -4751,17 +4752,16 @@ public int getrenwu5() {
 	 * @param flag true:接收 false:拒絕
 	 */
 	public void setShowTradeChat(final boolean flag) {
-		this._isShowTradeChat = flag;
+		this._chatState.setShowTradeChat(flag);
 	}
 
-	private boolean _isShowWorldChat = true;// 全體聊天(收聽)
 
 	/**
 	 * 全體聊天(收聽)
 	 * @return flag true:接收 false:拒絕
 	 */
 	public boolean isShowWorldChat() {
-		return this._isShowWorldChat;
+		return this._chatState.isShowWorldChat();
 	}
 	
     private boolean _pvp = false;
@@ -4797,7 +4797,7 @@ public int getrenwu5() {
 	 * @param flag flag true:接收 false:拒絕
 	 */
 	public void setShowWorldChat(final boolean flag) {
-		this._isShowWorldChat = flag;
+		this._chatState.setShowWorldChat(flag);
 	}
 	
 	/**掛機自動技能開關**/
@@ -4831,37 +4831,17 @@ public int getrenwu5() {
 		this._fightId = i;
 	}
 
-	private byte _chatCount = 0;// 對話檢查次數
 
-	private long _oldChatTimeInMillis = 0L;// 對話檢查毫秒差
 
 	/**
 	 * 對話檢查(洗畫面)
 	 */
 	public void checkChatInterval() {
-		final long nowChatTimeInMillis = System.currentTimeMillis();
-		if (this._chatCount == 0) {
-			this._chatCount++;
-			this._oldChatTimeInMillis = nowChatTimeInMillis;
-			return;
-		}
-
-		final long chatInterval = nowChatTimeInMillis - this._oldChatTimeInMillis;
-		// 時間差異2秒以上
-		if (chatInterval > 2000) {
-			this._chatCount = 0;
-			this._oldChatTimeInMillis = 0;
-
-		} else {
-			if (this._chatCount >= 3) {
-				this.setSkillEffect(STATUS_CHAT_PROHIBITED, 120 * 1000);
-				this.sendPackets(new S_PacketBox(S_PacketBox.ICON_CHATBAN, 120));
-				// \f3因洗畫面的關係，2分鐘之內無法聊天。
-				this.sendPackets(new S_ServerMessage(153));
-				this._chatCount = 0;
-				this._oldChatTimeInMillis = 0;
-			}
-			this._chatCount++;
+		if (this._chatState.checkInterval(System.currentTimeMillis())) {
+			this.setSkillEffect(STATUS_CHAT_PROHIBITED, 120 * 1000);
+			this.sendPackets(new S_PacketBox(S_PacketBox.ICON_CHATBAN, 120));
+			// 3因洗畫面的關係，2分鐘之內無法聊天。
+			this.sendPackets(new S_ServerMessage(153));
 		}
 	}
 
