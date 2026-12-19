@@ -148,3 +148,14 @@ L1PcInstance 零件抽取估計再 0–5 輪到 facade 化評估點（原 3–8�
 之後才進 Kotlin 階段。其他大類別量測不變：C_NPCAction 4,290 行、
 L1SkillUse 3,126、L1NpcInstance 2,779、L1Character 2,580、
 L1ItemInstance 1,958。估計隨掃描修正。
+
+第八十一輪後更新（2026-12-20）：轉其他大類別一批完成。
+L1Character 2,580 → 2,417 行（-163，4 零件）、
+L1ItemInstance 1,958 → 1,955（2 零件）、L1NpcInstance
+2,779 → 2,774（2 零件）、World 1,102 → 1,101、
+L1SkillUse 3,126 → 3,122，新增邊界測試 146 檢查；
+L1PcInstance 維持 6,909 行（71 零件，facade 化評估點）。
+C_NPCAction 4,290 行無狀態欄位、屬封包分派，需行為
+拆分評估而非狀態零件。全程合計估計修正為約 15–80 輪
+（原 25–90，扣本批 10 輪），之後才進 Kotlin 階段。
+估計隨掃描修正。
