@@ -692,6 +692,15 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcKarmaExcludingStateTest 15 邊界值 PASS。Commit `3d3fe3c`，
   Build 50496282660（JDK 17/21，含新測試）／
   Smoke 50496287643 雙模式流程全串 success。tag `0.c.b`。
+- 第七十二輪（完成）：轉其他大類別，L1Character 元素抗性組
+  → `CharacterElementalResistState`。邊界掃描：L1Character 多組
+  私有真值/顯示值成對欄位僅 accessor 存取；C_NPCAction 4,290 行
+  無狀態欄位（封包分派）跳過；L1SkillUse 小旗標組、L1NpcInstance
+  AI/速度組、L1ItemInstance 魔法修正組、World 旗標組排入本批。
+  L1Character 2,580 → 2,544 行（-36）。
+  CharacterElementalResistStateTest 22 邊界值 PASS。Commit `5e57e9c`，
+  Build 50503180647（JDK 17/21，含新測試）／
+  Smoke 50503184032 雙模式流程全串 success。tag `0.c.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
