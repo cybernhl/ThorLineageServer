@@ -105,6 +105,7 @@ import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcHardDelayState;
+import com.lineage.server.model.PcHasteGresState;
 import com.lineage.server.model.PcInvisDelayState;
 import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
@@ -4180,14 +4181,15 @@ public int getrenwu5() {
 		return this._weightState.getOriginalConWeightReduction();
 	}
 
-	private int _hasteItemEquipped = 0;// 裝備有加速能力裝備(裝備數量)
+	// 加速裝備/G-RES 有效零件（實體拆解第五十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcHasteGresState _hasteGresState = new PcHasteGresState();
 
 	/**
 	 * 裝備有加速能力裝備(裝備數量)
 	 * @return
 	 */
 	public int getHasteItemEquipped() {
-		return this._hasteItemEquipped;
+		return this._hasteGresState.getHasteItemEquipped();
 	}
 
 	/**
@@ -4195,7 +4197,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void addHasteItemEquipped(final int i) {
-		this._hasteItemEquipped += i;
+		this._hasteGresState.addHasteItemEquipped(i);
 	}
 
 	public void removeHasteSkillEffect() {
@@ -4288,14 +4290,13 @@ public int getrenwu5() {
 		this._offenseModifiers.addBowDmgModifierByArmor(i);
 	}
 
-	private boolean _gresValid; // G-RES有效
 
 	private void setGresValid(final boolean valid) {
-		this._gresValid = valid;
+		this._hasteGresState.setGresValid(valid);
 	}
 
 	public boolean isGresValid() {
-		return this._gresValid;
+		return this._hasteGresState.isGresValid();
 	}
 
 	// 釣魚/料理狀態零件（實體拆解第二十二輪抽出）；舊方法轉呼叫，外部介面不變。
