@@ -20,6 +20,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
+import com.lineage.server.model.ItemAttachState;
 import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
@@ -86,14 +87,8 @@ public class L1ItemInstance extends L1Object {
 
 	private CustomAttachStatTable.CustomAttachStat custom_attach_stat;
 
-	private int attach_index = 0;
-	private int specialStat = 0;
-	private int gem_hole = 0;
-	private int gem_hole_index = 0;
-	private int can_ability_type = 0;
-	private int ability_pos_1 = 0;
-	private int ability_pos_2 = 0;
-	private int ability_pos_3 = 0;
+	// 物品鑲嵌/能力零件（實體拆解第八十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemAttachState _attachState = new ItemAttachState();
 	/** [原碼] 裝備保護卷軸 */
 	// 物品保護/卡片/擁有者零件（實體拆解第七十七輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final ItemProtectState _protectState = new ItemProtectState();
@@ -291,11 +286,11 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	public final int getAttachIndex() {
-		return this.attach_index;
+		return this._attachState.getAttachIndex();
 	}
 
 	public final void setAttachIndex(final int attach_index) {
-		this.attach_index = attach_index;
+		this._attachState.setAttachIndex(attach_index);
 		if (attach_index > 0) {
 			if (CustomAttachStatTable.get().getWeaponDatas().containsKey(attach_index)) {
 				setAttachStat(CustomAttachStatTable.get().getWeaponDatas().get(attach_index));
@@ -307,50 +302,50 @@ public class L1ItemInstance extends L1Object {
 		}
 	}
 	public final int getSpecialStat() {
-		return this.specialStat;
+		return this._attachState.getSpecialStat();
 	}
 	public final void setSpecialStat(final int specialStat) {
-		this.specialStat = specialStat;
+		this._attachState.setSpecialStat(specialStat);
 	}
 
 	public final int getGemHole() {
-		return this.gem_hole;
+		return this._attachState.getGemHole();
 	}
 
 	public final void setGemHole(final int gem_hole) {
-		this.gem_hole = gem_hole;
+		this._attachState.setGemHole(gem_hole);
 	}
 
 	public final int getGemHoleIndex() {
-		return this.gem_hole_index;
+		return this._attachState.getGemHoleIndex();
 	}
 
 	public final void setGemHoleIndex(final int gem_hole_index) {
-		this.gem_hole_index = gem_hole_index;
+		this._attachState.setGemHoleIndex(gem_hole_index);
 	}
 	public int getAbilityPos1ID() {
-		return this.ability_pos_1;
+		return this._attachState.getAbilityPos1ID();
 	}
 	public int getAbilityPos2ID() {
-		return this.ability_pos_2;
+		return this._attachState.getAbilityPos2ID();
 	}
 	public int getAbilityPos3ID() {
-		return this.ability_pos_3;
+		return this._attachState.getAbilityPos3ID();
 	}
 	public void setAbilityPos1(int set) {
-		this.ability_pos_1 = set;
+		this._attachState.setAbilityPos1(set);
 	}
 	public void setAbilityPos2(int set) {
-		this.ability_pos_2 = set;
+		this._attachState.setAbilityPos2(set);
 	}
 	public void setAbilityPos3(int set) {
-		this.ability_pos_3 = set;
+		this._attachState.setAbilityPos3(set);
 	}
 	public int getCanAbilityType() {
-		return this.can_ability_type;
+		return this._attachState.getCanAbilityType();
 	}
 	public void setCanAbilityType(int set) {
-		this.can_ability_type = set;
+		this._attachState.setCanAbilityType(set);
 	}
 	public int get_gfxid() {
 		return _item.getGfxId();
@@ -1619,7 +1614,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get小怪傷害();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get小怪傷害();
@@ -1639,7 +1634,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get大怪傷害();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get大怪傷害();
@@ -1658,7 +1653,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get魔法攻擊();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get魔法攻擊();
@@ -1678,7 +1673,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get吸血();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get吸血();
@@ -1698,7 +1693,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get吸魔();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get吸魔();
@@ -1718,7 +1713,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get命中();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get命中();
@@ -1738,7 +1733,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get額外攻擊();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get額外攻擊();
@@ -1758,7 +1753,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.getPVP增傷();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).getPVP增傷();
@@ -1777,7 +1772,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get防禦();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get防禦();
@@ -1796,7 +1791,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get血量();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get血量();
@@ -1816,7 +1811,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get魔力();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get魔力();
@@ -1836,7 +1831,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get回血();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get回血();
@@ -1856,7 +1851,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get回魔();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get回魔();
@@ -1883,7 +1878,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get抗魔();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get抗魔();
@@ -1902,7 +1897,7 @@ public class L1ItemInstance extends L1Object {
 		if (this.custom_attach_stat != null) {
 			ret += this.custom_attach_stat.get物理減傷();
 		}
-		if (specialStat > 0) {
+		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
 			if (CustomSpecialStatTable.get().getSpecialDatas().containsKey(itemId)) {
 				ret += CustomSpecialStatTable.get().getSpecialDatas().get(itemId).get物理減傷();
