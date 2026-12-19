@@ -178,4 +178,5 @@
 - 第七十七輪 L1ItemInstance 保護組 `f580773`：`ItemProtectState`（proctect/_ProctectRom/_ProctectType/_card_use/_itemOwnerId，拼字與不驗範圍保留），L1ItemInstance 1,957→1,955（本批累計 1,958→1,955），ItemProtectStateTest 12 邊界值 PASS，Build 50506517880（JDK 17/21）／Smoke 50506521579 雙模式流程全串 success。tag `0.c.h`。
 - 第七十八輪 L1NpcInstance AI 旗標組 `32a4231`：`NpcAiState`（_aiRunning/_actived/_firstAttack/_sleep_time/_deathProcessing，accessor 可見性不變），L1NpcInstance 2,779→2,776，NpcAiStateTest 13 邊界值 PASS，Build 50507127273（JDK 17/21）／Smoke 50507130712 雙模式流程全串 success。tag `0.c.i`。
 - 第七十九輪 L1NpcInstance 速度組 `43f8b78`：`NpcSpeedState`（_passispeed/_atkspeed/_pickupItem/_petcost），L1NpcInstance 2,776→2,774（本批累計 2,779→2,774），NpcSpeedStateTest 10 邊界值 PASS，Build 50507831115（JDK 17/21）／Smoke 50507833918 雙模式流程全串 success。tag `0.c.j`。
-- 下一候選：World 天氣/廣播旗標組；L1SkillUse 旗標/leverage 組。跳過：C_NPCAction（無狀態欄位）、L1PcInstance public/package-private 欄位、L1NpcInstance public/protected 欄位（executor/target/master 參照）。
+- 第八十輪 World 旗標組 `5eca4ed`：`WorldFlagState`（_weather 初始 4/_worldChatEnabled/_processingContributionTotal，Elabled 拼字保留），World 1,102→1,101，WorldFlagStateTest 8 邊界值 PASS，Build 50508423142（JDK 17/21）／Smoke 50508429928 雙模式流程全串 success。tag `0.c.k`。
+- 下一候選：L1SkillUse 旗標/leverage 組。跳過：C_NPCAction（無狀態欄位）、L1PcInstance public/package-private 欄位、L1NpcInstance public/protected 欄位。
