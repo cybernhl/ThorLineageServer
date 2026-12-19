@@ -114,6 +114,12 @@ task runPcMagicDamageReductionRulesTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcMagicDamageReductionRulesTest"
 }
+task runPcWeightStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcWeightStateTest (weight state part boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcWeightStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
