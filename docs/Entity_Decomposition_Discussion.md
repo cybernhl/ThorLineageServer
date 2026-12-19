@@ -846,6 +846,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   item_type 致 Build/Smoke 紅，修正 `2f92043` 後
   Build 50526748207（JDK 17/21，含新測試）／
   Smoke 50526752210 雙模式流程全串 success。tag `0.d.b`。
+- 第九十八輪（完成）：L1NpcInstance Agro/home 組
+  → `NpcAgroHomeState`。L1NpcInstance 2,767 → 2,763 行。
+  NpcAgroHomeStateTest 15 邊界值 PASS。Commit `fac00ba`，
+  Build 50533166786（JDK 17/21，含新測試）／
+  Smoke 50533170324 雙模式流程全串 success。tag `0.d.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
