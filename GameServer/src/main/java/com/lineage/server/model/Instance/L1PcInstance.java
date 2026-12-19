@@ -117,6 +117,7 @@ import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
 import com.lineage.server.model.PcTopFlagState;
 import com.lineage.server.model.PcTempAdenaState;
+import com.lineage.server.model.PcTextState;
 import com.lineage.server.model.PcTradeState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
@@ -4955,7 +4956,8 @@ public int getrenwu5() {
 		return this._isShapeChange;
 	}
 
-	private String _text;// 暫存文字串
+	// 暫存文字零件（實體拆解第四十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTextState _textState = new PcTextState();
 
 	/**
 	 * 設置暫存文字串(收件者)
@@ -4963,7 +4965,7 @@ public int getrenwu5() {
 	 * @param text
 	 */
 	public void setText(final String text) {
-		this._text = text;
+		this._textState.setText(text);
 	}
 
 	/**
@@ -4972,10 +4974,9 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public String getText() {
-		return this._text;
+		return this._textState.getText();
 	}
 	
-	private byte[] _textByte = null;// 暫存byte[]陣列
 
 	/**
 	 * 設定暫存byte[]陣列
@@ -4983,7 +4984,7 @@ public int getrenwu5() {
 	 * @param textByte
 	 */
 	public void setTextByte(final byte[] textByte) {
-		this._textByte = textByte;
+		this._textState.setTextByte(textByte);
 	}
 
 	/**
@@ -4992,7 +4993,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public byte[] getTextByte() {
-		return this._textByte;
+		return this._textState.getTextByte();
 	}
 
 	private L1PcOther _other;// 額外紀錄資料
