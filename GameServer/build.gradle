@@ -426,6 +426,12 @@ task runPcCustomRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcCustomRefStateTest"
 }
+task runPcGmStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcGmStateTest (GM flag boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcGmStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
