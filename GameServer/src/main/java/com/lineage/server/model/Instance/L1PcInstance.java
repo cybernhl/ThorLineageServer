@@ -112,6 +112,7 @@ import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcHardDelayState;
 import com.lineage.server.model.PcHasteGresState;
 import com.lineage.server.model.PcInvisDelayState;
+import com.lineage.server.model.PcKarmaExcludingState;
 import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcLoginChatState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
@@ -3092,7 +3093,8 @@ public int getrenwu5() {
 	private int _classId;
 	private int _type;
 	private long _exp;
-	private final L1Karma _karma = new L1Karma();
+	// 業力/拒絕清單零件（實體拆解第七十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcKarmaExcludingState _karmaExcludingState = new PcKarmaExcludingState();
 	// GM 旗標零件（實體拆解第六十四輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcGmState _gmState = new PcGmState();
 	// 武器類型/隊伍編號零件（實體拆解第六十六輪抽出）；舊方法轉呼叫，外部介面不變。
@@ -4068,26 +4070,24 @@ public int getrenwu5() {
 
 	@Override
 	public int getKarma() {
-		return this._karma.get();
+		return this._karmaExcludingState.getKarma();
 	}
 
 	@Override
 	public void setKarma(final int i) {
-		this._karma.set(i);
+		this._karmaExcludingState.setKarma(i);
 	}
 
 	public void addKarma(final int i) {
-		synchronized (this._karma) {
-			this._karma.add(i);
-		}
+		this._karmaExcludingState.addKarma(i);
 	}
 
 	public int getKarmaLevel() {
-		return this._karma.getLevel();
+		return this._karmaExcludingState.getKarmaLevel();
 	}
 
 	public int getKarmaPercent() {
-		return this._karma.getPercent();
+		return this._karmaExcludingState.getKarmaPercent();
 	}
 
 	// 最終 PK 時間零件（實體拆解第四十八輪抽出）；舊方法轉呼叫，外部介面不變。
@@ -4540,15 +4540,13 @@ public int getrenwu5() {
 		this.resetOriginalConWeightReduction();
 	}
 
-	// 人物訊息拒絕清單
-	private final L1ExcludingList _excludingList = new L1ExcludingList();
 
 	/**
 	 * 人物訊息拒絕清單
 	 * @return
 	 */
 	public L1ExcludingList getExcludingList() {
-		return this._excludingList;
+		return this._karmaExcludingState.getExcludingList();
 	}
 
 	// 傳送目的地狀態零件（實體拆解第十九輪抽出）；舊方法轉呼叫，外部介面不變。
