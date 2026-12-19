@@ -1701,14 +1701,15 @@ public class L1Character extends L1Object {
 		this._title = s;
 	}
 
-	private int _lawful; // ● 
+	// 正義值/面向零件（實體拆解第八十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterLawfulHeadingState _lawfulHeadingState = new CharacterLawfulHeadingState();
 
 	/**
 	 * 傳回正義質
 	 * @return
 	 */
 	public int getLawful() {
-		return this._lawful;
+		return this._lawfulHeadingState.getLawful();
 	}
 
 	/**
@@ -1716,7 +1717,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setLawful(final int i) {
-		this._lawful = i;
+		this._lawfulHeadingState.setLawful(i);
 		if (this instanceof L1PetInstance) {
 			final L1PetInstance pet = (L1PetInstance) this;
 			if (pet.getMaster() != null) {
@@ -1727,13 +1728,7 @@ public class L1Character extends L1Object {
 	}
 
 	public synchronized void addLawful(final int i) {
-		this._lawful += i;
-		if (this._lawful > 32767) {
-			this._lawful = 32767;
-			
-		} else if (this._lawful < -32768) {
-			this._lawful = -32768;
-		}
+		this._lawfulHeadingState.addLawful(i);
 		if (this instanceof L1PetInstance) {
 			final L1PetInstance pet = (L1PetInstance) this;
 			if (pet.getMaster() != null) {
@@ -1747,14 +1742,13 @@ public class L1Character extends L1Object {
 		}
 	}
 
-	private int _heading; // 面向： 0.左上 1.上 2.右上 3.右 4.右下 5.下 6.左下 7.左
 
 	/**
 	 * 面向
 	 * @return 0:左上 1:上 2:右上 3:右 4:右下 5:下 6:左下 7:左
 	 */
 	public int getHeading() {
-		return this._heading;
+		return this._lawfulHeadingState.getHeading();
 	}
 
 	/**
@@ -1762,7 +1756,7 @@ public class L1Character extends L1Object {
 	 * @param i 0:左上 1:上 2:右上 3:右 4:右下 5:下 6:左下 7:左
 	 */
 	public void setHeading(final int i) {
-		this._heading = i;
+		this._lawfulHeadingState.setHeading(i);
 	}
 
 	private int _moveSpeed; // 移動加速狀態(綠水)
