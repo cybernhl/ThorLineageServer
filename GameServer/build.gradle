@@ -552,6 +552,12 @@ task runCharacterListStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterListStateTest"
 }
+task runNpcSpawnStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcSpawnStateTest (npc spawn boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcSpawnStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
