@@ -785,6 +785,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   （邊界隔離輪）。SkillUseConsumeStateTest 14 邊界值 PASS。
   Commit `13502d8`，Build 50515709486（JDK 17/21，含新測試）／
   Smoke 50515714304 雙模式流程全串 success。tag `0.c.r`。
+- 第八十八輪（完成）：L1SkillUse duration 組
+  → `SkillUseDurationState`。L1SkillUse 3,122 → 3,120 行。
+  SkillUseDurationStateTest 12 邊界值 PASS（鎖 _shockStunDuration
+  恆 0 怪癖）。Commit `77583d9`，Build 50516344777
+  （JDK 17/21，含新測試）／Smoke 50516349604 雙模式
+  流程全串 success。tag `0.c.s`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
