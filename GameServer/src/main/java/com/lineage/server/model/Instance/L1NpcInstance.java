@@ -82,9 +82,9 @@ public class L1NpcInstance extends L1Character {
 
 	private L1Npc _npcTemplate;
 
-	private L1Spawn _spawn;
+	// NPC 出生零件（實體拆解第八十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcSpawnState _spawnState = new NpcSpawnState();
 	
-	private int _spawnNumber; // L1Spawn 的管理編號
 
 	
 	public L1Inventory _inventory = new L1Inventory();// 背包
@@ -1575,19 +1575,19 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	public void setSpawn(final L1Spawn spawn) {
-		this._spawn = spawn;
+		this._spawnState.setSpawn(spawn);
 	}
 
 	public L1Spawn getSpawn() {
-		return this._spawn;
+		return this._spawnState.getSpawn();
 	}
 
 	public void setSpawnNumber(final int number) {
-		this._spawnNumber = number;
+		this._spawnState.setSpawnNumber(number);
 	}
 
 	public int getSpawnNumber() {
-		return this._spawnNumber;
+		return this._spawnState.getSpawnNumber();
 	}
 
 	/**
@@ -1602,7 +1602,7 @@ public class L1NpcInstance extends L1Character {
 		} else {
 			id = 0;
 		}
-		this._spawn.executeSpawnTask(this._spawnNumber, id);
+		this._spawnState.getSpawn().executeSpawnTask(this._spawnState.getSpawnNumber(), id);
 	}
 
 	/**
@@ -1748,20 +1748,20 @@ public class L1NpcInstance extends L1Character {
 		try {
 			// BOSS召喚列表中物件(NPCID)
 			if (getNpcTemplate().is_boss()) {
-				if (_spawn.get_nextSpawnTime() != null) {
+				if (this._spawnState.getSpawn().get_nextSpawnTime() != null) {
 					// 取得下次召喚時間差異
-					long newTime = (_spawn.get_spawnInterval() * 60 * 1000);
+					long newTime = (this._spawnState.getSpawn().get_spawnInterval() * 60 * 1000);
 					final Calendar cals = Calendar.getInstance();
 					cals.setTimeInMillis(System.currentTimeMillis() + newTime);
 					// 設定下次出現時間
-					_spawn.get_nextSpawnTime().setTimeInMillis(cals.getTimeInMillis());
+					this._spawnState.getSpawn().get_nextSpawnTime().setTimeInMillis(cals.getTimeInMillis());
 					// 更新資料庫 下次召喚時間紀錄
-					SpawnBossReading.get().upDateNextSpawnTime(_spawn.getId(), cals);
+					SpawnBossReading.get().upDateNextSpawnTime(this._spawnState.getSpawn().getId(), cals);
 					
 					// 公告狀態
-					switch (_spawn.getHeading()) {
+					switch (this._spawnState.getSpawn().getHeading()) {
 					case 0:// 面相基礎設置為0公告死亡及下次出現時間
-						Date spawnTime = _spawn.get_nextSpawnTime().getTime();
+						Date spawnTime = this._spawnState.getSpawn().get_nextSpawnTime().getTime();
 						final String nextTime = new SimpleDateFormat("yyyy/MM/dd HH:mm").format(spawnTime);
 						// 9:%s 已經死亡，下次出現時間：%s。
 						World.get().broadcastPacketToAll(
@@ -1804,7 +1804,7 @@ public class L1NpcInstance extends L1Character {
 		}
 
 		if (this.isReSpawn()) {
-			this._spawn.executeSpawnTask(this._spawnNumber, 0);
+			this._spawnState.getSpawn().executeSpawnTask(this._spawnState.getSpawnNumber(), 0);
 		}
 	}
 
@@ -2202,14 +2202,13 @@ public class L1NpcInstance extends L1Character {
 		this._homeY = i;
 	}
 
-	private boolean _reSpawn; // 死亡後是否再召喚
 
 	/**
 	 * 死亡後是否再召喚
 	 * @return
 	 */
 	public boolean isReSpawn() {
-		return this._reSpawn;
+		return this._spawnState.isReSpawn();
 	}
 
 	/**
@@ -2217,7 +2216,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param flag
 	 */
 	public void setreSpawn(final boolean flag) {
-		this._reSpawn = flag;
+		this._spawnState.setReSpawn(flag);
 	}
 
 	private int _lightSize; // ●  ０． １～１４．大
@@ -2689,17 +2688,14 @@ public class L1NpcInstance extends L1Character {
 		_ranged = ranged;
 	}
 
-	private int _spawnTime = 0;// 存在時間(秒)
 	
-	private boolean _isspawnTime = false;// 具有存在時間
 	
 	/**
 	 * 設定存在時間(秒)
 	 * @param spawnTime
 	 */
 	public void set_spawnTime(int spawnTime) {
-		_spawnTime = spawnTime;
-		_isspawnTime = true;
+		this._spawnState.setSpawnTime(spawnTime);
 	}
 	
 	/**
@@ -2707,7 +2703,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public int get_spawnTime() {
-		return _spawnTime;
+		return this._spawnState.getSpawnTime();
 	}
 	
 	/**
@@ -2715,7 +2711,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean is_spawnTime() {
-		return _isspawnTime;
+		return this._spawnState.isSpawnTime();
 	}
 
 	private boolean _isremovearmor = false;// 施展過移除裝備
