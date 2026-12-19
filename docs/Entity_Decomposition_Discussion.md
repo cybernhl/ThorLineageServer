@@ -823,6 +823,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterCurrentHpMpStateTest 18 邊界值 PASS。Commit `5570dd7`，
   Build 50521632848（JDK 17/21，含新測試）／
   Smoke 50521636489 雙模式流程全串 success。tag `0.c.x`。
+- 第九十四輪（完成）：L1NpcInstance randomMove 組
+  → `NpcRandomMoveState`。L1NpcInstance 2,770 → 2,768 行。
+  NpcRandomMoveStateTest 13 邊界值 PASS。Commit `b398b8d`，
+  Build 50522285377（JDK 17/21，含新測試）／
+  Smoke 50522290240 雙模式流程全串 success。tag `0.c.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
