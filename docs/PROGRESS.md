@@ -148,4 +148,5 @@
 - 第四十七輪 _pvp `948e429`：`PcPvpState`（原值存取），L1PcInstance 6,922→6,924（累計 -747，邊界隔離輪），PcPvpStateTest 6 邊界值 PASS，Build 50467518506（JDK 17/21）／Smoke 50467643072 雙模式流程全串 success。tag `0.b.d`。
 - 第四十八輪 _lastPk 組 `d05a64e`：`PcLastPkState`（_lastPk/_lastPkForElf＋isWanted 到期判定一併抽出，>1 小時／精靈 >24 小時嚴格大於、恰等於仍手配中、到期清除），L1PcInstance 6,924→6,910（累計 -761），PcLastPkStateTest 20 邊界值 PASS，Build 50468259887（JDK 17/21）／Smoke 50468435215 雙模式流程全串 success。tag `0.b.e`。
 - 第四十九輪 _oleLocX/Y `01912b3`：`PcOleLocState`（原值存取、負座標不驗證），L1PcInstance 6,910→6,911（累計 -760，邊界隔離輪），PcOleLocStateTest 8 邊界值 PASS，Build 50469091923（JDK 17/21）／Smoke 50469271180 雙模式流程全串 success。tag `0.b.f`。
-- 下一候選：_actionId/_unfreezingTime、delete_time/up_hp_potion、_isInCharReset/_tempLevel 組、_check_item/_global_time、_OtherExpByItem；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist（需先處理外部介面，見討論文件）。
+- 第五十輪 _actionId/_unfreezingTime `e6bb694`：`PcActionState`（_actionId 初始 -1、原值存取），L1PcInstance 6,911→6,912（累計 -759，邊界隔離輪），PcActionStateTest 9 邊界值 PASS，Build 50469973231（JDK 17/21）／Smoke 50470146698 雙模式流程全串 success。tag `0.b.g`。
+- 下一候選：delete_time/up_hp_potion、_isInCharReset/_tempLevel 組、_check_item/_global_time、_OtherExpByItem；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist（需先處理外部介面，見討論文件）。
