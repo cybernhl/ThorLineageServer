@@ -86,7 +86,6 @@ public class L1NpcInstance extends L1Character {
 	
 	private int _spawnNumber; // L1Spawn 的管理編號
 
-	private int _petcost; // 
 	
 	public L1Inventory _inventory = new L1Inventory();// 背包
 
@@ -1505,14 +1504,15 @@ public class L1NpcInstance extends L1Character {
 		return get_gfxid;
 	}
 
-	private int _passispeed;// 移動速度
+	// NPC 速度/拾取/寵物成本零件（實體拆解第七十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcSpeedState _speedState = new NpcSpeedState();
 
 	/**
 	 * 移動速度
 	 * @return
 	 */
 	public int getPassispeed() {
-		return this._passispeed;
+		return this._speedState.getPassispeed();
 	}
 
 	/**
@@ -1520,17 +1520,16 @@ public class L1NpcInstance extends L1Character {
 	 * @param i
 	 */
 	public void setPassispeed(final int i) {
-		this._passispeed = i;
+		this._speedState.setPassispeed(i);
 	}
 
-	private int _atkspeed;// 攻擊速度
 
 	/**
 	 * 攻擊速度
 	 * @return
 	 */
 	public int getAtkspeed() {
-		return this._atkspeed;
+		return this._speedState.getAtkspeed();
 	}
 
 	/**
@@ -1538,17 +1537,16 @@ public class L1NpcInstance extends L1Character {
 	 * @param i
 	 */
 	public void setAtkspeed(final int i) {
-		this._atkspeed = i;
+		this._speedState.setAtkspeed(i);
 	}
 
-	private boolean _pickupItem;
 
 	public boolean isPickupItem() {
-		return this._pickupItem;
+		return this._speedState.isPickupItem();
 	}
 
 	public void setPickupItem(final boolean flag) {
-		this._pickupItem = flag;
+		this._speedState.setPickupItem(flag);
 	}
 
 	@Override
@@ -1569,11 +1567,11 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	public void setPetcost(final int i) {
-		this._petcost = i;
+		this._speedState.setPetcost(i);
 	}
 
 	public int getPetcost() {
-		return this._petcost;
+		return this._speedState.getPetcost();
 	}
 
 	public void setSpawn(final L1Spawn spawn) {
