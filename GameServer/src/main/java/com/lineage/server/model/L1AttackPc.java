@@ -45,12 +45,11 @@ public class L1AttackPc extends L1AttackMode {
 
     // private int _weaponDamage;// 武器大小傷
 
-    private int weaponTotalDamage;//武器總傷害
+    // PC 攻擊狀態零件（實體拆解第九十輪抽出）；外部介面不變。
+    private final AttackPcState _attackPcState = new AttackPcState();
 
-    private int hit_rnd;// 攻擊命中機率
 
     // 攻擊模式 0x00:none 0x02:暴擊 0x04:雙擊 0x08:鏡反射
-    private byte _attackType = 0x00;
 
 
     public L1AttackPc(final L1PcInstance attacker, final L1Character target) {
@@ -541,14 +540,9 @@ public class L1AttackPc extends L1AttackMode {
         }
 
 
-        //	hit_rnd = _hitRate * 100 / defenderDice;// 攻擊命中機率
+        //	hit_rnd = _hitRate * 100 / defenderDice;（原賦值註解，hit_rnd 恆 0 怪癖保留）// 攻擊命中機率
 
-        if (hit_rnd >= 95) {
-            hit_rnd = 95;
-
-        } else if (hit_rnd <= 0) {
-            hit_rnd = 0;
-        }
+        this._attackPcState.clampHitRnd();
 
         final int npcId = _targetNpc.getNpcTemplate().get_npcId();
 
@@ -1637,7 +1631,7 @@ public class L1AttackPc extends L1AttackMode {
                 if (_isHit) {// 命中
                     // System.out.println("命中");
                     if (_targetId > 0) {
-                        _pc.sendPacketsX10(new S_AttackPacketPc(_pc, _target, _attackType, _damage));
+                        _pc.sendPacketsX10(new S_AttackPacketPc(_pc, _target, this._attackPcState.getAttackType(), _damage));
                     }
                 } else {// 未命中
                     if (_targetId > 0) {
