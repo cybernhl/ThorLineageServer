@@ -169,6 +169,44 @@ reduction／magic 兩欄獨立累積不互串。
   抽取步 Build 50415525780（JDK 17/21，含新測試）／
   Smoke 50415529338 雙模式流程全串 success。tag `0.0.o`。
 
+### 第十輪設計（先行）：命中/傷害/弓系狀態零件 PcArmorOffenseModifiers
+
+第二個狀態零件，比照第六輪形狀，先設計後抽取（設計與抽取分兩個 commit）。
+範圍只含緊鄰 PcArmorModifiers 的四個進攻 modifier 欄位，不含
+_originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
+等級公式，另一組），也不改任何公式與單位。注意物品模板
+（L1Item 等）有同名 getHitModifierByArmor 等方法，那是模板欄位、
+與 Pc 這四欄無關，不在本輪。
+
+狀態欄位清單（皆 private int、初始 0、只經 add/get 存取，無 setter）：
+
+| 欄位 | 語意 | 寫入者（add，卸下時傳負值） | 讀取者 |
+|---|---|---|---|
+| `_hitModifierByArmor` | 防具增加物理命中 | L1EquipmentSlot（裝備 hit_modifier）、CardSet（addHit） | L1AttackPc（命中率，近戰兩處） |
+| `_dmgModifierByArmor` | 防具增加物理傷害 | L1EquipmentSlot（dmg_modifier）、CardSet（addDmg） | L1AttackPc（傷害，近戰兩處） |
+| `_bowHitModifierByArmor` | 防具增加遠距離物理命中 | L1EquipmentSlot（bow_hit_modifier）、CardSet（addBowHit） | L1AttackPc（命中率，弓兩處） |
+| `_bowDmgModifierByArmor` | 防具增加遠距離物理傷害 | L1EquipmentSlot（bow_dmg_modifier）、CardSet（addBowDmg） | L1AttackPc（傷害，弓兩處） |
+
+介面形狀（`com.lineage.server.model.PcArmorOffenseModifiers`）：
+
+- `final class implements Serializable`（serialVersionUID=1L），
+  理由同第六輪：不破壞 L1Object 序列化鏈。
+- 方法與 L1PcInstance 舊方法一對一同名
+  （add/getHitModifierByArmor、add/getDmgModifierByArmor、
+  add/getBowHitModifierByArmor、add/getBowDmgModifierByArmor），
+  舊方法只轉呼叫，外部讀寫者（上表）零改動。
+- 不提供 setter、不提供 reset：現況無重置路徑，加了就是新行為。
+
+生命週期：每 Pc 一份 `private final PcArmorOffenseModifiers`，
+欄位初始化建立、與 Pc 同生共死；不進 DB（storage/datatables 無
+這四欄的 Pc 存檔存取，ItemMapper 的 hit_modifier 等是物品模板欄），
+登入後由裝備/CardSet 重新 add 累積，與現況相同。
+執行緒維持現況無同步，不在本輪加鎖。
+
+邊界測試（PcArmorOffenseModifiersTest，進 CI Build）：
+初始全 0；四欄各自 add/負值卸下對稱歸零；四欄獨立累積不互串；
+負值原值回傳（無夾取）。
+
 ### 下一輪候選（掃描結果）
 
 - 第七輪（完成）：經驗懲罰/恢復比率表 → `PcExpPenaltyRules`
