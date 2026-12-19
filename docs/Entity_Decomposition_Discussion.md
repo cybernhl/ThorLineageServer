@@ -730,6 +730,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   ItemProtectStateTest 12 邊界值 PASS。Commit `f580773`，
   Build 50506517880（JDK 17/21，含新測試）／
   Smoke 50506521579 雙模式流程全串 success。tag `0.c.h`。
+- 第七十八輪（完成）：L1NpcInstance AI 旗標組
+  → `NpcAiState`。L1NpcInstance 2,779 → 2,776 行。
+  NpcAiStateTest 13 邊界值 PASS。Commit `32a4231`，
+  Build 50507127273（JDK 17/21，含新測試）／
+  Smoke 50507130712 雙模式流程全串 success。tag `0.c.i`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
