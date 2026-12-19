@@ -120,6 +120,7 @@ import com.lineage.server.model.PcModeCheckState;
 import com.lineage.server.model.PcOleLocState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcOtherState;
+import com.lineage.server.model.PcPartyRefState;
 import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
@@ -1541,7 +1542,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public L1Party getParty() {
-		return this._party;
+		return this._partyRefState.getParty();
 	}
 
 	/**
@@ -1549,7 +1550,7 @@ public int getrenwu5() {
 	 * @param p
 	 */
 	public void setParty(final L1Party p) {
-		this._party = p;
+		this._partyRefState.setParty(p);
 	}
 
 	public boolean isInChatParty() {
@@ -1557,11 +1558,11 @@ public int getrenwu5() {
 	}
 
 	public L1ChatParty getChatParty() {
-		return this._chatParty;
+		return this._partyRefState.getChatParty();
 	}
 
 	public void setChatParty(final L1ChatParty cp) {
-		this._chatParty = cp;
+		this._partyRefState.setChatParty(cp);
 	}
 
 	public int getPartyID() {
@@ -3098,8 +3099,8 @@ public int getrenwu5() {
 	private final L1DwarfInventory _dwarf;
 	private final L1DwarfForElfInventory _dwarfForElf;
 	private L1ItemInstance _weapon;
-	private L1Party _party;
-	private L1ChatParty _chatParty;
+	// 隊伍參照零件（實體拆解第六十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcPartyRefState _partyRefState = new PcPartyRefState();
 	// 交易狀態零件（實體拆解第二十八輪抽出）；上限 16 與清單本體等既有行為保留，外部介面不變。
 	private final PcTradeState _tradeState = new PcTradeState();
 	// 暫存 objid/狀態旗標零件（實體拆解第五十七輪抽出）；舊方法轉呼叫，外部介面不變。
