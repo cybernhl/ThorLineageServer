@@ -265,7 +265,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   減重疊加、original 兩欄獨立）。Commit `87ee01b`，
   Build 50440441345（JDK 17/21，含新測試）／
   Smoke 50440443871 雙模式流程全串 success。tag `0.0.u`。
-- 之後候選：_magic_modifier_dmg 鄰近組（套裝魔傷/副助減免/迴避/經驗增加）、機率 modifier 組（dmgAdd/dmgDowe）、original 能力補正組、base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十三輪（完成）：套裝/鄰近 modifier 組 → `PcSetModifiers`
+  （_magic_modifier_dmg 套裝魔傷、_dmgDown 副助減免、_evasion 迴避、
+  _expadd 經驗增加比例。命名不一致原樣保留：set_dmgDown 賦值、
+  set_evasion/set_expadd 名 set 實累加。舊方法轉呼叫，
+  CardSet/Effect_Magic_modifier_dmg/Doll/L1EquipmentSlot 寫入與
+  L1MagicMode/L1AttackMode/CalcExp 讀取零改動）。
+  L1PcInstance 7,376 → 7,348 行（-28，累計自 7,671 起 -323）。
+  PcSetModifiersTest 17 邊界值 PASS。Commit `9d1e4c1`，
+  Build 50440996783（JDK 17/21，含新測試）／
+  Smoke 50440999428 雙模式流程全串 success。tag `0.0.v`。
+- 之後候選：機率 modifier 組（dmgAdd/dmgDowe 擲骰）、original 能力補正組、base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
