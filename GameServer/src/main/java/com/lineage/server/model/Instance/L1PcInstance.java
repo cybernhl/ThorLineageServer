@@ -79,6 +79,7 @@ import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
+import com.lineage.server.model.PcAdvenStatsState;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
@@ -3371,14 +3372,15 @@ public int getrenwu5() {
 		return this._baseStats.getBaseMr();
 	}
 
-	private int _advenHp; // 暫時增加的HP
+	// 暫時能力/成長計數零件（實體拆解第三十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcAdvenStatsState _advenStatsState = new PcAdvenStatsState();
 
 	/**
 	 * 暫時增加的HP
 	 * @return
 	 */
 	public int getAdvenHp() {
-		return this._advenHp;
+		return this._advenStatsState.getAdvenHp();
 	}
 
 	/**
@@ -3386,17 +3388,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setAdvenHp(final int i) {
-		this._advenHp = i;
+		this._advenStatsState.setAdvenHp(i);
 	}
 
-	private int _advenMp; // 暫時增加的MP
 
 	/**
 	 * 暫時增加的MP
 	 * @return
 	 */
 	public int getAdvenMp() {
-		return this._advenMp;
+		return this._advenStatsState.getAdvenMp();
 	}
 
 	/**
@@ -3404,27 +3405,25 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setAdvenMp(final int i) {
-		this._advenMp = i;
+		this._advenStatsState.setAdvenMp(i);
 	}
 
-	private int _highLevel; // ● 過去最高
 
 	public int getHighLevel() {
-		return this._highLevel;
+		return this._advenStatsState.getHighLevel();
 	}
 
 	public void setHighLevel(final int i) {
-		this._highLevel = i;
+		this._advenStatsState.setHighLevel(i);
 	}
 
-	private int _bonusStats; // 升級點數使用次數
 
 	/**
 	 * 升級點數使用次數
 	 * @return
 	 */
 	public int getBonusStats() {
-		return this._bonusStats;
+		return this._advenStatsState.getBonusStats();
 	}
 
 	/**
@@ -3432,17 +3431,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setBonusStats(final int i) {
-		this._bonusStats = i;
+		this._advenStatsState.setBonusStats(i);
 	}
 
-	private int _elixirStats; // 萬能藥使用次數
 
 	/**
 	 * 萬能藥使用次數
 	 * @return
 	 */
 	public int getElixirStats() {
-		return this._elixirStats;
+		return this._advenStatsState.getElixirStats();
 	}
 
 	/**
@@ -3450,7 +3448,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setElixirStats(final int i) {
-		this._elixirStats = i;
+		this._advenStatsState.setElixirStats(i);
 	}
 
 	private int _elfAttr; // ● エルフの属性
