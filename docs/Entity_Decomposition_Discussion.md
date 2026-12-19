@@ -313,7 +313,15 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Build 50443250372（JDK 17/21，含新測試）／
   Smoke 50443253031 雙模式流程全串 success。tag `0.0.z`。
   （更正：第十二～十四輪測試數實為 15/16/13，先前文件誤記 17/17/14。）
-- 之後候選：ghost/teleport/doll 計時/chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十八輪（完成）：ghost 狀態組 → `PcGhostState`
+  （_ghost/_ghostTime 初始 -1/_ghostCanTalk 初始 true/_isReserveGhost
+  ＋保存座標四欄；beginGhost/makeReadyEndGhost/endGhost 傳送副作用
+  留原處，private setter 維持 private 轉呼叫）。
+  L1PcInstance 7,061 → 7,053 行（-8，累計自 7,671 起 -618）。
+  PcGhostStateTest 21 邊界值 PASS。Commit `d332949`，
+  Build 50443810296（JDK 17/21，含新測試）／
+  Smoke 50443813661 雙模式流程全串 success。tag `0.a.a`。
+- 之後候選：teleport/doll 計時/chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
