@@ -21,6 +21,7 @@ import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.ItemAttachState;
+import com.lineage.server.model.ItemDurabilityChargeState;
 import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
@@ -60,11 +61,8 @@ public class L1ItemInstance extends L1Object {
 
 	private boolean _isIdentified = false;
 
-	private int _durability;
-
-	private int _chargeCount;
-
-	private int _remainingTime;
+	// 物品耐久/次數零件（實體拆解第九十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemDurabilityChargeState _durabilityChargeState = new ItemDurabilityChargeState();
 
 	private int _lastWeight;
 
@@ -356,7 +354,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int get_durability() {
-		return _durability;
+		return this._durabilityChargeState.getDurability();
 	}
 
 	/**
@@ -364,7 +362,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getChargeCount() {
-		return _chargeCount;
+		return this._durabilityChargeState.getChargeCount();
 	}
 
 	/**
@@ -372,7 +370,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setChargeCount(final int i) {
-		_chargeCount = i;
+		this._durabilityChargeState.setChargeCount(i);
 	}
 
 	/**
@@ -380,7 +378,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getRemainingTime() {
-		return _remainingTime;
+		return this._durabilityChargeState.getRemainingTime();
 	}
 
 	/**
@@ -388,7 +386,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setRemainingTime(final int i) {
-		_remainingTime = i;
+		this._durabilityChargeState.setRemainingTime(i);
 	}
 
 	public void setLastUsed(final Timestamp t) {
@@ -482,14 +480,7 @@ public class L1ItemInstance extends L1Object {
 	 * 耐久性、0~127 -值許可。
 	 */
 	public void set_durability(int i) {
-		if (i < 0) {
-			i = 0;
-		}
-
-		if (i > 127) {
-			i = 127;
-		}
-		_durability = i;
+		this._durabilityChargeState.setDurability(i);
 	}
 
 	public int getWeight() {
