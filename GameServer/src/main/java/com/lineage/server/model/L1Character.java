@@ -49,20 +49,18 @@ public class L1Character extends L1Object {
 	
 	private boolean _sleeped;
 
-	private final Map<Integer, L1NpcInstance> _petlist = new HashMap<Integer, L1NpcInstance>();
+	// 角色清單零件（實體拆解第八十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterListState _listState = new CharacterListState();
 	
-	private final HashMap<Integer, L1SkillTimer> _skillEffect = new HashMap<Integer, L1SkillTimer>();
 	
-	private final Map<Integer, L1ItemDelay.ItemDelayTimer> _itemdelay = new HashMap<Integer, L1ItemDelay.ItemDelayTimer>();
 	
-	private final Map<Integer, L1FollowerInstance> _followerlist = new HashMap<Integer, L1FollowerInstance>();
 
 	public L1Character() {
 		this._level = 1;
 	}
 
 	public final HashMap<Integer, L1SkillTimer> getSkillEffects() {
-		return _skillEffect;
+		return this._listState.getSkillEffects();
 	}
 	/**
 	 * 物件復活
@@ -637,7 +635,7 @@ public class L1Character extends L1Object {
 			timer = L1SkillTimerCreator.create(this, skillId, timeMillis);
 			timer.begin();
 		}
-		_skillEffect.put(skillId, timer);
+		this._listState.getSkillEffects().put(skillId, timer);
 	}
 
 	/**
@@ -672,7 +670,7 @@ public class L1Character extends L1Object {
 	 * @param skillId 技能編號
 	 */
 	public void removeSkillEffect(final int skillId) {
-		final L1SkillTimer timer = _skillEffect.remove(skillId);
+		final L1SkillTimer timer = this._listState.getSkillEffects().remove(skillId);
 		if (timer != null) {
 			timer.end();
 		}
@@ -681,12 +679,12 @@ public class L1Character extends L1Object {
 	 * 刪除全部技能效果
 	 */
 	public void clearAllSkill() {
-		for (final L1SkillTimer timer : _skillEffect.values()) {
+		for (final L1SkillTimer timer : this._listState.getSkillEffects().values()) {
 			if (timer != null) {
 				timer.end();
 			}
 		}
-		_skillEffect.clear();
+		this._listState.getSkillEffects().clear();
 	}
 	
 	/**
@@ -695,7 +693,7 @@ public class L1Character extends L1Object {
 	 * @param skillId 技能編號
 	 */
 	public void killSkillEffectTimer(final int skillId) {
-		final L1SkillTimer timer = _skillEffect.remove(skillId);
+		final L1SkillTimer timer = this._listState.getSkillEffects().remove(skillId);
 		if (timer != null) {
 			timer.kill();
 		}
@@ -705,12 +703,12 @@ public class L1Character extends L1Object {
 	 * 刪除全部技能效果
 	 */
 	public void clearSkillEffectTimer() {
-		for (final L1SkillTimer timer : _skillEffect.values()) {
+		for (final L1SkillTimer timer : this._listState.getSkillEffects().values()) {
 			if (timer != null) {
 				timer.kill();
 			}
 		}
-		_skillEffect.clear();
+		this._listState.getSkillEffects().clear();
 	}
 
 	/**
@@ -720,7 +718,7 @@ public class L1Character extends L1Object {
 	 * @return 有true 無false。
 	 */
 	public boolean hasSkillEffect(final int skillId) {
-		return _skillEffect.containsKey(skillId);
+		return this._listState.getSkillEffects().containsKey(skillId);
 	}
 	
 	/**
@@ -728,7 +726,7 @@ public class L1Character extends L1Object {
 	 * @return
 	 */
 	public Set<Integer> getSkillEffect() {
-		return _skillEffect.keySet();
+		return this._listState.getSkillEffects().keySet();
 	}
 	
 	/**
@@ -736,7 +734,7 @@ public class L1Character extends L1Object {
 	 * @return true:沒有 false:有
 	 */
 	public boolean getSkillisEmpty() {
-		return _skillEffect.isEmpty();
+		return this._listState.getSkillEffects().isEmpty();
 	}
 
 	/**
@@ -746,7 +744,7 @@ public class L1Character extends L1Object {
 	 * @return 剩餘秒數 無時間限制傳回-1
 	 */
 	public int getSkillEffectTimeSec(final int skillId) {
-		final L1SkillTimer timer = _skillEffect.get(skillId);
+		final L1SkillTimer timer = this._listState.getSkillEffects().get(skillId);
 		if (timer == null) {
 			return -1;
 		}
@@ -778,7 +776,7 @@ public class L1Character extends L1Object {
 	 * @param timer 時間(毫秒)
 	 */
 	public void addItemDelay(final int delayId, final L1ItemDelay.ItemDelayTimer timer) {
-		_itemdelay.put(delayId, timer);
+		this._listState.getItemDelay().put(delayId, timer);
 	}
 
 	/**
@@ -787,7 +785,7 @@ public class L1Character extends L1Object {
 	 * @param delayId 延遲編號
 	 */
 	public void removeItemDelay(final int delayId) {
-		_itemdelay.remove(delayId);
+		this._listState.getItemDelay().remove(delayId);
 	}
 
 	/**
@@ -797,7 +795,7 @@ public class L1Character extends L1Object {
 	 * @return  true:是 false:否
 	 */
 	public boolean hasItemDelay(final int delayId) {
-		return _itemdelay.containsKey(delayId);
+		return this._listState.getItemDelay().containsKey(delayId);
 	}
 
 	/**
@@ -807,7 +805,7 @@ public class L1Character extends L1Object {
 	 * @return 物件延遲設置
 	 */
 	public L1ItemDelay.ItemDelayTimer getItemDelayTimer(final int delayId) {
-		return _itemdelay.get(delayId);
+		return this._listState.getItemDelay().get(delayId);
 	}
 
 	/**
@@ -816,7 +814,7 @@ public class L1Character extends L1Object {
 	 * @param npc 
 	 */
 	public void addPet(final L1NpcInstance npc) {
-		_petlist.put(npc.getId(), npc);
+		this._listState.getPetList().put(npc.getId(), npc);
 		// 加入寵物控制介面
 		sendPetCtrlMenu(npc, true);
 	}
@@ -827,7 +825,7 @@ public class L1Character extends L1Object {
 	 * @param npc 
 	 */
 	public void removePet(final L1NpcInstance npc) {
-		_petlist.remove(npc.getId());
+		this._listState.getPetList().remove(npc.getId());
 		// 移除寵物控制介面
 		sendPetCtrlMenu(npc, false);
 	}
@@ -838,7 +836,7 @@ public class L1Character extends L1Object {
 	 * @return 
 	 */
 	public Map<Integer, L1NpcInstance> getPetList() {
-		return _petlist;
+		return this._listState.getPetList();
 	}
 
 	/**
@@ -876,21 +874,20 @@ public class L1Character extends L1Object {
 		}
 	}
 
-	private final Map<Integer, L1DollInstance> _dolls = new HashMap<Integer, L1DollInstance>();
 	
 	/**
 	 * 設置娃娃
 	 * @param doll
 	 */
 	public void addDoll(final L1DollInstance doll) {
-		_dolls.put(doll.getItemObjId(), doll);
+		this._listState.getDolls().put(doll.getItemObjId(), doll);
 	}
 
 	/**
 	 * 移除娃娃
 	 */
 	public void removeDoll(final L1DollInstance doll) {
-		_dolls.remove(doll.getItemObjId());
+		this._listState.getDolls().remove(doll.getItemObjId());
 	}
 
 	/**
@@ -898,7 +895,7 @@ public class L1Character extends L1Object {
 	 * @return 
 	 */
 	public L1DollInstance getDoll(final int key) {
-		return _dolls.get(key);
+		return this._listState.getDolls().get(key);
 	}
 
 	/**
@@ -906,7 +903,7 @@ public class L1Character extends L1Object {
 	 * @return 目前攜帶的娃娃
 	 */
 	public Map<Integer, L1DollInstance> getDolls() {
-		return _dolls;
+		return this._listState.getDolls();
 	}
 
 	/**
@@ -914,7 +911,7 @@ public class L1Character extends L1Object {
 	 * @param follower 跟隨者
 	 */
 	public void addFollower(final L1FollowerInstance follower) {
-		_followerlist.put(follower.getId(), follower);
+		this._listState.getFollowerList().put(follower.getId(), follower);
 	}
 
 	/**
@@ -922,7 +919,7 @@ public class L1Character extends L1Object {
 	 * @param follower 跟隨者
 	 */
 	public void removeFollower(final L1FollowerInstance follower) {
-		_followerlist.remove(follower.getId());
+		this._listState.getFollowerList().remove(follower.getId());
 	}
 
 	/**
@@ -930,7 +927,7 @@ public class L1Character extends L1Object {
 	 * @return 跟隨者清單
 	 */
 	public Map<Integer, L1FollowerInstance> getFollowerList() {
-		return _followerlist;
+		return this._listState.getFollowerList();
 	}
 
 	/**

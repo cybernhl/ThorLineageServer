@@ -546,6 +546,12 @@ task runCharacterSpeedGfxStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterSpeedGfxStateTest"
 }
+task runCharacterListStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterListStateTest (character list boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterListStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
