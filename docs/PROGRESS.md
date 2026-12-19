@@ -126,4 +126,5 @@
 - 第二十五輪 rocksPrison 計時組 `6e26c17`：`PcRocksPrisonState`（_rocksPrisonActive 死欄位照搬＋Time/Time2/Time3），L1PcInstance 6,986→6,985（累計 -686），PcRocksPrisonStateTest 13 邊界值 PASS，Build 50449526677（JDK 17/21）／Smoke 50449676030 雙模式流程全串 success。tag `0.a.h`。
 - 第二十六輪 spr 封包時間組 `4300210`：`PcSprTimeState`（move/attack/skill 三時間戳；速度判定留呼叫端，現為註解死碼），L1PcInstance 6,985→6,985（累計 -686，邊界隔離輪），PcSprTimeStateTest 10 邊界值 PASS，Build 50450296490（JDK 17/21）／Smoke 50450484788 雙模式流程全串 success。tag `0.a.i`。
 - 第二十七輪 private shop 組 `fe6a28d`：`PcPrivateShopState`（sell/buy 清單＋shopChat＋商店/交易旗標＋partners 計數；清單與 shopChat 回傳本體、setShopChat 換參照不複製），L1PcInstance 6,985→6,979（累計 -692），PcPrivateShopStateTest 20 邊界值 PASS，Build 50451118099（JDK 17/21）／Smoke 50451308958 雙模式流程全串 success。tag `0.a.j`。
+- 第二十八輪 trade 組 `fd60af6`：`PcTradeState`（tradeID/tradeOk/trade_items；add 上限 size==16 判定、清單回傳本體可繞過上限、get_trade_clear 不動 tradeOk，怪癖逐字保留），L1PcInstance 6,979→6,974（累計 -697），PcTradeStateTest 14 邊界值 PASS，Build 50451872813（JDK 17/21）／Smoke 50452035638 雙模式流程全串 success。tag `0.a.k`。
 - 下一候選：fishing/cooking、renwu、守護旗標、rocksPrison、spr 時間、private shop/trade、mazu、adven 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
