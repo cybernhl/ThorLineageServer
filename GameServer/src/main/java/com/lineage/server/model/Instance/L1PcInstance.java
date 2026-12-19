@@ -2759,7 +2759,7 @@ public int getrenwu5() {
 		 */
 		private void lostSkillRate() {
 			// 人物擁有技能數量
-			int skillCount = this._skillListState.size();
+			int skillCount = L1PcInstance.this._skillListState.size();
 			
 			// 技能數量大於0
 			if (skillCount > 0) {
