@@ -108,6 +108,7 @@ import com.lineage.server.model.PcHardDelayState;
 import com.lineage.server.model.PcHasteGresState;
 import com.lineage.server.model.PcInvisDelayState;
 import com.lineage.server.model.PcLastPkState;
+import com.lineage.server.model.PcLoginChatState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcMobDropState;
@@ -5635,8 +5636,8 @@ public int getrenwu5() {
 	
 
     
-    /** 是否為進入遊戲世界狀態. */
-    private boolean isLoginToServer;
+    // 登入/大聲公零件（實體拆解第六十一輪抽出）；舊方法轉呼叫，外部介面不變。
+    private final PcLoginChatState _loginChatState = new PcLoginChatState();
 
     /**
      * 是否為進入遊戲世界狀態.
@@ -5644,7 +5645,7 @@ public int getrenwu5() {
      * @return 返回 true or false
      */
     public boolean isLoginToServer() {
-        return isLoginToServer;
+        return this._loginChatState.isLoginToServer();
     }
 
     /**
@@ -5654,7 +5655,7 @@ public int getrenwu5() {
      *            - true or false
      */
     public void setLoginToServer(boolean flag) {
-        isLoginToServer = flag;
+        this._loginChatState.setLoginToServer(flag);
     }
 
 
@@ -6716,12 +6717,11 @@ public int getrenwu5() {
       return this._punch;
    }
   	// 大声公
-  	private boolean _isBigChat = false;
-  	public boolean isBigChat() {
-  		return _isBigChat;
+   	public boolean isBigChat() {
+  		return this._loginChatState.isBigChat();
   	}
   	public void setBigChat(boolean flag) {
-  		_isBigChat = flag;
+  		this._loginChatState.setBigChat(flag);
   	}
   	/**
 	 * 領取寵物用.
