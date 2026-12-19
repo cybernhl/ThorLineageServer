@@ -91,6 +91,7 @@ import com.lineage.server.model.PcChangeTrackState;
 import com.lineage.server.model.PcChaoticState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDamageRecordState;
+import com.lineage.server.model.PcDeathPotionState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
@@ -5655,26 +5656,26 @@ public int getrenwu5() {
 
 	// 死亡相關
 	
-	private int _delete_time = 0;// 死亡時間
+	// 死亡時間/藥水回復零件（實體拆解第五十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcDeathPotionState _deathPotionState = new PcDeathPotionState();
 	
 	public void set_delete_time(final int time) {
-		_delete_time = time;
+		this._deathPotionState.set_delete_time(time);
 	}
 	
 	public int get_delete_time() {
-		return _delete_time;
+		return this._deathPotionState.get_delete_time();
 	}
 
 	// 藥水使用HP恢復增加
 	
-	private int _up_hp_potion = 0;
 	
 	/**
 	 * 藥水使用HP恢復增加(1/100)
 	 * @param up_hp_potion
 	 */
 	public void set_up_hp_potion(final int up_hp_potion) {
-		_up_hp_potion = up_hp_potion;
+		this._deathPotionState.set_up_hp_potion(up_hp_potion);
 	}
 	
 	/**
@@ -5682,7 +5683,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int get_up_hp_potion() {
-		return _up_hp_potion;
+		return this._deathPotionState.get_up_hp_potion();
 	}
 
 	// 法利昂的治癒守護(1/1000)
