@@ -669,6 +669,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   空 commit `2cde3b3` 重觸發。Commit `b7d025a`，
   Build 50493701720（JDK 17/21，含新測試）／
   Smoke 50493710362 雙模式流程全串 success。tag `0.b.x`。
+- 第六十八輪（完成）：_party/_chatParty 參照組 → `PcPartyRefState`。
+  L1PcInstance 6,911 → 6,912 行（累計自 7,671 起 -759，邊界隔離輪）。
+  PcPartyRefStateTest 10 邊界值 PASS；首跑 Build 因 Maven Central
+  429 紅、空 commit `0712596` 重觸發。Commit `9b4c805`，
+  Build 50494563415（JDK 17/21，含新測試）／
+  Smoke 50494572936 雙模式流程全串 success。tag `0.b.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
