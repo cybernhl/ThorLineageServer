@@ -87,6 +87,7 @@ import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
+import com.lineage.server.model.PcWeightState;
 import com.lineage.server.model.L1ChatParty;
 import com.lineage.server.model.L1Clan;
 import com.lineage.server.model.L1DwarfForElfInventory;
@@ -4489,52 +4490,31 @@ public int getrenwu5() {
 		return this.getClassFeature().getMagicLevel(this.getLevel());
 	}
 
-	private double _weightUP = 1.0D;// 負重提高%
+	// 負重狀態零件（實體拆解第十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcWeightState _weightState = new PcWeightState();
 
-	/**
-	 * 負重提高%
-	 * @return
-	 */
 	public double get_weightUP() {
-		return _weightUP;
+		return this._weightState.get_weightUP();
 	}
 
-	/**
-	 * 負重提高%
-	 * @param i
-	 */
 	public void add_weightUP(final int i) {
-		_weightUP += (i / 100D);
+		this._weightState.add_weightUP(i);
 	}
 
-	private int _weightReduction = 0;// 減重
-
-	/**
-	 * 減重
-	 * @return
-	 */
 	public int getWeightReduction() {
-		return this._weightReduction;
+		return this._weightState.getWeightReduction();
 	}
 
-	/**
-	 * 減重
-	 * @param i
-	 */
 	public void addWeightReduction(final int i) {
-		this._weightReduction += i;
+		this._weightState.addWeightReduction(i);
 	}
-
-	private int _originalStrWeightReduction = 0; // ● STR 重量輕減
 
 	public int getOriginalStrWeightReduction() {
-		return this._originalStrWeightReduction;
+		return this._weightState.getOriginalStrWeightReduction();
 	}
 
-	private int _originalConWeightReduction = 0; // ● CON 重量輕減
-
 	public int getOriginalConWeightReduction() {
-		return this._originalConWeightReduction;
+		return this._weightState.getOriginalConWeightReduction();
 	}
 
 	private int _hasteItemEquipped = 0;// 裝備有加速能力裝備(裝備數量)
@@ -4815,7 +4795,7 @@ public int getrenwu5() {
 	}
 
 	public void resetOriginalStrWeightReduction() {
-		this._originalStrWeightReduction = L1PcOriginal.resetOriginalStrWeightReduction(this);
+		this._weightState.setOriginalStrWeightReduction(L1PcOriginal.resetOriginalStrWeightReduction(this));
 	}
 
 	public void resetOriginalDmgup() {
@@ -4823,7 +4803,7 @@ public int getrenwu5() {
 	}
 
 	public void resetOriginalConWeightReduction() {
-		this._originalConWeightReduction = L1PcOriginal.resetOriginalConWeightReduction(this);
+		this._weightState.setOriginalConWeightReduction(L1PcOriginal.resetOriginalConWeightReduction(this));
 	}
 
 	public void resetOriginalBowDmgup() {
