@@ -522,12 +522,18 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcTopFlagStateTest 27 邊界值 PASS。Commit `d4182a1`，
   Build 50463501636（JDK 17/21，含新測試）／
   Smoke 50463663674 雙模式流程全串 success。tag `0.a.y`。
+- 第四十三輪（完成）：_isCHAOTIC → `PcChaoticState`
+  （原值存取無夾取；混亂效果封包留 sendVisualEffectAtTeleport）。
+  L1PcInstance 6,920 → 6,922 行（累計自 7,671 起 -749，邊界隔離輪）。
+  PcChaoticStateTest 6 邊界值 PASS。Commit `1acaf55`，
+  Build 50464262555（JDK 17/21，含新測試）／
+  Smoke 50464428892 雙模式流程全串 success。tag `0.a.z`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第四十二輪後掃描）：_isCHAOTIC、fight/callClan 組（_fightId/_callClanId/_callClanHeading）、_text/_textByte、rname/retitle/repass 組、_pvp、_lastPk/_lastPkForElf、_oleLocX/Y、_actionId/_unfreezingTime、_delete_time/_up_hp_potion、_isInCharReset/_tempLevel/_tempMaxLevel/_isSummonMonster/_isShapeChange 組、OtherName、_mode_id/_check_item/_global_time、_OtherExpByItem、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
+- 之後候選（第四十三輪後掃描）：fight/callClan 組（_fightId/_callClanId/_callClanHeading）、_text/_textByte、rname/retitle/repass 組、_pvp、_lastPk/_lastPkForElf、_oleLocX/Y、_actionId/_unfreezingTime、_delete_time/_up_hp_potion、_isInCharReset/_tempLevel/_tempMaxLevel/_isSummonMonster/_isShapeChange 組、OtherName、_mode_id/_check_item/_global_time、_OtherExpByItem、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
