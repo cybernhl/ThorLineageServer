@@ -186,6 +186,12 @@ task runPcRenwuStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcRenwuStateTest"
 }
+task runPcGuardianStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcGuardianStateTest (justice/evil guardian flag boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcGuardianStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
