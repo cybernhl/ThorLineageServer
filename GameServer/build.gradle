@@ -252,6 +252,12 @@ task runPcTempAdenaStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcTempAdenaStateTest"
 }
+task runPcPkClanStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPkClanStateTest (PK clan sex state boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPkClanStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
