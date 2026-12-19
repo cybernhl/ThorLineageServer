@@ -83,6 +83,7 @@ import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
+import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
@@ -2207,22 +2208,17 @@ public int getrenwu5() {
 	
 	public long _oldTime = 0; // 連續魔法減低損傷使用
 	
-	private static final Map<Long, Double> _magicDamagerList = new HashMap<Long, Double>();
+	// 連續魔法減傷表已抽至 PcMagicDamageReductionRules（實體拆解第十一輪）；
+	// _oldTime 時間狀態與入口留此，load() 轉呼叫（GameServer 啟動呼叫點不變）。
 
 	/**
 	 * 連續魔法減低損傷質預先載入
 	 * 特殊定義道具 預先載入
 	 */
 	public static void load() {
-		double newdmg = 100.00;
-		for (long i = 2000 ; i > 0 ; i--) {
-			if (i % 100 == 0) {
-				newdmg -= 3.33;
-			}
-			_magicDamagerList.put(i, newdmg);
-		}
+		PcMagicDamageReductionRules.load();
 	}
-	
+
 	/**
 	 * 連續魔法減低損傷
 	 * @param damage
@@ -2232,21 +2228,9 @@ public int getrenwu5() {
 		final long nowTime = System.currentTimeMillis();
 		final long interval = nowTime - this._oldTime;
 
-		double newdmg = 0;
-		if (damage < 0) {
-			newdmg = damage;
-			
-		} else {
-			Double tmpnewdmg = _magicDamagerList.get(interval);
-			if (tmpnewdmg != null) {
-				newdmg = (damage * tmpnewdmg) / 100;
-				
-			} else {
-				newdmg = damage;
-			}
-			newdmg = Math.max(newdmg, 0);
-			
-			this._oldTime = nowTime; // 次回時間紀錄
+		final double newdmg = PcMagicDamageReductionRules.reduce(damage, interval);
+		if (damage >= 0) {
+			this._oldTime = nowTime; // 次回時間紀錄（原邏輯：負傷害不更新）
 		}
 		return newdmg;
 	}
