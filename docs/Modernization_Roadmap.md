@@ -171,3 +171,16 @@ docs/C_NPCAction_Decomposition_Assessment.md）；
 L1PcInstance 維持 6,909 行（71 零件，facade 化評估點）。
 全程合計估計修正為約 5–70 輪（原 15–80，扣本批 10 輪），
 之後才進 Kotlin 階段。估計隨掃描修正。
+
+第一百零一輪後更新（2026-12-20）：第九十二至一百零一輪完成。
+L1Character 2,404 → 2,384 行（3 零件）、L1NpcInstance
+2,770 → 2,763（2 零件）、L1ItemInstance 1,948 → 1,939、
+L1SkillUse 3,120 → 3,117（2 零件）、World 1,101 → 1,081，
+新增邊界測試 135 檢查；C_NPCAction 特徵測試作法定案
+（三層：純 helper 先行、context 封包紀錄測試縫、handler
+主題組最小特徵案例，見
+docs/C_NPCAction_Characterization_Test_Plan.md）；
+L1PcInstance 維持 6,909 行（71 零件，facade 化評估點）。
+全程合計估計修正為約 0–60 輪（原 5–70，扣本批 10 輪；
+下限趨近零表示狀態零件接近抽完，剩行為拆分與介面階段），
+之後才進 Kotlin 階段。估計隨掃描修正。

@@ -861,6 +861,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterStatusFlagStateTest 14 邊界值 PASS。Commit `6488f21`，
   Build 50534978367（JDK 17/21，含新測試）／
   Smoke 50534982071 雙模式流程全串 success。tag `0.d.e`。
+- 第一百零一輪（完成，文件輪）：C_NPCAction 特徵測試作法
+  → `docs/C_NPCAction_Characterization_Test_Plan.md`
+  （三層定案：純 helper 先行、context 封包紀錄測試縫、
+  handler 主題組最小特徵案例；無 code 變更）。本批
+  九十二～一百零一輪：L1Character 2,404 → 2,384（3 零件）、
+  L1NpcInstance 2,770 → 2,763（2 零件）、L1ItemInstance
+  1,948 → 1,939、L1SkillUse 3,120 → 3,117（2 零件）、
+  World 1,101 → 1,081，新增邊界測試 135 檢查。tag `0.d.f`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
