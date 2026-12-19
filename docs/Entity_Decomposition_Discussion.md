@@ -407,6 +407,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcTradeStateTest 14 邊界值 PASS。Commit `fd60af6`，
   Build 50451872813（JDK 17/21，含新測試）／
   Smoke 50452035638 雙模式流程全串 success。tag `0.a.k`。
+- 第二十九輪（完成）：mazu 組 → `PcMazuState`
+  （_mazu/_mazu_time 初始 false/0 原值存取；2400 秒到期判定
+  留呼叫端 C_Windows/Item_Mazu/Npc_Mazu，零件只存旗標與時間）。
+  L1PcInstance 6,974 → 6,975 行（累計自 7,671 起 -696）。
+  PcMazuStateTest 9 邊界值 PASS。Commit `ea33067`，
+  Build 50452558119（JDK 17/21，含新測試）／
+  Smoke 50452728490 雙模式流程全串 success。tag `0.a.l`。
 - 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
