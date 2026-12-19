@@ -96,6 +96,7 @@ import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcOriginalStats;
+import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
 import com.lineage.server.model.PcProfileState;
@@ -1346,44 +1347,42 @@ public int getrenwu5() {
 		_exp = i;
 	}
 
-	private int _PKcount; // ● PK
+	// PK/血盟/性別狀態零件（實體拆解第三十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcPkClanState _pkClanState = new PcPkClanState();
 
 	public int get_PKcount() {
-		return this._PKcount;
+		return this._pkClanState.get_PKcount();
 	}
 
 	public void set_PKcount(final int i) {
-		this._PKcount = i;
+		this._pkClanState.set_PKcount(i);
 	}
 
-	private int _PkCountForElf; // ● PK(用)
 
 	public int getPkCountForElf() {
-		return this._PkCountForElf;
+		return this._pkClanState.getPkCountForElf();
 	}
 
 	public void setPkCountForElf(final int i) {
-		this._PkCountForElf = i;
+		this._pkClanState.setPkCountForElf(i);
 	}
 
-	private int _clanid; // 血盟ID
 
 	public int getClanid() {
-		return this._clanid;
+		return this._pkClanState.getClanid();
 	}
 
 	public void setClanid(final int i) {
-		this._clanid = i;
+		this._pkClanState.setClanid(i);
 	}
 
-	private String clanname; // 血盟名稱
 
 	public String getClanname() {
-		return this.clanname;
+		return this._pkClanState.getClanname();
 	}
 
 	public void setClanname(final String s) {
-		this.clanname = s;
+		this._pkClanState.setClanname(s);
 	}
 
 	/**
@@ -1394,28 +1393,26 @@ public int getrenwu5() {
 		return WorldClan.get().getClan(this.getClanname());
 	}
 
-	private int _clanRank; // ● 內(血盟君主、、一般、見習)
 
 	/**
 	 * 血盟階級
 	 * @return
 	 */
 	public int getClanRank() {
-		return this._clanRank;
+		return this._pkClanState.getClanRank();
 	}
 
 	public void setClanRank(final int i) {
-		this._clanRank = i;
+		this._pkClanState.setClanRank(i);
 	}
 
-	private byte _sex; // ● 性別
 
 	/**
 	 * 性別
 	 * @return
 	 */
 	public byte get_sex() {
-		return this._sex;
+		return this._pkClanState.get_sex();
 	}
 
 	/**
@@ -1423,7 +1420,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void set_sex(final int i) {
-		this._sex = (byte) i;
+		this._pkClanState.set_sex(i);
 	}
 
 	public boolean isGm() {
