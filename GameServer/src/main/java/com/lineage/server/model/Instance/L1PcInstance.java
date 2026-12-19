@@ -135,6 +135,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSkillListState;
 import com.lineage.server.model.PcSprTimeState;
+import com.lineage.server.model.PcTargetRefState;
 import com.lineage.server.model.PcTeleportState;
 import com.lineage.server.model.PcTempCharGfxState;
 import com.lineage.server.model.PcTempFlagState;
@@ -5063,14 +5064,15 @@ public int getrenwu5() {
 		return this._oleLocState.getOleLocY();
 	}
 
-	private L1Character _target = null;
+	// 目標/墓碑參照零件（實體拆解第七十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTargetRefState _targetRefState = new PcTargetRefState();
 	
 	/**
 	 * 設置目前攻擊對像
 	 * @param target
 	 */
 	public void setNowTarget(final L1Character target) {
-		this._target = target;
+		this._targetRefState.setNowTarget(target);
 	}
 	
 	
@@ -5116,7 +5118,7 @@ public int getrenwu5() {
 	 * 傳回目前攻擊對像
 	 */
 	public L1Character getNowTarget() {
-		return this._target;
+		return this._targetRefState.getNowTarget();
 	}
 
 	// 套裝/鄰近 modifier 狀態零件（實體拆解第十三輪抽出）；舊方法轉呼叫，外部介面不變。
@@ -6078,7 +6080,7 @@ public int getrenwu5() {
 	           _pcMove.clear();
 	       }
 	       _hateList.clear();
-	       _target = null;
+	       setNowTarget(null);
 	       setFirstAttack(false);
 	   }
 
@@ -6086,11 +6088,11 @@ public int getrenwu5() {
 	    * 清除單個目標
 	    */
 	   public void targetClear() {
-	   	if (_target == null) {
+	   	if (getNowTarget() == null) {
 	   		return;
 	   	}
-	   	_hateList.remove(_target);
-	   	_target = null;
+	   	_hateList.remove(getNowTarget());
+	   	setNowTarget(null);
 	   }
 
 	   /**
@@ -6098,33 +6100,33 @@ public int getrenwu5() {
 	    */
 	   public void checkTarget() {
 	       try {
-	           if (_target == null) {// 目標為空
+	           if (getNowTarget() == null) {// 目標為空
 	           	//targetClear();
 	               return;
 	           }
-	           if (_target.getMapId() != getMapId()) {// 目標地圖不相等
+	           if (getNowTarget().getMapId() != getMapId()) {// 目標地圖不相等
 	           	targetClear();
 	               return;
 	           }
-	           if (_target.getCurrentHp() <= 0) {// 目標HP小於等於0
+	           if (getNowTarget().getCurrentHp() <= 0) {// 目標HP小於等於0
 	           	targetClear();
 	               return;
 	           }
 	           
-	           if (_target.isDead()) {// 目標死亡
+	           if (getNowTarget().isDead()) {// 目標死亡
 	           	targetClear();
 	               return;
 	           }
-	           if (get_showId() != _target.get_showId()) {// 副本ID不相等
+	           if (get_showId() != getNowTarget().get_showId()) {// 副本ID不相等
 	           	targetClear();
 	               return;
 	           }
-	           if (!_hateList.containsKey(_target)) {// 目標不在已有攻擊清單中
+	           if (!_hateList.containsKey(getNowTarget())) {// 目標不在已有攻擊清單中
 	           	targetClear();
 	               return;
 	           }
 	           final int distance = getLocation().getTileDistance(
-	                   _target.getLocation());
+	                   getNowTarget().getLocation());
 	           if (distance > 15) {
 	           	targetClear();
 	               return;
@@ -6139,7 +6141,7 @@ public int getrenwu5() {
 	    * 現在目標
 	    */
 	   public L1Character is_now_target() {
-	       return _target;
+	       return getNowTarget();
 	   }
 
 	   /**
@@ -6155,7 +6157,7 @@ public int getrenwu5() {
 	           // _log.error("要求角色攻擊:重量過重");
 	           return;
 	       }
-	       if (getlimao()==1&&_target.getgongji()>0&&_target.getgongji()!=this.getId()) {// 目標不在已有攻擊清單中
+	       if (getlimao()==1&&getNowTarget().getgongji()>0&&getNowTarget().getgongji()!=this.getId()) {// 目標不在已有攻擊清單中
 	       	targetClear();
 	           return;
 	       }
@@ -6404,7 +6406,7 @@ public int getrenwu5() {
 
 	           }
 	       }
-	       _target = _hateList.getMaxHateCharacter();
+	       setNowTarget(_hateList.getMaxHateCharacter());
 //	   	System.out.println("AI啟動666 _target==:" + _target);
 	   	if (this._aiState.getMove()>=50) { //地圖可瞬移身上有白瞬卷 QQ:759347094
 	   		L1Teleport.randomTeleport(this, true);
@@ -6416,7 +6418,7 @@ public int getrenwu5() {
 	   			e.printStackTrace();
 	   		}
 	        }
-	   	if (_target == null&&getguajikg() == 1) { //如果目標等於空
+	   	if (getNowTarget() == null&&getguajikg() == 1) { //如果目標等於空
 
 	   		//等待處理，，瞬移。。等等設置
 	   		if (this.getMap().isTeleportable() 
@@ -6494,7 +6496,7 @@ public int getrenwu5() {
 //	           setActived(true);
 
 	           // 先_target變影響出別領域參照確保
-	           final L1Character target = _target;
+	           final L1Character target = getNowTarget();
 
 
 	           if (target == null) {
@@ -6533,7 +6535,7 @@ public int getrenwu5() {
 	                   final int dir = _pcMove.moveDirection(target.getX(),
 	                           target.getY());
 	                   if (dir == -1) {                    	
-	                   	_target.setSkillEffect(this.getId() + 100000, 20000);//給予20秒狀態
+	                   	getNowTarget().setSkillEffect(this.getId() + 100000, 20000);//給予20秒狀態
 	                   	targetClear();
 
 	                   } else {
@@ -6580,7 +6582,7 @@ public int getrenwu5() {
 	    */
 	   public void setHate(final L1Character cha, int hate) {
 	       try {
-	           if ((cha != null) && /*(cha.getId() != getId())*/ _target != null) {
+	           if ((cha != null) && /*(cha.getId() != getId())*/ getNowTarget() != null) {
 	               if (!isFirstAttack() && (hate > 0)) {
 	                   //hate += getMaxHp() / 10; // ＦＡ
 	                   setFirstAttack(true);
@@ -6589,7 +6591,7 @@ public int getrenwu5() {
 	                   }
 	                   //System.out.println("isFirstAttack=" + isFirstAttack());
 	                   _hateList.add(cha, 5);
-	                   _target = _hateList.getMaxHateCharacter();
+	                   setNowTarget(_hateList.getMaxHateCharacter());
 	                   checkTarget();
 	               }
 	           }
@@ -6667,13 +6669,12 @@ public int getrenwu5() {
     
    
     // 20171122 墓碑
-    private L1EffectInstance _tomb;
 
  	public void set_tomb(L1EffectInstance tomb) {
- 		_tomb = tomb;
+ 		this._targetRefState.set_tomb(tomb);
  	}
  	public L1EffectInstance get_tomb() {
- 		return _tomb;
+ 		return this._targetRefState.get_tomb();
  	} 	
  	int _deathchance = 0; 	  
  	   public void addDeathChance(int i) {

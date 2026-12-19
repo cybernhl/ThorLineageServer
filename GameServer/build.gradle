@@ -462,6 +462,12 @@ task runPcComponentRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcComponentRefStateTest"
 }
+task runPcTargetRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcTargetRefStateTest (target/tomb ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcTargetRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
