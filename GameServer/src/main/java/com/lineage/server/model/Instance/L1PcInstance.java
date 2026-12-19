@@ -89,6 +89,7 @@ import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
+import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
@@ -698,12 +699,8 @@ public int getrenwu5() {
 		}
 	}
 	
-	private boolean _jl1 = false;// 正義的守護 Lv.1
-	private boolean _jl2 = false;// 正義的守護 Lv.2
-	private boolean _jl3 = false;// 正義的守護 Lv.3
-	private boolean _el1 = false;// 邪惡的守護 Lv.1
-	private boolean _el2 = false;// 邪惡的守護 Lv.2
-	private boolean _el3 = false;// 邪惡的守護 Lv.3
+	// 正義/邪惡守護旗標零件（實體拆解第二十四輪抽出）；封包副作用留此處，外部介面不變。
+	private final PcGuardianState _guardianState = new PcGuardianState();
 	
 	/**
 	 * TODO 戰鬥特化<BR>
@@ -712,52 +709,52 @@ public int getrenwu5() {
 		int l = getLawful();
 		
 		if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L1) {
-			if (!_jl1) {
+			if (!this._guardianState.isJl1()) {
 				overUpdate();
-				_jl1 = true;
+				this._guardianState.setJl1(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L1, 1));
 				sendPackets(new S_OwnCharStatus(this));
 				sendPackets(new S_SPMR(this));
 			}
 			
 		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L2) {
-			if (!_jl2) {
+			if (!this._guardianState.isJl2()) {
 				overUpdate();
-				_jl2 = true;
+				this._guardianState.setJl2(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L2, 1));
 				sendPackets(new S_OwnCharStatus(this));
 				sendPackets(new S_SPMR(this));
 			}
 			
 		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.JUSTICE_L3) {
-			if (!_jl3) {
+			if (!this._guardianState.isJl3()) {
 				overUpdate();
-				_jl3 = true;
+				this._guardianState.setJl3(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L3, 1));
 				sendPackets(new S_OwnCharStatus(this));
 				sendPackets(new S_SPMR(this));
 			}
 			
 		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L1) {
-			if (!_el1) {
+			if (!this._guardianState.isEl1()) {
 				overUpdate();
-				_el1 = true;
+				this._guardianState.setEl1(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L1, 1));
 				sendPackets(new S_SPMR(this));
 			}
 			
 		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L2) {
-			if (!_el2) {
+			if (!this._guardianState.isEl2()) {
 				overUpdate();
-				_el2 = true;
+				this._guardianState.setEl2(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L2, 1));
 				sendPackets(new S_SPMR(this));
 			}
 			
 		} else if (com.lineage.server.model.PcLawfulTier.tier(l) == com.lineage.server.model.PcLawfulTier.EVIL_L3) {
-			if (!_el3) {
+			if (!this._guardianState.isEl3()) {
 				overUpdate();
-				_el3 = true;
+				this._guardianState.setEl3(true);
 				sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L3, 1));
 				sendPackets(new S_SPMR(this));
 			}
@@ -775,37 +772,29 @@ public int getrenwu5() {
 	 * @return
 	 */
 	private boolean overUpdate() {
-		if (_jl1) {
-			_jl1 = false;
+		// clearFirstActive 逐字保留原 else-if 鏈：一次只清第一個 true 旗標
+		switch (this._guardianState.clearFirstActive()) {
+		case 0:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L1, 0));
 			return true;
-			
-		} else if (_jl2) {
-			_jl2 = false;
+		case 1:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L2, 0));
 			return true;
-			
-		} else if (_jl3) {
-			_jl3 = false;
+		case 2:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.JUSTICE_L3, 0));
 			return true;
-			
-		} else if (_el1) {
-			_el1 = false;
+		case 3:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L1, 0));
 			return true;
-			
-		} else if (_el2) {
-			_el2 = false;
+		case 4:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L2, 0));
 			return true;
-			
-		} else if (_el3) {
-			_el3 = false;
+		case 5:
 			sendPackets(new S_PacketBoxProtection(S_PacketBoxProtection.EVIL_L3, 0));
 			return true;
+		default:
+			return false;
 		}
-		return false;
 	}
 
 	/**
@@ -831,25 +820,7 @@ public int getrenwu5() {
 	 * <FONT COLOR="#0000ff">遭遇的守護 </FONT>20級以下角色 被超過10級以上的玩家攻擊而死亡時，不會失去經驗值，也不會掉落物品<BR>
 	 */
 	public int guardianEncounter() {
-		if (_jl1) {
-			return 0;
-			
-		} else if (_jl2) {
-			return 1;
-			
-		} else if (_jl3) {
-			return 2;
-			
-		} else if (_el1) {
-			return 3;
-			
-		} else if (_el2) {
-			return 4;
-			
-		} else if (_el3) {
-			return 5;
-		}
-		return -1;
+		return this._guardianState.guardianIndex();
 	}
 
 	private long _old_exp;
