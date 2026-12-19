@@ -558,6 +558,12 @@ task runNpcSpawnStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcSpawnStateTest"
 }
+task runItemEnchantStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemEnchantStateTest (item enchant boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemEnchantStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

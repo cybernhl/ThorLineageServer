@@ -20,6 +20,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
+import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
 import com.lineage.server.model.L1EquipmentTimer;
@@ -53,7 +54,8 @@ public class L1ItemInstance extends L1Object {
 
 	private boolean _isEquippedTemp = false;
 
-	private int _enchantLevel;// 物品強化質
+	// 物品強化零件（實體拆解第八十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemEnchantState _enchantState = new ItemEnchantState();
 
 	private boolean _isIdentified = false;
 
@@ -67,11 +69,8 @@ public class L1ItemInstance extends L1Object {
 
 	private boolean _isRunning = false;// 裝備強化時間軸
 
-	private int _bless;
 
-	private int _attrEnchantKind;
 
-	private int _attrEnchantLevel;
 
 	private String _gamno = null;
 
@@ -147,7 +146,6 @@ public class L1ItemInstance extends L1Object {
 	}
 	public L1ItemInstance() {
 		_count = 1;
-		_enchantLevel = 0;
 	}
 
 	public L1ItemInstance(final L1Item item, final long count) {
@@ -281,7 +279,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getEnchantLevel() {
-		return _enchantLevel;
+		return this._enchantState.getEnchantLevel();
 	}
 
 	/**
@@ -289,7 +287,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param enchantLevel
 	 */
 	public void setEnchantLevel(final int enchantLevel) {
-		_enchantLevel = enchantLevel;
+		this._enchantState.setEnchantLevel(enchantLevel);
 	}
 
 	public final int getAttachIndex() {
@@ -422,7 +420,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setBless(final int i) {
-		_bless = i;
+		this._enchantState.setBless(i);
 	}
 
 	/**
@@ -433,7 +431,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getBless() {
-		return _bless;
+		return this._enchantState.getBless();
 	}
 
 	/**
@@ -441,7 +439,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setAttrEnchantKind(final int i) {
-		_attrEnchantKind = i;
+		this._enchantState.setAttrEnchantKind(i);
 	}
 
 	/**
@@ -449,7 +447,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getAttrEnchantKind() {
-		return _attrEnchantKind;
+		return this._enchantState.getAttrEnchantKind();
 	}
 
 	/**
@@ -457,7 +455,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setAttrEnchantLevel(final int i) {
-		_attrEnchantLevel = i;
+		this._enchantState.setAttrEnchantLevel(i);
 	}
 	
 
@@ -482,7 +480,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getAttrEnchantLevel() {
-		return _attrEnchantLevel;
+		return this._enchantState.getAttrEnchantLevel();
 	}
 
 	/*
