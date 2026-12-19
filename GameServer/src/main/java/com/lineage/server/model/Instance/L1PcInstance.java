@@ -109,6 +109,7 @@ import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
 import com.lineage.server.model.PcProfileState;
 import com.lineage.server.model.PcRegenState;
+import com.lineage.server.model.PcResetFlagState;
 import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcRocksPrisonState;
 import com.lineage.server.model.PcSetModifiers;
@@ -5376,14 +5377,14 @@ public int getrenwu5() {
 		return this._armorModifiers.getMagicReductionDmg();
 	}
 
-	private boolean _rname = false;// 重設名稱
-	private boolean pcShopReName = false;
+	// 重設旗標零件（實體拆解第四十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcResetFlagState _resetFlagState = new PcResetFlagState();
 	public final void setPcShopReName(final boolean set) {
-		this.pcShopReName = set;
+		this._resetFlagState.setPcShopReName(set);
 	}
 
 	public final boolean isPcShopReName() {
-		return this.pcShopReName;
+		return this._resetFlagState.isPcShopReName();
 	}
 	
 	/**
@@ -5391,7 +5392,7 @@ public int getrenwu5() {
 	 * @param b
 	 */
 	public void rename(boolean b) {
-		_rname = b;
+		this._resetFlagState.rename(b);
 	}
 	
 	/**
@@ -5399,16 +5400,15 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean is_rname() {
-		return _rname;
+		return this._resetFlagState.is_rname();
 	}
-	private boolean _retitle = false;// 重設封號
 	
 	/**
 	 * 重設封號
 	 * @return
 	 */
 	public boolean is_retitle() {
-		return _retitle;
+		return this._resetFlagState.is_retitle();
 	}
 
 	/**
@@ -5416,17 +5416,16 @@ public int getrenwu5() {
 	 * @param b
 	 */
 	public void retitle(boolean b) {
-		_retitle = b;
+		this._resetFlagState.retitle(b);
 	}
 
-	private int _repass = 0;// 重設密碼
 	
 	/**
 	 * 重設密碼
 	 * @return
 	 */
 	public int is_repass() {
-		return _repass;
+		return this._resetFlagState.is_repass();
 	}
 
 	/**
@@ -5434,7 +5433,7 @@ public int getrenwu5() {
 	 * @param b
 	 */
 	public void repass(int b) {
-		_repass = b;
+		this._resetFlagState.repass(b);
 	}
 	
 	
