@@ -177,8 +177,12 @@ reduction／magic 兩欄獨立累積不互串。
   L1PcInstance 7,538 → 7,462 行（-76，累計 -209）。
   PcExpPenaltyRulesTest 23 邊界值 PASS。Commit `5ed4b70`，
   Build 50416377445／Smoke 50416381125 雙模式 success。tag `0.0.p`。
-- 第八輪：屬性抗性係數（receiveDamage(attr) 的 resist→coefficient，
-  純函數，含係數 <=0 不套用的既有行為）→ PcElementalResistRules。
+- 第八輪（完成）：屬性抗性係數 → `PcElementalResistRules`
+  （coefficient/applyResist，MR 減半擲骰與抗性讀取留 L1PcInstance；
+  係數 <=0（resist>=112）傷害原樣不套用的既有怪行為保留並以測試鎖定）。
+  L1PcInstance 7,462 → 7,449 行（-13，累計自 7,671 起 -222）。
+  PcElementalResistRulesTest 17 邊界值 PASS。Commit `e43012f`，
+  Build 50417283020／Smoke 50417287696 雙模式 success。tag `0.0.q`。
 - 之後候選：PK 正義值懲罰公式（兩處重複、嵌在死亡處理內）、
   相鄰命中/傷害/弓系 armor modifier 狀態組（比照第六輪形狀）、
   連續魔法減傷表（static 表＋時間狀態，邊界較糊）。
