@@ -2139,64 +2139,60 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	// ----------From L1Character-------------
-	private String _nameId; // ● ＩＤ
+	// NPC 仇恨/回家點零件（實體拆解第九十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcAgroHomeState _agroHomeState = new NpcAgroHomeState();
 
 	public String getNameId() {
-		return _nameId;
+		return this._agroHomeState.getNameId();
 	}
 
 	public void setNameId(final String s) {
-		_nameId = s;
+		this._agroHomeState.setNameId(s);
 	}
 
-	private boolean _Agro; // ● 
 
 	public boolean isAgro() {
-		return _Agro;
+		return this._agroHomeState.isAgro();
 	}
 
 	public void setAgro(final boolean flag) {
-		_Agro = flag;
+		this._agroHomeState.setAgro(flag);
 	}
 
-	private boolean _Agrocoi; // ● 
 
 	public boolean isAgrocoi() {
-		return _Agrocoi;
+		return this._agroHomeState.isAgrocoi();
 	}
 
 	public void setAgrocoi(final boolean flag) {
-		_Agrocoi = flag;
+		this._agroHomeState.setAgrocoi(flag);
 	}
 
-	private boolean _Agrososc; // ● 變身
 
 	public boolean isAgrososc() {
-		return this._Agrososc;
+		return this._agroHomeState.isAgrososc();
 	}
 
 	public void setAgrososc(final boolean flag) {
-		this._Agrososc = flag;
+		this._agroHomeState.setAgrososc(flag);
 	}
 
-	private int _homeX; // ● Ｘ（戾位置警戒位置）
 
 	public int getHomeX() {
-		return this._homeX;
+		return this._agroHomeState.getHomeX();
 	}
 
 	public void setHomeX(final int i) {
-		this._homeX = i;
+		this._agroHomeState.setHomeX(i);
 	}
 
-	private int _homeY; // ● Ｙ（戾位置警戒位置）
 
 	public int getHomeY() {
-		return this._homeY;
+		return this._agroHomeState.getHomeY();
 	}
 
 	public void setHomeY(final int i) {
-		this._homeY = i;
+		this._agroHomeState.setHomeY(i);
 	}
 
 

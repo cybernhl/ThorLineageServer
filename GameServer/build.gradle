@@ -624,6 +624,12 @@ task runSkillUseTypeStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SkillUseTypeStateTest"
 }
+task runNpcAgroHomeStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcAgroHomeStateTest (npc agro home boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcAgroHomeStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
