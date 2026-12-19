@@ -434,6 +434,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcProfileStateTest 28 邊界值 PASS。Commit `8c15041`，
   Build 50454267705（JDK 17/21，含新測試）／
   Smoke 50454412725 雙模式流程全串 success。tag `0.a.n`。
+- 第三十二輪（完成）：掛機組 → `PcGuajiState`
+  （_gongji/_gjsy/_DmgMessage1/_isAutoHpType/_HpPercent/
+  _lslocx/_lslocy/_guajikg/_sanchong/_lieyang/_guanj/_limao/
+  _gjslz 十三欄初始 0/false 原值存取無夾取；_pvp 非掛機留原處）。
+  L1PcInstance 6,964 → 6,954 行（累計自 7,671 起 -717）。
+  PcGuajiStateTest 31 邊界值 PASS。Commit `e536be5`，
+  Build 50455685780（JDK 17/21，含新測試）／
+  Smoke 50455689206 雙模式流程全串 success。tag `0.a.o`。
 - 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
