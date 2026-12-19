@@ -183,7 +183,22 @@ reduction／magic 兩欄獨立累積不互串。
   L1PcInstance 7,462 → 7,449 行（-13，累計自 7,671 起 -222）。
   PcElementalResistRulesTest 17 邊界值 PASS。Commit `e43012f`，
   Build 50417283020／Smoke 50417287696 雙模式 success。tag `0.0.q`。
-- 之後候選：PK 正義值懲罰公式（兩處重複、嵌在死亡處理內）、
-  相鄰命中/傷害/弓系 armor modifier 狀態組（比照第六輪形狀）、
-  連續魔法減傷表（static 表＋時間狀態，邊界較糊）。
+- 第九輪（完成）：PK 正義值懲罰公式 → `PcPkLawfulRules`
+  （死亡處理內 fightPc 與寵物 lastAttacker 兩段重複公式合一；
+  level<50 用 -(level^2<<2)、否則 -(int)(level^3*0.08)，再與
+  lawful-1000 取較小、下限 -32768。fightPc 段多被害者 pinkName
+  歸零、寵物段沒有——以三參數／兩參數入口保留不對稱，不擅自統一；
+  PK 計數、封包、setLawful 留 L1PcInstance）。
+  L1PcInstance 7,449 → 7,415 行（-34，累計自 7,671 起 -256）。
+  PcPkLawfulRulesTest 22 邊界值 PASS（49/50 門檻、-1000 夾取邊界、
+  -32768 公式與夾取兩路、pinkName 差異）。Commit `bccb3ff`，
+  Build 50418213912（JDK 17/21，含新測試）／Smoke 50418818463
+  雙模式流程全串 success。tag `0.0.r`。
+- 之後候選：相鄰命中/傷害/弓系 armor modifier 狀態組
+  （比照第六輪形狀）、連續魔法減傷表（static 表＋時間狀態）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
+- 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
+  （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
+  全部拆完、架構化、現代模組化、穩定通過測試後才轉 Kotlin；
+  J Kotlin 延後到拆解完成之後。拆解剩餘清單與輪次估計見
+  docs/Modernization_Roadmap.md 文末。
