@@ -43,27 +43,13 @@ public class World {
 
 	private static final Log _log = LogFactory.getLog(World.class);
 
-	// 世界人物資料<pcName, Object>
-	private final ConcurrentHashMap<String, L1PcInstance> _allPlayers;
-	
-	// 世界物件資料<Objid, Object>
-	private final ConcurrentHashMap<Integer, L1Object> _allObjects;
-	
-	// 世界物件資料(區分地圖編號)<MapId, <Objid, Object>>
-	private final HashMap<Integer, ConcurrentHashMap<Integer, L1Object>> _visibleObjects;
+	// 世界集合登錄零件（實體拆解第九十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final WorldRegistryState _registryState;
 
 	private static World _instance;
 
 	public World() {
-		_allPlayers = new ConcurrentHashMap<String, L1PcInstance>(); // 世界人物資料
-		_allObjects = new ConcurrentHashMap<Integer, L1Object>(); // 世界物件資料
-		_visibleObjects = new HashMap<Integer, ConcurrentHashMap<Integer, L1Object>>(); // 世界物件資料(區分地圖編號)
-		
-		for (Integer mapid : MapsTable.get().getMaps().keySet()) {
-			final ConcurrentHashMap<Integer, L1Object> map = 
-				new ConcurrentHashMap<Integer, L1Object>();
-			_visibleObjects.put(mapid, map);
-		}
+		this._registryState = new WorldRegistryState(MapsTable.get().getMaps().keySet());
 
 		_log.info("遊戲世界儲存中心建立完成!!!");
 	}
@@ -103,7 +89,7 @@ public class World {
 		final ArrayList<L1Object> result = new ArrayList<>();
 
 		// 取回原地圖資料
-		final ConcurrentHashMap<Integer, L1Object> mapSrc = _visibleObjects.get(new Integer(map.getId()));
+		final ConcurrentHashMap<Integer, L1Object> mapSrc = this._registryState.getVisibleObjectsMap().get(new Integer(map.getId()));
 
 		if (mapSrc == null) {
 			_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + map.getId());
@@ -141,7 +127,7 @@ public class World {
 				throw new NullPointerException();
 			}
 
-			_allObjects.put(object.getId(), object);
+			this._registryState.getAllObjectsMap().put(object.getId(), object);
 			
 			if (object instanceof L1ItemInstance) {
 				final L1ItemInstance item = (L1ItemInstance) object;
@@ -167,7 +153,7 @@ public class World {
 					WorldDarkelf.get().put(new Integer(pc.getId()), pc);
 
 				}
-				_allPlayers.put(pc.getName(), pc);
+				this._registryState.getAllPlayersMap().put(pc.getName(), pc);
 			}
 			// 陷阱
 			if (object instanceof L1TrapInstance) {
@@ -221,7 +207,7 @@ public class World {
 				throw new NullPointerException();
 			}
 
-			_allObjects.remove(object.getId());
+			this._registryState.getAllObjectsMap().remove(object.getId());
 			
 			if (object instanceof L1ItemInstance) {
 				WorldItem.get().remove(new Integer(object.getId()));
@@ -246,7 +232,7 @@ public class World {
 					WorldDarkelf.get().remove(new Integer(pc.getId()));
 
 				}
-				_allPlayers.remove(pc.getName());
+				this._registryState.getAllPlayersMap().remove(pc.getName());
 			}
 			// 陷阱
 			if (object instanceof L1TrapInstance) {
@@ -299,11 +285,9 @@ public class World {
 		if (oID == 0) {
 			return null;
 		}
-		return _allObjects.get(oID);
+		return this._registryState.getAllObjectsMap().get(oID);
 	}
 
-	// _allObjects 的 Collection
-	private Collection<L1Object> _allValues;
 
 	/**
 	 * 全部L1Object
@@ -311,8 +295,7 @@ public class World {
 	 */
 	public Collection<L1Object> getObject() {
 		try {
-			final Collection<L1Object> vs = _allValues;
-			return (vs != null) ? vs : (_allValues = Collections.unmodifiableCollection(_allObjects.values()));
+			return this._registryState.getAllValues();
 			
 		} catch (final Exception e) {
 			_log.error(e.getLocalizedMessage(), e);
@@ -333,7 +316,7 @@ public class World {
 			final int inventoryKey = ((x - 30000) * 10000 + (y - 30000)) * -1;
 			//Integer
 			final ConcurrentHashMap<Integer, L1Object> idmap = 
-				_visibleObjects.get(new Integer(map));
+				this._registryState.getVisibleObjectsMap().get(new Integer(map));
 			if (idmap != null) {
 				final Object object = idmap.get(inventoryKey);
 				
@@ -370,7 +353,7 @@ public class World {
 	public void addVisibleObject(final L1Object object) {
 		try {
 			final ConcurrentHashMap<Integer, L1Object> map = 
-				_visibleObjects.get(new Integer(object.getMapId()));
+				this._registryState.getVisibleObjectsMap().get(new Integer(object.getMapId()));
 			if (map != null) {
 				map.put(object.getId(), object);
 				
@@ -390,7 +373,7 @@ public class World {
 	public void removeVisibleObject(final L1Object object) {
 		try {
 			final ConcurrentHashMap<Integer, L1Object> map = 
-				_visibleObjects.get(new Integer(object.getMapId()));
+				this._registryState.getVisibleObjectsMap().get(new Integer(object.getMapId()));
 			if (map != null) {
 				map.remove(object.getId());
 				
@@ -414,7 +397,7 @@ public class World {
 			if (srcMapId != newMapId) {
 				// 取回原地圖資料
 				final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-					_visibleObjects.get(new Integer(srcMapId));
+					this._registryState.getVisibleObjectsMap().get(new Integer(srcMapId));
 				if (mapSrc != null) {
 					mapSrc.remove(object.getId());
 					
@@ -424,7 +407,7 @@ public class World {
 				
 				// 取回新地圖資料
 				final ConcurrentHashMap<Integer, L1Object> map = 
-					_visibleObjects.get(new Integer(newMapId));
+					this._registryState.getVisibleObjectsMap().get(new Integer(newMapId));
 				if (map != null) {
 					map.put(object.getId(), object);
 					
@@ -516,7 +499,7 @@ public class World {
 			
 			// 取回原地圖資料
 			final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-				_visibleObjects.get(new Integer(map));
+				this._registryState.getVisibleObjectsMap().get(new Integer(map));
 			if (mapSrc == null) {
 				_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + map);
 				return result;
@@ -566,7 +549,7 @@ public class World {
 
 		// 取回原地圖資料
 		final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-			_visibleObjects.get(new Integer(map));
+			this._registryState.getVisibleObjectsMap().get(new Integer(map));
 		if (mapSrc == null) {
 			_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + map);
 			return result;
@@ -667,7 +650,7 @@ public class World {
 		
 		// 取回原地圖資料
 		final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-			_visibleObjects.get(new Integer(map.getId()));
+			this._registryState.getVisibleObjectsMap().get(new Integer(map.getId()));
 		if (mapSrc == null) {
 			_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + map.getId());
 			return result;
@@ -735,7 +718,7 @@ public class World {
 		
 		// 取回原地圖資料
 		final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-			_visibleObjects.get(new Integer(mapId));
+			this._registryState.getVisibleObjectsMap().get(new Integer(mapId));
 		if (mapSrc == null) {
 			_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + mapId);
 			return result;
@@ -771,13 +754,13 @@ public class World {
 		
 		// 取回原地圖資料
 		final ConcurrentHashMap<Integer, L1Object> mapSrc = 
-			_visibleObjects.get(new Integer(mapId));
+			this._registryState.getVisibleObjectsMap().get(new Integer(mapId));
 		if (mapSrc == null) {
 			_log.error("遊戲世界儲存中心並未建立該地圖編號資料檔案: " + mapId);
 			return result;
 		}
 
-		for (final L1PcInstance element : this._allPlayers.values()) {
+		for (final L1PcInstance element : this._registryState.getAllPlayersMap().values()) {
 			if (mapId != element.getMapId()) {
 				continue;
 			}
@@ -810,7 +793,7 @@ public class World {
 		final Point pt = object.getLocation();
 		final ArrayList<L1PcInstance> result = new ArrayList<L1PcInstance>();
 
-		for (final L1PcInstance element : _allPlayers.values()) {
+		for (final L1PcInstance element : this._registryState.getAllPlayersMap().values()) {
 			if (element.equals(object)) {
 				continue;
 			}
@@ -860,7 +843,7 @@ public class World {
 		final Point targetPt = target.getLocation();
 		final ArrayList<L1PcInstance> result = new ArrayList<L1PcInstance>();
 
-		for (final L1PcInstance element : _allPlayers.values()) {
+		for (final L1PcInstance element : this._registryState.getAllPlayersMap().values()) {
 			if (element.equals(object)) {
 				continue;
 			}
@@ -906,7 +889,7 @@ public class World {
 		final Point targetPt = target.getLocation();
 		final ArrayList<L1PcInstance> result = new ArrayList<L1PcInstance>();
 
-		for (final L1PcInstance element : _allPlayers.values()) {
+		for (final L1PcInstance element : this._registryState.getAllPlayersMap().values()) {
 			if (element.equals(object)) {
 				continue;
 			}
@@ -939,8 +922,6 @@ public class World {
 		return this.getVisiblePlayer(object, Config.PC_RECOGNIZE_RANGE);
 	}
 
-	// 全部玩家
-	private Collection<L1PcInstance> _allPlayerValues;
 
 	/**
 	 * 全部玩家
@@ -948,8 +929,7 @@ public class World {
 	 */
 	public Collection<L1PcInstance> getAllPlayers() {
 		try {
-			final Collection<L1PcInstance> vs = _allPlayerValues;
-			return (vs != null) ? vs : (_allPlayerValues = Collections.unmodifiableCollection(_allPlayers.values()));
+			return this._registryState.getAllPlayerValues();
 			
 		} catch (final Exception e) {
 			_log.error(e.getLocalizedMessage(), e);
@@ -963,8 +943,8 @@ public class World {
 	 * @return 
 	 */
 	public L1PcInstance getPlayer(final String name) {
-		if (_allPlayers.contains(name)) {
-			return _allPlayers.get(name);
+		if (this._registryState.getAllPlayersMap().contains(name)) {
+			return this._registryState.getAllPlayersMap().get(name);
 		}
 		for (final L1PcInstance each : getAllPlayers()) {
 			if (each.getName().equalsIgnoreCase(name)) {
@@ -989,7 +969,7 @@ public class World {
 	 * @return 
 	 */
 	public boolean get_pc(final L1PcInstance pc, final String name) {
-		L1PcInstance tg = _allPlayers.get(name);
+		L1PcInstance tg = this._registryState.getAllPlayersMap().get(name);
 		if (tg != null) {
 			if (pc.getLocation().isInScreen(tg.getLocation())) {
 				return true;
@@ -999,11 +979,11 @@ public class World {
 	}
 
 	/*public final Map<String, L1PcInstance> getAllPc() {
-		return this._allPlayers;
+		return this._registryState.getAllPlayersMap();
 	}*/
 
 	public final Map<Integer, L1Object> getAllVisibleObjects() {
-		return _allObjects;
+		return this._registryState.getAllObjectsMap();
 	}
 
 	/**
@@ -1011,7 +991,7 @@ public class World {
 	 * @return
 	 */
 	public final HashMap<Integer, ConcurrentHashMap<Integer, L1Object>> getVisibleObjects() {
-		return _visibleObjects;
+		return this._registryState.getVisibleObjectsMap();
 	}
 
 	/**
@@ -1020,7 +1000,7 @@ public class World {
 	 * @return
 	 */
 	public final ConcurrentHashMap<Integer, L1Object> getVisibleObjects(final int mapId) {
-		return _visibleObjects.get(new Integer(mapId));
+		return this._registryState.getVisibleObjectsMap().get(new Integer(mapId));
 	}
 
 	// 世界旗標零件（實體拆解第八十輪抽出）；舊方法轉呼叫，外部介面不變。

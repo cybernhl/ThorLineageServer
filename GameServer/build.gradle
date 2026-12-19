@@ -630,6 +630,12 @@ task runNpcAgroHomeStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcAgroHomeStateTest"
 }
+task runWorldRegistryStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs WorldRegistryStateTest (world registry boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.WorldRegistryStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
