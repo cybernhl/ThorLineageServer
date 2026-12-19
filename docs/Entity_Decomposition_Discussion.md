@@ -327,7 +327,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   累計自 7,671 起 -619）。PcTeleportStateTest 12 邊界值 PASS。
   Commit `ed16464`，Build 50444363435（JDK 17/21，含新測試）／
   Smoke 50444366523 雙模式流程全串 success。tag `0.a.b`。
-- 之後候選：doll 計時/chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第二十輪（完成）：doll 計時組 → `PcDollTimerState`
+  （doll hpr/mpr/get 值與計算/來源時間、_doll_get 陣列；
+  get_doll_get 回內部陣列本體的既有行為保留，舊方法轉呼叫）。
+  L1PcInstance 7,052 → 7,045 行（-7，累計自 7,671 起 -626）。
+  PcDollTimerStateTest 23 邊界值 PASS。Commit `1b18629`，
+  Build 50444906436（JDK 17/21，含新測試）／
+  Smoke 50444909864 雙模式流程全串 success。tag `0.a.c`。
+- 之後候選：chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
