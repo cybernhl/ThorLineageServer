@@ -818,6 +818,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Maven Central 429 紅、空 commit `64d1dd3` 重觸發。
   Commit `401db86`，Build 50520986550（JDK 17/21，含新測試）／
   Smoke 50520989370 雙模式流程全串 success。tag `0.c.w`。
+- 第九十三輪（完成）：L1Character currentHp/Mp 組
+  → `CharacterCurrentHpMpState`。L1Character 2,395 → 2,388 行。
+  CharacterCurrentHpMpStateTest 18 邊界值 PASS。Commit `5570dd7`，
+  Build 50521632848（JDK 17/21，含新測試）／
+  Smoke 50521636489 雙模式流程全串 success。tag `0.c.x`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
