@@ -80,6 +80,7 @@ import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcArmorModifiers;
+import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcPkLawfulRules;
@@ -4624,44 +4625,40 @@ public int getrenwu5() {
 		this._armorModifiers.addDamageReductionByArmor2(i);
 	}
 
-	private int _hitModifierByArmor = 0; // 防具增加物理命中
-	
+	// 命中/傷害/弓系進攻 modifier 狀態零件（實體拆解第十輪抽出，設計見
+	// docs/Entity_Decomposition_Discussion.md）；舊方法轉呼叫，外部介面不變。
+	private final PcArmorOffenseModifiers _offenseModifiers = new PcArmorOffenseModifiers();
+
 	public int getHitModifierByArmor() {
-		return this._hitModifierByArmor;
+		return this._offenseModifiers.getHitModifierByArmor();
 	}
 
 	public void addHitModifierByArmor(final int i) {
-		this._hitModifierByArmor += i;
+		this._offenseModifiers.addHitModifierByArmor(i);
 	}
 
-	private int _dmgModifierByArmor = 0; // 防具增加物理傷害
-	
 	public int getDmgModifierByArmor() {
-		return this._dmgModifierByArmor;
+		return this._offenseModifiers.getDmgModifierByArmor();
 	}
 
 	public void addDmgModifierByArmor(final int i) {
-		this._dmgModifierByArmor += i;
+		this._offenseModifiers.addDmgModifierByArmor(i);
 	}
 
-	private int _bowHitModifierByArmor = 0; // 防具增加遠距離物理命中
-	
 	public int getBowHitModifierByArmor() {
-		return this._bowHitModifierByArmor;
+		return this._offenseModifiers.getBowHitModifierByArmor();
 	}
 
 	public void addBowHitModifierByArmor(final int i) {
-		this._bowHitModifierByArmor += i;
+		this._offenseModifiers.addBowHitModifierByArmor(i);
 	}
 
-	private int _bowDmgModifierByArmor = 0; // 防具增加遠距離物理傷害
-	
 	public int getBowDmgModifierByArmor() {
-		return this._bowDmgModifierByArmor;
+		return this._offenseModifiers.getBowDmgModifierByArmor();
 	}
 
 	public void addBowDmgModifierByArmor(final int i) {
-		this._bowDmgModifierByArmor += i;
+		this._offenseModifiers.addBowDmgModifierByArmor(i);
 	}
 
 	private boolean _gresValid; // G-RES有效
