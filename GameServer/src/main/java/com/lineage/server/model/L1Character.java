@@ -1125,15 +1125,15 @@ public class L1Character extends L1Object {
 		this._level = level;
 	}
 
-	private int _maxHp = 0; // 最大HP量(MOB 1~100000, 其他 1~32767)
-	private int _trueMaxHp = 0; // ● 本當ＭＡＸＨＰ
+	// 基礎能力零件（實體拆解第七十五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterBaseStatState _baseStatState = new CharacterBaseStatState();
 
 	/**
 	 * 最大HP量
 	 * @return
 	 */
 	public int getMaxHp() {
-		return (this._maxHp);
+		return this._baseStatState.getMaxHp();
 	}
 
 	/**
@@ -1141,9 +1141,7 @@ public class L1Character extends L1Object {
 	 * @param hp
 	 */
 	public void setMaxHp(final int hp) {
-		this._trueMaxHp = hp;
-		this._maxHp = RangeInt.ensure(this._trueMaxHp, 1, 500000);
-		this._currentHp = Math.min(this._currentHp, this._maxHp);
+		this._currentHp = Math.min(this._currentHp, this._baseStatState.setMaxHp(hp));
 	}
 
 	/**
@@ -1151,18 +1149,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addMaxHp(final int i) {
-		this.setMaxHp(this._trueMaxHp + i);
+		this._currentHp = Math.min(this._currentHp, this._baseStatState.addMaxHp(i));
 	}
 
-	private short _maxMp = 0; // ● ＭＡＸＭＰ（0～32767）
-	private int _trueMaxMp = 0; // ● 本當ＭＡＸＭＰ
 
 	/**
 	 * 最大MP量
 	 * @return
 	 */
 	public short getMaxMp() {
-		return (this._maxMp);
+		return this._baseStatState.getMaxMp();
 	}
 
 	/**
@@ -1170,9 +1166,7 @@ public class L1Character extends L1Object {
 	 * @param mp
 	 */
 	public void setMaxMp(final int mp) {
-		this._trueMaxMp = mp;
-		this._maxMp = (short) RangeInt.ensure(this._trueMaxMp, 0, 32767);
-		this._currentMp = Math.min(this._currentMp, this._maxMp);
+		this._currentMp = Math.min(this._currentMp, this._baseStatState.setMaxMp(mp));
 	}
 
 	/**
@@ -1180,21 +1174,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addMaxMp(final int i) {
-		this.setMaxMp(this._trueMaxMp + i);
+		this._currentMp = Math.min(this._currentMp, this._baseStatState.addMaxMp(i));
 	}
 
-	private int _ac = 10; // ● ＡＣ（-211～44）
-	private int _trueAc = 0; // ● 本當ＡＣ
 
 	public int getAc() {
-		int ac = _ac;
-	
-		return RangeInt.ensure(ac, -211, 44);
+		return this._baseStatState.getAc();
 	}
 
 	public void setAc(final int i) {
-		this._trueAc = i;
-		this._ac = RangeInt.ensure(i, -211, 44);
+		this._baseStatState.setAc(i);
 	}
 
 	/**
@@ -1202,23 +1191,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addAc(final int i) {
-		this.setAc(this._trueAc + i);
+		this._baseStatState.addAc(i);
 	}
 
-	private short _str = 0; // ● ＳＴＲ（1～127）
-	private short _trueStr = 0; // ● 本當ＳＴＲ
 
 	/**
 	 * 力量
 	 * @return
 	 */
 	public short getStr() {
-		return (this._str);
+		return this._baseStatState.getStr();
 	}
 
 	public void setStr(final int i) {
-		this._trueStr = (short) i;
-		this._str = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setStr(i);
 	}
 
 	/**
@@ -1226,23 +1212,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addStr(final int i) {
-		this.setStr(this._trueStr + i);
+		this._baseStatState.addStr(i);
 	}
 
-	private short _con = 0; // ● ＣＯＮ（1～127）
-	private short _trueCon = 0; // ● 本當ＣＯＮ
 
 	/**
 	 * 體質
 	 * @return
 	 */
 	public short getCon() {
-		return (this._con);
+		return this._baseStatState.getCon();
 	}
 
 	public void setCon(final int i) {
-		this._trueCon = (short) i;
-		this._con = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setCon(i);
 	}
 
 	/**
@@ -1250,23 +1233,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addCon(final int i) {
-		this.setCon(this._trueCon + i);
+		this._baseStatState.addCon(i);
 	}
 
-	private short _dex = 0; // ● ＤＥＸ（1～127）
-	private short _trueDex = 0; // ● 本當ＤＥＸ
 
 	/**
 	 * 敏捷
 	 * @return
 	 */
 	public short getDex() {
-		return (this._dex);
+		return this._baseStatState.getDex();
 	}
 
 	public void setDex(final int i) {
-		this._trueDex = (short) i;
-		this._dex = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setDex(i);
 	}
 
 	/**
@@ -1274,23 +1254,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addDex(final int i) {
-		this.setDex(this._trueDex + i);
+		this._baseStatState.addDex(i);
 	}
 
-	private short _cha = 0; // ● ＣＨＡ（1～127）
-	private short _trueCha = 0; // ● 本當ＣＨＡ
 
 	/**
 	 * 魅力
 	 * @return
 	 */
 	public short getCha() {
-		return (this._cha);
+		return this._baseStatState.getCha();
 	}
 
 	public void setCha(final int i) {
-		this._trueCha = (short) i;
-		this._cha = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setCha(i);
 	}
 
 	/**
@@ -1298,23 +1275,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addCha(final int i) {
-		this.setCha(this._trueCha + i);
+		this._baseStatState.addCha(i);
 	}
 
-	private short _int = 0; // ● ＩＮＴ（1～127）
-	private short _trueInt = 0; // ● 本當ＩＮＴ
 
 	/**
 	 * 智力
 	 * @return
 	 */
 	public short getInt() {
-		return (this._int);
+		return this._baseStatState.getInt();
 	}
 
 	public void setInt(final int i) {
-		this._trueInt = (short) i;
-		this._int = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setInt(i);
 	}
 
 	/**
@@ -1322,23 +1296,20 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addInt(final int i) {
-		this.setInt(this._trueInt + i);
+		this._baseStatState.addInt(i);
 	}
 
-	private short _wis = 0; // ● ＷＩＳ（1～127）
-	private short _trueWis = 0; // ● 本當ＷＩＳ
 
 	/**
 	 * 精神
 	 * @return
 	 */
 	public short getWis() {
-		return (this._wis);
+		return this._baseStatState.getWis();
 	}
 
 	public void setWis(final int i) {
-		this._trueWis = (short) i;
-		this._wis = (short) RangeInt.ensure(i, 1, 254);
+		this._baseStatState.setWis(i);
 	}
 	
 	/*      */   public int getInnKeyId() {
@@ -1354,7 +1325,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addWis(final int i) {
-		this.setWis(this._trueWis + i);
+		this._baseStatState.addWis(i);
 	}
 
 
