@@ -803,22 +803,32 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   AttackPcStateTest 14 邊界值 PASS。Commit `6870e5f`，
   Build 50517467197（JDK 17/21，含新測試）／
   Smoke 50517470940 雙模式流程全串 success。tag `0.c.u`。
+- 第九十一輪（完成，評估文件輪）：C_NPCAction 行為拆分
+  評估 → `docs/C_NPCAction_Decomposition_Assessment.md`
+  （無狀態欄位、巨型建構子分派、共享區域變數與無特徵
+  測試為主要風險；定 context 化先行的拆分順序，估
+  8–15 輪）。本批八十二～九十一輪：L1Character
+  2,417 → 2,404（3 零件）、L1NpcInstance 2,774 → 2,770、
+  L1ItemInstance 1,955 → 1,948（2 零件）、L1SkillUse
+  3,122 → 3,120（2 零件）、L1AttackPc 2,037 → 2,031，
+  新增邊界測試 137 檢查全進 CI Build。tag `0.c.v`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第八十一輪後掃描）：本批轉其他大類別完成
-  L1Character 4 零件（2,580→2,417）、L1ItemInstance 2 零件
-  （1,958→1,955）、L1NpcInstance 2 零件（2,779→2,774）、
-  World 1 零件（1,102→1,101）、L1SkillUse 1 零件
-  （3,126→3,122）。下一批候選：L1Character 清單/lawful/
-  heading/speed/gfx 組、L1NpcInstance spawn/randomMove/
-  nameId 組、L1ItemInstance attach/gem/ability 與 enchant 組、
-  L1SkillUse consume/duration/target 組、World 集合邊界、
-  L1AttackPc 2,037 行掃描、C_NPCAction 4,290 行行為拆分
-  評估（無狀態欄位）、L1PcInstance facade 化評估；跳過
-  public/protected/package-private 欄位。
+- 之後候選（第九十一輪後掃描）：本批完成 L1Character
+  3 零件（2,417→2,404）、L1NpcInstance spawn、
+  L1ItemInstance 2 零件（1,955→1,948）、L1SkillUse
+  2 零件（3,122→3,120）、L1AttackPc 自有狀態，
+  C_NPCAction 評估定案。下一批候選：L1Character
+  knownObjects/knownPlayer 與 currentHp/Mp 等剩餘組、
+  L1NpcInstance randomMove/nameId/Agro/home 組、
+  L1ItemInstance durability/charge 組、L1SkillUse
+  target 參照組、World 集合邊界、C_NPCAction
+  context 化（行為拆分首輪）、L1PcInstance facade 化
+  評估；跳過 public/protected/package-private 欄位
+  （含 L1AttackMode protected 狀態）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
