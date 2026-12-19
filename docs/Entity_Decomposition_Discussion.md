@@ -796,6 +796,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   ItemAttachStateTest 21 邊界值 PASS。Commit `4f15912`，
   Build 50516900588（JDK 17/21，含新測試）／
   Smoke 50516904515 雙模式流程全串 success。tag `0.c.t`。
+- 第九十輪（完成）：L1AttackPc 掃描＋自有狀態組
+  → `AttackPcState`（掃描：自有私有欄位僅 3 個，其餘為
+  L1AttackMode protected 狀態跳過＋計算行為；三欄位
+  恆值怪癖保留）。L1AttackPc 2,037 → 2,031 行。
+  AttackPcStateTest 14 邊界值 PASS。Commit `6870e5f`，
+  Build 50517467197（JDK 17/21，含新測試）／
+  Smoke 50517470940 雙模式流程全串 success。tag `0.c.u`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
