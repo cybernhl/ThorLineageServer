@@ -442,6 +442,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcGuajiStateTest 31 邊界值 PASS。Commit `e536be5`，
   Build 50455685780（JDK 17/21，含新測試）／
   Smoke 50455689206 雙模式流程全串 success。tag `0.a.o`。
+- 第三十三輪（完成）：board 留言組 → `PcBoardState`
+  （_board_title/_board_content 初始 null 原值存取、set null 照收）。
+  L1PcInstance 6,954 → 6,955 行（累計自 7,671 起 -716，邊界隔離輪）。
+  PcBoardStateTest 9 邊界值 PASS。Commit `1336d0f`；首跑 Build
+  50456342239 JDK17 job 因 Maven Central 429 紅（JDK21 綠、Smoke
+  50456344966 success），空 commit `2b90cb8` 重觸發 Build
+  50456580020（JDK 17/21，含新測試）／Smoke 50456582918
+  雙模式流程全串 success。tag `0.a.p`。
 - 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
