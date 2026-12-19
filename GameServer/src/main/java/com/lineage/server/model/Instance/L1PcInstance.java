@@ -83,6 +83,7 @@ import com.lineage.server.model.PcAdvenStatsState;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
+import com.lineage.server.model.PcBoardState;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDollTimerState;
@@ -5615,24 +5616,24 @@ public int getrenwu5() {
 	}
 	
 	// 留言版使用
-	private String _board_title;// 暫存文字串
+	// 留言版暫存零件（實體拆解第三十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcBoardState _boardState = new PcBoardState();
 	
 	public void set_board_title(final String text) {
-		this._board_title = text;
+		this._boardState.set_board_title(text);
 	}
 	
 	public String get_board_title() {
-		return this._board_title;
+		return this._boardState.get_board_title();
 	}
 	
-	private String _board_content;// 暫存文字串
 	
 	public void set_board_content(final String text) {
-		this._board_content = text;
+		this._boardState.set_board_content(text);
 	}
 	
 	public String get_board_content() {
-		return this._board_content;
+		return this._boardState.get_board_content();
 	}
 	
 	// 封包接收速度紀錄
