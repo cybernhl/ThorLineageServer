@@ -21,6 +21,7 @@ import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.ItemMagicModifierState;
+import com.lineage.server.model.ItemProtectState;
 import com.lineage.server.model.L1EquipmentTimer;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.L1PcInventory;
@@ -95,7 +96,8 @@ public class L1ItemInstance extends L1Object {
 	private int ability_pos_2 = 0;
 	private int ability_pos_3 = 0;
 	/** [原碼] 裝備保護卷軸 */
-	private boolean proctect = false;
+	// 物品保護/卡片/擁有者零件（實體拆解第七十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemProtectState _protectState = new ItemProtectState();
 
 	/**
 	 * [原碼] 裝備保護卷軸
@@ -103,7 +105,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public boolean getproctect() {
-		return proctect;
+		return this._protectState.getproctect();
 	}
 
 	/**
@@ -112,11 +114,10 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setproctect(boolean i) {
-		proctect = i;
+		this._protectState.setproctect(i);
 	}
 
 	/** [原碼] 裝備保護卷軸 */
-	private int _ProctectRom = 0;
 
 	/**
 	 * [原碼] 裝備保護卷軸
@@ -124,7 +125,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public int getProctectRom() {
-		return _ProctectRom;
+		return this._protectState.getProctectRom();
 	}
 
 	/**
@@ -133,17 +134,16 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setProctectRom(int i) {
-		_ProctectRom = i;
+		this._protectState.setProctectRom(i);
 	}
 
-	private int _ProctectType = 0;
 
 	public int getProctectType() {
-		return _ProctectType;
+		return this._protectState.getProctectType();
 	}
 
 	public void setProctectType(int i) {
-		_ProctectType = i;
+		this._protectState.setProctectType(i);
 	}
 	public L1ItemInstance() {
 		_count = 1;
@@ -460,14 +460,13 @@ public class L1ItemInstance extends L1Object {
 		_attrEnchantLevel = i;
 	}
 	
-	private int _card_use = 0;// 0:未使用 1:使用中 2:到期
 
 	/**
 	 * 0:未使用 1:使用中 2:到期
 	 * @return
 	 */
 	public int get_card_use() {
-		return _card_use;
+		return this._protectState.get_card_use();
 	}
 	
 	/**
@@ -475,7 +474,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param card_use
 	 */
 	public void set_card_use(int card_use) {
-		_card_use = card_use;
+		this._protectState.set_card_use(card_use);
 	}
 
 	/**
@@ -1333,14 +1332,13 @@ public class L1ItemInstance extends L1Object {
 		_isRunning = true;
 	}
 
-	private int _itemOwnerId = 0;
 
 	public int getItemOwnerId() {
-		return _itemOwnerId;
+		return this._protectState.getItemOwnerId();
 	}
 
 	public void setItemOwnerId(final int i) {
-		_itemOwnerId = i;
+		this._protectState.setItemOwnerId(i);
 	}
 
 	private L1EquipmentTimer _equipmentTimer;
