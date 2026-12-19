@@ -89,16 +89,14 @@ public class L1SkillUse {
 
 	private L1Skills _skill;
 	private int _skillId;
-	private int _getBuffDuration;// 技能時間
-	private int _shockStunDuration;
-	private int _getBuffIconDuration;// 技能圖示時間
+	// 技能時間零件（實體拆解第八十八輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseDurationState _durationState = new SkillUseDurationState();
 	private int _targetID;
 	// 技能消耗零件（實體拆解第八十七輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseConsumeState _consumeState = new SkillUseConsumeState();
 	private int _targetX = 0;
 	private int _targetY = 0;
 	private int _dmg = 0;// 傷害
-	private int _skillTime = 0;
 	private int _type = 0;
 	private boolean _isPK = false;
 	// 技能施放旗標零件（實體拆解第八十一輪抽出）；舊方法/內部存取轉呼叫，外部介面不變。
@@ -187,7 +185,7 @@ public class L1SkillUse {
 		_skillId = skillid;
 		_targetX = x;
 		_targetY = y;
-		_skillTime = time;
+		this._durationState.setSkillTime(time);
 		_type = type;
 		boolean checkedResult = true;
 
@@ -1324,8 +1322,8 @@ public class L1SkillUse {
 	// 使用相應技能要對玩家人物或者使用的相應道具追加必要動作
 	private void addMagicList(final L1Character cha, final boolean repetition) {
 		///System.out.println("111111111111");
-		if (_skillTime == 0) {
-			_getBuffDuration = _skill.getBuffDuration() * 1000; // 效果時間
+		if (this._durationState.getSkillTime() == 0) {
+			this._durationState.setBuffDuration(_skill.getBuffDuration() * 1000); // 效果時間
 			if (_skill.getBuffDuration() == 0) {
 				if (_skillId == INVISIBILITY) { // 
 					cha.setSkillEffect(INVISIBILITY, 0);
@@ -1333,11 +1331,11 @@ public class L1SkillUse {
 				return;
 			}
 		} else {
-			_getBuffDuration = _skillTime * 1000; // time0以外、效果時間設定
+			this._durationState.setBuffDuration(this._durationState.getSkillTime() * 1000); // time0以外、效果時間設定
 		}
 
 		if (_skillId == SHOCK_STUN) {
-			_getBuffDuration = _shockStunDuration;
+			this._durationState.setBuffDuration(this._durationState.getShockStunDuration());
 		}
 
 		if (_skillId == CURSE_POISON) { // 效果處理L1Poison移讓。
@@ -1367,7 +1365,7 @@ public class L1SkillUse {
 		}*/
 		final SkillMode mode = L1SkillMode.get().getSkill(this._skillId);
 		if (mode == null) {
-			cha.setSkillEffect(_skillId, _getBuffDuration);
+			cha.setSkillEffect(_skillId, this._durationState.getBuffDuration());
 		}
 		// XXX
 		if ((cha instanceof L1PcInstance) && repetition) { // 對像PC既重複場合
@@ -1381,109 +1379,109 @@ public class L1SkillUse {
 	 * @param pc
 	 */
 	private void sendIcon(final L1PcInstance pc) {
-		if (this._skillTime == 0) {
-			this._getBuffIconDuration = this._skill.getBuffDuration(); // 效果時間
+		if (this._durationState.getSkillTime() == 0) {
+			this._durationState.setBuffIconDuration(this._skill.getBuffDuration()); // 效果時間
 			
 		} else {
-			this._getBuffIconDuration = this._skillTime; // time0以外、效果時間設定
+			this._durationState.setBuffIconDuration(this._durationState.getSkillTime()); // time0以外、效果時間設定
 		}
 
 		//System.out.println("發送技能圖示");
 		switch (this._skillId) {
 		case SHIELD: // 
-			pc.sendPackets(new S_SkillIconShield(5, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillIconShield(5, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case SHADOW_ARMOR: //  
-			pc.sendPackets(new S_SkillIconShield(3, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillIconShield(3, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case DRESS_DEXTERITY: //  
-			pc.sendPackets(new S_Dexup(pc, 2, this._getBuffIconDuration));
+			pc.sendPackets(new S_Dexup(pc, 2, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case DRESS_MIGHTY: //  
-			pc.sendPackets(new S_Strup(pc, 2, this._getBuffIconDuration));
+			pc.sendPackets(new S_Strup(pc, 2, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case GLOWING_AURA: //  
-			pc.sendPackets(new S_PacketBoxIconAura(113, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(113, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case SHINING_AURA: //  
-			pc.sendPackets(new S_PacketBoxIconAura(114, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(114, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case BRAVE_AURA: //  
-			pc.sendPackets(new S_PacketBoxIconAura(116, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(116, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case FIRE_WEAPON: //  
-			pc.sendPackets(new S_PacketBoxIconAura(147, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(147, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case WIND_SHOT: //  
-			pc.sendPackets(new S_PacketBoxIconAura(148, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(148, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case FIRE_BLESS: //  
-			pc.sendPackets(new S_PacketBoxIconAura(154, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(154, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case STORM_EYE: //  
-			pc.sendPackets(new S_PacketBoxIconAura(155, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(155, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case EARTH_BLESS: //  
-			pc.sendPackets(new S_SkillIconShield(7, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillIconShield(7, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case BURNING_WEAPON: //  
-			pc.sendPackets(new S_PacketBoxIconAura(162, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(162, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case STORM_SHOT: //  
-			pc.sendPackets(new S_PacketBoxIconAura(165, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBoxIconAura(165, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case IRON_SKIN: //  
-			pc.sendPackets(new S_SkillIconShield(10, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillIconShield(10, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case EARTH_SKIN: //  
-			pc.sendPackets(new S_SkillIconShield(6, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillIconShield(6, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case PHYSICAL_ENCHANT_STR: //  ：STR
-			pc.sendPackets(new S_Strup(pc, 5, this._getBuffIconDuration));
+			pc.sendPackets(new S_Strup(pc, 5, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case PHYSICAL_ENCHANT_DEX: //  ：DEX
-			pc.sendPackets(new S_Dexup(pc, 5, this._getBuffIconDuration));
+			pc.sendPackets(new S_Dexup(pc, 5, this._durationState.getBuffIconDuration()));
 			break;
 			
 		case HASTE: 
 		case GREATER_HASTE: // 
-			pc.sendPackets(new S_SkillHaste(pc.getId(), 1, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillHaste(pc.getId(), 1, this._durationState.getBuffIconDuration()));
 			pc.broadcastPacketAll(new S_SkillHaste(pc.getId(), 1, 0));
 			break;
 			
 		case HOLY_WALK: 
 		case MOVING_ACCELERATION:
 		case WIND_WALK: // 、、
-			pc.sendPackets(new S_SkillBrave(pc.getId(), 4, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillBrave(pc.getId(), 4, this._durationState.getBuffIconDuration()));
 //			pc.broadcastPacketAll(new S_SkillBrave(pc.getId(), 4, 0));
 			break;
 			
 		case SLOW: 
 		case MASS_SLOW:
 		case ENTANGLE: // 、、
-			pc.sendPackets(new S_SkillHaste(pc.getId(), 2, this._getBuffIconDuration));
+			pc.sendPackets(new S_SkillHaste(pc.getId(), 2, this._durationState.getBuffIconDuration()));
 			pc.broadcastPacketAll(new S_SkillHaste(pc.getId(), 2, 0));
 			break;
 			
 		case IMMUNE_TO_HARM:
-			pc.sendPackets(new S_PacketBox(S_PacketBox.ICON_I2H, this._getBuffIconDuration));
+			pc.sendPackets(new S_PacketBox(S_PacketBox.ICON_I2H, this._durationState.getBuffIconDuration()));
 			break;
 		}
 		pc.sendPackets(new S_OwnCharStatus(pc));
@@ -1882,11 +1880,11 @@ public class L1SkillUse {
 
 				if (cha instanceof L1PcInstance) { // PC場合送信。
 					// 只有在目標為pc的情況下發送圖標，代表使用成功
-					if (_skillTime == 0) {
-						_getBuffIconDuration = _skill.getBuffDuration(); // 效果時間
+					if (this._durationState.getSkillTime() == 0) {
+						this._durationState.setBuffIconDuration(_skill.getBuffDuration()); // 效果時間
 						
 					} else {
-						_getBuffIconDuration = _skillTime; // time0以外、效果時間設定
+						this._durationState.setBuffIconDuration(this._durationState.getSkillTime()); // time0以外、效果時間設定
 					}
 				}
 				
@@ -1985,7 +1983,7 @@ public class L1SkillUse {
 					}
 					// 施展者是NPC
 					if (this._user instanceof L1NpcInstance) {
-						this._dmg = mode.start(this._npc, cha, magic, this._getBuffIconDuration);
+						this._dmg = mode.start(this._npc, cha, magic, this._durationState.getBuffIconDuration());
 					}
 					
 				} else {
@@ -2075,9 +2073,9 @@ public class L1SkillUse {
 					case 0:
 						if (cha instanceof L1PcInstance) {
 							final L1PcInstance pc = (L1PcInstance) cha;
-							pc.sendPackets(new S_SkillHaste(pc.getId(), 2, this._getBuffIconDuration));
+							pc.sendPackets(new S_SkillHaste(pc.getId(), 2, this._durationState.getBuffIconDuration()));
 						}
-						cha.broadcastPacketAll(new S_SkillHaste(cha.getId(), 2, this._getBuffIconDuration));
+						cha.broadcastPacketAll(new S_SkillHaste(cha.getId(), 2, this._durationState.getBuffIconDuration()));
 						cha.setMoveSpeed(2);
 						break;
 						
@@ -2194,7 +2192,7 @@ public class L1SkillUse {
 					if (cha instanceof L1PcInstance) {
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.sendPackets(new S_PacketBoxWindShackle(pc.getId(),
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 					}*/
 					
 				/*} else if (this._skillId == CANCELLATION) {
@@ -2509,41 +2507,41 @@ public class L1SkillUse {
 						pc.addBowHitup(5);
 						pc.addMr(20);
 						pc.sendPackets(new S_SPMR(pc));
-						pc.sendPackets(new S_PacketBoxIconAura(113, this._getBuffIconDuration));
+						pc.sendPackets(new S_PacketBoxIconAura(113, this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == SHINING_AURA) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-8);
 						pc.sendPackets(new S_PacketBoxIconAura(114,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == BRAVE_AURA) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDmgup(5);
 						pc.addBowDmgup(5);
 						pc.sendPackets(new S_PacketBoxIconAura(116,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == SHIELD) { // 
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-2);
 						pc.sendPackets(new S_SkillIconShield(5,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == SHADOW_ARMOR) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-3);
-						pc.sendPackets(new S_SkillIconShield(3, this._getBuffIconDuration));
+						pc.sendPackets(new S_SkillIconShield(3, this._durationState.getBuffIconDuration()));
 
 					} else if (this._skillId == DRESS_DEXTERITY) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDex((byte) 2);
-						pc.sendPackets(new S_Dexup(pc, 2, this._getBuffIconDuration));
+						pc.sendPackets(new S_Dexup(pc, 2, this._durationState.getBuffIconDuration()));
 
 					} else if (this._skillId == DRESS_MIGHTY) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addStr((byte) 2);
-						pc.sendPackets(new S_Strup(pc, 2, this._getBuffIconDuration));
+						pc.sendPackets(new S_Strup(pc, 2, this._durationState.getBuffIconDuration()));
 
 					} else if (this._skillId == SHADOW_FANG) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
@@ -2608,7 +2606,7 @@ public class L1SkillUse {
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-7);
 						pc.sendPackets(new S_SkillIconShield(7,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == RESIST_MAGIC) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
@@ -2650,67 +2648,67 @@ public class L1SkillUse {
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-10);
 						pc.sendPackets(new S_SkillIconShield(10,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == EARTH_SKIN) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addAc(-6);
 						pc.sendPackets(new S_SkillIconShield(6,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == PHYSICAL_ENCHANT_STR) { // ：STR
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addStr((byte) 5);
 						pc
 						.sendPackets(new S_Strup(pc, 5,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == PHYSICAL_ENCHANT_DEX) { // ：DEX
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDex((byte) 5);
 						pc
 						.sendPackets(new S_Dexup(pc, 5,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == FIRE_WEAPON) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDmgup(4);
 						pc.sendPackets(new S_PacketBoxIconAura(147,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == FIRE_BLESS) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDmgup(7);
 						pc.sendPackets(new S_PacketBoxIconAura(154,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 
 					} else if (this._skillId == BURNING_WEAPON) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addDmgup(6);
 						pc.addHitup(3);
 						pc.sendPackets(new S_PacketBoxIconAura(162,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == WIND_SHOT) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addBowHitup(ConfigOther.WIND_SHOT_BOW_HIT_VALUE);
 						pc.addBowDmgup(ConfigOther.WIND_SHOT_BOW_DMG_VALUE);
 						pc.sendPackets(new S_PacketBoxIconAura(148,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == STORM_EYE) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addBowHitup(ConfigOther.STORM_EYE_BOW_HIT_VALUE);
 						pc.addBowDmgup(ConfigOther.STORM_EYE_BOW_DMG_VALUE);
 						pc.sendPackets(new S_PacketBoxIconAura(155,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == STORM_SHOT) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.addBowDmgup(ConfigOther.STORM_SHOT_BOW_DMG_VALUE);
 						pc.addBowHitup(ConfigOther.STORM_SHOT_BOW_HIT_VALUE);
 						pc.sendPackets(new S_PacketBoxIconAura(165,
-								this._getBuffIconDuration));
+								this._durationState.getBuffIconDuration()));
 						
 					} else if (this._skillId == BERSERKERS) { // 狂暴術
 						final L1PcInstance pc = (L1PcInstance) cha;
@@ -2734,7 +2732,7 @@ public class L1SkillUse {
 						if (pc.getMoveSpeed() != 2) { // 中以外
 							pc.setDrink(false);
 							pc.setMoveSpeed(1);
-							pc.sendPackets(new S_SkillHaste(pc.getId(), 1, this._getBuffIconDuration));
+							pc.sendPackets(new S_SkillHaste(pc.getId(), 1, this._durationState.getBuffIconDuration()));
 							pc.broadcastPacketAll(new S_SkillHaste(pc.getId(), 1, 0));
 							
 						} else { // 中
@@ -2759,7 +2757,7 @@ public class L1SkillUse {
 							|| (this._skillId == WIND_WALK)) { // 、、
 						final L1PcInstance pc = (L1PcInstance) cha;
 						pc.setBraveSpeed(1); // 神聖疾走改勇敢藥水效果 原本是4
-						pc.sendPackets(new S_SkillBrave(pc.getId(), 4, this._getBuffIconDuration));
+						pc.sendPackets(new S_SkillBrave(pc.getId(), 4, this._durationState.getBuffIconDuration()));
 //						pc.broadcastPacketAll(new S_SkillBrave(pc.getId(), 4, 0));
 						
 					/*} else if (this._skillId == BLOODLUST) { // 
@@ -2776,7 +2774,7 @@ public class L1SkillUse {
 						L1BuffUtil.braveStart(pc);
 						
 						pc.setBraveSpeed(6);
-						pc.sendPackets(new S_SkillBrave(pc.getId(), 6, this._getBuffIconDuration));
+						pc.sendPackets(new S_SkillBrave(pc.getId(), 6, this._durationState.getBuffIconDuration()));
 						pc.broadcastPacketAll(new S_SkillBrave(pc.getId(), 6, 0));*/
 
 					}

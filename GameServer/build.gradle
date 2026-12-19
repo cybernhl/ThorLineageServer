@@ -570,6 +570,12 @@ task runSkillUseConsumeStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SkillUseConsumeStateTest"
 }
+task runSkillUseDurationStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseDurationStateTest (skill use duration boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseDurationStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
