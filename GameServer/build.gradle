@@ -84,6 +84,12 @@ task runPcArmorModifiersTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcArmorModifiersTest"
 }
+task runPcExpPenaltyRulesTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcExpPenaltyRulesTest (death penalty / resExp rate boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcExpPenaltyRulesTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
