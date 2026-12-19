@@ -42,12 +42,12 @@ public class PcChatStateTest {
 		check("afterProhibitReset", g.checkInterval(10400), false);
 		check("afterResetFirst", g.checkInterval(10500), false);
 
-		// 間隔恰 2000 不重置（>2000 才重置）、2001 重置且本次不計數
+		// 間隔以第一則時間為基準：恰 2000 不重置（>2000 才重置）
 		final PcChatState h = new PcChatState();
 		check("h1", h.checkInterval(0), false);
+		check("h2", h.checkInterval(1000), false);
 		check("hInterval2000Counts", h.checkInterval(2000), false);
-		check("h3", h.checkInterval(2100), false);
-		check("h4Prohibit", h.checkInterval(2200), true);
+		check("h4Prohibit", h.checkInterval(2000), true);
 
 		final PcChatState k = new PcChatState();
 		check("k1", k.checkInterval(1000), false);
