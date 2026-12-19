@@ -81,6 +81,7 @@ import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
+import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
@@ -3183,246 +3184,127 @@ public int getrenwu5() {
 		this._accountName = s;
 	}
 
-	private int _baseMaxHp = 0; // ● ＭＡＸＨＰ（1～65535）
+	// base 能力狀態零件（實體拆解第十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcBaseStats _baseStats = new PcBaseStats();
 
 	public void resetBaseMaxHp() {
 		int set = CalcInitHpMp.calcInitHp(this);
 		int i = this.getLevel();
-		this._baseMaxHp = set;
+		this._baseStats.setBaseMaxHp(set);
 		this.setMaxHp(set);
 		while (i > 0) {
 			i--;
 			set += CalcStat.calcStatHp(this.getType(), this.getBaseMaxHp(), this.getBaseCon(), this.getOriginalHpup());
 		}
-		this._baseMaxHp = set;
+		this._baseStats.setBaseMaxHp(set);
 		this.setMaxHp(set);
 	}
-
-	/**
-	 * 基礎HP
-	 * @return
-	 */
 	public int getBaseMaxHp() {
-		return this._baseMaxHp;
+		return this._baseStats.getBaseMaxHp();
 	}
 
-	/**
-	 * 基礎HP
-	 * @param i
-	 */
+
 	public void addBaseMaxHp(int i) {
-		i += this._baseMaxHp;
-		if (i >= 65535) {
-			i = 65535;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addMaxHp(i - this._baseMaxHp);
-		this._baseMaxHp = i;
+		i = PcBaseStats.clampBaseMaxHp(i + this.getBaseMaxHp());
+		this.addMaxHp(i - this.getBaseMaxHp());
+		this._baseStats.setBaseMaxHp(i);
 	}
 
-	private short _baseMaxMp = 0; // ● ＭＡＸＭＰ（0～32767）
 	public void resetBaseMaxMp() {
 		short set = (short) CalcInitHpMp.calcInitMp(this);
 		int i = this.getLevel();
-		this._baseMaxMp = set;
+		this._baseStats.setBaseMaxMp(set);
 		this.setMaxMp(set);
 		while (i > 0) {
 			i--;
 			set += CalcStat.calcStatMp(this.getType(), this.getBaseMaxMp(), this.getBaseWis(), this.getOriginalMpup());
 		}
-		this._baseMaxMp = set;
+		this._baseStats.setBaseMaxMp(set);
 		this.setMaxMp(set);
 	}
-	/**
-	 * 基礎MP
-	 * @return
-	 */
 	public short getBaseMaxMp() {
-		return this._baseMaxMp;
+		return this._baseStats.getBaseMaxMp();
 	}
 
-	/**
-	 * 基礎MP
-	 * @param i
-	 */
+
 	public void addBaseMaxMp(short i) {
-		i += this._baseMaxMp;
-		if (i >= 32767) {
-			i = 32767;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addMaxMp(i - this._baseMaxMp);
-		this._baseMaxMp = i;
+		i = PcBaseStats.clampBaseMaxMp((short) (i + this.getBaseMaxMp()));
+		this.addMaxMp(i - this.getBaseMaxMp());
+		this._baseStats.setBaseMaxMp(i);
 	}
-
-	private int _baseAc = 0; // ● ＡＣ（-128～127）
 
 	public int getBaseAc() {
-		return this._baseAc;
+		return this._baseStats.getBaseAc();
 	}
 
 	public int getOriginalAc() {
 		return this._originalStats.getOriginalAc();
 	}
 
-	private int _baseStr = 0; // ● ＳＴＲ（1～127）
-
-	/**
-	 * 原始力量(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseStr() {
-		return this._baseStr;
+		return this._baseStats.getBaseStr();
 	}
 
-	/**
-	 * 原始力量(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseStr(int i) {
-		i += this._baseStr;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addStr((i - this._baseStr));
-		this._baseStr = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseStr());
+		this.addStr(i - this.getBaseStr());
+		this._baseStats.setBaseStr(i);
 	}
 
-	private int _baseCon = 0; // ● ＣＯＮ（1～127）
-
-	/**
-	 * 原始體質(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseCon() {
-		return this._baseCon;
+		return this._baseStats.getBaseCon();
 	}
 
-	/**
-	 * 原始體質(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseCon(int i) {
-		i += this._baseCon;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addCon((i - this._baseCon));
-		this._baseCon = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseCon());
+		this.addCon(i - this.getBaseCon());
+		this._baseStats.setBaseCon(i);
 	}
 
-	private int _baseDex = 0; // ● ＤＥＸ（1～127）
-
-	/**
-	 * 原始敏捷(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseDex() {
-		return this._baseDex;
+		return this._baseStats.getBaseDex();
 	}
 
-	/**
-	 * 原始敏捷(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseDex(int i) {
-		i += this._baseDex;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addDex((i - this._baseDex));
-		this._baseDex = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseDex());
+		this.addDex(i - this.getBaseDex());
+		this._baseStats.setBaseDex(i);
 	}
 
-	private int _baseCha = 0; // ● ＣＨＡ（1～127）
-
-	/**
-	 * 原始魅力(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseCha() {
-		return this._baseCha;
+		return this._baseStats.getBaseCha();
 	}
 
-	/**
-	 * 原始魅力(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseCha(int i) {
-		i += this._baseCha;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addCha((i - this._baseCha));
-		this._baseCha = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseCha());
+		this.addCha(i - this.getBaseCha());
+		this._baseStats.setBaseCha(i);
 	}
 
-	private int _baseInt = 0; // ● ＩＮＴ（1～127）
-
-	/**
-	 * 原始智力(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseInt() {
-		return this._baseInt;
+		return this._baseStats.getBaseInt();
 	}
 
-	/**
-	 * 原始智力(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseInt(int i) {
-		i += this._baseInt;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addInt((i - this._baseInt));
-		this._baseInt = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseInt());
+		this.addInt(i - this.getBaseInt());
+		this._baseStats.setBaseInt(i);
 	}
 
-	private int _baseWis = 0; // ● ＷＩＳ（1～127）
-
-	/**
-	 * 原始精神(內含素質提升/萬能藥)
-	 * @return
-	 */
 	public int getBaseWis() {
-		return this._baseWis;
+		return this._baseStats.getBaseWis();
 	}
 
-	/**
-	 * 原始精神(內含素質提升/萬能藥)
-	 * @param i
-	 */
+
 	public void addBaseWis(int i) {
-		i += this._baseWis;
-		if (i >= 254) {
-			i = 254;
-			
-		} else if (i < 1) {
-			i = 1;
-		}
-		this.addWis((i - this._baseWis));
-		this._baseWis = i;
+		i = PcBaseStats.clampBaseAbility(i + this.getBaseWis());
+		this.addWis(i - this.getBaseWis());
+		this._baseStats.setBaseWis(i);
 	}
 
 	////////////////////////////////////////////////////////////////////////////////////////
@@ -3522,46 +3404,24 @@ public int getrenwu5() {
 		return this._originalStats.getOriginalMpup();
 	}
 
-	private int _baseDmgup = 0; // ● 補正（-128～127）
-
 	public int getBaseDmgup() {
-		return this._baseDmgup;
+		return this._baseStats.getBaseDmgup();
 	}
-
-	private int _baseBowDmgup = 0; // ● 弓補正（-128～127）
 
 	public int getBaseBowDmgup() {
-		return this._baseBowDmgup;
+		return this._baseStats.getBaseBowDmgup();
 	}
 
-	private int _baseHitup = 0; // ● 命中補正（-128～127）
-
-	/**
-	 * 命中補正
-	 * @return
-	 */
 	public int getBaseHitup() {
-		return this._baseHitup;
+		return this._baseStats.getBaseHitup();
 	}
 
-	private int _baseBowHitup = 0; // ● 弓命中補正（-128～127）
-
-	/**
-	 * 弓命中補正
-	 * @return
-	 */
 	public int getBaseBowHitup() {
-		return this._baseBowHitup;
+		return this._baseStats.getBaseBowHitup();
 	}
 
-	private int _baseMr = 0; // ● 魔法防禦（0～）
-
-	/**
-	 * 魔法防禦
-	 * @return
-	 */
 	public int getBaseMr() {
-		return this._baseMr;
+		return this._baseStats.getBaseMr();
 	}
 
 	private int _advenHp; // 暫時增加的HP
@@ -4608,10 +4468,10 @@ public int getrenwu5() {
 			newBaseDmgup = 0;
 			newBaseBowDmgup = this.getLevel() / 10;
 		}
-		this.addDmgup(newBaseDmgup - this._baseDmgup);
-		this.addBowDmgup(newBaseBowDmgup - this._baseBowDmgup);
-		this._baseDmgup = newBaseDmgup;
-		this._baseBowDmgup = newBaseBowDmgup;
+		this.addDmgup(newBaseDmgup - this.getBaseDmgup());
+		this.addBowDmgup(newBaseBowDmgup - this.getBaseBowDmgup());
+		this._baseStats.setBaseDmgup(newBaseDmgup);
+		this._baseStats.setBaseBowDmgup(newBaseBowDmgup);
 	}
 
 	/**
@@ -4640,10 +4500,10 @@ public int getrenwu5() {
 
 		}
 		
-		this.addHitup(newBaseHitup - this._baseHitup);
-		this.addBowHitup(newBaseBowHitup - this._baseBowHitup);
-		this._baseHitup = newBaseHitup;
-		this._baseBowHitup = newBaseBowHitup;
+		this.addHitup(newBaseHitup - this.getBaseHitup());
+		this.addBowHitup(newBaseBowHitup - this.getBaseBowHitup());
+		this._baseStats.setBaseHitup(newBaseHitup);
+		this._baseStats.setBaseBowHitup(newBaseBowHitup);
 	}
 
 	/**
@@ -4651,8 +4511,8 @@ public int getrenwu5() {
 	 */
 	public void resetBaseAc() {
 		final int newAc = CalcStat.calcAc(this.getLevel(), this.getBaseDex(), this);
-		this.addAc(newAc - this._baseAc);
-		this._baseAc = newAc;
+		this.addAc(newAc - this.getBaseAc());
+		this._baseStats.setBaseAc(newAc);
 	}
 
 	/**
@@ -4675,8 +4535,8 @@ public int getrenwu5() {
 		}
 		newMr += CalcStat.calcStatMr(this.getWis()); // WIS分MR
 		newMr += this.getLevel() / 2; // LV半分追加
-		this.addMr(newMr - this._baseMr);
-		this._baseMr = newMr;
+		this.addMr(newMr - this.getBaseMr());
+		this._baseStats.setBaseMr(newMr);
 	}
 
 	/**

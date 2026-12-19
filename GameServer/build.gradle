@@ -138,6 +138,12 @@ task runPcOriginalStatsTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcOriginalStatsTest"
 }
+task runPcBaseStatsTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcBaseStatsTest (base stats clamp boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcBaseStatsTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
