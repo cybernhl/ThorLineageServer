@@ -95,6 +95,7 @@ import com.lineage.server.model.PcCheckGameState;
 import com.lineage.server.model.PcCraftState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDeathPotionState;
+import com.lineage.server.model.PcDmgblState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
@@ -6823,7 +6824,8 @@ public int getrenwu5() {
 	public String get_craftkey() {
 		return this._craftState.get_craftkey();
 	}
-	private double _dmgbl = 1.0D;// 经验值增加
+	// 武器加成攻擊倍率零件（實體拆解第六十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcDmgblState _dmgblState = new PcDmgblState();
 
 	/**
 	 * 武器加成攻击倍率
@@ -6831,7 +6833,7 @@ public int getrenwu5() {
 	 * @param d
 	 */
 	public void setdmgbl(double d) {
-		_dmgbl = d;
+		this._dmgblState.setdmgbl(d);
 	}
 
 	/**
@@ -6840,7 +6842,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public double getdmgbl() {
-		return _dmgbl;
+		return this._dmgblState.getdmgbl();
 	}
 
 	private MEFAntiBotExecute _showGm; // 監測掛機的虛擬GM
