@@ -105,6 +105,7 @@ import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcHardDelayState;
+import com.lineage.server.model.PcInvisDelayState;
 import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
@@ -3662,17 +3663,18 @@ public int getrenwu5() {
 				(this.getMoveSpeed() == 1));
 	}
 
-	private int invisDelayCounter = 0;
+	// 隱身延遲計數零件（實體拆解第五十八輪抽出）；monitor/排程留原處，舊方法轉呼叫，外部介面不變。
+	private final PcInvisDelayState _invisDelayState = new PcInvisDelayState();
 
 	public boolean isInvisDelay() {
-		return PcSkillCooldownRules.invisDelayActive(this.invisDelayCounter);
+		return this._invisDelayState.isInvisDelay();
 	}
 
 	private Object _invisTimerMonitor = new Object();
 
 	public void addInvisDelayCounter(final int counter) {
 		synchronized (this._invisTimerMonitor) {
-			this.invisDelayCounter += counter;
+			this._invisDelayState.addInvisDelayCounter(counter);
 		}
 	}
 

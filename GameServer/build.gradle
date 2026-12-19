@@ -390,6 +390,12 @@ task runPcTempFlagStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcTempFlagStateTest"
 }
+task runPcInvisDelayStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcInvisDelayStateTest (invis delay boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcInvisDelayStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
