@@ -258,6 +258,12 @@ task runPcPkClanStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPkClanStateTest"
 }
+task runPcMobDropStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcMobDropStateTest (mob drop paging boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcMobDropStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

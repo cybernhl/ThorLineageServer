@@ -95,6 +95,7 @@ import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
+import com.lineage.server.model.PcMobDropState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
@@ -223,42 +224,33 @@ public class L1PcInstance extends L1Character {
 
 	private boolean dropPartyMsg = false;
 	private boolean superFlyRing = false;
-	private String[] mobdrop_list;
-	private int mobdropIndex = 0;
-	private String drop_monster_name;
-	private String drop_monster_hp;
-	private int drop_monster_max_index;
+	// 怪物掉落查詢零件（實體拆解第三十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcMobDropState _mobDropState = new PcMobDropState();
 	private LookPlayerInstance lookPlayerInstance;
 
 	public void setDropMonsterMaxIndex(final int index) {
-		this.drop_monster_max_index = index;
+		this._mobDropState.setDropMonsterMaxIndex(index);
 	}
 	public int getDropMonsterMaxIndex() {
-		return this.drop_monster_max_index;
+		return this._mobDropState.getDropMonsterMaxIndex();
 	}
 	public void setMonsterDropData(final String name, final String hp) {
-		this.drop_monster_name = name;
-		this.drop_monster_hp = hp;
+		this._mobDropState.setMonsterDropData(name, hp);
 	}
 	public void setMobDropList(final String[] mobdrop_list) {
-		mobdropIndex = 0;
-		this.mobdrop_list = mobdrop_list;
+		this._mobDropState.setMobDropList(mobdrop_list);
 	}
 	public final int getMobDropPageSize() {
-		return this.mobdrop_list.length / 10;
+		return this._mobDropState.getMobDropPageSize();
 	}
 	public void setMobdropIndex(final int index) {
-		this.mobdropIndex = index;
+		this._mobDropState.setMobdropIndex(index);
 	}
 	public int getMobdropIndex() {
-		return mobdropIndex;
+		return this._mobDropState.getMobdropIndex();
 	}
 	public void showMobDropPage() {
-		final String[] mobDrop = new String[] {drop_monster_name, "", "", "", "", "", "", "", "", "", "", drop_monster_hp};
-		for (int i = 0; i < 10; i++) {
-			mobDrop[i + 1] = this.mobdrop_list[(getMobdropIndex() * 10) + i];
-		}
-		sendPackets(new S_NPCTalkReturn(this.getId(), "mobdrop", mobDrop));
+		sendPackets(new S_NPCTalkReturn(this.getId(), "mobdrop", this._mobDropState.mobDropPage()));
 	}
 	private ClanStatData clanStatData;
 	public final ClanStatData getClanStatData() {
