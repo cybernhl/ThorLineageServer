@@ -468,6 +468,12 @@ task runPcTargetRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcTargetRefStateTest"
 }
+task runPcKarmaExcludingStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcKarmaExcludingStateTest (karma/excluding boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcKarmaExcludingStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
