@@ -232,8 +232,19 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   -32768 公式與夾取兩路、pinkName 差異）。Commit `bccb3ff`，
   Build 50418213912（JDK 17/21，含新測試）／Smoke 50418818463
   雙模式流程全串 success。tag `0.0.r`。
-- 之後候選：相鄰命中/傷害/弓系 armor modifier 狀態組
-  （比照第六輪形狀）、連續魔法減傷表（static 表＋時間狀態）。
+- 第十輪（完成）：命中/傷害/弓系狀態零件 `PcArmorOffenseModifiers`
+  （設計 commit `55c0fce`，上節；抽取 commit `9fdf385`：四欄搬入
+  Serializable 零件、每 Pc 一份 final，舊方法一對一轉呼叫，
+  L1EquipmentSlot/CardSet 寫入與 L1AttackPc 讀取零改動；
+  物品模板同名方法不在範圍）。
+  L1PcInstance 7,415 → 7,412 行（-3，狀態零件以邊界隔離為主；
+  累計自 7,671 起 -259）。
+  PcArmorOffenseModifiersTest 15 邊界值 PASS（初始 0、四欄獨立、
+  疊加、卸下歸零、負值原值）。
+  CI：設計步 Build 50419866263／Smoke 50420045172 success；
+  抽取步 Build 50420452546（JDK 17/21，含新測試）／
+  Smoke 50420672511 雙模式流程全串 success。tag `0.0.s`。
+- 之後候選：連續魔法減傷表（static 表＋時間狀態）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
