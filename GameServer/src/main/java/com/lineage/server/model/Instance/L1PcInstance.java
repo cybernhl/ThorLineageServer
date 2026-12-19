@@ -93,6 +93,7 @@ import com.lineage.server.model.PcCharResetState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcCheckGameState;
 import com.lineage.server.model.PcCraftState;
+import com.lineage.server.model.PcCustomRefState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDeathPotionState;
 import com.lineage.server.model.PcDmgblState;
@@ -239,7 +240,8 @@ public class L1PcInstance extends L1Character {
 
 	// 怪物掉落查詢零件（實體拆解第三十六輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcMobDropState _mobDropState = new PcMobDropState();
-	private LookPlayerInstance lookPlayerInstance;
+	// 自訂功能參照零件（實體拆解第六十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcCustomRefState _customRefState = new PcCustomRefState();
 
 	public void setDropMonsterMaxIndex(final int index) {
 		this._mobDropState.setDropMonsterMaxIndex(index);
@@ -265,12 +267,11 @@ public class L1PcInstance extends L1Character {
 	public void showMobDropPage() {
 		sendPackets(new S_NPCTalkReturn(this.getId(), "mobdrop", this._mobDropState.mobDropPage()));
 	}
-	private ClanStatData clanStatData;
 	public final ClanStatData getClanStatData() {
-		return this.clanStatData;
+		return this._customRefState.getClanStatData();
 	}
 	public void setClanStatData(final ClanStatData statData) {
-		this.clanStatData = statData;
+		this._customRefState.setClanStatData(statData);
 	}
 	public int getHprAdd() {
 		return this._regenState.getHprAdd();
@@ -2345,11 +2346,11 @@ public int getrenwu5() {
 	}
 
 	public void setLookPlayerInstance(LookPlayerInstance lookPlayerInstance) {
-		this.lookPlayerInstance = lookPlayerInstance;
+		this._customRefState.setLookPlayerInstance(lookPlayerInstance);
 	}
 
 	public LookPlayerInstance getLookPlayerInstance() {
-		return lookPlayerInstance;
+		return this._customRefState.getLookPlayerInstance();
 	}
 
 	/**
