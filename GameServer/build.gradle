@@ -414,6 +414,12 @@ task runPcLoginChatStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcLoginChatStateTest"
 }
+task runPcDmgblStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcDmgblStateTest (dmgbl multiplier boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcDmgblStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
