@@ -109,4 +109,5 @@
 - 第九輪 PK 正義值懲罰公式 `bccb3ff`：`PcPkLawfulRules` 純函數，死亡處理兩段重複公式合一，fightPc 段被害者 pinkName 歸零、寵物段無此步的不對稱以雙入口保留；L1PcInstance 7,449→7,415（累計 7,671→7,415，-256），PcPkLawfulRulesTest 22 邊界值 PASS，Build 50418213912（JDK 17/21）／Smoke 50418818463 雙模式流程全串 success。tag `0.0.r`。
 - 長期順序定案（2026-12-19 使用者定案）：先 Java 逐步全部拆解驗證（實體零件、參照端小介面、singleton 背後介面、模組化邊界，每步驗證）；全部拆完、架構化、現代模組化、穩定通過測試後才轉 Kotlin，J Kotlin 進場延後到拆解完成之後。拆解全程剩餘清單（大類別行數／參照檔數）與約 85–150 輪估計見 docs/Modernization_Roadmap.md 文末。
 - 第十輪命中/傷害/弓系狀態零件：設計 `55c0fce`（四欄清單、讀寫者、介面形狀，見討論文件第十輪設計節）→ 抽取 `9fdf385`：`PcArmorOffenseModifiers`（Serializable、每 Pc final 一份），舊方法轉呼叫、外部零改動。L1PcInstance 7,415→7,412（累計 7,671→7,412，-259）。PcArmorOffenseModifiersTest 15 邊界值 PASS。CI：設計步 Build 50419866263／Smoke 50420045172；抽取步 Build 50420452546（JDK 17/21）／Smoke 50420672511 雙模式流程全串 success。tag `0.0.s`。
-- 下一候選：連續魔法減傷表（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後。
+- 第十一輪連續魔法減傷表 `ed5d53d`：邊界掃描確認（static 表僅 isMagicDamager 使用、load() 唯一呼叫者 GameServer、_oldTime 無外部存取）後抽 `PcMagicDamageReductionRules`，表與公式逐字、時間狀態與入口留 L1PcInstance；L1PcInstance 7,412→7,396（累計 7,671→7,396，-275），PcMagicDamageReductionRulesTest 18 邊界值 PASS，Build 50421679601（JDK 17/21）／Smoke 50421880233 雙模式流程全串 success。tag `0.0.t`。
+- 下一候選：負重狀態組、_magic_modifier_dmg 鄰近組、original/base 能力 reset 組、regen 狀態組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 依 2026-12-19 定案延後到拆解完成之後。

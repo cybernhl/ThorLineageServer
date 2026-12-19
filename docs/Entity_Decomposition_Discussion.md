@@ -244,7 +244,22 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CI：設計步 Build 50419866263／Smoke 50420045172 success；
   抽取步 Build 50420452546（JDK 17/21，含新測試）／
   Smoke 50420672511 雙模式流程全串 success。tag `0.0.s`。
-- 之後候選：連續魔法減傷表（static 表＋時間狀態）。
+- 第十一輪（完成）：連續魔法減傷表 → `PcMagicDamageReductionRules`
+  （邊界掃描確認清楚才做：static 表只在 isMagicDamager 使用、
+  load() 唯一呼叫者 GameServer 啟動、_oldTime 無外部存取；
+  表與 reduce 公式逐字搬移，_oldTime 時間狀態與 load/isMagicDamager
+  入口留 L1PcInstance 轉呼叫，負傷害不更新 _oldTime 的原邏輯保留；
+  load() 未呼叫時表空、傷害原樣的既有行為以測試鎖定）。
+  L1PcInstance 7,412 → 7,396 行（-16，累計自 7,671 起 -275）。
+  PcMagicDamageReductionRulesTest 18 邊界值 PASS（load 前空表、
+  2000/1901/1900/100/99/1 表階梯、0/負/>2000 查無值、負傷害原樣）。
+  Commit `ed5d53d`，Build 50421679601（JDK 17/21，含新測試）／
+  Smoke 50421880233 雙模式流程全串 success。tag `0.0.t`。
+- 之後候選：負重狀態組（_weightUP 比例＋_weightReduction＋
+  original Str/Con 減重，比照狀態零件形狀）、_magic_modifier_dmg
+  與套裝 modifier 鄰近組、original/base 能力 reset 組
+  （L1PcOriginal 相關，邊界需先掃描）、regen 狀態組；
+  L1Character 的屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
