@@ -91,6 +91,7 @@ import com.lineage.server.model.PcChangeTrackState;
 import com.lineage.server.model.PcChaoticState;
 import com.lineage.server.model.PcCharResetState;
 import com.lineage.server.model.PcChatState;
+import com.lineage.server.model.PcCheckGameState;
 import com.lineage.server.model.PcCraftState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDeathPotionState;
@@ -6862,21 +6863,21 @@ public int getrenwu5() {
 	/**
 	 * 回答外掛檢測錯誤次數
 	 */
-	private int Chack_game = 0;
+	// 外掛檢測/BOSS 查詢零件（實體拆解第五十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcCheckGameState _checkGameState = new PcCheckGameState();
 
 	public int getChack_game() {
-		return Chack_game;
+		return this._checkGameState.getChack_game();
 	}
 
 	public void setChack_game(int chack_game) {
-		Chack_game = chack_game;
+		this._checkGameState.setChack_game(chack_game);
 	}
-	private long check_plugin_tick = 0;
 	public final long getCheckPluginTick() {
-		return this.check_plugin_tick;
+		return this._checkGameState.getCheckPluginTick();
 	}
 	public final void setCheckPluginTick() {
-		this.check_plugin_tick = System.currentTimeMillis();
+		this._checkGameState.setCheckPluginTick();
 	}
 
 	private L1Object _lastAttackObj; // 上一次被PC攻擊的物件
@@ -6889,7 +6890,6 @@ public int getrenwu5() {
 	public L1Object get_lastAttackObj() {
 		return _lastAttackObj;
 	}
-	private int _BossSeachPage = 0;
 
 	/**
 	 * BOSS查詢
@@ -6897,7 +6897,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int getBossSeachPage() {
-		return _BossSeachPage;
+		return this._checkGameState.getBossSeachPage();
 	}
 
 	/**
@@ -6906,7 +6906,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setBossSeachPage(int i) {
-		_BossSeachPage = i;
+		this._checkGameState.setBossSeachPage(i);
 	}
 }
 
