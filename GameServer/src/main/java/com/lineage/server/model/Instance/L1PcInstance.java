@@ -89,6 +89,7 @@ import com.lineage.server.model.PcCardLimitState;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcChangeTrackState;
 import com.lineage.server.model.PcChaoticState;
+import com.lineage.server.model.PcCharResetState;
 import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDeathPotionState;
@@ -4793,14 +4794,15 @@ public int getrenwu5() {
 		this._fightClanState.setCallClanHeading(i);
 	}
 
-	private boolean _isInCharReset = false;// 執行人物重設狀態
+	// 人物重設/控制選單零件（實體拆解第五十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcCharResetState _charResetState = new PcCharResetState();
 
 	/**
 	 * 傳回執行人物重設狀態
 	 * @return
 	 */
 	public boolean isInCharReset() {
-		return this._isInCharReset;
+		return this._charResetState.isInCharReset();
 	}
 
 	/**
@@ -4808,7 +4810,7 @@ public int getrenwu5() {
 	 * @param flag
 	 */
 	public void setInCharReset(final boolean flag) {
-		this._isInCharReset = flag;
+		this._charResetState.setInCharReset(flag);
 	}
 	
     /**
@@ -4876,14 +4878,13 @@ public int getrenwu5() {
         this._guajiState.setlslocy(i);
     }
 
-	private int _tempLevel = 1;// 人物重置等級暫存(最低)
 
 	/**
 	 * 人物重置等級暫存(最低)
 	 * @return
 	 */
 	public int getTempLevel() {
-		return this._tempLevel;
+		return this._charResetState.getTempLevel();
 	}
 
 	/**
@@ -4891,17 +4892,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTempLevel(final int i) {
-		this._tempLevel = i;
+		this._charResetState.setTempLevel(i);
 	}
 
-	private int _tempMaxLevel = 1;// 人物重置等級暫存(最高)
 
 	/**
 	 * 人物重置等級暫存(最高)
 	 * @return
 	 */
 	public int getTempMaxLevel() {
-		return this._tempMaxLevel;
+		return this._charResetState.getTempMaxLevel();
 	}
 
 	/**
@@ -4909,17 +4909,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setTempMaxLevel(final int i) {
-		this._tempMaxLevel = i;
+		this._charResetState.setTempMaxLevel(i);
 	}
 
-	private boolean _isSummonMonster = false;// 是否展開召喚控制選單
 
 	/**
 	 * 設置是否展開召喚控制選單
 	 * @param SummonMonster
 	 */
 	public void setSummonMonster(final boolean SummonMonster) {
-		this._isSummonMonster = SummonMonster;
+		this._charResetState.setSummonMonster(SummonMonster);
 	}
 
 	/**
@@ -4927,17 +4926,16 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isSummonMonster() {
-		return this._isSummonMonster;
+		return this._charResetState.isSummonMonster();
 	}
 
-	private boolean _isShapeChange = false;// 是否展開變身控制選單
 
 	/**
 	 * 設置是否展開變身控制選單
 	 * @param isShapeChange
 	 */
 	public void setShapeChange(final boolean isShapeChange) {
-		this._isShapeChange = isShapeChange;
+		this._charResetState.setShapeChange(isShapeChange);
 	}
 
 	/**
@@ -4945,7 +4943,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isShapeChange() {
-		return this._isShapeChange;
+		return this._charResetState.isShapeChange();
 	}
 
 	// 暫存文字零件（實體拆解第四十五輪抽出）；舊方法轉呼叫，外部介面不變。
