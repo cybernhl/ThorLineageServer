@@ -234,6 +234,12 @@ task runPcProfileStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcProfileStateTest"
 }
+task runPcGuajiStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcGuajiStateTest (guaji auto-play state boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcGuajiStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
