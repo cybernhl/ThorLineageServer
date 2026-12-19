@@ -812,6 +812,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   L1ItemInstance 1,955 → 1,948（2 零件）、L1SkillUse
   3,122 → 3,120（2 零件）、L1AttackPc 2,037 → 2,031，
   新增邊界測試 137 檢查全進 CI Build。tag `0.c.v`。
+- 第九十二輪（完成）：L1Character knownObjects/knownPlayer 組
+  → `CharacterKnownState`。L1Character 2,404 → 2,395 行。
+  CharacterKnownStateTest 21 邊界值 PASS；首跑 Build 因
+  Maven Central 429 紅、空 commit `64d1dd3` 重觸發。
+  Commit `401db86`，Build 50520986550（JDK 17/21，含新測試）／
+  Smoke 50520989370 雙模式流程全串 success。tag `0.c.w`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
