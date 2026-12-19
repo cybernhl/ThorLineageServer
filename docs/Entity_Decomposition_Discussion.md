@@ -622,12 +622,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcInvisDelayStateTest 10 邊界值 PASS（counter>0 才 active、恰 0 inactive、負值不夾取；monitor/排程留原處）。Commit `605f36e`，
   Build 50487052460（JDK 17/21，含新測試）／
   Smoke 50487055114 雙模式流程全串 success。tag `0.b.o`。
+- 第五十九輪（完成）：hasteItemEquipped/gresValid 組 → `PcHasteGresState`。
+  L1PcInstance 6,912 → 6,913 行（累計自 7,671 起 -758，邊界隔離輪）。
+  PcHasteGresStateTest 11 邊界值 PASS（haste 只有累加無 setter、可成負值；setGresValid 仍 private）；首跑 Build 50487610473 success、Smoke 50487613181 sqlite 因 Maven Central 429 紅（mysql 綠），空 commit `c22f061` 重觸發。Commit `cf4a1d8`，
+  Build 50487924260（JDK 17/21，含新測試）／
+  Smoke 50487927557 雙模式流程全串 success。tag `0.b.p`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第五十八輪後掃描）：_hasteItemEquipped/_gresValid、_tempCharGfxAtDead、isLoginToServer/_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
+- 之後候選（第五十九輪後掃描）：_tempCharGfxAtDead、isLoginToServer/_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
