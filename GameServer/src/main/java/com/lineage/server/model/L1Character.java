@@ -1438,15 +1438,16 @@ public class L1Character extends L1Object {
 	}
 
 	// 暈眩耐性
-	private int _registStun = 0;
-	private int _trueRegistStun = 0;
+
+	// 狀態抗性零件（實體拆解第七十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterRegistState _registState = new CharacterRegistState();
 
 	/**
 	 * 暈眩耐性
 	 * @return
 	 */
 	public int getRegistStun() {
-		return this._registStun;
+		return this._registState.getRegistStun();
 	} // 使用
 
 	/**
@@ -1454,26 +1455,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addRegistStun(final int i) {
-		this._trueRegistStun += i;
-		if (this._trueRegistStun > 127) {
-			this._registStun = 127;
-		} else if (this._trueRegistStun < -128) {
-			this._registStun = -128;
-		} else {
-			this._registStun = this._trueRegistStun;
-		}
+		this._registState.addRegistStun(i);
 	}
 
 	// 石化耐性
-	private int _registStone = 0;
-	private int _trueRegistStone = 0;
 
 	/**
 	 * 石化耐性
 	 * @return
 	 */
 	public int getRegistStone() {
-		return this._registStone;
+		return this._registState.getRegistStone();
 	}
 
 	/**
@@ -1481,26 +1473,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addRegistStone(final int i) {
-		this._trueRegistStone += i;
-		if (this._trueRegistStone > 127) {
-			this._registStone = 127;
-		} else if (this._trueRegistStone < -128) {
-			this._registStone = -128;
-		} else {
-			this._registStone = this._trueRegistStone;
-		}
+		this._registState.addRegistStone(i);
 	}
 
 	// 睡眠耐性
-	private int _registSleep = 0;
-	private int _trueRegistSleep = 0;
 
 	/**
 	 * 睡眠耐性
 	 * @return
 	 */
 	public int getRegistSleep() {
-		return this._registSleep;
+		return this._registState.getRegistSleep();
 	}
 
 	/**
@@ -1508,26 +1491,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addRegistSleep(final int i) {
-		this._trueRegistSleep += i;
-		if (this._trueRegistSleep > 127) {
-			this._registSleep = 127;
-		} else if (this._trueRegistSleep < -128) {
-			this._registSleep = -128;
-		} else {
-			this._registSleep = this._trueRegistSleep;
-		}
+		this._registState.addRegistSleep(i);
 	}
 
 	// 凍結耐性
-	private int _registFreeze = 0;
-	private int _trueRegistFreeze = 0;
 
 	/**
 	 * 寒冰耐性
 	 * @return
 	 */
 	public int getRegistFreeze() {
-		return this._registFreeze;
+		return this._registState.getRegistFreeze();
 	}
 
 	/**
@@ -1535,26 +1509,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void add_regist_freeze(final int i) {
-		this._trueRegistFreeze += i;
-		if (this._trueRegistFreeze > 127) {
-			this._registFreeze = 127;
-		} else if (this._trueRegistFreeze < -128) {
-			this._registFreeze = -128;
-		} else {
-			this._registFreeze = this._trueRegistFreeze;
-		}
+		this._registState.add_regist_freeze(i);
 	}
 
 	// 支撐耐性
-	private int _registSustain = 0;
-	private int _trueRegistSustain = 0;
 
 	/**
 	 * 支撐耐性
 	 * @return
 	 */
 	public int getRegistSustain() {
-		return this._registSustain;
+		return this._registState.getRegistSustain();
 	}
 
 	/**
@@ -1562,26 +1527,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addRegistSustain(final int i) {
-		this._trueRegistSustain += i;
-		if (this._trueRegistSustain > 127) {
-			this._registSustain = 127;
-		} else if (this._trueRegistSustain < -128) {
-			this._registSustain = -128;
-		} else {
-			this._registSustain = this._trueRegistSustain;
-		}
+		this._registState.addRegistSustain(i);
 	}
 
 	// 暗黑耐性
-	private int _registBlind = 0;
-	private int _trueRegistBlind = 0;
 
 	/**
 	 * 暗黑耐性
 	 * @return
 	 */
 	public int getRegistBlind() {
-		return this._registBlind;
+		return this._registState.getRegistBlind();
 	}
 	
 	/**
@@ -1589,14 +1545,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addRegistBlind(final int i) {
-		this._trueRegistBlind += i;
-		if (this._trueRegistBlind > 127) {
-			this._registBlind = 127;
-		} else if (this._trueRegistBlind < -128) {
-			this._registBlind = -128;
-		} else {
-			this._registBlind = this._trueRegistBlind;
-		}
+		this._registState.addRegistBlind(i);
 	}
 
 	private double chit = 0.0;

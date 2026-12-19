@@ -480,6 +480,12 @@ task runCharacterElementalResistStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterElementalResistStateTest"
 }
+task runCharacterRegistStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterRegistStateTest (regist resist boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterRegistStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
