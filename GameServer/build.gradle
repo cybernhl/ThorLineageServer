@@ -504,6 +504,12 @@ task runItemMagicModifierStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemMagicModifierStateTest"
 }
+task runItemProtectStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemProtectStateTest (item protect boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemProtectStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
