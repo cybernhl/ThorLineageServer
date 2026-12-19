@@ -334,7 +334,18 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcDollTimerStateTest 23 邊界值 PASS。Commit `1b18629`，
   Build 50444906436（JDK 17/21，含新測試）／
   Smoke 50444909864 雙模式流程全串 success。tag `0.a.c`。
-- 之後候選：chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第二十一輪（完成）：chat 組 → `PcChatState`
+  （密語/買賣/世界頻道接收旗標初始 true＋洗畫面計數/時間；
+  checkInterval 判定逐字：間隔以第一則時間為基準、>2000 重置
+  且本次不計數、count>=3 禁言後 count=1/time=0；禁言副作用
+  留原處。過程 Build 50445363381 抓到測試期望誤把間隔當滑動
+  窗口，修正測試 `117fd11` 後雙綠，production 未改）。
+  L1PcInstance 7,045 → 7,026 行（-19，累計自 7,671 起 -645；
+  本批十二～二十一輪 7,396 → 7,026，-370）。
+  PcChatStateTest 24 邊界值 PASS。Commit `98d7ca5`＋`117fd11`，
+  Build 50445706398（JDK 17/21，含新測試）／
+  Smoke 50445709844 雙模式流程全串 success。tag `0.a.d`。
+- 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
