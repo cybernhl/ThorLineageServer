@@ -20,6 +20,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
+import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.L1EquipmentTimer;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.L1PcInventory;
@@ -1139,14 +1140,15 @@ public class L1ItemInstance extends L1Object {
 		}
 	}
 
-	private int _acByMagic = 0;
+	// 物品魔法修正零件（實體拆解第七十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemMagicModifierState _magicModifierState = new ItemMagicModifierState();
 
 	/**
 	 * 魔法增加額外防禦力
 	 * @return
 	 */
 	public int getAcByMagic() {
-		return _acByMagic;
+		return this._magicModifierState.getAcByMagic();
 	}
 
 	/**
@@ -1154,10 +1156,9 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setAcByMagic(final int i) {
-		_acByMagic = i;
+		this._magicModifierState.setAcByMagic(i);
 	}
 
-	private int _dmgByMagic = 0;
 
 	/**
 	 * 魔法增加額外攻擊
@@ -1198,7 +1199,7 @@ public class L1ItemInstance extends L1Object {
 			adddmg += Gem.get_dmgew();
 		}
 		//end
-        return _dmgByMagic + adddmg;
+        return this._magicModifierState.getDmgByMagic() + adddmg;
     }
 
 	/**
@@ -1206,20 +1207,18 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setDmgByMagic(final int i) {
-		_dmgByMagic = i;
+		this._magicModifierState.setDmgByMagic(i);
 	}
 
-	private int _holyDmgByMagic = 0;
 
 	public int getHolyDmgByMagic() {
-		return _holyDmgByMagic;
+		return this._magicModifierState.getHolyDmgByMagic();
 	}
 
 	public void setHolyDmgByMagic(final int i) {
-		_holyDmgByMagic = i;
+		this._magicModifierState.setHolyDmgByMagic(i);
 	}
 
-	private int _hitByMagic = 0;
 	
 	
 
@@ -1235,9 +1234,9 @@ public class L1ItemInstance extends L1Object {
 			final L1ItemGem Gem = get_Gem_name();
 			adddhit += Gem.get_hit();
 		}
-		return _hitByMagic + adddhit;
+		return this._magicModifierState.getHitByMagic() + adddhit;
 		//end
-		//return _hitByMagic;
+		//return _hitByMagic; (moved to ItemMagicModifierState)
 	}
 
 	/**
@@ -1245,7 +1244,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param i
 	 */
 	public void setHitByMagic(final int i) {
-		_hitByMagic = i;
+		this._magicModifierState.setHitByMagic(i);
 	}
 
 	/**
