@@ -168,6 +168,12 @@ task runPcDollTimerStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcDollTimerStateTest"
 }
+task runPcChatStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcChatStateTest (chat visibility and flood-check boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcChatStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
