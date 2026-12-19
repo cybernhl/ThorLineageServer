@@ -856,6 +856,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   WorldRegistryStateTest 17 邊界值 PASS。Commit `2d75854`，
   Build 50534322335（JDK 17/21，含新測試）／
   Smoke 50534326257 雙模式流程全串 success。tag `0.d.d`。
+- 第一百輪（完成）：L1Character 狀態旗標組
+  → `CharacterStatusFlagState`。L1Character 2,388 → 2,384 行。
+  CharacterStatusFlagStateTest 14 邊界值 PASS。Commit `6488f21`，
+  Build 50534978367（JDK 17/21，含新測試）／
+  Smoke 50534982071 雙模式流程全串 success。tag `0.d.e`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
