@@ -503,7 +503,21 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcCardLimitStateTest 10 邊界值 PASS。Commit `932610d`，
   Build 50461111935（JDK 17/21，含新測試）／
   Smoke 50461115847 雙模式流程全串 success。tag `0.a.w`。
-- 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
+- 第四十一輪（完成）：old_lawful/old_exp 組 → `PcChangeTrackState`
+  （markLawfulChanged/markExpChanged 比對＋更新；初始 0 與傳入 0
+  相同不算變更，封包留 onChangeLawful/onChangeExp）。
+  L1PcInstance 6,939 → 6,938 行（累計自 7,671 起 -733；
+  本批三十二～四十一輪 6,964 → 6,938，-26，Pc 零件 31→41 個，
+  新增邊界測試 127 檢查全進 CI Build）。
+  PcChangeTrackStateTest 17 邊界值 PASS。Commit `f0b2c47`，
+  Build 50461634208（JDK 17/21，含新測試）／
+  Smoke 50461637566 雙模式流程全串 success。tag `0.a.x`。
+- 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
+  public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
+  package-private `_venom_resist`（同 package 類別可直接存取，
+  雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
+  參照端小介面階段一併處理）。
+- 之後候選（第四十一輪後掃描）：頂部旗標組（_isKill/charSelect/moveErrorCount/moveStatus/useSkillPacketTick/shopObjectId/isFV/dropPartyMsg/superFlyRing）、_isCHAOTIC、fight/callClan 組（_fightId/_callClanId/_callClanHeading）、_isInCharReset/_tempLevel、_text/_textByte、_oleLocX/Y、_actionId/_unfreezingTime、rname/retitle/repass 組、_delete_time/_up_hp_potion、OtherName、_check_item/_global_time、_pvp、_OtherExpByItem、_lastPk/_lastPkForElf、_fwgj/_craftkey、Chack_game/check_plugin_tick/_BossSeachPage；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party 等）與繼承鏈中層排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
