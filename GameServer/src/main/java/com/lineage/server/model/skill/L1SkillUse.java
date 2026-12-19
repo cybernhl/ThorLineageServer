@@ -96,11 +96,10 @@ public class L1SkillUse {
 	// 技能目標座標零件（實體拆解第九十六輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseTargetCoordState _targetCoordState = new SkillUseTargetCoordState();
 	private int _dmg = 0;// 傷害
-	private int _type = 0;
-	private boolean _isPK = false;
+	// 技能施放類型零件（實體拆解第九十七輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseTypeState _typeState = new SkillUseTypeState();
 	// 技能施放旗標零件（實體拆解第八十一輪抽出）；舊方法/內部存取轉呼叫，外部介面不變。
 	private final SkillUseFlagState _flagState = new SkillUseFlagState();
-	private int _itemobjid = 0;
 
 	/**執行者*/
 	private L1Character _user = null;
@@ -117,7 +116,6 @@ public class L1SkillUse {
 	/**目標為NPC*/
 	private L1NpcInstance _targetNpc = null;
 
-	private int _calcType;
 	private static final int PC_PC = 1;
 	private static final int PC_NPC = 2;
 	private static final int NPC_PC = 3;
@@ -185,7 +183,7 @@ public class L1SkillUse {
 		this._targetCoordState.setTargetX(x);
 		this._targetCoordState.setTargetY(y);
 		this._durationState.setSkillTime(time);
-		_type = type;
+		this._typeState.setType(type);
 		boolean checkedResult = true;
 
 		if (attacker == null) {
@@ -239,22 +237,22 @@ public class L1SkillUse {
 		}
 		if (_user instanceof L1PcInstance) {
 			if (object instanceof L1PcInstance) {
-				_calcType = PC_PC;
+				this._typeState.setCalcType(PC_PC);
 				
 			} else {
-				_calcType = PC_NPC;
+				this._typeState.setCalcType(PC_NPC);
 				_targetNpc = (L1NpcInstance) object;
 			}
 			
 		} else if (_user instanceof L1NpcInstance) {
 			if (object instanceof L1PcInstance) {
-				_calcType = NPC_PC;
+				this._typeState.setCalcType(NPC_PC);
 				
 			} else if (_skill.getTarget().equals("none")) {
-				_calcType = NPC_PC;
+				this._typeState.setCalcType(NPC_PC);
 				
 			} else {
-				_calcType = NPC_NPC;
+				this._typeState.setCalcType(NPC_NPC);
 				_targetNpc = (L1NpcInstance) object;
 			}
 		}
@@ -272,7 +270,7 @@ public class L1SkillUse {
 		case BLESSED_ARMOR:
 		case ENCHANT_WEAPON:
 		case SHADOW_FANG:
-			_itemobjid = target_id;
+			this._typeState.setItemObjId(target_id);
 			break;
 		}
 		
@@ -281,7 +279,7 @@ public class L1SkillUse {
 		if (!(_target instanceof L1MonsterInstance)
 				&& _skill.getTarget().equals("attack")
 				&& (_user.getId() != target_id)) {
-			_isPK = true; // 以外攻擊系、自分以外場合PK。
+			this._typeState.setPK(true); // 以外攻擊系、自分以外場合PK。
 		}
 
 		// 初期設定
@@ -536,7 +534,7 @@ public class L1SkillUse {
 		}
 		
 		// NPC 對 PC
-		if (_calcType == NPC_PC) {
+		if (this._typeState.getCalcType() == NPC_PC) {
 			if ((cha instanceof L1PcInstance) || 
 					(cha instanceof L1PetInstance) || 
 					(cha instanceof L1SummonInstance)) {
@@ -545,7 +543,7 @@ public class L1SkillUse {
 		}
 
 		// PC 對 NPC
-		if (_calcType == PC_NPC) {
+		if (this._typeState.getCalcType() == PC_NPC) {
 			// 判斷目標為人物
 			if (cha instanceof L1PcInstance) {
 				// 位於安全區域中
@@ -556,7 +554,7 @@ public class L1SkillUse {
 		}
 		
 		// 元Pet、Summon以外NPC場合、PC、Pet、Summon對像外
-		if ((_calcType == PC_NPC)
+		if ((this._typeState.getCalcType() == PC_NPC)
 				// 目標是NPC
 				&& (_target instanceof L1NpcInstance)
 				// 不能是寵物
@@ -570,7 +568,7 @@ public class L1SkillUse {
 		}
 
 		// 元以外NPC場合、對像外
-		if ((_calcType == PC_NPC) && 
+		if ((this._typeState.getCalcType() == PC_NPC) && 
 				(_target instanceof L1NpcInstance) && 
 				!(_target instanceof L1GuardInstance) && 
 				(cha instanceof L1GuardInstance)) {
@@ -579,7 +577,7 @@ public class L1SkillUse {
 
 		// NPC對PC場合。
 		if ((_skill.getTarget().equals("attack") || (_skill.getType() == L1Skills.TYPE_ATTACK))
-				&& (_calcType == NPC_PC)
+				&& (this._typeState.getCalcType() == NPC_PC)
 				&& !(cha instanceof L1PetInstance)
 				&& !(cha instanceof L1SummonInstance)
 				&& !(cha instanceof L1PcInstance)) {
@@ -588,7 +586,7 @@ public class L1SkillUse {
 
 		// NPC對NPC使用者MOB、MOB場合。
 		if ((_skill.getTarget().equals("attack") || (_skill.getType() == L1Skills.TYPE_ATTACK))
-				&& (_calcType == NPC_NPC)
+				&& (this._typeState.getCalcType() == NPC_NPC)
 				&& (_user instanceof L1MonsterInstance)
 				&& (cha instanceof L1MonsterInstance)) {
 			return false;
@@ -629,7 +627,7 @@ public class L1SkillUse {
 
 		// 攻擊者是PC
 		if ((_user instanceof L1PcInstance) && (_skill.getTarget().equals("attack") 
-						|| (_skill.getType() == L1Skills.TYPE_ATTACK)) && (_isPK == false)) {
+						|| (_skill.getType() == L1Skills.TYPE_ATTACK)) && (this._typeState.isPK() == false)) {
 			
 			// 目標是寵物
 			if (cha instanceof L1SummonInstance) {
@@ -653,7 +651,7 @@ public class L1SkillUse {
 				// 目標不是怪物
 				&& !(cha instanceof L1MonsterInstance)
 				// 不是PK狀態
-				&& (_isPK == false)
+				&& (this._typeState.isPK() == false)
 				// 目標是人物
 				&& (_target instanceof L1PcInstance)) {
 
@@ -825,7 +823,7 @@ public class L1SkillUse {
 			}
 		}
 		
-		if ((_calcType == PC_PC) && (cha instanceof L1PcInstance)) {
+		if ((this._typeState.getCalcType() == PC_PC) && (cha instanceof L1PcInstance)) {
 			
 			final L1PcInstance xpc = (L1PcInstance) cha;
 			if (((_skill.getTargetTo() & L1Skills.TARGET_TO_CLAN) == L1Skills.TARGET_TO_CLAN)
@@ -896,7 +894,7 @@ public class L1SkillUse {
 	 */
 	private void makeTargetList() {
 		try {
-			if (this._type == TYPE_LOGIN) { // 時(死亡時、化屋敷含)使用者
+			if (this._typeState.getType() == TYPE_LOGIN) { // 時(死亡時、化屋敷含)使用者
 				this._targetList.add(new TargetStatus(this._user));
 				return;
 			}
@@ -928,7 +926,7 @@ public class L1SkillUse {
 			}
 
 			// 直線上目標列舉
-			switch (this._calcType) {
+			switch (this._typeState.getCalcType()) {
 			case LIGHTNING:
 				final ArrayList<L1Object> al1object = 
 					World.get().getVisibleLineObjects(this._user, this._target);
@@ -1906,7 +1904,7 @@ public class L1SkillUse {
 				case L1Skills.TYPE_CURSE:
 				case L1Skills.TYPE_PROBABILITY: // 確率系
 					isSuccess = magic.calcProbabilityMagic(this._skillId);
-					if (_type == TYPE_GMBUFF) {
+					if (this._typeState.getType() == TYPE_GMBUFF) {
 						isSuccess = true;
 					}
 					if (this._skillId != ERASE_MAGIC) {
@@ -2318,7 +2316,7 @@ public class L1SkillUse {
 					 * 對NPC場合、L1Magic算出1/2
 					 * 、對PC場合記入。 損傷量1~(int/3)
 					 */
-					if ((this._calcType == PC_PC) || (this._calcType == NPC_PC)) {
+					if ((this._typeState.getCalcType() == PC_PC) || (this._typeState.getCalcType() == NPC_PC)) {
 						if (cha instanceof L1PcInstance) {
 							final L1PcInstance pc = (L1PcInstance) cha;
 							final L1ItemInstance weapon = pc.getWeapon();
@@ -2344,15 +2342,15 @@ public class L1SkillUse {
 				}
 
 				// ●●●● PC效果 ●●●● 只允許pc使用的技能
-				if ((this._calcType == PC_PC) || (this._calcType == NPC_PC)) {
+				if ((this._typeState.getCalcType() == PC_PC) || (this._typeState.getCalcType() == NPC_PC)) {
 					// ★★★ 特殊系★★★ 特殊技能
 					if (this._skillId == CREATE_MAGICAL_WEAPON) { // 
 						//  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						final L1ItemInstance item = pc.getInventory().getItem(
-								this._itemobjid);
+								this._typeState.getItemObjId());
 						if ((item != null) && (item.getItem().getType2() == 1)) {
-							final int item_type = item.getItem().getType2();
+							final int itemthis._typeState.setType(item.getItem().getType2());
 							final int safe_enchant = item.getItem().get_safeenchant();
 							final int enchant_level = item.getEnchantLevel();
 							String item_name = item.getName();
@@ -2362,7 +2360,7 @@ public class L1SkillUse {
 							} else if (safe_enchant == 0) { // 安全圈+0
 								pc.sendPackets( // \f1何起。
 										new S_ServerMessage(79));
-							} else if ((item_type == 1) && (enchant_level == 0)) {
+							} else if ((itemthis._typeState.getType() == 1) && (enchant_level == 0)) {
 								if (!item.isIdentified()) {// 未鑒定
 									pc.sendPackets( // \f1%0%2%1光。
 											new S_ServerMessage(161, item_name,
@@ -2389,7 +2387,7 @@ public class L1SkillUse {
 						final L1PcInstance pc = (L1PcInstance) cha;
 						final Random random = new Random();
 						final L1ItemInstance item = pc.getInventory().getItem(
-								this._itemobjid);
+								this._typeState.getItemObjId());
 						if (item != null) {
 							final int dark = (int) (10 + (pc.getLevel() * 0.8) + (pc
 									.getWis() - 6) * 1.2);
@@ -2545,7 +2543,7 @@ public class L1SkillUse {
 					} else if (this._skillId == SHADOW_FANG) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						final L1ItemInstance item = pc.getInventory().getItem(
-								this._itemobjid);
+								this._typeState.getItemObjId());
 						if ((item != null) && (item.getItem().getType2() == 1)) {
 							item.setSkillWeaponEnchant(pc, this._skillId, this._skill
 									.getBuffDuration() * 1000);
@@ -2556,7 +2554,7 @@ public class L1SkillUse {
 					} else if (this._skillId == ENCHANT_WEAPON) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						final L1ItemInstance item = pc.getInventory().getItem(
-								this._itemobjid);
+								this._typeState.getItemObjId());
 						if ((item != null) && (item.getItem().getType2() == 1)) {
 							pc.sendPackets(new S_ServerMessage(161, item
 									.getLogName(), "$245", "$247"));
@@ -2590,7 +2588,7 @@ public class L1SkillUse {
 					} else if (this._skillId == BLESSED_ARMOR) { //  
 						final L1PcInstance pc = (L1PcInstance) cha;
 						final L1ItemInstance item = pc.getInventory().getItem(
-								this._itemobjid);
+								this._typeState.getItemObjId());
 						if ((item != null) && (item.getItem().getType2() == 2)
 								&& (item.getItem().getType() == 2)) {
 							pc.sendPackets(new S_ServerMessage(161, item
@@ -2780,7 +2778,7 @@ public class L1SkillUse {
 				}
 
 				// ●●●● NPC效果 ●●●● npc使用的技能
-				if ((_calcType == PC_NPC) || (_calcType == NPC_NPC)) {
+				if ((this._typeState.getCalcType() == PC_NPC) || (this._typeState.getCalcType() == NPC_NPC)) {
 					// ★★★ 系 ★★★ 寵物使用的技能
 					if ((_skillId == TAMING_MONSTER)
 							&& ((L1MonsterInstance) cha).getNpcTemplate().isTamable()) { // 
@@ -2865,12 +2863,12 @@ public class L1SkillUse {
 				// ■■■■ 個別處理 ■■■■
 
 				if ((this._skill.getType() == L1Skills.TYPE_HEAL)
-						&& (this._calcType == PC_NPC) && (undeadType == 1)) {
+						&& (this._typeState.getCalcType() == PC_NPC) && (undeadType == 1)) {
 					this._dmg *= -1; // 、回復系。
 				}
 
 				if ((this._skill.getType() == L1Skills.TYPE_HEAL)
-						&& (this._calcType == PC_NPC) && (undeadType == 3)) {
+						&& (this._typeState.getCalcType() == PC_NPC) && (undeadType == 3)) {
 					this._dmg = 0; // 、系回復系無效
 				}
 
@@ -3017,7 +3015,7 @@ public class L1SkillUse {
 	 */
 	private boolean isPcSummonPet(final L1Character cha) {
 		// PC 對 PC
-		switch (this._calcType) {
+		switch (this._typeState.getCalcType()) {
 		case PC_PC:
 			return true;
 
@@ -3053,7 +3051,7 @@ public class L1SkillUse {
 		}
 
 		if (cha instanceof L1PcInstance) { // 對PC場合
-			if ((this._calcType == PC_PC) && this._player.checkNonPvP(this._player, cha)) { // Non-PvP設定
+			if ((this._typeState.getCalcType() == PC_PC) && this._player.checkNonPvP(this._player, cha)) { // Non-PvP設定
 				final L1PcInstance pc = (L1PcInstance) cha;
 				if ((this._player.getId() == pc.getId())
 						|| ((pc.getClanid() != 0) && (this._player.getClanid() == pc

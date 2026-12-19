@@ -618,6 +618,12 @@ task runSkillUseTargetCoordStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SkillUseTargetCoordStateTest"
 }
+task runSkillUseTypeStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseTypeStateTest (skill use type boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseTypeStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
