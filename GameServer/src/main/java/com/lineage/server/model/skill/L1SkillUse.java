@@ -93,8 +93,8 @@ public class L1SkillUse {
 	private int _shockStunDuration;
 	private int _getBuffIconDuration;// 技能圖示時間
 	private int _targetID;
-	private int _mpConsume = 0;
-	private int _hpConsume = 0;
+	// 技能消耗零件（實體拆解第八十七輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseConsumeState _consumeState = new SkillUseConsumeState();
 	private int _targetX = 0;
 	private int _targetY = 0;
 	private int _dmg = 0;// 傷害
@@ -1082,8 +1082,8 @@ public class L1SkillUse {
 	 * @return
 	 */
 	private boolean isHPMPConsume() {
-		this._mpConsume = _skill.getMpConsume();
-		this._hpConsume = _skill.getHpConsume();
+		this._consumeState.setMpConsume(_skill.getMpConsume());
+		this._consumeState.setHpConsume(_skill.getHpConsume());
 		int currentMp = 0;
 		int currentHp = 0;
 
@@ -1098,141 +1098,141 @@ public class L1SkillUse {
 			// MPINT輕減
 			if ((this._player.getInt() > 12) && (this._skillId > HOLY_WEAPON)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV2以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 13) && (this._skillId > STALAC)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV3以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 14) && (this._skillId > WEAK_ELEMENTAL)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV4以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 15) && (this._skillId > MEDITATION)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV5以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 16) && (this._skillId > DARKNESS)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV6以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 17) && (this._skillId > BLESS_WEAPON)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV7以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 			if ((this._player.getInt() > 18) && (this._skillId > DISEASE)
 					&& (this._skillId <= FREEZING_BLIZZARD)) { // LV8以上
-				this._mpConsume--;
+				this._consumeState.addMpConsume(-1);
 			}
 
 			if ((this._player.getInt() > 12) && (this._skillId >= SHOCK_STUN)
 					&& (this._skillId <= COUNTER_BARRIER)) {
-				this._mpConsume -= (this._player.getInt() - 12);
+				this._consumeState.addMpConsume(-((this._player.getInt() - 12)));
 			}
 
 			// MP裝備輕減
 			if ((this._skillId == PHYSICAL_ENCHANT_DEX)
 					&& this._player.getInventory().checkEquipped(20013)) { // 迅速裝備中PE:DEX
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == HASTE)
 					&& this._player.getInventory().checkEquipped(20013)) { // 迅速裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			// MP裝備輕減
 			if ((this._skillId == PHYSICAL_ENCHANT_DEX)
 					&& this._player.getInventory().checkEquipped(320013)) { // 迅速裝備中PE:DEX
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == HASTE)
 					&& this._player.getInventory().checkEquipped(320013)) { // 迅速裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 //			if (!_player.isCrown()) {
 				if ((this._skillId == HEAL) && this._player.getInventory().checkEquipped(20014)) { // 治癒裝備中
-					//this._mpConsume /= 2;
-					this._mpConsume = this._mpConsume >> 1;
+					// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+					this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 				}
 				if ((this._skillId == EXTRA_HEAL)
 						&& this._player.getInventory().checkEquipped(20014)) { // 治癒裝備中
-					//this._mpConsume /= 2;
-					this._mpConsume = this._mpConsume >> 1;
+					// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+					this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 				}
 //			}
 //			if (!_player.isCrown()) {
 				if ((this._skillId == HEAL) && this._player.getInventory().checkEquipped(320014)) { // 治癒裝備中
-					//this._mpConsume /= 2;
-					this._mpConsume = this._mpConsume >> 1;
+					// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+					this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 				}
 				if ((this._skillId == EXTRA_HEAL)
 						&& this._player.getInventory().checkEquipped(320014)) { // 治癒裝備中
-					//this._mpConsume /= 2;
-					this._mpConsume = this._mpConsume >> 1;
+					// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+					this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 				}
 //			}
 			if ((this._skillId == ENCHANT_WEAPON)
 					&& this._player.getInventory().checkEquipped(20015)) { // 力裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == ENCHANT_WEAPON)
 					&& this._player.getInventory().checkEquipped(320015)) { // 力裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == DETECTION)
 					&& this._player.getInventory().checkEquipped(20015)) { // 力裝備中無所遁形術
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == DETECTION)
 					&& this._player.getInventory().checkEquipped(320015)) { // 力裝備中無所遁形術
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == PHYSICAL_ENCHANT_STR)
 					&& this._player.getInventory().checkEquipped(20015)) { // 力裝備中PE:STR
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == PHYSICAL_ENCHANT_STR)
 					&& this._player.getInventory().checkEquipped(320015)) { // 力裝備中PE:STR
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == HASTE)
 					&& this._player.getInventory().checkEquipped(20008)) { // 裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 			if ((this._skillId == GREATER_HASTE)
 					&& this._player.getInventory().checkEquipped(20023)) { // 裝備中
-				//this._mpConsume /= 2;
-				this._mpConsume = this._mpConsume >> 1;
+				// mpConsume /= 2;（原寫法，現以 >> 1 實作）
+				this._consumeState.setMpConsume(this._consumeState.getMpConsume() >> 1);
 			}
 
 			if (0 < this._skill.getMpConsume()) { // MP消費
-				this._mpConsume = Math.max(this._mpConsume, 1); // 最低1消費。
+				this._consumeState.setMpConsume(Math.max(this._consumeState.getMpConsume(), 1)); // 最低1消費。
 			}
 
 			// MPINT輕減
 			if (this._player.getOriginalMagicConsumeReduction() > 0) {
-				this._mpConsume -= this._player.getOriginalMagicConsumeReduction();
+				this._consumeState.addMpConsume(-(this._player.getOriginalMagicConsumeReduction()));
 			}
 		}
 
-		if (currentHp < this._hpConsume + 1) {
+		if (currentHp < this._consumeState.getHpConsume() + 1) {
 			if (this._user instanceof L1PcInstance) {
 				// 279 \f1因體力不足而無法使用魔法。
 				this._player.sendPackets(new S_ServerMessage(279));
 			}
 			return false;
 			
-		} else if (currentMp < this._mpConsume) {
+		} else if (currentMp < this._consumeState.getMpConsume()) {
 			if (this._user instanceof L1PcInstance) {
 				// 278 \f1因魔力不足而無法使用魔法。
 				this._player.sendPackets(new S_ServerMessage(278));
@@ -1271,11 +1271,11 @@ public class L1SkillUse {
 		if (this._user instanceof L1NpcInstance) {
 			// NPC場合、HP、MP
 			if (!(this._npc instanceof L1PetInstance)) {
-				final int current_hp = this._npc.getCurrentHp() - this._hpConsume;
+				final int current_hp = this._npc.getCurrentHp() - this._consumeState.getHpConsume();
 				this._npc.setCurrentHp(current_hp);
 			}
 
-			final int current_mp = this._npc.getCurrentMp() - this._mpConsume;
+			final int current_mp = this._npc.getCurrentMp() - this._consumeState.getMpConsume();
 			this._npc.setCurrentMp(current_mp);
 			return;
 		}
@@ -1288,13 +1288,13 @@ public class L1SkillUse {
 				
 			} else if (this._skillId == NATURES_TOUCH) {
 				this._player.setCurrentHp(this._player.getMaxHp());
-				final int current_mp = this._player.getCurrentMp() - this._mpConsume;
+				final int current_mp = this._player.getCurrentMp() - this._consumeState.getMpConsume();
 				this._player.setCurrentMp(current_mp);
 			} else {
-				final int current_hp = this._player.getCurrentHp() - this._hpConsume;
+				final int current_hp = this._player.getCurrentHp() - this._consumeState.getHpConsume();
 				this._player.setCurrentHp(current_hp);
 
-				final int current_mp = this._player.getCurrentMp() - (this._mpConsume == 0 && _skill.getMpConsume() > 0 ? 1 : this._mpConsume);
+				final int current_mp = this._player.getCurrentMp() - (this._consumeState.getMpConsume() == 0 && _skill.getMpConsume() > 0 ? 1 : this._consumeState.getMpConsume());
 				this._player.setCurrentMp(current_mp);
 			}
 		}
