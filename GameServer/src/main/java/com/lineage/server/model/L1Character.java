@@ -119,7 +119,8 @@ public class L1Character extends L1Object {
         _gongji = i;
     }
 
-	private int _secHp = -1;// 上次HP異動前HP
+	// 目前 HP/MP 零件（實體拆解第九十三輪抽出，含 HP 廣播快取）；舊方法轉呼叫，外部介面不變。
+	private final CharacterCurrentHpMpState _currentHpMpState = new CharacterCurrentHpMpState();
 
 	/**
 	 * 發送該物件可見HP
@@ -129,8 +130,8 @@ public class L1Character extends L1Object {
 		try {
 			// 副本ID相等 必須在這方法之前先判斷
 			// 記錄HP不相等於 目前HP
-			if (_secHp != getCurrentHp()) {
-				_secHp = getCurrentHp();
+			if (this._currentHpMpState.getSecHp() != getCurrentHp()) {
+				this._currentHpMpState.setSecHp(getCurrentHp());
 				pc.sendPackets(new S_HPMeter(this));
 			}
 			
@@ -157,7 +158,6 @@ public class L1Character extends L1Object {
 		     }
 		   }
 	
-	private int _currentHp;
 
 	/**
 	 * 現在的HP
@@ -165,7 +165,7 @@ public class L1Character extends L1Object {
 	 * @return 現在HP
 	 */
 	public int getCurrentHp() {
-		return _currentHp;
+		return this._currentHpMpState.getCurrentHp();
 	}
 
 	/**
@@ -175,10 +175,7 @@ public class L1Character extends L1Object {
 	 */
 	// 特殊處理場合（送信等）
 	public void setCurrentHp(final int i) {
-		_currentHp = i;
-		if (_currentHp >= getMaxHp()) {
-			_currentHp = getMaxHp();
-		}
+		this._currentHpMpState.setCurrentHp(i, getMaxHp());
 	}
 
 	/**
@@ -187,10 +184,9 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setCurrentHpDirect(final int i) {
-		_currentHp = i;
+		this._currentHpMpState.setCurrentHpDirect(i);
 	}
 
-	private int _currentMp;
 
 	/**
 	 * 現在的MP
@@ -198,7 +194,7 @@ public class L1Character extends L1Object {
 	 * @return 現在MP
 	 */
 	public int getCurrentMp() {
-		return _currentMp;
+		return this._currentHpMpState.getCurrentMp();
 	}
 
 	/**
@@ -207,10 +203,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setCurrentMp(final int i) {
-		_currentMp = i;
-		if (_currentMp >= getMaxMp()) {
-			_currentMp = getMaxMp();
-		}
+		this._currentHpMpState.setCurrentMp(i, getMaxMp());
 	}
 
 	/**
@@ -219,7 +212,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setCurrentMpDirect(final int i) {
-		_currentMp = i;
+		this._currentHpMpState.setCurrentMpDirect(i);
 	}
 
 	/**
@@ -1129,7 +1122,7 @@ public class L1Character extends L1Object {
 	 * @param hp
 	 */
 	public void setMaxHp(final int hp) {
-		this._currentHp = Math.min(this._currentHp, this._baseStatState.setMaxHp(hp));
+		this._currentHpMpState.clampToMaxHp(this._baseStatState.setMaxHp(hp));
 	}
 
 	/**
@@ -1137,7 +1130,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addMaxHp(final int i) {
-		this._currentHp = Math.min(this._currentHp, this._baseStatState.addMaxHp(i));
+		this._currentHpMpState.clampToMaxHp(this._baseStatState.addMaxHp(i));
 	}
 
 
@@ -1154,7 +1147,7 @@ public class L1Character extends L1Object {
 	 * @param mp
 	 */
 	public void setMaxMp(final int mp) {
-		this._currentMp = Math.min(this._currentMp, this._baseStatState.setMaxMp(mp));
+		this._currentHpMpState.clampToMaxMp(this._baseStatState.setMaxMp(mp));
 	}
 
 	/**
@@ -1162,7 +1155,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void addMaxMp(final int i) {
-		this._currentMp = Math.min(this._currentMp, this._baseStatState.addMaxMp(i));
+		this._currentHpMpState.clampToMaxMp(this._baseStatState.addMaxMp(i));
 	}
 
 
