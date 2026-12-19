@@ -90,6 +90,7 @@ import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
+import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
@@ -662,7 +663,8 @@ public int getrenwu5() {
    
     
     // 掛機打怪臨時標記
-    private int _gongji = 0;
+    // 掛機狀態零件（實體拆解第三十二輪抽出）；舊方法轉呼叫，外部介面不變。
+    private final PcGuajiState _guajiState = new PcGuajiState();
 
     /**
      * 掛機打怪臨時標記
@@ -670,7 +672,7 @@ public int getrenwu5() {
      * @return
      */
     public int getgongji() {
-        return this._gongji;
+        return this._guajiState.getgongji();
     }
 
     /**
@@ -679,7 +681,7 @@ public int getrenwu5() {
      * @param i
      */
     public void setgongji(final int i) {
-        this._gongji = i;
+        this._guajiState.setgongji(i);
     }
 
 	private int _old_lawful;
@@ -4720,10 +4722,9 @@ public int getrenwu5() {
 	 * 
 	 * @return
 	 */
-    private boolean _gjsy = false;
 
 	public void setgjsy(boolean m) {
-		_gjsy = m;
+		this._guajiState.setgjsy(m);
 	}
 	/**
 	 * 掛機瞬移
@@ -4731,7 +4732,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public boolean isgjsy()	{
-	 return this._gjsy;
+	 return this._guajiState.isgjsy();
 	}
 	
 	public boolean isPVP() {
@@ -4747,14 +4748,13 @@ public int getrenwu5() {
 	}
 	
 	/**掛機自動技能開關**/
-	private int _DmgMessage1 = 0;
 	/**掛機自動技能開關**/
 	public int getDmgMessage1() {
-		return _DmgMessage1;
+		return this._guajiState.getDmgMessage1();
 	}
 	/**掛機自動技能開關**/
 	public void setDmgMessage1(int i) {
-		_DmgMessage1 = i;
+		this._guajiState.setDmgMessage1(i);
 	}
 	
 
@@ -4850,32 +4850,29 @@ public int getrenwu5() {
      * 
      * @return
      */
-    private int _isAutoHpType; // 自動補血開關
 
  	public void set_AutoHpType(final int i) {
- 		_isAutoHpType = i;
+ 		this._guajiState.set_AutoHpType(i);
  	}
 
  	public int get_AutoHpType() {
- 		return _isAutoHpType;
+ 		return this._guajiState.get_AutoHpType();
  	} 	
  	/**
      * 自棟喝水: 設定藥水低於幾%血量就使用
      * 
      * @return
      */
- 	private int _HpPercent;
 
  	public void set_HpPercent(final int text2) {
- 		_HpPercent = text2;
+ 		this._guajiState.set_HpPercent(text2);
  	}
 
  	public int get_HpPercent() {
- 		return _HpPercent;
+ 		return this._guajiState.get_HpPercent();
  	}
  	
  	// 20171124 自動喝水相關參數END
-    private int _lslocx = 0;// 範圍掛機臨時中心點X坐標
 
     /**
      * 範圍掛機臨時中心點X坐標
@@ -4883,7 +4880,7 @@ public int getrenwu5() {
      * @return
      */
     public int getlslocx() {
-        return this._lslocx;
+        return this._guajiState.getlslocx();
     }
 
     /**
@@ -4892,9 +4889,8 @@ public int getrenwu5() {
      * @param i
      */
     public void setlslocx(final int i) {
-        this._lslocx = i;
+        this._guajiState.setlslocx(i);
     }
-    private int _lslocy = 0;// 範圍掛機臨時中心點y坐標
 
     /**
      * 範圍掛機臨時中心點y坐標
@@ -4902,7 +4898,7 @@ public int getrenwu5() {
      * @return
      */
     public int getlslocy() {
-        return this._lslocy;
+        return this._guajiState.getlslocy();
     }
 
     /**
@@ -4911,7 +4907,7 @@ public int getrenwu5() {
      * @param i
      */
     public void setlslocy(final int i) {
-        this._lslocy = i;
+        this._guajiState.setlslocy(i);
     }
 
 	private int _tempLevel = 1;// 人物重置等級暫存(最低)
@@ -5952,64 +5948,58 @@ public int getrenwu5() {
 	}
 	
 	/**掛機瞬移開關**/
-	private int _guajikg= 0;
 	/**掛機瞬移開關**/
 	public int getguajikg() {
-		return _guajikg;
+		return this._guajiState.getguajikg();
 	}
 	/**掛機瞬移開關**/
 	public void setguajikg(int i) {
-		_guajikg = i;
+		this._guajiState.setguajikg(i);
 	}
 	/**三重開關**/
-	private int _sanchong= 0;
 	/**三重開關**/
 	public int getsanchong() {
-		return _sanchong;
+		return this._guajiState.getsanchong();
 	}
 	/**三重開關**/
 	public void setsanchong(int i) {
-		_sanchong = i;
+		this._guajiState.setsanchong(i);
 	}
 	/**掛機烈炎**/
-	private int _lieyang= 0;
 	/**掛機烈炎**/
 	public int getlieyang() {
-		return _lieyang;
+		return this._guajiState.getlieyang();
 	}
 	/**掛機烈炎**/
 	public void setlieyang(int i) {
-		_lieyang = i;
+		this._guajiState.setlieyang(i);
 	}
 	/**掛機光標**/
-	private int _guanj= 0;
 	/**掛機光標**/
 	public int getguanj() {
-		return _guanj;
+		return this._guajiState.getguanj();
 	}
 	/**掛機光標**/
 	public void setguanj(int i) {
-		_guanj= i;
+		this._guajiState.setguanj(i);
 	}
 	/**掛機禮貌模式**/
-	private int _limao= 0;
 	/**掛機禮貌模式**/
 	public int getlimao() {
-		return _limao;
+		return this._guajiState.getlimao();
 	}
 	/**掛機禮貌模式**/
 	public void setlimao(int i) {
-		_limao = i;
+		this._guajiState.setlimao(i);
 	}
 	/**掛機三連斬**/
-	private int _gjslz= 0;
 	/**掛機三連斬*/
 	public int getgjslz() {
-		return _gjslz;
+		return this._guajiState.getgjslz();
 	}
 	/**掛機三連斬**/
 	public void setgjslz(int i) {
-		_gjslz = i;
+		this._guajiState.setgjslz(i);
 	}
 	
 	   public boolean isCharSelect() {
