@@ -851,6 +851,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   NpcAgroHomeStateTest 15 邊界值 PASS。Commit `fac00ba`，
   Build 50533166786（JDK 17/21，含新測試）／
   Smoke 50533170324 雙模式流程全串 success。tag `0.d.c`。
+- 第九十九輪（完成）：World 集合邊界
+  → `WorldRegistryState`。World 1,101 → 1,081 行。
+  WorldRegistryStateTest 17 邊界值 PASS。Commit `2d75854`，
+  Build 50534322335（JDK 17/21，含新測試）／
+  Smoke 50534326257 雙模式流程全串 success。tag `0.d.d`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
