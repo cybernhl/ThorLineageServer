@@ -662,6 +662,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcWeaponPartyStateTest 10 邊界值 PASS。Commit `6d86ad2`，
   Build 50492619557（JDK 17/21，含新測試）／
   Smoke 50492629962 雙模式流程全串 success。tag `0.b.w`。
+- 第六十七輪（完成）：_skillList → `PcSkillListState`。
+  L1PcInstance 6,914 → 6,911 行（累計自 7,671 起 -760）。
+  PcSkillListStateTest 19 邊界值 PASS；首跑 CI 紅（Death 內部類別
+  this 解析）以 `22e8e3e` 修復，次跑 Build 因 Maven Central 429 紅、
+  空 commit `2cde3b3` 重觸發。Commit `b7d025a`，
+  Build 50493701720（JDK 17/21，含新測試）／
+  Smoke 50493710362 雙模式流程全串 success。tag `0.b.x`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
