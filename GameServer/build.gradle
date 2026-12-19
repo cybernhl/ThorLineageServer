@@ -264,6 +264,12 @@ task runPcMobDropStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcMobDropStateTest"
 }
+task runPcDamageRecordStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcDamageRecordStateTest (boss pvp damage record boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcDamageRecordStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
