@@ -53,6 +53,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          # Cache Gradle deps like build.yml: without it every smoke run
+          # re-downloads everything and hits Maven Central 429
+          # (runs 50414312339 / 50414680998, alternating legs).
+          cache: gradle
 
       - name: Download private runtime bundle and CI patch
         env:
