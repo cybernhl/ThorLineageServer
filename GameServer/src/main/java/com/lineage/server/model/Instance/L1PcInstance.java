@@ -110,6 +110,7 @@ import com.lineage.server.model.PcMobDropState;
 import com.lineage.server.model.PcModeCheckState;
 import com.lineage.server.model.PcOleLocState;
 import com.lineage.server.model.PcOriginalStats;
+import com.lineage.server.model.PcOtherState;
 import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
@@ -3870,15 +3871,15 @@ public int getrenwu5() {
 	// 鬼魂模式狀態零件（實體拆解第十八輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final PcGhostState _ghostState = new PcGhostState();
 	
-	/**获取经验增加--不永久储存**/
-	private int _OtherExpByItem = 0;
+	// 其他經驗/名稱零件（實體拆解第五十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcOtherState _otherState = new PcOtherState();
 	/**获取经验增加--不永久储存**/
 	public int getOtherExpByItem() {
-		return _OtherExpByItem;
+		return this._otherState.getOtherExpByItem();
 	}
 	/**获取经验增加--不永久储存**/
 	public void setOtherExpByItem(int i) {
-		_OtherExpByItem = i;
+		this._otherState.setOtherExpByItem(i);
 	}
 
 	/**
@@ -5710,13 +5711,12 @@ public int getrenwu5() {
 		_venom_resist += i;
 	}
 	
-	private String OtherName;
 
 	public String getOtherName() {
-		return this.OtherName;
+		return this._otherState.getOtherName();
 	}
 	public void setOtherName(final String s) {
-		this.OtherName = s;
+		this._otherState.setOtherName(s);
 	}	
 	
 	/**特殊卡片限量张数**/
