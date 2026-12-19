@@ -95,6 +95,7 @@ import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcRenwuState;
+import com.lineage.server.model.PcRocksPrisonState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcTeleportState;
@@ -519,36 +520,34 @@ public class L1PcInstance extends L1Character {
 	}
 	
 	/**时间地图状态*/
-    private boolean _rocksPrisonActive;
+    // 限制時間地圖計時零件（實體拆解第二十五輪抽出）；舊方法轉呼叫，外部介面不變。
+    private final PcRocksPrisonState _rocksPrisonState = new PcRocksPrisonState();
  
 	   /** 奇岩地监时间(秒). */
-    private int _rocksPrisonTime = 0;
     /** 设置奇岩地监时间.*/
     public int getRocksPrisonTime() {
-    return this._rocksPrisonTime;
+    return this._rocksPrisonState.getRocksPrisonTime();
     }
     /** 设置奇岩地监时间.*/
     public void setRocksPrisonTime(final int time) {
-    this._rocksPrisonTime = time;
+    this._rocksPrisonState.setRocksPrisonTime(time);
     }
     /** 限制时间地图2 */
-    private int _rocksPrisonTime2 = 0;
     /** 限制时间地图2*/
     public int getRocksPrisonTime2() {
-    return this._rocksPrisonTime2;
+    return this._rocksPrisonState.getRocksPrisonTime2();
     }
     /** 限制时间地图2.*/
     public void setRocksPrisonTime2(final int time) {
-    this._rocksPrisonTime2 = time;
+    this._rocksPrisonState.setRocksPrisonTime2(time);
     } 
-    private int _rocksPrisonTime3 = 0;
     /** 限制时间地图3*/
     public int getRocksPrisonTime3() {
-    return this._rocksPrisonTime3;
+    return this._rocksPrisonState.getRocksPrisonTime3();
     }
     /** 限制时间地图3.*/
     public void setRocksPrisonTime3(final int time) {
-    this._rocksPrisonTime3 = time;
+    this._rocksPrisonState.setRocksPrisonTime3(time);
     }
 
 /**
