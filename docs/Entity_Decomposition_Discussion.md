@@ -701,6 +701,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterElementalResistStateTest 22 邊界值 PASS。Commit `5e57e9c`，
   Build 50503180647（JDK 17/21，含新測試）／
   Smoke 50503184032 雙模式流程全串 success。tag `0.c.c`。
+- 第七十三輪（完成）：L1Character regist 抗性組
+  → `CharacterRegistState`（六組成對夾 -128..127）。
+  L1Character 2,544 → 2,493 行（-51）。
+  CharacterRegistStateTest 17 邊界值 PASS。Commit `00a1674`，
+  Build 50503806633（JDK 17/21，含新測試）／
+  Smoke 50503810560 雙模式流程全串 success。tag `0.c.d`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
