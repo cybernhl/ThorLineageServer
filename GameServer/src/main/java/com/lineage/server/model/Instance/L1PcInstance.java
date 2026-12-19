@@ -81,6 +81,7 @@ import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
+import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcMagicDamageReductionRules;
@@ -5624,36 +5625,25 @@ public int getrenwu5() {
 		_mazu_time = time;
 	}
 
-	private int _int1;// 機率增加攻擊力
-	private int _int2;// 機率(1/100)
-	
-	/**
-	 * 機率增加攻擊力
-	 * @param int1
-	 * @param int2
-	 */
+	// 機率 modifier 狀態零件（實體拆解第十四輪抽出）；擲骰判定在零件，
+	// 觸發時 doll show_action 副作用留此處，外部介面不變。
+	private final PcChanceModifiers _chanceModifiers = new PcChanceModifiers();
+
 	public void set_dmgAdd(int int1, int int2) {
-		_int1 += int1;
-		_int2 += int2;
+		this._chanceModifiers.set_dmgAdd(int1, int2);
 	}
-	
-	/**
-	 * 傳回機率增加的攻擊力
-	 * @return
-	 */
+
 	public int dmgAdd() {
-		if (_int2 == 0) {
+		final Integer proc = this._chanceModifiers.rollDmgAdd(_random);
+		if (proc == null) {
 			return 0;
 		}
-		if ((_random.nextInt(100) + 1) <= _int2) {
-			if (!getDolls().isEmpty()) {
-				for (L1DollInstance doll : getDolls().values()) {
-					doll.show_action(1);
-				}
+		if (!getDolls().isEmpty()) {
+			for (L1DollInstance doll : getDolls().values()) {
+				doll.show_action(1);
 			}
-			return _int1;
 		}
-		return 0;
+		return proc;
 	}
 	
 	public void set_evasion(int int1) {
@@ -5672,36 +5662,21 @@ public int getrenwu5() {
 		return this._setModifiers.getExpAdd();
 	}
 
-	private int _dd1;// 機率傷害減免
-	private int _dd2;// 機率(1/100)
-	
-	/**
-	 * 機率傷害減免
-	 * @param int1
-	 * @param int2
-	 */
 	public void set_dmgDowe(int int1, int int2) {
-		_dd1 += int1;
-		_dd2 += int2;
+		this._chanceModifiers.set_dmgDowe(int1, int2);
 	}
-	
-	/**
-	 * 傳回機率傷害減免
-	 * @return
-	 */
+
 	public int dmgDowe() {
-		if (_dd2 == 0) {
+		final Integer proc = this._chanceModifiers.rollDmgDowe(_random);
+		if (proc == null) {
 			return 0;
 		}
-		if ((_random.nextInt(100) + 1) <= _dd2) {
-			if (!getDolls().isEmpty()) {
-				for (L1DollInstance doll : getDolls().values()) {
-					doll.show_action(2);
-				}
+		if (!getDolls().isEmpty()) {
+			for (L1DollInstance doll : getDolls().values()) {
+				doll.show_action(2);
 			}
-			return _dd1;
 		}
-		return 0;
+		return proc;
 	}
 
 	private int _actionId = -1;// 角色表情動作代號
