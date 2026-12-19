@@ -1759,14 +1759,15 @@ public class L1Character extends L1Object {
 		this._lawfulHeadingState.setHeading(i);
 	}
 
-	private int _moveSpeed; // 移動加速狀態(綠水)
+	// 速度/外型/亮度零件（實體拆解第八十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterSpeedGfxState _speedGfxState = new CharacterSpeedGfxState();
 
 	/**
 	 * 移動加速狀態(綠水)
 	 * @return 0:無 1:加速 2:緩速
 	 */
 	public int getMoveSpeed() {
-		return this._moveSpeed;
+		return this._speedGfxState.getMoveSpeed();
 	}
 
 	/**
@@ -1774,17 +1775,16 @@ public class L1Character extends L1Object {
 	 * @param i 0:無 1:加速 2:緩速
 	 */
 	public void setMoveSpeed(final int i) {
-		this._moveSpeed = i;
+		this._speedGfxState.setMoveSpeed(i);
 	}
 
-	private int _braveSpeed; // 攻擊加速狀態(勇水)
 
 	/**
 	 * 攻擊加速狀態(勇水)
 	 * @return 0:無 1:勇水 5:強化勇水
 	 */
 	public int getBraveSpeed() {
-		return this._braveSpeed;
+		return this._speedGfxState.getBraveSpeed();
 	}
 
 	/**
@@ -1792,17 +1792,16 @@ public class L1Character extends L1Object {
 	 * @param i 0:無 1:勇水 5:強化勇水
 	 */
 	public void setBraveSpeed(final int i) {
-		this._braveSpeed = i;
+		this._speedGfxState.setBraveSpeed(i);
 	}
 
-	private int _tempCharGfx; // 顯示外型編號
 
 	/**
 	 * 傳回顯示外型編號
 	 * @return
 	 */
 	public int getTempCharGfx() {
-		return this._tempCharGfx;
+		return this._speedGfxState.getTempCharGfx();
 	}
 
 	/**
@@ -1810,17 +1809,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setTempCharGfx(final int i) {
-		this._tempCharGfx = i;
+		this._speedGfxState.setTempCharGfx(i);
 	}
 
-	private int _gfxid; // 原始外型編號
 
 	/**
 	 * 傳回原始外型編號
 	 * @return
 	 */
 	public int getGfxId() {
-		return this._gfxid;
+		return this._speedGfxState.getGfxId();
 	}
 
 	/**
@@ -1828,7 +1826,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setGfxId(final int i) {
-		this._gfxid = i;
+		this._speedGfxState.setGfxId(i);
 	}
 
 	/**
@@ -2094,7 +2092,6 @@ public class L1Character extends L1Object {
 		this.setChaLightSize(lightSize); // S_OtherCharPack, S_NPCPack範圍
 	}
 
-	private int _chaLightSize; // ● 範圍
 
 	/**
 	 * 物件原始亮度
@@ -2107,7 +2104,7 @@ public class L1Character extends L1Object {
 		if (ConfigOther.LIGHT) {
 			return 14;
 		}
-		return this._chaLightSize;
+		return this._speedGfxState.getChaLightSize();
 	}
 
 	/**
@@ -2115,10 +2112,9 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setChaLightSize(final int i) {
-		this._chaLightSize = i;
+		this._speedGfxState.setChaLightSize(i);
 	}
 
-	private int _ownLightSize; // ● 範圍(S_OwnCharPack用)
 
 	/**
 	 * 傳回附加亮度
@@ -2131,7 +2127,7 @@ public class L1Character extends L1Object {
 		if (ConfigOther.LIGHT) {
 			return 14;
 		}
-		return this._ownLightSize;
+		return this._speedGfxState.getOwnLightSize();
 	}
 
 	/**
@@ -2139,7 +2135,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setOwnLightSize(final int i) {
-		this._ownLightSize = i;
+		this._speedGfxState.setOwnLightSize(i);
 	}
 
 	private int _tmp; // 緩存數據
