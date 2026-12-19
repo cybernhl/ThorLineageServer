@@ -422,7 +422,19 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcAdvenStatsStateTest 15 邊界值 PASS。Commit `7b4d7f1`，
   Build 50453444796（JDK 17/21，含新測試）／
   Smoke 50453595163 雙模式流程全串 success。tag `0.a.m`。
-- 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
+- 第三十一輪（完成）：profile 雜項組 → `PcProfileState`
+  （掃描後選 adven 組之後連續九欄：_elfAttr/_expRes/_partnerId/
+  _onlineStatus/_homeTownId/_contribution/_hellTime/_banned/_food；
+  怪癖保留：set_food 只夾上限 225 不夾下限、addContribution
+  累加且 synchronized 留 L1PcInstance 舊方法、regen 判定改經
+  get_food() 讀取）。
+  L1PcInstance 6,973 → 6,964 行（累計自 7,671 起 -707；
+  本批二十二～三十一輪 7,025 → 6,964，-61，Pc 零件 21→31 個，
+  新增邊界測試 146 檢查全進 CI Build）。
+  PcProfileStateTest 28 邊界值 PASS。Commit `8c15041`，
+  Build 50454267705（JDK 17/21，含新測試）／
+  Smoke 50454412725 雙模式流程全串 success。tag `0.a.n`。
+- 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
