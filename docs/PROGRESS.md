@@ -104,4 +104,5 @@
 ### 實體拆解續輪（第六輪完成，tag `0.0.o`）
 
 - 第六輪傷害減免狀態零件：設計 `3db94a8`（五欄清單、讀寫者、介面形狀、生命週期，見 Entity_Decomposition_Discussion 第六輪設計節）→ 抽取 `6104090`：`PcArmorModifiers`（Serializable、每 Pc final 一份），舊方法轉呼叫、外部零改動，Armor1 i/100 vs Armor2 原始值單位不對稱原樣保留，>10 隨機門檻用既有 static _random 傳入。L1PcInstance 7,592→7,538 行（累計 7,671→7,538，-133）。PcArmorModifiersTest 19 邊界值 PASS。CI：Build 50415525780（JDK 17/21）／Smoke 50415529338 雙模式流程全串 success。過程：Smoke 兩跑因 Maven Central 429 失敗（smoke 無 Gradle cache），`d7eafea` 補 cache 後 Build 50415232314／Smoke 50415236968 success。
-- 下一候選：第七輪經驗懲罰/恢復比率表、第八輪屬性抗性係數（掃描理由見討論文件）。
+- 第七輪經驗懲罰/恢復比率表 `5ed4b70`：`PcExpPenaltyRules` 純函數（level+needExp→exp），兩表低等級不對稱原樣保留；L1PcInstance 7,538→7,462（累計 -209），PcExpPenaltyRulesTest 23 邊界值 PASS，Build 50416377445／Smoke 50416381125 雙模式 success。tag `0.0.p`。
+- 下一候選：第八輪屬性抗性係數（掃描理由見討論文件）。
