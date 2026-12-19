@@ -276,6 +276,12 @@ task runPcHardDelayStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcHardDelayStateTest"
 }
+task runPcFafurionStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcFafurionStateTest (fafurion heal guard boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcFafurionStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

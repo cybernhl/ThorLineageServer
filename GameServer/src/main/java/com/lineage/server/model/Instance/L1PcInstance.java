@@ -90,6 +90,7 @@ import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
+import com.lineage.server.model.PcFafurionState;
 import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
@@ -2251,13 +2252,8 @@ public int getrenwu5() {
 				damage *= 1.5; // 傷害提高1.5倍
 			}
 			
-			int addhp = 0;
-			if (_elitePlateMail_Fafurion > 0) {
-				if (_random.nextInt(1000) <= _elitePlateMail_Fafurion) {
-					this.sendPacketsX8(new S_SkillSound(this.getId(), 2187));
-					addhp = _random.nextInt(_fafurion_hpmax - _fafurion_hpmin + 1) + _fafurion_hpmin;// 受到攻擊時，4%的機率會恢復體力72~86點。
-				}
-			}
+			final int addhp = this._fafurionState.rollHeal(_random,
+					() -> this.sendPacketsX8(new S_SkillSound(this.getId(), 2187)));
 			
 			int newHp = this.getCurrentHp() - (int) (damage) + addhp;
 			if (newHp > this.getMaxHp()) {
@@ -5717,18 +5713,15 @@ public int getrenwu5() {
 
 	// 法利昂的治癒守護(1/1000)
 	
-	private int _elitePlateMail_Fafurion = 0;
-	private int _fafurion_hpmin = 0;
-	private int _fafurion_hpmax = 0;
+	// 法利昂治癒守護零件（實體拆解第三十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcFafurionState _fafurionState = new PcFafurionState();
 	
 	/**
 	 * 法利昂的治癒守護(1/1000)
 	 * @param r
 	 */
 	public void set_elitePlateMail_Fafurion(final int r, final int hpmin, final int hpmax) {
-		_elitePlateMail_Fafurion = r;
-		_fafurion_hpmin = hpmin;
-		_fafurion_hpmax = hpmax;
+		this._fafurionState.set_elitePlateMail_Fafurion(r, hpmin, hpmax);
 	}
 	
 
