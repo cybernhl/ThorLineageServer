@@ -294,7 +294,16 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcOriginalStatsTest 40 邊界值 PASS。Commit `f02afcf`，
   Build 50442246660（JDK 17/21，含新測試）／
   Smoke 50442249834 雙模式流程全串 success。tag `0.0.x`。
-- 之後候選：base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十六輪（完成）：base 能力組 → `PcBaseStats`
+  （14 欄：MaxHp/MaxMp/Ac、base 六圍、Dmgup/BowDmgup/Hitup/
+  BowHitup/Mr；addBase* 夾取公式搬為 clamp*，addX 差額副作用與
+  resetBase* 計算留原處、順序不變。怪癖保留：六圍上限 254 非註解
+  的 127、MaxMp short 先繞回再夾取）。
+  L1PcInstance 7,224 → 7,084 行（-140，累計自 7,671 起 -587）。
+  PcBaseStatsTest 41 邊界值 PASS。Commit `a3a76ff`，
+  Build 50442717450（JDK 17/21，含新測試）／
+  Smoke 50442720893 雙模式流程全串 success。tag `0.0.y`。
+- 之後候選：regen 狀態組、ghost/teleport/doll 計時/chat 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
