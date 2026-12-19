@@ -444,6 +444,12 @@ task runPcWeaponPartyStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcWeaponPartyStateTest"
 }
+task runPcSkillListStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcSkillListStateTest (skill mastery list boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcSkillListStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
