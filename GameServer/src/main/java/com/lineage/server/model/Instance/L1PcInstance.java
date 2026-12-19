@@ -88,6 +88,7 @@ import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkLawfulRules;
+import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
@@ -193,9 +194,9 @@ public class L1PcInstance extends L1Character {
 		this._isKill = _isKill;
 	}
 
-	private short _hpr = 0;
+	// HP/MP 回復狀態零件（實體拆解第十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcRegenState _regenState = new PcRegenState();
 
-	private short _trueHpr = 0;
 
 	private long useSkillPacketTick = 0;
 
@@ -241,8 +242,6 @@ public class L1PcInstance extends L1Character {
 		}
 		sendPackets(new S_NPCTalkReturn(this.getId(), "mobdrop", mobDrop));
 	}
-	private int hpr_add = 0;
-	private int mpr_add = 0;
 	private ClanStatData clanStatData;
 	public final ClanStatData getClanStatData() {
 		return this.clanStatData;
@@ -251,13 +250,10 @@ public class L1PcInstance extends L1Character {
 		this.clanStatData = statData;
 	}
 	public int getHprAdd() {
-		return hpr_add;
+		return this._regenState.getHprAdd();
 	}
 	public void addHprAdd(int add) {
-		this.hpr_add += add;
-		if (this.hpr_add <= 0) {
-			this.hpr_add = 0;
-		}
+		this._regenState.addHprAdd(add);
 	}
 	public boolean isSuprtFlyRing() {
 		return superFlyRing;
@@ -313,7 +309,7 @@ public class L1PcInstance extends L1Character {
 	}
 
 	public short getHpr() {
-		return this._hpr;
+		return this._regenState.getHpr();
 	}
 
 	/**
@@ -321,15 +317,12 @@ public class L1PcInstance extends L1Character {
 	 * @param i
 	 */
 	public void addHpr(final int i) {
-		this._trueHpr += i;
-		this._hpr = (short) Math.max(0, this._trueHpr);
+		this._regenState.addHpr(i);
 	}
 
-	private short _mpr = 0;
-	private short _trueMpr = 0;
 
 	public short getMpr() {
-		return this._mpr;
+		return this._regenState.getMpr();
 	}
 
 	/**
@@ -337,8 +330,7 @@ public class L1PcInstance extends L1Character {
 	 * @param i
 	 */
 	public void addMpr(final int i) {
-		this._trueMpr += i;
-		this._mpr = (short) Math.max(0, this._trueMpr);
+		this._regenState.addMpr(i);
 	}
 
 	private int bossDmg = 0;
@@ -370,25 +362,20 @@ public class L1PcInstance extends L1Character {
 		return this._originalMpr;
 	}
 
-	private boolean _mpRegenActive;
-	private boolean _mpReductionActiveByAwake;
-	private boolean _hpRegenActive;
 	
  	private static Timer _regenTimer = new Timer(true);
 
-	private int _hpRegenType = 0;
-	private int _hpRegenState = 4;
 
 	public int getHpRegenState() {
-		return this._hpRegenState;
+		return this._regenState.getHpRegenState();
 	}
 
 	public void set_hpRegenType(final int hpRegenType) {
-		this._hpRegenType = hpRegenType;
+		this._regenState.set_hpRegenType(hpRegenType);
 	}
 
 	public int hpRegenType() {
-		return this._hpRegenType;
+		return this._regenState.hpRegenType();
 	}
 
 	private int regenMax() {
@@ -400,25 +387,23 @@ public class L1PcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean isRegenHp() {
-		return com.lineage.server.model.PcRegenRules.isRegenHp(_hpRegenActive,
+		return com.lineage.server.model.PcRegenRules.isRegenHp(this._regenState.getHpRegeneration(),
 				hasSkillEffect(EXOTIC_VITALIZE), hasSkillEffect(ADDITIONAL_FIRE),
-				_hpRegenType, getLevel(), isKnight(),
+				this._regenState.hpRegenType(), getLevel(), isKnight(),
 				_inventory.getWeight182(), _food);
 	}
 
-	private int _mpRegenType = 0;
-	private int _mpRegenState = 4;
 
 	public int getMpRegenState() {
-		return this._mpRegenState;
+		return this._regenState.getMpRegenState();
 	}
 
 	public void set_mpRegenType(final int hpmpRegenType) {
-		this._mpRegenType = hpmpRegenType;
+		this._regenState.set_mpRegenType(hpmpRegenType);
 	}
 
 	public int mpRegenType() {
-		return this._mpRegenType;
+		return this._regenState.mpRegenType();
 	}
 
 	/**
@@ -426,9 +411,9 @@ public class L1PcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean isRegenMp() {
-		return com.lineage.server.model.PcRegenRules.isRegenMp(this._mpRegenActive,
+		return com.lineage.server.model.PcRegenRules.isRegenMp(this._regenState.getMpRegeneration(),
 				this.hasSkillEffect(EXOTIC_VITALIZE), this.hasSkillEffect(ADDITIONAL_FIRE),
-				this._mpRegenType, this._inventory.getWeight182(), this._food);
+				this._regenState.mpRegenType(), this._inventory.getWeight182(), this._food);
 	}
 
 	// HP自然回復 MP自然回復
@@ -443,29 +428,25 @@ public class L1PcInstance extends L1Character {
 	public static final int REGENSTATE_ATTACK = 1;
 
 	public void setHPRegenState(final int state) {
-		this._hpRegenState = state;
+		this._regenState.setHPRegenState(state);
 	}
 
 	public void setMPRegenState(final int state) {
-		this._mpRegenState = state;
+		this._regenState.setMPRegenState(state);
 	}
 
 	/**
 	 * HP自然回復啟用
 	 */
 	public void startHpRegeneration() {
-		if (!this._hpRegenActive) {
-			this._hpRegenActive = true;
-		}
+		this._regenState.startHpRegeneration();
 	}
 
 	/**
 	 * HP自然回復停止
 	 */
 	public void stopHpRegeneration() {
-		if (this._hpRegenActive) {
-			this._hpRegenActive = false;
-		}
+		this._regenState.stopHpRegeneration();
 	}
 
 	/**
@@ -473,25 +454,21 @@ public class L1PcInstance extends L1Character {
 	 * @return 
 	 */
 	public boolean getHpRegeneration() {
-		return _hpRegenActive;
+		return this._regenState.getHpRegeneration();
 	}
 
 	/**
 	 * MP自然回復啟用
 	 */
 	public void startMpRegeneration() {
-		if (!this._mpRegenActive) {
-			this._mpRegenActive = true;
-		}
+		this._regenState.startMpRegeneration();
 	}
 
 	/**
 	 * MP自然回復停止
 	 */
 	public void stopMpRegeneration() {
-		if (this._mpRegenActive) {
-			this._mpRegenActive = false;
-		}
+		this._regenState.stopMpRegeneration();
 	}
 
 	/**
@@ -499,7 +476,7 @@ public class L1PcInstance extends L1Character {
 	 * @return 
 	 */
 	public boolean getMpRegeneration() {
-		return _mpRegenActive;
+		return this._regenState.getMpRegeneration();
 	}
 
 	/**
