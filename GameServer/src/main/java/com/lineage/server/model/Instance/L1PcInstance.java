@@ -85,6 +85,7 @@ import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcPkLawfulRules;
+import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
@@ -5496,22 +5497,15 @@ public int getrenwu5() {
 		return this._target;
 	}
 
-	private int _dmgDown = 0;
-	
-	/**
-	 * 副助道具傷害減免
-	 * @param dmgDown
-	 */
+	// 套裝/鄰近 modifier 狀態零件（實體拆解第十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcSetModifiers _setModifiers = new PcSetModifiers();
+
 	public void set_dmgDown(int dmgDown) {
-		_dmgDown = dmgDown;
+		this._setModifiers.set_dmgDown(dmgDown);
 	}
-	
-	/**
-	 * 副助道具傷害減免
-	 * @return
-	 */
+
 	public int get_dmgDown() {
-		return _dmgDown;
+		return this._setModifiers.get_dmgDown();
 	}
 
 	/**
@@ -5662,40 +5656,20 @@ public int getrenwu5() {
 		return 0;
 	}
 	
-	private int _evasion;// 迴避機率(1/1000)
-	
-	/**
-	 * 迴避機率
-	 * @param int1
-	 */
 	public void set_evasion(int int1) {
-		_evasion += int1;
-	}
-	
-	/**
-	 * 傳回迴避機率
-	 * @return
-	 */
-	public int get_evasion() {
-		return _evasion;
+		this._setModifiers.set_evasion(int1);
 	}
 
-	private double _expadd = 0.0D;// 經驗值增加
-	
-	/**
-	 * 經驗值增加
-	 * @param int1
-	 */
-	public void set_expadd(int int1) {
-		_expadd += (int1 / 100D);
+	public int get_evasion() {
+		return this._setModifiers.get_evasion();
 	}
-	
-	/**
-	 * 經驗值增加
-	 * @return
-	 */
+
+	public void set_expadd(int int1) {
+		this._setModifiers.set_expadd(int1);
+	}
+
 	public double getExpAdd() {
-		return _expadd;
+		return this._setModifiers.getExpAdd();
 	}
 
 	private int _dd1;// 機率傷害減免
@@ -5776,14 +5750,12 @@ public int getrenwu5() {
 		return _unfreezingTime;
 	}
 
-	private int _magic_modifier_dmg = 0;// 套裝增加魔法傷害
-	
 	public void add_magic_modifier_dmg(int add) {
-		_magic_modifier_dmg += add;
+		this._setModifiers.add_magic_modifier_dmg(add);
 	}
-	
+
 	public int get_magic_modifier_dmg() {
-		return _magic_modifier_dmg;
+		return this._setModifiers.get_magic_modifier_dmg();
 	}
 	
 	// 套裝減免物理/魔法傷害狀態在 _armorModifiers（第六輪抽出），舊方法轉呼叫。
