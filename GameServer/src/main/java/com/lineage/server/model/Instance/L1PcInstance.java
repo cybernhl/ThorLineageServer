@@ -86,6 +86,7 @@ import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcBoardState;
 import com.lineage.server.model.PcChanceModifiers;
 import com.lineage.server.model.PcChatState;
+import com.lineage.server.model.PcDamageRecordState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
@@ -343,19 +344,19 @@ public class L1PcInstance extends L1Character {
 		this._regenState.addMpr(i);
 	}
 
-	private int bossDmg = 0;
+	// Boss/PVP 傷害紀錄零件（實體拆解第三十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcDamageRecordState _damageRecordState = new PcDamageRecordState();
 	public void addBossDmg(final int i) {
-		this.bossDmg = i;
+		this._damageRecordState.addBossDmg(i);
 	}
 	public final int getBossDmg() {
-		return this.bossDmg;
+		return this._damageRecordState.getBossDmg();
 	}
-	private int pvpDmg = 0;
 	public void addPVPDmg(final int i) {
-		this.pvpDmg += i;
+		this._damageRecordState.addPVPDmg(i);
 	}
 	public final int getPVPDmg() {
-		return this.pvpDmg;
+		return this._damageRecordState.getPVPDmg();
 	}
 
 	public short _originalHpr = 0; // ● CON HPR
