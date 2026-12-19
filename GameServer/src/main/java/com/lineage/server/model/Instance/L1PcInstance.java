@@ -100,6 +100,7 @@ import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcHardDelayState;
+import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcMobDropState;
@@ -4080,7 +4081,8 @@ public int getrenwu5() {
 		return this._karma.getPercent();
 	}
 
-	private Timestamp _lastPk;
+	// 最終 PK 時間零件（實體拆解第四十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcLastPkState _lastPkState = new PcLastPkState();
 
 	/**
 	 * 最終PK時間返。
@@ -4089,7 +4091,7 @@ public int getrenwu5() {
 	 *
 	 */
 	public Timestamp getLastPk() {
-		return this._lastPk;
+		return this._lastPkState.getLastPk();
 	}
 
 	/**
@@ -4099,14 +4101,14 @@ public int getrenwu5() {
 	 *            最終PK時間（Timestamp型） 解除場合null代入
 	 */
 	public void setLastPk(final Timestamp time) {
-		this._lastPk = time;
+		this._lastPkState.setLastPk(time);
 	}
 
 	/**
 	 * 最終PK時間現在時刻設定。
 	 */
 	public void setLastPk() {
-		this._lastPk = new Timestamp(System.currentTimeMillis());
+		this._lastPkState.setLastPk();
 	}
 
 	/**
@@ -4115,40 +4117,24 @@ public int getrenwu5() {
 	 * @return 手配中、true
 	 */
 	public boolean isWanted() {
-		if (this._lastPk == null) {
-			return false;
-
-		// 距離PK時間超過1小時
-		} else if (System.currentTimeMillis() - this._lastPk.getTime() > 1 * 3600 * 1000) {
-			this.setLastPk(null);
-			return false;
-		}
-		return true;
+		return this._lastPkState.isWanted(System.currentTimeMillis());
 	}
 
-	private Timestamp _lastPkForElf;
 
 	public Timestamp getLastPkForElf() {
-		return this._lastPkForElf;
+		return this._lastPkState.getLastPkForElf();
 	}
 
 	public void setLastPkForElf(final Timestamp time) {
-		this._lastPkForElf = time;
+		this._lastPkState.setLastPkForElf(time);
 	}
 
 	public void setLastPkForElf() {
-		this._lastPkForElf = new Timestamp(System.currentTimeMillis());
+		this._lastPkState.setLastPkForElf();
 	}
 
 	public boolean isWantedForElf() {
-		if (this._lastPkForElf == null) {
-			return false;
-			
-		} else if (System.currentTimeMillis() - this._lastPkForElf.getTime() > 24 * 3600 * 1000) {
-			this.setLastPkForElf(null);
-			return false;
-		}
-		return true;
+		return this._lastPkState.isWantedForElf(System.currentTimeMillis());
 	}
 
 	/**
