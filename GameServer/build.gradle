@@ -162,6 +162,12 @@ task runPcTeleportStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcTeleportStateTest"
 }
+task runPcDollTimerStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcDollTimerStateTest (doll timer state boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcDollTimerStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
