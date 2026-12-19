@@ -83,6 +83,7 @@ import com.lineage.server.model.PcArmorModifiers;
 import com.lineage.server.model.PcArmorOffenseModifiers;
 import com.lineage.server.model.PcBaseStats;
 import com.lineage.server.model.PcChanceModifiers;
+import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcGhostState;
@@ -5610,99 +5611,91 @@ public int getrenwu5() {
 	
 	// DOLL 指定時間HP恢復
 
-	private int _doll_hpr = 0;
+	// DOLL 計時狀態零件（實體拆解第二十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcDollTimerState _dollTimerState = new PcDollTimerState();
 	
 	public int get_doll_hpr() {
-		return _doll_hpr;
+		return this._dollTimerState.get_doll_hpr();
 	}
 	
 	public void set_doll_hpr(int hpr) {
-		_doll_hpr = hpr;
+		this._dollTimerState.set_doll_hpr(hpr);
 	}
 
-	private int _doll_hpr_time = 0;// 計算用時間(秒)
 	
 	public int get_doll_hpr_time() {
-		return _doll_hpr_time;
+		return this._dollTimerState.get_doll_hpr_time();
 	}
 	
 	public void set_doll_hpr_time(int time) {
-		_doll_hpr_time = time;
+		this._dollTimerState.set_doll_hpr_time(time);
 	}
 
-	private int _doll_hpr_time_src = 0;// 恢復時間(秒)
 	
 	public int get_doll_hpr_time_src() {
-		return _doll_hpr_time_src;
+		return this._dollTimerState.get_doll_hpr_time_src();
 	}
 	
 	public void set_doll_hpr_time_src(int time) {
-		_doll_hpr_time_src = time;
+		this._dollTimerState.set_doll_hpr_time_src(time);
 	}
 	
 	// DOLL 指定時間MP恢復
 
-	private int _doll_mpr = 0;
 	
 	public int get_doll_mpr() {
-		return _doll_mpr;
+		return this._dollTimerState.get_doll_mpr();
 	}
 	
 	public void set_doll_mpr(int mpr) {
-		_doll_mpr = mpr;
+		this._dollTimerState.set_doll_mpr(mpr);
 	}
 
-	private int _doll_mpr_time = 0;// 計算用時間(秒)
 	
 	public int get_doll_mpr_time() {
-		return _doll_mpr_time;
+		return this._dollTimerState.get_doll_mpr_time();
 	}
 	
 	public void set_doll_mpr_time(int time) {
-		_doll_mpr_time = time;
+		this._dollTimerState.set_doll_mpr_time(time);
 	}
 
-	private int _doll_mpr_time_src = 0;// 恢復時間(秒)
 	
 	public int get_doll_mpr_time_src() {
-		return _doll_mpr_time_src;
+		return this._dollTimerState.get_doll_mpr_time_src();
 	}
 	
 	public void set_doll_mpr_time_src(int time) {
-		_doll_mpr_time_src = time;
+		this._dollTimerState.set_doll_mpr_time_src(time);
 	}
 	
 	// DOLL 指定時間給予物品
 
-	private int[] _doll_get = new int[2];
 	
 	public int[] get_doll_get() {
-		return _doll_get;
+		return this._dollTimerState.get_doll_get();
 	}
 	
 	public void set_doll_get(int itemid, int count) {
-		_doll_get[0] = itemid;
-		_doll_get[1] = count;
+		this._dollTimerState.set_doll_get(itemid, count);
 	}
 
-	private int _doll_get_time = 0;// 計算用時間(秒)
 	
 	public int get_doll_get_time() {
-		return _doll_get_time;
+		return this._dollTimerState.get_doll_get_time();
 	}
 	
 	public void set_doll_get_time(int time) {
-		_doll_get_time = time;
+		this._dollTimerState.set_doll_get_time(time);
 	}
 
-	private int _doll_get_time_src = 0;// 給予時間(秒)
 	
 	public int get_doll_get_time_src() {
-		return _doll_get_time_src;
+		return this._dollTimerState.get_doll_get_time_src();
 	}
 	
 	public void set_doll_get_time_src(int time) {
-		_doll_get_time_src = time;
+		this._dollTimerState.set_doll_get_time_src(time);
 	}
 	
 	// 留言版使用
