@@ -87,6 +87,7 @@ import com.lineage.server.model.PcChatState;
 import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
+import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcOriginalStats;
@@ -930,7 +931,7 @@ public int getrenwu5() {
 				perceivedFrom.sendPackets(new S_HPMeter(this));
 			}
 
-			if (_isFishing) {
+			if (this.isFishing()) {
 				perceivedFrom.sendPackets(new S_Fishing(getId(), ActionCodes.ACTION_Fishing, get_fishX(), get_fishY()));
 			}
 			
@@ -4370,26 +4371,23 @@ public int getrenwu5() {
 		return this._gresValid;
 	}
 
-	private boolean _isFishing = false;// 釣魚狀態
+	// 釣魚/料理狀態零件（實體拆解第二十二輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcFishingCookingState _fishingCookingState = new PcFishingCookingState();
 
 	/**
 	 * 釣魚狀態
 	 * @return
 	 */
 	public boolean isFishing() {
-		return this._isFishing;
+		return this._fishingCookingState.isFishing();
 	}
-
-	private int _fishX = -1;
 
 	public int get_fishX() {
-		return _fishX;
+		return this._fishingCookingState.get_fishX();
 	}
 	
-	private int _fishY = -1;
-
 	public int get_fishY() {
-		return _fishY;
+		return this._fishingCookingState.get_fishY();
 	}
 	
 	/**
@@ -4399,29 +4397,23 @@ public int getrenwu5() {
 	 * @param fishX 
 	 */
 	public void setFishing(final boolean flag, int fishX, int fishY) {
-		this._isFishing = flag;
-		_fishX = fishX;
-		_fishY = fishY;
+		this._fishingCookingState.setFishing(flag, fishX, fishY);
 	}
 
-	private int _cookingId = 0;
-
 	public int getCookingId() {
-		return this._cookingId;
+		return this._fishingCookingState.getCookingId();
 	}
 
 	public void setCookingId(final int i) {
-		this._cookingId = i;
+		this._fishingCookingState.setCookingId(i);
 	}
 
-	private int _dessertId = 0;
-
 	public int getDessertId() {
-		return this._dessertId;
+		return this._fishingCookingState.getDessertId();
 	}
 
 	public void setDessertId(final int i) {
-		this._dessertId = i;
+		this._fishingCookingState.setDessertId(i);
 	}
 
 	/**
