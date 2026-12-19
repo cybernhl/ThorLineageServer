@@ -510,6 +510,12 @@ task runItemProtectStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemProtectStateTest"
 }
+task runNpcAiStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcAiStateTest (npc ai flag boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcAiStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

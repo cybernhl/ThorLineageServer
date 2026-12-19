@@ -1058,15 +1058,13 @@ public class L1NpcInstance extends L1Character {
 		}
 	}
 
-	private boolean _aiRunning = false; // NPC AI時間軸 正在運行
+	// NPC AI 旗標零件（實體拆解第七十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcAiState _aiState = new NpcAiState();
 	
 	// ※ＡＩ時實行確認時使用
-	private boolean _actived = false; // NPC已經激活
 	
 	// ※值false_target場合、初行動等使判定使用
-	private boolean _firstAttack = false; // 
 	
-	private int _sleep_time; // ＡＩ停止時間(ms) ※行動起場合所要時間
 	
 	protected final L1HateList _hateList = new L1HateList();// 目標清單
 	
@@ -1084,7 +1082,6 @@ public class L1NpcInstance extends L1Character {
 	
 	protected L1Character _master = null; // 主人or
 	
-	private boolean _deathProcessing = false; // 死亡處理中
 
 	/**
 	 * 目標清單
@@ -2343,7 +2340,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param aiRunning
 	 */
 	protected void setAiRunning(final boolean aiRunning) {
-		this._aiRunning = aiRunning;
+		this._aiState.setAiRunning(aiRunning);
 	}
 
 	/**
@@ -2351,7 +2348,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	protected boolean isAiRunning() {
-		return this._aiRunning;
+		return this._aiState.isAiRunning();
 	}
 
 	/**
@@ -2371,7 +2368,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param actived true:激活 false:無
 	 */
 	protected void setActived(final boolean actived) {
-		this._actived = actived;
+		this._aiState.setActived(actived);
 	}
 
 	/**
@@ -2379,23 +2376,23 @@ public class L1NpcInstance extends L1Character {
 	 * @return true:激活 false:無
 	 */
 	protected boolean isActived() {
-		return this._actived;
+		return this._aiState.isActived();
 	}
 
 	protected void setFirstAttack(final boolean firstAttack) {
-		this._firstAttack = firstAttack;
+		this._aiState.setFirstAttack(firstAttack);
 	}
 
 	protected boolean isFirstAttack() {
-		return this._firstAttack;
+		return this._aiState.isFirstAttack();
 	}
 
 	public void setSleepTime(final int sleep_time) {
-		_sleep_time = sleep_time;
+		this._aiState.setSleepTime(sleep_time);
 	}
 
 	protected int getSleepTime() {
-		return _sleep_time;
+		return this._aiState.getSleepTime();
 	}
 
 	/**
@@ -2403,7 +2400,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param deathProcessing
 	 */
 	protected void setDeathProcessing(final boolean deathProcessing) {
-		this._deathProcessing = deathProcessing;
+		this._aiState.setDeathProcessing(deathProcessing);
 	}
 
 	/**
@@ -2411,7 +2408,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	protected boolean isDeathProcessing() {
-		return this._deathProcessing;
+		return this._aiState.isDeathProcessing();
 	}
 
 	// 已經被吸取的MP數量
