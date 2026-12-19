@@ -414,6 +414,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcMazuStateTest 9 邊界值 PASS。Commit `ea33067`，
   Build 50452558119（JDK 17/21，含新測試）／
   Smoke 50452728490 雙模式流程全串 success。tag `0.a.l`。
+- 第三十輪（完成）：adven/highLevel/bonus/elixir 組 → `PcAdvenStatsState`
+  （_advenHp/_advenMp/_highLevel/_bonusStats/_elixirStats 初始 0
+  原值存取無夾取；highLevel 只升不降邏輯在 levelUp 呼叫端
+  比較後 set，零件不強制，set 更小照收）。
+  L1PcInstance 6,975 → 6,973 行（累計自 7,671 起 -698）。
+  PcAdvenStatsStateTest 15 邊界值 PASS。Commit `7b4d7f1`，
+  Build 50453444796（JDK 17/21，含新測試）／
+  Smoke 50453595163 雙模式流程全串 success。tag `0.a.m`。
 - 之後候選：fishing/cooking 組、renwu 任務計數組、正義/邪惡守護旗標組、rocksPrison 計時組、spr 封包時間組、private shop/trade 組、mazu 組、adven/highLevel/bonus/elixir 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證

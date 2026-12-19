@@ -128,4 +128,5 @@
 - 第二十七輪 private shop 組 `fe6a28d`：`PcPrivateShopState`（sell/buy 清單＋shopChat＋商店/交易旗標＋partners 計數；清單與 shopChat 回傳本體、setShopChat 換參照不複製），L1PcInstance 6,985→6,979（累計 -692），PcPrivateShopStateTest 20 邊界值 PASS，Build 50451118099（JDK 17/21）／Smoke 50451308958 雙模式流程全串 success。tag `0.a.j`。
 - 第二十八輪 trade 組 `fd60af6`：`PcTradeState`（tradeID/tradeOk/trade_items；add 上限 size==16 判定、清單回傳本體可繞過上限、get_trade_clear 不動 tradeOk，怪癖逐字保留），L1PcInstance 6,979→6,974（累計 -697），PcTradeStateTest 14 邊界值 PASS，Build 50451872813（JDK 17/21）／Smoke 50452035638 雙模式流程全串 success。tag `0.a.k`。
 - 第二十九輪 mazu 組 `ea33067`：`PcMazuState`（_mazu/_mazu_time；2400 秒到期判定留呼叫端），L1PcInstance 6,974→6,975（累計 -696，邊界隔離輪），PcMazuStateTest 9 邊界值 PASS，Build 50452558119（JDK 17/21）／Smoke 50452728490 雙模式流程全串 success。tag `0.a.l`。
+- 第三十輪 adven/highLevel/bonus/elixir 組 `7b4d7f1`：`PcAdvenStatsState`（五欄原值存取；highLevel 只升不降在呼叫端、零件不強制），L1PcInstance 6,975→6,973（累計 -698），PcAdvenStatsStateTest 15 邊界值 PASS，Build 50453444796（JDK 17/21）／Smoke 50453595163 雙模式流程全串 success。tag `0.a.m`。
 - 下一候選：fishing/cooking、renwu、守護旗標、rocksPrison、spr 時間、private shop/trade、mazu、adven 組（見討論文件）；參照端換小介面與繼承鏈仍在零件抽取之後，Kotlin 延後到拆解完成之後。
