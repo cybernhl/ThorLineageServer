@@ -284,7 +284,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcChanceModifiersTest 14 邊界值 PASS。Commit `1d8fc06`，
   Build 50441572554（JDK 17/21，含新測試）／
   Smoke 50441576414 雙模式流程全串 success。tag `0.0.w`。
-- 之後候選：original 能力補正組、base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十五輪（完成）：original 能力補正組 → `PcOriginalStats`
+  （19 欄：出生六圍、Ac/Er、Dmgup/BowDmgup/Hitup/BowHitup/Mr/
+  MagicHit/MagicCritical/MagicConsumeReduction/MagicDamage/Hpup/Mpup；
+  resetOriginal* 仍依 L1PcOriginal 計算後 set 回零件，addMr/addAc
+  副作用留原處；getOriginalBowHitup=Hitup+BowHitup 怪癖保留；
+  public _originalHpr/_originalMpr 不動，避免改外部介面）。
+  L1PcInstance 7,323 → 7,224 行（-99，累計自 7,671 起 -447）。
+  PcOriginalStatsTest 40 邊界值 PASS。Commit `f02afcf`，
+  Build 50442246660（JDK 17/21，含新測試）／
+  Smoke 50442249834 雙模式流程全串 success。tag `0.0.x`。
+- 之後候選：base 能力組、regen 狀態組、ghost/teleport/doll 計時/chat 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
