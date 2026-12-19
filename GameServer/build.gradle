@@ -306,6 +306,12 @@ task runPcChaoticStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcChaoticStateTest"
 }
+task runPcFightClanStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcFightClanStateTest (fight call-clan boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcFightClanStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

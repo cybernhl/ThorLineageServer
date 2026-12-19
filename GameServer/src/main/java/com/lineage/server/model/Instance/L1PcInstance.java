@@ -94,6 +94,7 @@ import com.lineage.server.model.PcDollTimerState;
 import com.lineage.server.model.PcElementalResistRules;
 import com.lineage.server.model.PcExpPenaltyRules;
 import com.lineage.server.model.PcFafurionState;
+import com.lineage.server.model.PcFightClanState;
 import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
 import com.lineage.server.model.PcGuajiState;
@@ -4732,14 +4733,15 @@ public int getrenwu5() {
 	
 
 
-	private int _fightId;// 決鬥對像OBJID
+	// 決鬥/呼喚盟友零件（實體拆解第四十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcFightClanState _fightClanState = new PcFightClanState();
 
 	/**
 	 * 決鬥對像OBJID
 	 * @return
 	 */
 	public int getFightId() {
-		return this._fightId;
+		return this._fightClanState.getFightId();
 	}
 
 	/**
@@ -4747,7 +4749,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setFightId(final int i) {
-		this._fightId = i;
+		this._fightClanState.setFightId(i);
 	}
 
 
@@ -4764,14 +4766,13 @@ public int getrenwu5() {
 		}
 	}
 
-	private int _callClanId;// 呼喚盟友(對像OBJID)
 
 	/**
 	 * 傳回呼喚盟友(對像OBJID)
 	 * @return
 	 */
 	public int getCallClanId() {
-		return this._callClanId;
+		return this._fightClanState.getCallClanId();
 	}
 
 	/**
@@ -4779,17 +4780,16 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	public void setCallClanId(final int i) {
-		this._callClanId = i;
+		this._fightClanState.setCallClanId(i);
 	}
 
-	private int _callClanHeading;// 設置呼喚盟友(自己的面向)
 
 	/**
 	 * 設置呼喚盟友(自己的面向)
 	 * @return
 	 */
 	public int getCallClanHeading() {
-		return this._callClanHeading;
+		return this._fightClanState.getCallClanHeading();
 	}
 
 	/**
@@ -4797,7 +4797,7 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public void setCallClanHeading(final int i) {
-		this._callClanHeading = i;
+		this._fightClanState.setCallClanHeading(i);
 	}
 
 	private boolean _isInCharReset = false;// 執行人物重設狀態
