@@ -430,7 +430,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   get_food() 讀取）。
   L1PcInstance 6,973 → 6,964 行（累計自 7,671 起 -707；
   本批二十二～三十一輪 7,025 → 6,964，-61，Pc 零件 21→31 個，
-  新增邊界測試 146 檢查全進 CI Build）。
+  新增邊界測試 160 檢查全進 CI Build）。
   PcProfileStateTest 28 邊界值 PASS。Commit `8c15041`，
   Build 50454267705（JDK 17/21，含新測試）／
   Smoke 50454412725 雙模式流程全串 success。tag `0.a.n`。
