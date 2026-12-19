@@ -719,6 +719,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterBaseStatStateTest 26 邊界值 PASS。Commit `408b2de`，
   Build 50505065409（JDK 17/21，含新測試）／
   Smoke 50505068734 雙模式流程全串 success。tag `0.c.f`。
+- 第七十六輪（完成）：L1ItemInstance 魔法修正組
+  → `ItemMagicModifierState`。L1ItemInstance 1,958 → 1,957 行
+  （邊界隔離輪）。ItemMagicModifierStateTest 10 邊界值 PASS；
+  首跑 Build 因 Maven Central 429 紅、空 commit `f4b726e`
+  重觸發。Commit `97e1a5a`，Build 50505924058（JDK 17/21，
+  含新測試）／Smoke 50505927185 雙模式流程全串 success。tag `0.c.g`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
