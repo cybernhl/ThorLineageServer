@@ -107,6 +107,7 @@ import com.lineage.server.model.PcLastPkState;
 import com.lineage.server.model.PcMagicDamageReductionRules;
 import com.lineage.server.model.PcMazuState;
 import com.lineage.server.model.PcMobDropState;
+import com.lineage.server.model.PcModeCheckState;
 import com.lineage.server.model.PcOleLocState;
 import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkClanState;
@@ -5449,14 +5450,15 @@ public int getrenwu5() {
 		this._tradeState.get_trade_clear();
 	}
 
-	private int _mode_id = 0;// 記錄選取位置
+	// 選取位置/檢查旗標零件（實體拆解第五十三輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcModeCheckState _modeCheckState = new PcModeCheckState();
 	
 	/**
 	 * 記錄選取位置
 	 * @param mode
 	 */
 	public void set_mode_id(int mode) {
-		_mode_id = mode;
+		this._modeCheckState.set_mode_id(mode);
 	}
 	
 	/**
@@ -5464,27 +5466,25 @@ public int getrenwu5() {
 	 * @return
 	 */
 	public int get_mode_id() {
-		return _mode_id;
+		return this._modeCheckState.get_mode_id();
 	}
 
-	private boolean _check_item = false;
 
 	public void set_check_item(boolean b) {
-		_check_item = b;
+		this._modeCheckState.set_check_item(b);
 	}
 
 	public boolean get_check_item() {
-		return _check_item;
+		return this._modeCheckState.get_check_item();
 	}
 
-	private long _global_time = 0;
 	
 	public long get_global_time() {
-		return _global_time;
+		return this._modeCheckState.get_global_time();
 	}
 	
 	public void set_global_time(final long global_time) {
-		_global_time = global_time;
+		this._modeCheckState.set_global_time(global_time);
 	}
 	
 	// DOLL 指定時間HP恢復
