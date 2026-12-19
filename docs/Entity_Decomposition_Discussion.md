@@ -657,6 +657,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcAiStateTest 18 邊界值 PASS。Commit `f6217f6`，
   Build 50491985837（JDK 17/21，含新測試）／
   Smoke 50491989146 雙模式流程全串 success。tag `0.b.v`。
+- 第六十六輪（完成）：_currentWeapon/_partyID → `PcWeaponPartyState`。
+  L1PcInstance 6,914 → 6,914 行（累計自 7,671 起 -757，邊界隔離輪）。
+  PcWeaponPartyStateTest 10 邊界值 PASS。Commit `6d86ad2`，
+  Build 50492619557（JDK 17/21，含新測試）／
+  Smoke 50492629962 雙模式流程全串 success。tag `0.b.w`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
