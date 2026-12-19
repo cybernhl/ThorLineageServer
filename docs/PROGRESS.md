@@ -100,3 +100,8 @@
 - H-2 codec 抽介面 `799b90c`：新包 `com.lineage.network`——`PacketCodec` 介面（`dummyPayloadBefore`／`encrypt`／`decrypt`／`frame`／`unmaskLengthByte`／`unmaskPayload`，純 `byte[]`＋累計位移傳入傳出，不依賴 Mina/netty/`ClientExecutor`）＋`ChainedXorPacketCodec` 實作（演算法原樣搬移，含 packet_crypt `(i+2)%10` 與 dummy 門檻 `sendOffset%256` 等既有行為；dummy opcode 字面值註解對照 `OpcodesServer` 避包循環）；Mina encoder/decoder 改薄 adapter 委派，計數器仍存 `ClientExecutor`。新增 `PacketCodecTest`（固定向量＋往返＋連續鏈＋frame/dummy/遮罩）進 CI Build。Build run 50412818947 success（JDK 17/21，含 PacketCodecTest）、Smoke run 50412825228 雙模式 probe＋流程全串 success。
 - H-3 netty 退場 `29ab92d`：刪 `com.lineage.netty` 5 檔 635 行、`ClientExecutor` netty 成員（Channel/ChannelBuffer 欄位、`update(Channel)`、`getBuffer()`、`getSocket()`、無參數建構子）、兩處註解死呼叫，移除 `io.netty:netty:3.6.2.Final` 相依（shadowJar 不再打包 netty 3）；grep `org.jboss.netty`／`com.lineage.netty`／`io.netty` 於 src/build/workflows 零殘留。未動 `GameServer/libs/*.jar` 與根層 stub 目錄（不參與建置）、Blowfish。Build run 50413254589 success、Smoke run 50413262409 雙模式 success。
 - 未驗證：真客戶端、packet_crypt=true 實機（遮罩邏輯保留並單元往返驗證）、進遊戲後操作。後續換傳輸層（netty 4／Ktor CIO）只需在 `PacketCodec` 後寫新 adapter。
+
+### 實體拆解續輪（第六輪完成，tag `0.0.o`）
+
+- 第六輪傷害減免狀態零件：設計 `3db94a8`（五欄清單、讀寫者、介面形狀、生命週期，見 Entity_Decomposition_Discussion 第六輪設計節）→ 抽取 `6104090`：`PcArmorModifiers`（Serializable、每 Pc final 一份），舊方法轉呼叫、外部零改動，Armor1 i/100 vs Armor2 原始值單位不對稱原樣保留，>10 隨機門檻用既有 static _random 傳入。L1PcInstance 7,592→7,538 行（累計 7,671→7,538，-133）。PcArmorModifiersTest 19 邊界值 PASS。CI：Build 50415525780（JDK 17/21）／Smoke 50415529338 雙模式流程全串 success。過程：Smoke 兩跑因 Maven Central 429 失敗（smoke 無 Gradle cache），`d7eafea` 補 cache 後 Build 50415232314／Smoke 50415236968 success。
+- 下一候選：第七輪經驗懲罰/恢復比率表、第八輪屬性抗性係數（掃描理由見討論文件）。

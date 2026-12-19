@@ -152,8 +152,30 @@ modifier（那是另一組，之後另輪），也不改任何公式與單位。
 Armor1 加 50 得 0.5、Armor2 加 3 得 3.0（單位不對稱鎖定）；
 reduction／magic 兩欄獨立累積不互串。
 
-### 下一輪候選
+### 第六輪（完成）：傷害減免狀態零件 PcArmorModifiers
 
-- 第六輪抽取 PcArmorModifiers（依上設計）。
-- 之後再掃 1–2 組純邏輯候選逐組抽取（掃描結果記錄於各輪）。
+- 設計 commit `3db94a8`（上節）；抽取 commit `6104090`：
+  五欄搬入 `PcArmorModifiers`（Serializable、每 Pc 一份 final），
+  L1PcInstance 舊方法一對一轉呼叫，外部讀寫者零改動；公式/單位逐字，
+  Armor1/2 getter 內死註解碼隨欄位移除。
+- L1PcInstance：7,592 → 7,538 行（-54，累計自 7,671 起 -133；
+  行數以 wc -l 計，先前文件 7,593 為含尾行差異）。
+- 測試：`PcArmorModifiersTest` 19 個邊界值 PASS（初始 0、門檻 10/11、
+  20 區間上下界、負值原值、Armor1 比例 vs Armor2 原始值、兩套裝欄獨立）。
+- CI：設計步 Build run 50414307516 success；Smoke 首兩跑
+  50414312339／50414680998 因 Maven Central 429 交替腿失敗
+  （smoke 無 Gradle cache、每跑全量下載），以 `d7eafea` 補 cache 後
+  Build 50415232314／Smoke 50415236968 雙模式 success。
+  抽取步 Build 50415525780（JDK 17/21，含新測試）／
+  Smoke 50415529338 雙模式流程全串 success。tag `0.0.o`。
+
+### 下一輪候選（掃描結果）
+
+- 第七輪：經驗懲罰/恢復比率表（deathPenalty/resExp 的等級 switch，
+  純函數 level+needExp→exp，邊界 10/11、44/45…49/50 清楚）→ PcExpPenaltyRules。
+- 第八輪：屬性抗性係數（receiveDamage(attr) 的 resist→coefficient，
+  純函數，含係數 <=0 不套用的既有行為）→ PcElementalResistRules。
+- 之後候選：PK 正義值懲罰公式（兩處重複、嵌在死亡處理內）、
+  相鄰命中/傷害/弓系 armor modifier 狀態組（比照第六輪形狀）、
+  連續魔法減傷表（static 表＋時間狀態，邊界較糊）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
