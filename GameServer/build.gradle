@@ -438,6 +438,12 @@ task runPcAiStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcAiStateTest"
 }
+task runPcWeaponPartyStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcWeaponPartyStateTest (weapon/party id boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcWeaponPartyStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
