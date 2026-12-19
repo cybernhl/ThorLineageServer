@@ -261,7 +261,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   L1PcOriginal 計算後 set 回零件。舊方法轉呼叫，
   L1EquipmentSlot/Doll_Weight/技能寫入與 getMaxWeight 讀取零改動）。
   L1PcInstance 7,396 → 7,376 行（-20，累計自 7,671 起 -295）。
-  PcWeightStateTest 17 邊界值 PASS（初始、比例加卸、負值無夾取、
+  PcWeightStateTest 15 邊界值 PASS（初始、比例加卸、負值無夾取、
   減重疊加、original 兩欄獨立）。Commit `87ee01b`，
   Build 50440441345（JDK 17/21，含新測試）／
   Smoke 50440443871 雙模式流程全串 success。tag `0.0.u`。
@@ -272,7 +272,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CardSet/Effect_Magic_modifier_dmg/Doll/L1EquipmentSlot 寫入與
   L1MagicMode/L1AttackMode/CalcExp 讀取零改動）。
   L1PcInstance 7,376 → 7,348 行（-28，累計自 7,671 起 -323）。
-  PcSetModifiersTest 17 邊界值 PASS。Commit `9d1e4c1`，
+  PcSetModifiersTest 16 邊界值 PASS。Commit `9d1e4c1`，
   Build 50440996783（JDK 17/21，含新測試）／
   Smoke 50440999428 雙模式流程全串 success。tag `0.0.v`。
 - 第十四輪（完成）：機率 modifier 組 → `PcChanceModifiers`
@@ -281,7 +281,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   >=100 必觸發、負值永不觸發。roll 回 Integer，null=未觸發，
   觸發時 doll show_action 副作用留 L1PcInstance）。
   L1PcInstance 7,348 → 7,323 行（-25，累計自 7,671 起 -348）。
-  PcChanceModifiersTest 14 邊界值 PASS。Commit `1d8fc06`，
+  PcChanceModifiersTest 13 邊界值 PASS。Commit `1d8fc06`，
   Build 50441572554（JDK 17/21，含新測試）／
   Smoke 50441576414 雙模式流程全串 success。tag `0.0.w`。
 - 第十五輪（完成）：original 能力補正組 → `PcOriginalStats`
@@ -303,7 +303,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcBaseStatsTest 41 邊界值 PASS。Commit `a3a76ff`，
   Build 50442717450（JDK 17/21，含新測試）／
   Smoke 50442720893 雙模式流程全串 success。tag `0.0.y`。
-- 之後候選：regen 狀態組、ghost/teleport/doll 計時/chat 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
+- 第十七輪（完成）：regen 狀態組 → `PcRegenState`
+  （_hpr/_trueHpr、_mpr/_trueMpr、hpr_add、死欄位 mpr_add 與
+  _mpReductionActiveByAwake 照搬不刪、hp/mp regen active/type/state；
+  isRegenHp/isRegenMp 判定留原處經 getter 取狀態。怪癖保留：
+  true short 繞回、hpr_add 夾 0 無負債 vs trueHpr 有負債）。
+  L1PcInstance 7,084 → 7,061 行（-23，累計自 7,671 起 -610）。
+  PcRegenStateTest 30 邊界值 PASS。Commit `1a79fd6`，
+  Build 50443250372（JDK 17/21，含新測試）／
+  Smoke 50443253031 雙模式流程全串 success。tag `0.0.z`。
+  （更正：第十二～十四輪測試數實為 15/16/13，先前文件誤記 17/17/14。）
+- 之後候選：ghost/teleport/doll 計時/chat 組、fishing/cooking 組；public 欄位 _originalHpr/_originalMpr 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
