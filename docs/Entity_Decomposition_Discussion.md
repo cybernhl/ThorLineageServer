@@ -612,12 +612,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcCheckGameStateTest 12 邊界值 PASS（commit message 誤記 6,911 更正於此）。Commit `1a4c8bf`，
   Build 50485735131（JDK 17/21，含新測試）／
   Smoke 50485738192 雙模式流程全串 success。tag `0.b.m`。
+- 第五十七輪（完成）：tempID/teleport/drink/gres/pinkName 組 → `PcTempFlagState`。
+  L1PcInstance 6,912 → 6,910 行（累計自 7,671 起 -761）。
+  PcTempFlagStateTest 18 邊界值 PASS（setTeleport 解除目標副作用留舊方法）。Commit `eebf01a`，
+  Build 50486456888（JDK 17/21，含新測試）／
+  Smoke 50486459997 雙模式流程全串 success。tag `0.b.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第五十六輪後掃描）：_tempID/_isTeleport 組、invisDelayCounter、_hasteItemEquipped/_gresValid、_tempCharGfxAtDead、isLoginToServer/_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
+- 之後候選（第五十七輪後掃描）：invisDelayCounter、_hasteItemEquipped/_gresValid、_tempCharGfxAtDead、isLoginToServer/_isBigChat、_dmgbl、lookPlayerInstance/clanStatData 參照組；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
