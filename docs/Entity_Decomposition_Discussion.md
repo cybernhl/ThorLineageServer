@@ -508,7 +508,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   相同不算變更，封包留 onChangeLawful/onChangeExp）。
   L1PcInstance 6,939 → 6,938 行（累計自 7,671 起 -733；
   本批三十二～四十一輪 6,964 → 6,938，-26，Pc 零件 31→41 個，
-  新增邊界測試 127 檢查全進 CI Build）。
+  新增邊界測試 149 檢查全進 CI Build）。
   PcChangeTrackStateTest 17 邊界值 PASS。Commit `f0b2c47`，
   Build 50461634208（JDK 17/21，含新測試）／
   Smoke 50461637566 雙模式流程全串 success。tag `0.a.x`。
