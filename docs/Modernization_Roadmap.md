@@ -123,3 +123,16 @@ private 欄位仍約 234 個（多為 DB 持久化核心欄位與流程狀態，
 L1PcInstance 零件抽取估計再 5–15 輪到 facade 化；
 全程合計估計修正為約 45–110 輪（原 55–120，扣本批 10 輪），
 之後才進 Kotlin 階段。估計隨掃描修正。
+
+第六十一輪後更新（2026-12-19）：L1PcInstance 7,671 → 6,915 行
+（wc -l，累計 -756，本批五十二～六十一輪 +2，邊界隔離為主），
+已抽 61 個零件；剩餘小狀態組僅 _dmgbl、lookPlayerInstance/
+clanStatData 參照組、GM 旗標組、AI 組等少數，其餘多為核心欄位
+（classId/type/exp/inventory/weapon/party/accountName 等）、
+連線/執行緒參照、public/package-private 欄位（需先處理外部介面）。
+L1PcInstance 零件抽取估計再 3–8 輪到 facade 化（原 5–15，扣本批
+10 輪並依剩餘掃描修正）；全程合計估計修正為約 35–100 輪
+（原 45–110，扣本批 10 輪），之後才進 Kotlin 階段。
+其他大類別量測：C_NPCAction 4,290 行、L1SkillUse 3,126、
+L1NpcInstance 2,779、L1Character 2,580、L1ItemInstance 1,958。
+估計隨掃描修正。
