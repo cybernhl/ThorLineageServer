@@ -198,6 +198,12 @@ task runPcRocksPrisonStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcRocksPrisonStateTest"
 }
+task runPcSprTimeStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcSprTimeStateTest (spr packet time boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcSprTimeStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

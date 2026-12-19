@@ -98,6 +98,7 @@ import com.lineage.server.model.PcRenwuState;
 import com.lineage.server.model.PcRocksPrisonState;
 import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
+import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
 import com.lineage.server.model.PcWeightRules;
 import com.lineage.server.model.PcWeightState;
@@ -5660,34 +5661,33 @@ public int getrenwu5() {
 	}
 	
 	// 封包接收速度紀錄
-	private long _spr_move_time = 0;// 移動
+	// 封包接收速度紀錄零件（實體拆解第二十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcSprTimeState _sprTimeState = new PcSprTimeState();
 	
 	public void set_spr_move_time(final long spr_time) {
-		_spr_move_time = spr_time;
+		this._sprTimeState.set_spr_move_time(spr_time);
 	}
 	
 	public long get_spr_move_time() {
-		return this._spr_move_time;
+		return this._sprTimeState.get_spr_move_time();
 	}
 	
-	private long _spr_attack_time = 0;// 攻擊
 	
 	public void set_spr_attack_time(final long spr_time) {
-		_spr_attack_time = spr_time;
+		this._sprTimeState.set_spr_attack_time(spr_time);
 	}
 	
 	public long get_spr_attack_time() {
-		return this._spr_attack_time;
+		return this._sprTimeState.get_spr_attack_time();
 	}
 	
-	private long _spr_skill_time = 0;// 技能
 	
 	public void set_spr_skill_time(final long spr_time) {
-		_spr_skill_time = spr_time;
+		this._sprTimeState.set_spr_skill_time(spr_time);
 	}
 	
 	public long get_spr_skill_time() {
-		return this._spr_skill_time;
+		return this._sprTimeState.get_spr_skill_time();
 	}
 	
 
