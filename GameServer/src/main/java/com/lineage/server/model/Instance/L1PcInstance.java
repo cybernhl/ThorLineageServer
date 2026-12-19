@@ -104,6 +104,7 @@ import com.lineage.server.model.PcFafurionState;
 import com.lineage.server.model.PcFightClanState;
 import com.lineage.server.model.PcFishingCookingState;
 import com.lineage.server.model.PcGhostState;
+import com.lineage.server.model.PcGmState;
 import com.lineage.server.model.PcGuajiState;
 import com.lineage.server.model.PcGuardianState;
 import com.lineage.server.model.PcHardDelayState;
@@ -1188,7 +1189,6 @@ public int getrenwu5() {
 	 */
 	public L1PcInstance(ClientExecutor client) {
 		this._out = client;
-		_accessLevel = 0;
 		_currentWeapon = 0;
 		_inventory = new L1PcInventory(this);
 		_dwarf = new L1DwarfInventory(this);
@@ -1274,11 +1274,11 @@ public int getrenwu5() {
 	}
 
 	public boolean isGmInvis() {
-		return this._gmInvis;
+		return this._gmState.isGmInvis();
 	}
 
 	public void setGmInvis(final boolean flag) {
-		this._gmInvis = flag;
+		this._gmState.setGmInvis(flag);
 	}
 
 	/**
@@ -1314,11 +1314,11 @@ public int getrenwu5() {
 	}
 
 	public short getAccessLevel() {
-		return this._accessLevel;
+		return this._gmState.getAccessLevel();
 	}
 
 	public void setAccessLevel(final short i) {
-		this._accessLevel = i;
+		this._gmState.setAccessLevel(i);
 	}
 
 	public int getClassId() {
@@ -1423,27 +1423,27 @@ public int getrenwu5() {
 	}
 
 	public boolean isGm() {
-		return this._gm;
+		return this._gmState.isGm();
 	}
 
 	public boolean isRemovePcShop() {
-		return this.removePcShop;
+		return this._gmState.isRemovePcShop();
 	}
 
 	public final void setRemovePcShop(final boolean set) {
-		this.removePcShop = set;
+		this._gmState.setRemovePcShop(set);
 	}
 
 	public void setGm(final boolean flag) {
-		this._gm = flag;
+		this._gmState.setGm(flag);
 	}
 
 	public boolean isMonitor() {
-		return this._monitor;
+		return this._gmState.isMonitor();
 	}
 
 	public void setMonitor(final boolean flag) {
-		this._monitor = flag;
+		this._gmState.setMonitor(flag);
 	}
 
 	private L1PcInstance getStat() {
@@ -3092,10 +3092,8 @@ public int getrenwu5() {
 	private int _type;
 	private long _exp;
 	private final L1Karma _karma = new L1Karma();
-	private boolean _gm, removePcShop = false;
-	private boolean _monitor;
-	private boolean _gmInvis;
-	private short _accessLevel;
+	// GM 旗標零件（實體拆解第六十四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcGmState _gmState = new PcGmState();
 	private int _currentWeapon;
 	private final L1PcInventory _inventory;
 	private final L1DwarfInventory _dwarf;
