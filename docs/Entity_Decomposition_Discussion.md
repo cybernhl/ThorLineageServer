@@ -487,6 +487,16 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcHardDelayStateTest 12 邊界值 PASS。Commit `ef8ada9`，
   Build 50459751938（JDK 17/21，含新測試）／
   Smoke 50459754269 雙模式流程全串 success。tag `0.a.u`。
+- 第三十九輪（完成）：fafurion 組 → `PcFafurionState`
+  （_elitePlateMail_Fafurion/_fafurion_hpmin/_fafurion_hpmax＋
+  rollHeal 受擊回復擲骰；nextInt(1000) <= rate 含等號怪癖保留，
+  封包副作用以 onTrigger 保持兩次擲骰之間時機；鄰近
+  package-private _venom_resist 跳過不動，理由見下）。
+  L1PcInstance 6,946 → 6,939 行（累計自 7,671 起 -732；
+  commit message 誤記 6,942，以此更正）。
+  PcFafurionStateTest 18 邊界值 PASS。Commit `f124990`，
+  Build 50460598209（JDK 17/21，含新測試）／
+  Smoke 50460601495 雙模式流程全串 success。tag `0.a.v`。
 - 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
