@@ -136,3 +136,15 @@ L1PcInstance 零件抽取估計再 3–8 輪到 facade 化（原 5–15，扣本
 其他大類別量測：C_NPCAction 4,290 行、L1SkillUse 3,126、
 L1NpcInstance 2,779、L1Character 2,580、L1ItemInstance 1,958。
 估計隨掃描修正。
+
+第七十一輪後更新（2026-12-19）：L1PcInstance 7,671 → 6,909 行
+（wc -l，累計 -762，本批六十二～七十一輪 -6，邊界隔離/參照組
+為主），已抽 71 個零件；小狀態/參照組已抽完，剩餘為核心欄位
+（classId/type/exp/inventory/weapon/accountName 等）、連線/執行緒
+參照、public/package-private 欄位（需先處理外部介面），
+L1PcInstance 零件抽取估計再 0–5 輪到 facade 化評估點（原 3–8，
+扣本批 10 輪並依剩餘掃描修正，核心/連線組是否抽取待評估）；
+全程合計估計修正為約 25–90 輪（原 35–100，扣本批 10 輪），
+之後才進 Kotlin 階段。其他大類別量測不變：C_NPCAction 4,290 行、
+L1SkillUse 3,126、L1NpcInstance 2,779、L1Character 2,580、
+L1ItemInstance 1,958。估計隨掃描修正。
