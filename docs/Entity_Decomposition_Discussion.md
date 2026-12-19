@@ -834,6 +834,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Build 50523036052（JDK 17/21，含新測試）／
   Smoke 50523039509 雙模式流程全串 success。tag `0.c.z`。
   （更正第九十四輪 L1NpcInstance 2,770 → 2,767。）
+- 第九十六輪（完成）：L1SkillUse 目標座標組
+  → `SkillUseTargetCoordState`（參照組約 247 處存取留後續）。
+  L1SkillUse 3,120 → 3,119 行。SkillUseTargetCoordStateTest
+  11 邊界值 PASS。Commit `7660e24`，Build 50523679751
+  （JDK 17/21，含新測試）／Smoke 50523683043 雙模式流程
+  全串 success。tag `0.d.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
