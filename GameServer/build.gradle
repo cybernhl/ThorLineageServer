@@ -120,6 +120,12 @@ task runPcWeightStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcWeightStateTest"
 }
+task runPcSetModifiersTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcSetModifiersTest (set modifier state part boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcSetModifiersTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
