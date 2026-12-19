@@ -528,6 +528,12 @@ task runWorldFlagStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.WorldFlagStateTest"
 }
+task runSkillUseFlagStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseFlagStateTest (skill use flag boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseFlagStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

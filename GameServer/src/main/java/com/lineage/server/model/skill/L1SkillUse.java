@@ -101,13 +101,9 @@ public class L1SkillUse {
 	private int _skillTime = 0;
 	private int _type = 0;
 	private boolean _isPK = false;
-	private int _bookmarkId = 0;
+	// 技能施放旗標零件（實體拆解第八十一輪抽出）；舊方法/內部存取轉呼叫，外部介面不變。
+	private final SkillUseFlagState _flagState = new SkillUseFlagState();
 	private int _itemobjid = 0;
-	private boolean _checkedUseSkill = false; // 事前濟
-	private int _leverage = 10; // 1/10倍101倍
-	private boolean _isFreeze = false;
-	private boolean _isCounterMagic = true;
-	private boolean _isGlanceCheckFail = false;
 
 	/**執行者*/
 	private L1Character _user = null;
@@ -146,7 +142,7 @@ public class L1SkillUse {
 	 * 攻擊倍率(1/10)
 	 */
 	public void setLeverage(final int i) {
-		this._leverage = i;
+		this._flagState.setLeverage(i);
 	}
 
 	/**
@@ -154,15 +150,15 @@ public class L1SkillUse {
 	 * @return
 	 */
 	public int getLeverage() {
-		return this._leverage;
+		return this._flagState.getLeverage();
 	}
 
 	private boolean isCheckedUseSkill() {
-		return this._checkedUseSkill;
+		return this._flagState.isCheckedUseSkill();
 	}
 
 	private void setCheckedUseSkill(final boolean flg) {
-		this._checkedUseSkill = flg;
+		this._flagState.setCheckedUseSkill(flg);
 	}
 
 	/**
@@ -270,7 +266,7 @@ public class L1SkillUse {
 		// 可使用傳送戒指技能
 		case TELEPORT:
 		case MASS_TELEPORT:
-			_bookmarkId = target_id;
+			this._flagState.setBookmarkId(target_id);
 			break;
 		
 		// 技能對像為道具
@@ -409,7 +405,7 @@ public class L1SkillUse {
 			}
 			switch (type) {
 			case TYPE_NORMAL: // 魔法詠唱時
-				if (!_isGlanceCheckFail || 
+				if (!this._flagState.isGlanceCheckFail() || 
 						(_skill.getArea() > 0) || 
 						_skill.getTarget().equals("none")) {
 					if ((_skill.getType() == L1Skills.TYPE_ATTACK) && _targetList.isEmpty() && skillId != 70 && skillId != 59 && skillId != 53 && skillId != 62) {
@@ -704,7 +700,7 @@ public class L1SkillUse {
 				&& (_skill.isThrough() == false)) {
 			// 、復活障害物判定
 			if (!((_skill.getType() == L1Skills.TYPE_CHANGE) || (_skill.getType() == L1Skills.TYPE_RESTORE))) {
-				_isGlanceCheckFail = true;
+				this._flagState.setGlanceCheckFail(true);
 				return false; // 直線上障害物
 			}
 		}
@@ -1361,7 +1357,7 @@ public class L1SkillUse {
 			return;
 		}
 		if (((_skillId == ICE_LANCE) || (_skillId == FREEZING_BLIZZARD))
-				&& !_isFreeze) { // 凍結失敗
+				&& !this._flagState.isFreeze()) { // 凍結失敗
 			return;
 		}
 		/*if ((this._skillId == AWAKEN_ANTHARAS) 
@@ -1808,7 +1804,7 @@ public class L1SkillUse {
 		// 有使用次數限制的技能使用成功與否的判斷
 		for (final int skillId : EXCEPT_COUNTER_MAGIC) {
 			if (_skillId == skillId) {
-				_isCounterMagic = false; // 無效
+				this._flagState.setCounterMagic(false); // 無效
 				break;
 			}
 		}
@@ -1974,7 +1970,7 @@ public class L1SkillUse {
 						switch (this._skillId) {
 						case TELEPORT:// 指定傳送5
 						case MASS_TELEPORT:// 集體傳送術69
-							this._dmg = mode.start(this._player, cha, magic, this._bookmarkId);
+							this._dmg = mode.start(this._player, cha, magic, this._flagState.getBookmarkId());
 							break;
 							
 						case CALL_CLAN:// 呼喚盟友
@@ -2151,8 +2147,8 @@ public class L1SkillUse {
 				} else if ((this._skillId == ICE_LANCE) // 
 				|| (this._skillId == FREEZING_BLIZZARD)) { // 
 					// 計算攻擊是否成功
-					this._isFreeze = magic.calcProbabilityMagic(this._skillId);
-					if (this._isFreeze) {
+					this._flagState.setFreeze(magic.calcProbabilityMagic(this._skillId));
+					if (this._flagState.isFreeze()) {
 						//final int time = this._skill.getBuffDuration() * 1000;
 						if (cha instanceof L1PcInstance) {
 							final L1PcInstance pc = (L1PcInstance) cha;
@@ -3110,7 +3106,7 @@ public class L1SkillUse {
 	// 發動返
 	private boolean isUseCounterMagic(final L1Character cha) {
 		// 有效中
-		if (this._isCounterMagic && cha.hasSkillEffect(COUNTER_MAGIC)) {
+		if (this._flagState.isCounterMagic() && cha.hasSkillEffect(COUNTER_MAGIC)) {
 			cha.removeSkillEffect(COUNTER_MAGIC);
 			final int castgfx = SkillsTable.get().getTemplate(COUNTER_MAGIC).getCastGfx();
 			cha.broadcastPacketX10(new S_SkillSound(cha.getId(), castgfx));
