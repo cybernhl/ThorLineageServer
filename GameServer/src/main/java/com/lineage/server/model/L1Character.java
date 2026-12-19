@@ -45,9 +45,8 @@ public class L1Character extends L1Object {
 
 	private static final long serialVersionUID = 1L;
 
-	private L1Poison _poison = null;
-	
-	private boolean _sleeped;
+	// 角色狀態旗標零件（實體拆解第一百輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterStatusFlagState _statusFlagState = new CharacterStatusFlagState();
 
 	// 角色清單零件（實體拆解第八十四輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final CharacterListState _listState = new CharacterListState();
@@ -98,7 +97,6 @@ public class L1Character extends L1Object {
 	}
 	
 	
-    private int _gongji=0;
 
     /**
      * 是否被攻擊
@@ -106,7 +104,7 @@ public class L1Character extends L1Object {
      * @return 是否被攻擊
      */
     public int getgongji() {
-        return _gongji;
+        return this._statusFlagState.getGongji();
     }
 
     /**
@@ -116,7 +114,7 @@ public class L1Character extends L1Object {
      */
     // 特殊處理場合（送信等）
     public void setgongji(final int i) {
-        _gongji = i;
+        this._statusFlagState.setGongji(i);
     }
 
 	// 目前 HP/MP 零件（實體拆解第九十三輪抽出，含 HP 廣播快取）；舊方法轉呼叫，外部介面不變。
@@ -221,7 +219,7 @@ public class L1Character extends L1Object {
 	 * @return true:麻痺狀態 false:無
 	 */
 	public boolean isSleeped() {
-		return _sleeped;
+		return this._statusFlagState.isSleeped();
 	}
 
 	/**
@@ -230,7 +228,7 @@ public class L1Character extends L1Object {
 	 * @param sleeped true:睡眠狀態 false:無
 	 */
 	public void setSleeped(final boolean sleeped) {
-		this._sleeped = sleeped;
+		this._statusFlagState.setSleeped(sleeped);
 	}
 
 	/**
@@ -262,7 +260,6 @@ public class L1Character extends L1Object {
 		return false;
 	}
 	
-	private boolean _paralyzed;// 麻痺狀態
 	private int _innKeyId;
 	
 
@@ -273,7 +270,7 @@ public class L1Character extends L1Object {
 	 * @return true:麻痺狀態 false:無
 	 */
 	public boolean isParalyzed() {
-		return this._paralyzed;
+		return this._statusFlagState.isParalyzed();
 	}
 
 	/**
@@ -282,7 +279,7 @@ public class L1Character extends L1Object {
 	 * @param paralyzed true:麻痺狀態 false:無
 	 */
 	public void setParalyzed(final boolean paralyzed) {
-		this._paralyzed = paralyzed;
+		this._statusFlagState.setParalyzed(paralyzed);
 	}
 
 	L1Paralysis _paralysis;
@@ -744,14 +741,13 @@ public class L1Character extends L1Object {
 		return timer.getRemainingTime();
 	}
 
-	private boolean _isSkillDelay = false;
 
 	/**
 	 * 設定技能施放延遲中
 	 * @param flag true:是 false:否
 	 */
 	public void setSkillDelay(final boolean flag) {
-		_isSkillDelay = flag;
+		this._statusFlagState.setSkillDelay(flag);
 	}
 
 	/**
@@ -759,7 +755,7 @@ public class L1Character extends L1Object {
 	 * @return true:是 false:否
 	 */
 	public boolean isSkillDelay() {
-		return _isSkillDelay;
+		return this._statusFlagState.isSkillDelay();
 	}
 
 	/**
@@ -930,17 +926,17 @@ public class L1Character extends L1Object {
 	 *            毒表、L1Poison。
 	 */
 	public void setPoison(final L1Poison poison) {
-		this._poison = poison;
+		this._statusFlagState.setPoison(poison);
 	}
 
 	/**
 	 * 毒治療。
 	 */
 	public void curePoison() {
-		if (this._poison == null) {
+		if (this._statusFlagState.getPoison() == null) {
 			return;
 		}
-		this._poison.cure();
+		this._statusFlagState.getPoison().cure();
 	}
 
 	/**
@@ -949,7 +945,7 @@ public class L1Character extends L1Object {
 	 * @return 毒表、L1Poison。
 	 */
 	public L1Poison getPoison() {
-		return this._poison;
+		return this._statusFlagState.getPoison();
 	}
 
 	/**
