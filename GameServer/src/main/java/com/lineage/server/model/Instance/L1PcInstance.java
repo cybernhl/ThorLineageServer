@@ -107,6 +107,7 @@ import com.lineage.server.model.PcOriginalStats;
 import com.lineage.server.model.PcPkClanState;
 import com.lineage.server.model.PcPkLawfulRules;
 import com.lineage.server.model.PcPrivateShopState;
+import com.lineage.server.model.PcPvpState;
 import com.lineage.server.model.PcProfileState;
 import com.lineage.server.model.PcRegenState;
 import com.lineage.server.model.PcResetFlagState;
@@ -4688,10 +4689,11 @@ public int getrenwu5() {
 		return this._chatState.isShowWorldChat();
 	}
 	
-    private boolean _pvp = false;
+    // PVP 旗標零件（實體拆解第四十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcPvpState _pvpState = new PcPvpState();
 
 	public void setPVP(boolean b) {
-		_pvp = b;
+		this._pvpState.setPVP(b);
 	}
 	/**
 	 * 掛機瞬移
@@ -4712,7 +4714,7 @@ public int getrenwu5() {
 	}
 	
 	public boolean isPVP() {
-		return _pvp;
+		return this._pvpState.isPVP();
 	}
 
 	/**
