@@ -685,12 +685,29 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcTargetRefStateTest 10 邊界值 PASS。Commit `0744306`，
   Build 50495759077（JDK 17/21，含新測試）／
   Smoke 50495765885 雙模式流程全串 success。tag `0.c.a`。
+- 第七十一輪（完成）：_karma/_excludingList 組 → `PcKarmaExcludingState`。
+  L1PcInstance 6,911 → 6,909 行（累計自 7,671 起 -762；本批
+  六十二～七十一輪 6,915→6,909，-6，Pc 零件 61→71 個，新增
+  邊界測試 128 檢查全進 CI Build）。
+  PcKarmaExcludingStateTest 15 邊界值 PASS。Commit `3d3fe3c`，
+  Build 50496282660（JDK 17/21，含新測試）／
+  Smoke 50496287643 雙模式流程全串 success。tag `0.c.b`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
   雖現況 grep 無同 package 直接存取，仍屬介面變更，留待
   參照端小介面階段一併處理）。
-- 之後候選（第六十一輪後掃描）：_dmgbl、lookPlayerInstance/clanStatData 參照組、_gm/removePcShop/_monitor/_gmInvis/_accessLevel 組、AI 組（move/_aiRunning/_actived/_Pathfinding/_randomMoveDirection）、_currentWeapon/_partyID；核心欄位（_classId/_type/_exp/_inventory/_weapon/_party/_accountName 等）、連線/執行緒參照（_out/_netConnection/_speed/_hardin/_showGm/_target/_tomb/_lastAttackObj）與繼承鏈中層排零件之後；其他大類別 C_NPCAction（4,290 行）、L1SkillUse（3,126）、L1NpcInstance（2,779）、L1Character（2,580）、L1ItemInstance（1,958）邊界清楚者可穿插；跳過：public _originalHpr/_originalMpr、public _oldTime、package-private _venom_resist/_punch（需先處理外部介面，見討論文件）。
+- 之後候選（第七十一輪後掃描）：L1PcInstance 小狀態/參照組已抽完，
+  剩餘為核心欄位（_classId/_type/_exp/_inventory/_dwarf/
+  _dwarfForElf/_weapon/_accountName/_classFeature）與連線/執行緒
+  參照（_out/_netConnection/_speed/_hardin/_showGm/
+  _invisTimerMonitor/_hateList/_pcMove），為 facade 化評估點；
+  其他大類別 C_NPCAction（4,290 行）、L1SkillUse（3,126）、
+  L1NpcInstance（2,779）、L1Character（2,580）、
+  L1ItemInstance（1,958）邊界清楚者可穿插，轉目標前先掃描
+  欄位/方法/參照數；跳過：public _originalHpr/_originalMpr、
+  public _oldTime、package-private _venom_resist/_punch/
+  lvup 組/deathchance 組（需先處理外部介面）。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
   （實體零件、參照端小介面、singleton 背後介面、模組化邊界），
