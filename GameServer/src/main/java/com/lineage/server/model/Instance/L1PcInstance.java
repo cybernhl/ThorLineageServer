@@ -128,6 +128,7 @@ import com.lineage.server.model.PcSetModifiers;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.PcSprTimeState;
 import com.lineage.server.model.PcTeleportState;
+import com.lineage.server.model.PcTempCharGfxState;
 import com.lineage.server.model.PcTempFlagState;
 import com.lineage.server.model.PcTopFlagState;
 import com.lineage.server.model.PcTempAdenaState;
@@ -4621,14 +4622,15 @@ public int getrenwu5() {
 		this._teleportState.setTeleportHeading(i);
 	}
 
-	private int _tempCharGfxAtDead;// 死亡時外型代號
+	// 死亡時外型零件（實體拆解第六十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final PcTempCharGfxState _tempCharGfxState = new PcTempCharGfxState();
 
 	/**
 	 * 死亡時外型代號
 	 * @return
 	 */
 	public int getTempCharGfxAtDead() {
-		return this._tempCharGfxAtDead;
+		return this._tempCharGfxState.getTempCharGfxAtDead();
 	}
 
 	/**
@@ -4636,7 +4638,7 @@ public int getrenwu5() {
 	 * @param i
 	 */
 	private void setTempCharGfxAtDead(final int i) {
-		this._tempCharGfxAtDead = i;
+		this._tempCharGfxState.setTempCharGfxAtDead(i);
 	}
 
 	// 聊天接收/洗畫面檢查狀態零件（實體拆解第二十一輪抽出）；舊方法轉呼叫，外部介面不變。
