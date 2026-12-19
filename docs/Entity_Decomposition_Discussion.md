@@ -465,6 +465,15 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   job 因 Maven Central 429 紅（sqlite 綠），空 commit `4cf370a`
   重觸發 Build 50457910734／Smoke 50457914185 雙模式流程全串
   success。tag `0.a.r`。
+- 第三十六輪（完成）：mobdrop 組 → `PcMobDropState`
+  （mobdrop_list/mobdropIndex/drop_monster_name/hp/max_index＋
+  mobDropPage 組頁純邏輯；setMobDropList 頁碼歸 0＋清單參照
+  不複製、pageSize length/10 整除、越界拋例外，怪癖保留；
+  封包留 showMobDropPage）。
+  L1PcInstance 6,953 → 6,945 行（累計自 7,671 起 -726）。
+  PcMobDropStateTest 14 邊界值 PASS。Commit `838e08a`，
+  Build 50458432895（JDK 17/21，含新測試）／
+  Smoke 50458436102 雙模式流程全串 success。tag `0.a.s`。
 - 之後候選（第三十一輪後掃描）：掛機組（_gongji 與 _guajikg/_sanchong/_lieyang/_guanj/_limao/_gjslz、_lslocx/y、_isAutoHpType/_HpPercent）、board 留言組（_board_title/_board_content）、_temp_adena/_shopAdenaRecord、PK/clan/sex 組（_PKcount/_clanid/clanname/_sex）、_old_lawful/_old_exp、mobdrop 組、bossDmg/pvpDmg、hardDelay 旗標組（_isHardDelay/_isskillHardDelay/_firstAttack）、_text/_textByte、_oleLocX/Y、_rname/_retitle/_repass、_delete_time/_up_hp_potion、fafurion 組、_CardUseCount/_ExpNotLose/_ItemNotLose、_mode_id/_check_item/_global_time、_actionId/_unfreezingTime；public 欄位 _originalHpr/_originalMpr 與 public _oldTime 需先處理外部介面才可抽；L1Character 屬性抗性 add 組屬繼承鏈中層，排零件之後；其他大類別（L1SkillUse/L1NpcInstance 等）邊界清楚者可穿插。
 - 參照端換小介面與繼承鏈處理仍排在零件抽取之後。
 - 長期順序定案（2026-12-19）：先 Java 逐步全部拆解驗證
