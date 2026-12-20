@@ -433,35 +433,13 @@ public class C_NPCAction extends ClientBasePacket {
 			} else if (s.equalsIgnoreCase("exp")) { // 「経験値を回復する」
 				NpcActionExpRestore.exp(pc, ctx);
 			} else if (s.equalsIgnoreCase("ent")) {
-				NpcActionUbHandler.watchUb(pc, 50038);
-				// 「お化け屋敷に入る」
-				// 「アルティメット バトルに参加する」または
-				// 「観覧モードで闘技場に入る」
-				// 「ステータス再分配」
-				final int npcId = ((L1NpcInstance) obj).getNpcId();
-				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
-					ctx.htmlid = NpcActionUbHandler.enterHauntedHouse(pc);
-
-				} else if ((npcId == 50038) || (npcId == 50042)
-						|| (npcId == 50029) || (npcId == 50019)
-						|| (npcId == 50062)) { // 副管理人の場合は観戦
-					ctx.htmlid = NpcActionUbHandler.watchUb(pc, npcId);
-
-				} else {
-					ctx.htmlid = NpcActionUbHandler.enterUb(pc, npcId);
-				}
+				NpcActionUbHandler.ent(pc, (L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("par")) { // UB関連「アルティメット バトルに参加する」
-													// 副管理人経由
-				ctx.htmlid = NpcActionUbHandler.enterUb(pc, ((L1NpcInstance) obj).getNpcId());
+				NpcActionUbHandler.par(pc, (L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("info")) { // 「情報を確認する」「競技情報を確認する」
-				final int npcId = ((L1NpcInstance) obj).getNpcId();
-				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
-				} else {
-					ctx.htmlid = "colos2";
-				}
+				NpcActionUbHandler.info((L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("sco")) { // UB關連「高得點者一覽確認」
-				ctx.htmldata = new String[10];
-				ctx.htmlid = "colos3";
+				NpcActionUbHandler.sco(ctx);
 			}
 
 			else if (s.equalsIgnoreCase("haste")) { // 師
