@@ -428,115 +428,20 @@ public class C_NPCAction extends ClientBasePacket {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				NpcActionHouseTax.payFee(pc, npc);
 				ctx.htmlid = "";
-			} else if (s.equalsIgnoreCase("name")) { // 家名前決
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int houseId = clan.getHouseId();
-					if (houseId != 0) {
-						final L1House house = HouseReading.get().getHouseTable(
-								houseId);
-						final int keeperId = house.getKeeperId();
-						final L1NpcInstance npc = (L1NpcInstance) obj;
-						if (npc.getNpcTemplate().get_npcId() == keeperId) {
-							pc.setTempID(houseId); // ID保存
-							pc.sendPackets(new S_Message_YN(512)); // 家名前？
-						}
-					}
-				}
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("rem")) { // 家中傢俱取除
-			} else if (s.equalsIgnoreCase("tel0") // (倉庫)
-					|| s.equalsIgnoreCase("tel1") // (保管所)
-					|| s.equalsIgnoreCase("tel2") // (贖罪使者)
-					|| s.equalsIgnoreCase("tel3")) { // (市場)
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int houseId = clan.getHouseId();
-					if (houseId != 0) {
-						final L1House house = HouseReading.get().getHouseTable(
-								houseId);
-						final int keeperId = house.getKeeperId();
-						final L1NpcInstance npc = (L1NpcInstance) obj;
-						if (npc.getNpcTemplate().get_npcId() == keeperId) {
-							int[] loc = new int[3];
-							if (s.equalsIgnoreCase("tel0")) {
-								loc = L1HouseLocation.getHouseTeleportLoc(
-										houseId, 0);
-							} else if (s.equalsIgnoreCase("tel1")) {
-								loc = L1HouseLocation.getHouseTeleportLoc(
-										houseId, 1);
-							} else if (s.equalsIgnoreCase("tel2")) {
-								loc = L1HouseLocation.getHouseTeleportLoc(
-										houseId, 2);
-							} else if (s.equalsIgnoreCase("tel3")) {
-								loc = L1HouseLocation.getHouseTeleportLoc(
-										houseId, 3);
-							}
-							L1Teleport.teleport(pc, loc[0], loc[1],
-									(short) loc[2], 5, true);
-						}
-					}
-				}
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("upgrade")) { // 地下作
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int houseId = clan.getHouseId();
-					if (houseId != 0) {
-						final L1House house = HouseReading.get().getHouseTable(
-								houseId);
-						final int keeperId = house.getKeeperId();
-						final L1NpcInstance npc = (L1NpcInstance) obj;
-						if (npc.getNpcTemplate().get_npcId() == keeperId) {
-							if (pc.isCrown()
-									&& (pc.getId() == clan.getLeaderId())) { // 君主、、血盟主
-								if (house.isPurchaseBasement()) {
-									// 既地下所有。
-									pc.sendPackets(new S_ServerMessage(1135));
-								} else {
-									if (pc.getInventory().consumeItem(
-											L1ItemId.ADENA, 5000000)) {
-										house.setPurchaseBasement(true);
-										HouseReading.get().updateHouse(house); // DB書迂
-										// 地下生成。
-										pc.sendPackets(new S_ServerMessage(1099));
-									} else {
-										// 189 \f1金幣不足。
-										pc.sendPackets(new S_ServerMessage(189));
-									}
-								}
-							} else {
-								// 命令血盟君主利用。
-								pc.sendPackets(new S_ServerMessage(518));
-							}
-						}
-					}
-				}
-				ctx.htmlid = ""; // 消
+			} else if (s.equalsIgnoreCase("name")) {
+				NpcActionHouseKeeper.name(pc, (L1NpcInstance) obj, ctx);
+			} else if (s.equalsIgnoreCase("rem")) {
+				NpcActionHouseKeeper.rem();
+			} else if (s.equalsIgnoreCase("tel0")
+					|| s.equalsIgnoreCase("tel1")
+					|| s.equalsIgnoreCase("tel2")
+					|| s.equalsIgnoreCase("tel3")) {
+				NpcActionHouseKeeper.tel(pc, (L1NpcInstance) obj, s, ctx);
+			} else if (s.equalsIgnoreCase("upgrade")) {
+				NpcActionHouseKeeper.upgrade(pc, (L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("hall")
-					&& (obj instanceof L1HousekeeperInstance)) { // 地下
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int houseId = clan.getHouseId();
-					if (houseId != 0) {
-						final L1House house = HouseReading.get().getHouseTable(
-								houseId);
-						final int keeperId = house.getKeeperId();
-						final L1NpcInstance npc = (L1NpcInstance) obj;
-						if (npc.getNpcTemplate().get_npcId() == keeperId) {
-							if (house.isPurchaseBasement()) {
-								int[] loc = new int[3];
-								loc = L1HouseLocation.getBasementLoc(houseId);
-								L1Teleport.teleport(pc, loc[0], loc[1],
-										(short) (loc[2]), 5, true);
-							} else {
-								// 地下、。
-								pc.sendPackets(new S_ServerMessage(1098));
-							}
-						}
-					}
-				}
-				ctx.htmlid = ""; // 消
+					&& (obj instanceof L1HousekeeperInstance)) {
+				NpcActionHouseKeeper.hallBasement(pc, (L1NpcInstance) obj, ctx);
 			}
 
 			// ElfAttr:0.無屬性,1.地屬性,2.火屬性,4.水屬性,8.風屬性
