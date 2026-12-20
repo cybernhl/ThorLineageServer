@@ -973,6 +973,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `cfce4f4`，
   Build 50580684886（JDK 17/21，含新測試）／
   Smoke 50580687609 雙模式流程全串 success。tag `0.d.x`。
+- 第一百二十輪（完成）：L1ItemInstance 旅館資料組
+  → `ItemInnState`。L1ItemInstance 1,933 → 1,932 行。
+  ItemInnStateTest 13 邊界值 PASS。Commit `1b2feab`，
+  Build 50581274838（JDK 17/21，含新測試）／
+  Smoke 50581278235 雙模式流程全串 success。tag `0.d.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
