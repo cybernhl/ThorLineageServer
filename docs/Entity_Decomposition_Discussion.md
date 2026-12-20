@@ -1096,6 +1096,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   ItemTemplateRefStateTest 7 邊界值 PASS。Commit
   `eb7810e`，Build 50625767159（JDK 17/21，含新測試）／
   Smoke 50625771473 雙模式流程全串 success。tag `0.e.p`。
+- 第一百三十八輪（完成）：L1ItemInstance 裝備計時組
+  → `ItemEquipmentTimerRefState`。L1ItemInstance
+  1,924 → 1,927 行。ItemEquipmentTimerRefStateTest 6
+  邊界值 PASS。Commit `b3769c7`，Build 50626149002
+  （JDK 17/21，含新測試）／Smoke 50626153320 雙模式
+  流程全串 success。tag `0.e.q`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
