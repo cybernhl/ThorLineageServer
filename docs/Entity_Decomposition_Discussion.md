@@ -1147,6 +1147,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `0cdb3f7`，Build 50630921132（JDK 17/21，
   含新測試）／Smoke 50630925114 雙模式流程全串
   success。tag `0.e.x`。
+- 第一百四十六輪（完成）：C_NPCAction askwartime 組
+  → `NpcActionWarTime` 對照表。C_NPCAction
+  3,093 → 3,054 行。NpcActionWarTimeGuardTest 13
+  邊界值 PASS。Commit `903b738`，Build
+  50631237129（JDK 17/21，含新測試）／Smoke
+  50631245385 雙模式流程全串 success。tag `0.e.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
