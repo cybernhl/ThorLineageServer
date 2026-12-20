@@ -1251,7 +1251,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   tag `0.f.n`。
 - 本批一百五十二～一百六十一輪總結：C_NPCAction
   2,900 → 2,325（九主題組）、PcPacketOutlet helper
-  小群切換，新增邊界測試 111 檢查；NPC 對話副作用
+  小群切換，新增邊界測試 112 檢查；NPC 對話副作用
   仍未覆蓋（Smoke 不觸發），真打怪命中/傷害未覆蓋。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
