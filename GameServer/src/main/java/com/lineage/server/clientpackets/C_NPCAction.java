@@ -117,11 +117,8 @@ public class C_NPCAction extends ClientBasePacket {
 				npctemp = npcObj.getNpcTemplate();
 				String s2 = null;
 				try {
-					if (npcObj.getNpcTemplate().get_classname()
-							.equalsIgnoreCase("other.Npc_AuctionBoard")) {
-						s2 = this.readS();
-					} else if (npcObj.getNpcTemplate().get_classname()
-							.equalsIgnoreCase("other.Npc_Board")) {
+					if (NpcActionPreDispatch.isBoardClassname(npcObj
+							.getNpcTemplate().get_classname())) {
 						s2 = this.readS();
 					}
 				} catch (Exception e) {
@@ -130,14 +127,14 @@ public class C_NPCAction extends ClientBasePacket {
 				final int difflocx = Math.abs(pc.getX() - npcObj.getX());
 				final int difflocy = Math.abs(pc.getY() - npcObj.getY());
 				// 3以上離場合無效
-				if ((difflocx > 3) || (difflocy > 3)) {
+				if (NpcActionPreDispatch.isTooFar(difflocx, difflocy)) {
 					return;
 				}
-				if (s.equalsIgnoreCase("bet_type_0") || s.equalsIgnoreCase("bet_type_1") || s.equalsIgnoreCase("bet_type_2") || s.equalsIgnoreCase("bet_type_3") || s.equalsIgnoreCase("bet_type_4")) {
+				if (NpcActionPreDispatch.isMahjongBetAction(s)) {
 					CustomTaiwanMahjong.get().npcAction(pc, objid, s);
 					return;
 				}
-				if (s.equalsIgnoreCase("cheat_0") || s.equalsIgnoreCase("cheat_1") || s.equalsIgnoreCase("cheat_2") || s.equalsIgnoreCase("cheat_3") || s.equalsIgnoreCase("cheat_4") || s.equalsIgnoreCase("cheat_5") || s.equalsIgnoreCase("cheat_6") || s.equalsIgnoreCase("cheat_7") || s.equalsIgnoreCase("cheat_8")) {
+				if (NpcActionPreDispatch.isMahjongCheatAction(s)) {
 					CustomTaiwanMahjong.get().cheatAction(pc, s);
 					return;
 				}
@@ -197,11 +194,8 @@ public class C_NPCAction extends ClientBasePacket {
 				npctemp = tmp.getNpcTemplate();
 				String s2 = null;
 				try {
-					if (tmp.getNpcTemplate().get_classname()
-							.equalsIgnoreCase("other.Npc_AuctionBoard")) {
-						s2 = this.readS();
-					} else if (tmp.getNpcTemplate().get_classname()
-							.equalsIgnoreCase("other.Npc_Board")) {
+					if (NpcActionPreDispatch.isBoardClassname(tmp
+							.getNpcTemplate().get_classname())) {
 						s2 = this.readS();
 					}
 				} catch (Exception e) {
@@ -221,29 +215,19 @@ public class C_NPCAction extends ClientBasePacket {
 
 					final int difflocx = Math.abs(pc.getX() - npc.getX());
 					final int difflocy = Math.abs(pc.getY() - npc.getY());
-					if (s.equalsIgnoreCase("bet_player")
-							|| s.equalsIgnoreCase("bet_player_pair")
-							|| s.equalsIgnoreCase("bet_Tie")
-							|| s.equalsIgnoreCase("bet_banker_pair")
-							|| s.equalsIgnoreCase("bet_banker")
-							|| s.equalsIgnoreCase("bet_100")
-							|| s.equalsIgnoreCase("bet_500")
-							|| s.equalsIgnoreCase("bet_1000")
-							|| s.equalsIgnoreCase("bet_10000")
-							|| s.equalsIgnoreCase("bet_remove")
-							|| s.equalsIgnoreCase("bet_exit")) {
+					if (NpcActionPreDispatch.isBaccaratAction(s)) {
 						CustomBaccarat.getInstance().npcAction(pc, s);
 						return;
 					}
 					// 3以上離場合無效
-					if ((difflocx > 3) || (difflocy > 3)) {
+					if (NpcActionPreDispatch.isTooFar(difflocx, difflocy)) {
 						return;
 					}
-					if (s.equalsIgnoreCase("bet_type_0") || s.equalsIgnoreCase("bet_type_1") || s.equalsIgnoreCase("bet_type_2") || s.equalsIgnoreCase("bet_type_3") || s.equalsIgnoreCase("bet_type_4")) {
+					if (NpcActionPreDispatch.isMahjongBetAction(s)) {
 						CustomTaiwanMahjong.get().npcAction(pc, objid, s);
 						return;
 					}
-					if (s.equalsIgnoreCase("cheat_0") || s.equalsIgnoreCase("cheat_1") || s.equalsIgnoreCase("cheat_2") || s.equalsIgnoreCase("cheat_3") || s.equalsIgnoreCase("cheat_4") || s.equalsIgnoreCase("cheat_5") || s.equalsIgnoreCase("cheat_6") || s.equalsIgnoreCase("cheat_7") || s.equalsIgnoreCase("cheat_8")) {
+					if (NpcActionPreDispatch.isMahjongCheatAction(s)) {
 						CustomTaiwanMahjong.get().cheatAction(pc, s);
 						return;
 					}
