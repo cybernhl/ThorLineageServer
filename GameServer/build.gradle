@@ -726,6 +726,12 @@ task runNpcTemplateRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcTemplateRefStateTest"
 }
+task runSkillUseSkillRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseSkillRefStateTest (skill template ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseSkillRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
