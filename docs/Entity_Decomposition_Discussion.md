@@ -922,7 +922,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   測試；無 code 變更）。本批一百零二～一百一十一輪：
   C_NPCAction 4,290 → 4,256、L1Character 2,384 → 2,360、
   L1NpcInstance 2,763 → 2,738、L1SkillUse 3,117 → 3,118、
-  L1ItemInstance 1,939 → 1,933，新增邊界測試 164 檢查。
+  L1ItemInstance 1,939 → 1,933，新增邊界測試 151 檢查。
   tag `0.d.p`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
