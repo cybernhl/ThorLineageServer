@@ -1296,6 +1296,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `8f1898a`，Build 50646457747（JDK 17/21，含新
   測試）／Smoke 50646461719 雙模式流程全串 success。
   tag `0.f.u`。
+- 第一百六十九輪（完成）：C_NPCAction 海賊島任務 npcId 群
+  → `NpcActionPirateQuest`。C_NPCAction 1,864 → 1,762 行。
+  NpcActionPirateQuestTest 13 邊界值 PASS。Commit
+  `cf7ce68`，Build 50646836567（JDK 17/21，含新
+  測試）／Smoke 50646841025 雙模式流程全串 success。
+  tag `0.f.v`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
