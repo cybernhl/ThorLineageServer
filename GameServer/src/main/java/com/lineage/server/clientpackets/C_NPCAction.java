@@ -482,87 +482,9 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (NpcActionTownMaster.isTownAction(s)) {
 				NpcActionTownMaster.handle(pc, obj, s, ctx);
 			}
-			// 
-			else if ((((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70534)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70556)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70572)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70631)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70663)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70761)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70788)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70806)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70830)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70876)) {
-				// （收入關報告）
-				if (s.equalsIgnoreCase("r")) {
-					if (obj instanceof L1NpcInstance) {
-						final int npcid = ((L1NpcInstance) obj)
-								.getNpcTemplate().get_npcId();
-						final int town_id = L1TownLocation
-								.getTownIdByNpcid(npcid);
-					}
-				}
-				// （稅率變更）
-				else if (s.equalsIgnoreCase("t")) {
-
-				}
-				// （報酬）
-				else if (s.equalsIgnoreCase("c")) {
-
-				}
-			}
-
-			// 治療師（歌島中：ＨＰ回復）
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 70512) {
-				// 治療受("fullheal"來？)
-				if (s.equalsIgnoreCase("0") || s.equalsIgnoreCase("fullheal")) {
-					final int hp = _random.nextInt(21) + 70;
-					pc.setCurrentHp(pc.getCurrentHp() + hp);
-
-					// 你覺得舒服多了訊息
-					pc.sendPackets(new S_PacketBoxHpMsg());
-					pc.sendPackets(new S_SkillSound(pc.getId(), 830));
-
-					pc.sendPackets(new S_HPUpdate(pc));
-					ctx.htmlid = ""; // 消
-				}
-			}
-			// 治療師（訓練場：HPMP回復）
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71037) {
-				if (s.equalsIgnoreCase("0")) {
-					pc.setCurrentHp(pc.getMaxHp());
-					pc.setCurrentMp(pc.getMaxMp());
-
-					// 你覺得舒服多了訊息
-					pc.sendPackets(new S_PacketBoxHpMsg());
-					pc.sendPackets(new S_SkillSound(pc.getId(), 830));
-
-					pc.sendPackets(new S_HPUpdate(pc));
-					pc.sendPackets(new S_MPUpdate(pc));
-				}
-			}
-			// 治療師（西部）
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71030) {
-				if (s.equalsIgnoreCase("fullheal")) {
-					if (pc.getInventory().checkItem(L1ItemId.ADENA, 5)) { // check
-						pc.getInventory().consumeItem(L1ItemId.ADENA, 5); // del
-						pc.setCurrentHp(pc.getMaxHp());
-						pc.setCurrentMp(pc.getMaxMp());
-
-						// 你覺得舒服多了訊息
-						pc.sendPackets(new S_PacketBoxHpMsg());
-						pc.sendPackets(new S_SkillSound(pc.getId(), 830));
-
-						pc.sendPackets(new S_HPUpdate(pc));
-						pc.sendPackets(new S_MPUpdate(pc));
-
-						if (pc.isInParty()) { // 中
-							pc.getParty().updateMiniHP(pc);
-						}
-					} else {
-						pc.sendPackets(new S_ServerMessage(337, "$4")); // 不足。
-					}
-				}
+			else if (NpcActionAdvisorHealer.isAdvisorHealerNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionAdvisorHealer.handle(pc, obj, s, ctx, _random);
 			}
 			// 師
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71002) {
