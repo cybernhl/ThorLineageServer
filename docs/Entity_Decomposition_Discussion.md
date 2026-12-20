@@ -1337,6 +1337,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `92550f2`，Build 50658105409（JDK 17/21，含新
   測試）／Smoke 50658109437 雙模式流程全串 success。
   tag `0.g.a`。
+- 第一百七十五輪（完成）：C_NPCAction 寶石細工師 Rumtis npcId 群
+  → `NpcActionRumtis`。C_NPCAction 1,129 → 978 行。
+  NpcActionRumtisTest 10 邊界值 PASS。Commit
+  `b98b185`，Build 50658857878（JDK 17/21，含新
+  測試）／Smoke 50658867269 雙模式流程全串 success。
+  tag `0.g.b`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
