@@ -714,6 +714,12 @@ task runNpcActionDimensionDoorTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionDimensionDoorTest"
 }
+task runSkillUseNpcRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseNpcRefStateTest (skill npc ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseNpcRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
