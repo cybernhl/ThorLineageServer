@@ -2212,24 +2212,24 @@ public class L1NpcInstance extends L1Character {
 		this._spawnState.setReSpawn(flag);
 	}
 
-	private int _lightSize; // ●  ０． １～１４．大
+	// NPC 顯示/行動零件（實體拆解第一百零六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcDisplayState _displayState = new NpcDisplayState();
 
 	public int getLightSize() {
-		return this._lightSize;
+		return this._displayState.getLightSize();
 	}
 
 	public void setLightSize(final int i) {
-		this._lightSize = i;
+		this._displayState.setLightSize(i);
 	}
 
-	private boolean _weaponBreaked; // 受到壞物類型魔法(降低攻擊力)
 
 	/**
 	 * 受到壞物類型魔法(降低攻擊力)
 	 * @return
 	 */
 	public boolean isWeaponBreaked() {
-		return this._weaponBreaked;
+		return this._displayState.isWeaponBreaked();
 	}
 
 	/**
@@ -2237,10 +2237,9 @@ public class L1NpcInstance extends L1Character {
 	 * @param flag
 	 */
 	public void setWeaponBreaked(final boolean flag) {
-		this._weaponBreaked = flag;
+		this._displayState.setWeaponBreaked(flag);
 	}
 
-	private int _hiddenStatus; // ● 地中潛、空飛狀態
 
     /**
      * 傳回遁地、空中狀態<br>
@@ -2249,7 +2248,7 @@ public class L1NpcInstance extends L1Character {
      * @return
      */
 	public int getHiddenStatus() {
-		return this._hiddenStatus;
+		return this._displayState.getHiddenStatus();
 	}
 
     /**
@@ -2259,18 +2258,17 @@ public class L1NpcInstance extends L1Character {
      *        2：空中<br>
      */
 	public void setHiddenStatus(final int i) {
-		this._hiddenStatus = i;
+		this._displayState.setHiddenStatus(i);
 	}
 
 	// 行動距離
-	private int _movementDistance = 0;
 
 	/**
 	 * 行動距離
 	 * @return
 	 */
 	public int getMovementDistance() {
-		return this._movementDistance;
+		return this._displayState.getMovementDistance();
 	}
 
 	/**
@@ -2278,18 +2276,17 @@ public class L1NpcInstance extends L1Character {
 	 * @param i
 	 */
 	public void setMovementDistance(final int i) {
-		this._movementDistance = i;
+		this._displayState.setMovementDistance(i);
 	}
 
 	// 表示用
-	private int _tempLawful = 0;
 
 	public int getTempLawful() {
-		return this._tempLawful;
+		return this._displayState.getTempLawful();
 	}
 
 	public void setTempLawful(final int i) {
-		this._tempLawful = i;
+		this._displayState.setTempLawful(i);
 	}
 
 	/**
