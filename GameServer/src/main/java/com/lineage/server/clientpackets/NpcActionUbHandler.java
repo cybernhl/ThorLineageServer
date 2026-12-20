@@ -8,6 +8,7 @@ import com.lineage.server.model.L1HauntedHouse;
 import com.lineage.server.model.L1Location;
 import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.L1UltimateBattle;
+import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.model.item.L1ItemId;
 import com.lineage.server.serverpackets.S_ServerMessage;
@@ -110,5 +111,54 @@ public final class NpcActionUbHandler {
 	public static String[] makeUbInfoStrings(final int npcId) {
 		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
 		return ub.makeUbInfoStrings();
+	}
+
+	/** 鬼屋 npcId（80085-80087）。 */
+	public static boolean isHauntedHouseNpc(final int npcId) {
+		return (npcId == 80085) || (npcId == 80086) || (npcId == 80087);
+	}
+
+	/** ent 分流：1=鬼屋、2=副管理人觀戰、0=UB 入場。 */
+	public static int entRoute(final int npcId) {
+		if (isHauntedHouseNpc(npcId)) {
+			return 1;
+		} else if ((npcId == 50038) || (npcId == 50042)
+				|| (npcId == 50029) || (npcId == 50019)
+				|| (npcId == 50062)) { // 副管理人の場合は観戦
+			return 2;
+		}
+		return 0;
+	}
+
+	public static void ent(final L1PcInstance pc,
+			final L1NpcInstance npc, final NpcActionContext ctx) {
+		watchUb(pc, 50038);
+		final int npcId = npc.getNpcId();
+		if (entRoute(npcId) == 1) {
+			ctx.htmlid = enterHauntedHouse(pc);
+		} else if (entRoute(npcId) == 2) {
+			ctx.htmlid = watchUb(pc, npcId);
+		} else {
+			ctx.htmlid = enterUb(pc, npcId);
+		}
+	}
+
+	public static void par(final L1PcInstance pc,
+			final L1NpcInstance npc, final NpcActionContext ctx) {
+		ctx.htmlid = enterUb(pc, npc.getNpcId());
+	}
+
+	public static void info(final L1NpcInstance npc,
+			final NpcActionContext ctx) {
+		final int npcId = npc.getNpcId();
+		if (isHauntedHouseNpc(npcId)) {
+		} else {
+			ctx.htmlid = "colos2";
+		}
+	}
+
+	public static void sco(final NpcActionContext ctx) {
+		ctx.htmldata = new String[10];
+		ctx.htmlid = "colos3";
 	}
 }
