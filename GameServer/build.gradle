@@ -678,6 +678,12 @@ task runNpcMiscStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcMiscStateTest"
 }
+task runSkillUseDamageStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseDamageStateTest (skill damage value boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseDamageStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
