@@ -454,97 +454,10 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionOrcInvestigation.handle(pc,
 						(L1NpcInstance) obj, s, ctx);
 			}
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71078) {
-				// 「入」
-				if (s.equalsIgnoreCase("teleportURL")) {
-					ctx.htmlid = "usender2";
-				}
+			else if (NpcActionKarmaMeet.isMeetNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionKarmaMeet.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
-			// 治安團長
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71080) {
-				// 「私手伝」
-				if (s.equalsIgnoreCase("teleportURL")) {
-					ctx.htmlid = "amisoo2";
-				}
-			}
-			// 空間歪
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80048) {
-				// 「」
-				if (s.equalsIgnoreCase("2")) {
-					ctx.htmlid = ""; // 消
-				}
-			}
-			// 搖者
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80049) {
-				// 「意志迎入」
-				if (s.equalsIgnoreCase("1")) {
-					if (pc.getKarma() <= -10000000) {
-						pc.setKarma(1000000);
-						// 笑聲腦裡強打。
-						pc.sendPackets(new S_ServerMessage(1078));
-						ctx.htmlid = "betray13";
-					}
-				}
-			}
-			// 執政官
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80050) {
-				// 「私靈魂樣…」
-				if (s.equalsIgnoreCase("1")) {
-					ctx.htmlid = "meet105";
-				}
-				// 「私靈魂樣忠誠誓…」
-				else if (s.equalsIgnoreCase("2")) {
-					if (pc.getInventory().checkItem(40718)) { // 欠片
-						ctx.htmlid = "meet106";
-					} else {
-						ctx.htmlid = "meet110";
-					}
-				}
-				// 「欠片1個捧」
-				else if (s.equalsIgnoreCase("a")) {
-					if (pc.getInventory().consumeItem(40718, 1)) {
-						pc.addKarma((int) (-100 * ConfigRate.RATE_KARMA));
-						// 姿近感。
-						pc.sendPackets(new S_ServerMessage(1079));
-						ctx.htmlid = "meet107";
-					} else {
-						ctx.htmlid = "meet104";
-					}
-				}
-				// 「欠片10個捧」
-				else if (s.equalsIgnoreCase("b")) {
-					if (pc.getInventory().consumeItem(40718, 10)) {
-						pc.addKarma((int) (-1000 * ConfigRate.RATE_KARMA));
-						// 姿近感。
-						pc.sendPackets(new S_ServerMessage(1079));
-						ctx.htmlid = "meet108";
-					} else {
-						ctx.htmlid = "meet104";
-					}
-				}
-				// 「欠片100個捧」
-				else if (s.equalsIgnoreCase("c")) {
-					if (pc.getInventory().consumeItem(40718, 100)) {
-						pc.addKarma((int) (-10000 * ConfigRate.RATE_KARMA));
-						// 姿近感。
-						pc.sendPackets(new S_ServerMessage(1079));
-						ctx.htmlid = "meet109";
-					} else {
-						ctx.htmlid = "meet104";
-					}
-				}
-				// 「樣會」
-				else if (s.equalsIgnoreCase("d")) {
-					if (pc.getInventory().checkItem(40615) // 影神殿2階鍵
-							|| pc.getInventory().checkItem(40616)) { // 影神殿3階鍵
-						ctx.htmlid = "";
-					} else {
-						L1Teleport.teleport(pc, 32683, 32895, (short) 608, 5,
-								true);
-					}
-				}
-			}
-			// 軍師
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80052) {
 				// 私力・・・
 				if (s.equalsIgnoreCase("a")) {
