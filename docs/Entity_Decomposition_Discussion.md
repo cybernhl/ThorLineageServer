@@ -1219,6 +1219,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Maven 429 重觸發後雙綠。Commit `c536e05`＋`047040f`，
   Build 50637771390（JDK 17/21，含新測試）／Smoke
   50637775441 雙模式流程全串 success。tag `0.f.i`。
+- 第一百五十七輪（完成）：C_NPCAction 調查團 npcId 群
+  → `NpcActionOrcInvestigation`。C_NPCAction
+  2,747 → 2,631 行。NpcActionOrcInvestigationTest 14
+  邊界值 PASS。Commit `693b1c3`，Build 50638097395
+  （JDK 17/21，含新測試）／Smoke 50638101085 雙模式
+  流程全串 success。tag `0.f.j`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
