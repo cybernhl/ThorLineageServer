@@ -936,6 +936,12 @@ task runNpcActionUbEntRouteTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionUbEntRouteTest"
 }
+task runNpcActionHasteMorphTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionHasteMorphTest (nbmorph mapping boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionHasteMorphTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

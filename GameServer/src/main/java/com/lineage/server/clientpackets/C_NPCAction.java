@@ -442,46 +442,13 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionUbHandler.sco(ctx);
 			}
 
-			else if (s.equalsIgnoreCase("haste")) { // 師
-				final L1NpcInstance l1npcinstance = (L1NpcInstance) obj;
-				final int npcid = l1npcinstance.getNpcTemplate().get_npcId();
-				if (npcid == 70514) {
-					pc.sendPackets(new S_ServerMessage(183));
-					pc.sendPackets(new S_SkillHaste(pc.getId(), 1, 1600));
-					pc.broadcastPacketAll(new S_SkillHaste(pc.getId(), 1, 0));
-					pc.sendPacketsX8(new S_SkillSound(pc.getId(), 755));
-					pc.setMoveSpeed(1);
-					pc.setSkillEffect(STATUS_HASTE, 1600 * 1000);
-					ctx.htmlid = ""; // 消
-				}
+			else if (s.equalsIgnoreCase("haste")) { // 加速師
+				NpcActionHasteMorph.haste(pc, (L1NpcInstance) obj, ctx);
 			}
 			// 變身專門家
-			else if (s.equalsIgnoreCase("skeleton nbmorph")) {
-				NpcActionPolyHandler.poly(client, 2374);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("lycanthrope nbmorph")) {
-				NpcActionPolyHandler.poly(client, 3874);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("shelob nbmorph")) {
-				NpcActionPolyHandler.poly(client, 95);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("ghoul nbmorph")) {
-				NpcActionPolyHandler.poly(client, 3873);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("ghast nbmorph")) {
-				NpcActionPolyHandler.poly(client, 3875);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("atuba orc nbmorph")) {
-				NpcActionPolyHandler.poly(client, 3868);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("skeleton axeman nbmorph")) {
-				NpcActionPolyHandler.poly(client, 2376);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("troll nbmorph")) {
-				NpcActionPolyHandler.poly(client, 3878);
-				ctx.htmlid = ""; // 消
+			else if (NpcActionHasteMorph.morphPolyId(s) != -1) {
+				NpcActionHasteMorph.morph(client, s, ctx);
 			}
-			// 長老 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71038) {
 				// 「手紙受取」
 				if (s.equalsIgnoreCase("A")) {
