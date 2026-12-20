@@ -1717,7 +1717,7 @@ public class C_NPCAction extends ClientBasePacket {
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80060)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80061)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80062)) {
-				ctx.htmlid = this.talkToDimensionDoor(pc, (L1NpcInstance) obj, s);
+				ctx.htmlid = NpcActionDimensionDoor.talk(pc, (L1NpcInstance) obj, s);
 			}
 
 			// 最近物價
@@ -3866,85 +3866,6 @@ public class C_NPCAction extends ClientBasePacket {
 		return ub.makeUbInfoStrings();
 	}
 
-	private String talkToDimensionDoor(final L1PcInstance pc,
-			final L1NpcInstance npc, final String s) {
-		String htmlid = "";
-		int protectionId = 0;
-		int sealId = 0;
-		int locX = 0;
-		int locY = 0;
-		short mapId = 0;
-		if (npc.getNpcTemplate().get_npcId() == 80059) { // 次元扉(土)
-			protectionId = 40909;
-			sealId = 40913;
-			locX = 32773;
-			locY = 32835;
-			mapId = 607;
-		} else if (npc.getNpcTemplate().get_npcId() == 80060) { // 次元扉(風)
-			protectionId = 40912;
-			sealId = 40916;
-			locX = 32757;
-			locY = 32842;
-			mapId = 606;
-		} else if (npc.getNpcTemplate().get_npcId() == 80061) { // 次元扉(水)
-			protectionId = 40910;
-			sealId = 40914;
-			locX = 32830;
-			locY = 32822;
-			mapId = 604;
-		} else if (npc.getNpcTemplate().get_npcId() == 80062) { // 次元扉(火)
-			protectionId = 40911;
-			sealId = 40915;
-			locX = 32835;
-			locY = 32822;
-			mapId = 605;
-		}
-
-		// 「中入」「元素支配者近」「通行證使」「通過」
-		if (s.equalsIgnoreCase("a")) {
-			L1Teleport.teleport(pc, locX, locY, mapId, 5, true);
-			htmlid = "";
-		}
-		// 「繪突出部分取除」
-		else if (s.equalsIgnoreCase("b")) {
-			final L1ItemInstance item = pc.getInventory().storeItem(
-					protectionId, 1);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			htmlid = "";
-		}
-		// 「通行證捨、地」
-		else if (s.equalsIgnoreCase("c")) {
-			htmlid = "wpass07";
-		}
-		// 「續」
-		else if (s.equalsIgnoreCase("d")) {
-			if (pc.getInventory().checkItem(sealId)) { // 地印章
-				final L1ItemInstance item = pc.getInventory()
-						.findItemId(sealId);
-				pc.getInventory().consumeItem(sealId, item.getCount());
-			}
-		}
-		// 「」「慌拾」
-		else if (s.equalsIgnoreCase("e")) {
-			htmlid = "";
-		}
-		// 「消」
-		else if (s.equalsIgnoreCase("f")) {
-			if (pc.getInventory().checkItem(protectionId)) { // 地通行證
-				pc.getInventory().consumeItem(protectionId, 1);
-			}
-			if (pc.getInventory().checkItem(sealId)) { // 地印章
-				final L1ItemInstance item = pc.getInventory()
-						.findItemId(sealId);
-				pc.getInventory().consumeItem(sealId, item.getCount());
-			}
-			htmlid = "";
-		}
-		return htmlid;
-	}
 
 	private void getBloodCrystalByKarma(final L1PcInstance pc,
 			final L1NpcInstance npc, final String s) {
