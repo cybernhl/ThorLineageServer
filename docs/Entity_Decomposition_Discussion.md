@@ -1319,6 +1319,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   133 檢查；166 首跑 JDK17 紅空 commit 重觸發，
   167–171 首跑皆雙綠。NPC 對話副作用仍未覆蓋
   （Smoke 不觸發）。
+- 第一百七十二輪（完成）：C_NPCAction Arum/騎馬團頭盔 npcId 群
+  → `NpcActionArumHelmet`。C_NPCAction 1,568 → 1,526 行。
+  NpcActionArumHelmetTest 8 邊界值 PASS。Commit
+  `d44210c`，Build 50656297165（JDK 17/21，含新
+  測試）／Smoke 50656308275 雙模式流程全串 success。
+  tag `0.f.y`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
