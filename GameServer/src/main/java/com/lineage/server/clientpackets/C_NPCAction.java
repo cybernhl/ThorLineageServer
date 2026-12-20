@@ -689,11 +689,11 @@ public class C_NPCAction extends ClientBasePacket {
 				}
 			} else if (s.equalsIgnoreCase("openigate")) { //  / 城門開
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				this.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), true);
+				NpcActionCastleGate.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), true);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("closeigate")) { //  / 城門閉
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				this.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), false);
+				NpcActionCastleGate.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), false);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("askwartime")) { // 近衛兵 /
 															// 次攻城戰時間
@@ -3395,106 +3395,6 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-
-	private void openCloseGate(final L1PcInstance pc, final int keeperId,
-			final boolean isOpen) {
-		boolean isNowWar = false;
-		int pcCastleId = 0;
-		if (pc.getClanid() != 0) {
-			final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-			if (clan != null) {
-				pcCastleId = clan.getCastleId();
-			}
-		}
-		if ((keeperId == 70656) || (keeperId == 70549) || (keeperId == 70985)) { // 城
-			if (this.isExistDefenseClan(L1CastleLocation.KENT_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.KENT_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.KENT_CASTLE_ID);
-		} else if (keeperId == 70600) { // OT
-			if (this.isExistDefenseClan(L1CastleLocation.OT_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.OT_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.OT_CASTLE_ID);
-		} else if ((keeperId == 70778) || (keeperId == 70987)
-				|| (keeperId == 70687)) { // WW城
-			if (this.isExistDefenseClan(L1CastleLocation.WW_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.WW_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.WW_CASTLE_ID);
-		} else if ((keeperId == 70817) || (keeperId == 70800)
-				|| (keeperId == 70988) || (keeperId == 70990)
-				|| (keeperId == 70989) || (keeperId == 70991)) { // 城
-			if (this.isExistDefenseClan(L1CastleLocation.GIRAN_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.GIRAN_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.GIRAN_CASTLE_ID);
-		} else if ((keeperId == 70863) || (keeperId == 70992)
-				|| (keeperId == 70862)) { // 城
-			if (this.isExistDefenseClan(L1CastleLocation.HEINE_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.HEINE_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.HEINE_CASTLE_ID);
-		} else if ((keeperId == 70995) || (keeperId == 70994)
-				|| (keeperId == 70993)) { // 城
-			if (this.isExistDefenseClan(L1CastleLocation.DOWA_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.DOWA_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.DOWA_CASTLE_ID);
-		} else if (keeperId == 70996) { // 城
-			if (this.isExistDefenseClan(L1CastleLocation.ADEN_CASTLE_ID)) {
-				if (pcCastleId != L1CastleLocation.ADEN_CASTLE_ID) {
-					return;
-				}
-			}
-			isNowWar = ServerWarExecutor.get().isNowWar(
-					L1CastleLocation.ADEN_CASTLE_ID);
-		}
-
-		for (final L1DoorInstance door : DoorSpawnTable.get().getDoorList()) {
-			if (door.getKeeperId() == keeperId) {
-				if (isNowWar && (door.getMaxHp() > 1)) { // 戰爭中城門開閉不可
-				} else {
-					if (isOpen) { // 開
-						door.open();
-					} else { // 閉
-						door.close();
-					}
-				}
-			}
-		}
-	}
-
-	private boolean isExistDefenseClan(final int castleId) {
-		boolean isExistDefenseClan = false;
-		final Collection<L1Clan> allClans = WorldClan.get().getAllClans();
-		for (final Iterator<L1Clan> iter = allClans.iterator(); iter.hasNext();) {
-			final L1Clan clan = iter.next();
-			if (castleId == clan.getCastleId()) {
-				isExistDefenseClan = true;
-				break;
-			}
-		}
-		return isExistDefenseClan;
-	}
 
 	private void expelOtherClan(final L1PcInstance clanPc, final int keeperId) {
 		int houseId = 0;
