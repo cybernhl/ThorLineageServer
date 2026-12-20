@@ -910,6 +910,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   ItemCoreStateTest 18 邊界值 PASS。Commit `deb4a91`，
   Build 50574116236（JDK 17/21，含新測試）／
   Smoke 50574119815 雙模式流程全串 success。tag `0.d.n`。
+- 第一百一十輪（完成）：C_NPCAction context 化首輪
+  → `NpcActionContext`。C_NPCAction 4,262 → 4,256 行。
+  NpcActionContextTest 16 邊界值 PASS；反向代換 diff
+  逐字等價。Commit `c1fb2f6`，
+  Build 50574631116（JDK 17/21，含新測試）／
+  Smoke 50574634139 雙模式流程全串 success。tag `0.d.o`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
