@@ -138,51 +138,9 @@ public class C_NPCAction extends ClientBasePacket {
 					CustomTaiwanMahjong.get().cheatAction(pc, s);
 					return;
 				}
-				/** 顯示可製造的物品列表 */
-				if (s.equalsIgnoreCase("request craft")) {
-					NpcActionCraftList.showCraftList(pc, npcObj);
-					// pc.sendPackets(new S_ServerMessage("測試"));
+				if (NpcActionCraftDispatch.handle(pc, npcObj, s, s2, true)) {
 					return;
 				}
-				/** END */
-
-				/** 顯示條件清單 */
-				String craftkey = npctemp.get_npcId() + s;// 製造命令
-				L1Blend ItemBlend = L1BlendTable.getInstance().getTemplate(
-						craftkey);
-				if (ItemBlend != null) {
-					ItemBlend.ShowCraftHtml(pc, npcObj, ItemBlend);// 顯示條件清單
-					pc.set_craftkey(craftkey);// 暫存製造命令
-					return;
-				}
-				/** END */
-
-				/** 確認或取消製造道具 */
-				String craftkey2 = pc.get_craftkey();// 取回製造命令
-				L1Blend ItemBlend2 = L1BlendTable.getInstance()
-						.getTemplate(craftkey2);
-				if (ItemBlend2 != null) {
-					if (s.equalsIgnoreCase("confirm craft")) {// 確認製造道具
-						ItemBlend2.CheckCraftItem(pc, npcObj, ItemBlend2, 1,
-								false);
-						return;
-					} else if (s.equalsIgnoreCase("cancel craft")) {// 取消製造道具
-						pc.sendPackets(new S_CloseList(pc.getId()));
-						pc.set_craftkey(null);// 清空製造命令
-						return;
-					}
-				}
-				/** END */
-				if (npcObj.ACTION != null) {
-					if (s2 != null && s2.length() > 0) {
-						npcObj.ACTION.action(pc, npcObj, s + "," + s2, 0);
-						return;
-					}
-					npcObj.ACTION.action(pc, npcObj, s, 0);
-					return;
-				}
-				npcObj.onFinalAction(pc, s);
-				return;
 			}
 			if (obj == null) {
 				_log.error("該OBJID編號的 NPC已經不存在世界中: " + objid);
@@ -231,50 +189,9 @@ public class C_NPCAction extends ClientBasePacket {
 						CustomTaiwanMahjong.get().cheatAction(pc, s);
 						return;
 					}
-					/** 顯示可製造的物品列表 */
-					if (s.equalsIgnoreCase("request craft")) {
-						NpcActionCraftList.showCraftList(pc, npc);
-						// pc.sendPackets(new S_ServerMessage("測試"));
+					if (NpcActionCraftDispatch.handle(pc, npc, s, s2, false)) {
 						return;
 					}
-					/** END */
-
-					/** 顯示條件清單 */
-					String craftkey = npctemp.get_npcId() + s;// 製造命令
-					L1Blend ItemBlend = L1BlendTable.getInstance().getTemplate(
-							craftkey);
-					if (ItemBlend != null) {
-						ItemBlend.ShowCraftHtml(pc, npc, ItemBlend);// 顯示條件清單
-						pc.set_craftkey(craftkey);// 暫存製造命令
-						return;
-					}
-					/** END */
-
-					/** 確認或取消製造道具 */
-					String craftkey2 = pc.get_craftkey();// 取回製造命令
-					L1Blend ItemBlend2 = L1BlendTable.getInstance()
-							.getTemplate(craftkey2);
-					if (ItemBlend2 != null) {
-						if (s.equalsIgnoreCase("confirm craft")) {// 確認製造道具
-							ItemBlend2.CheckCraftItem(pc, npc, ItemBlend2, 1,
-									false);
-							return;
-						} else if (s.equalsIgnoreCase("cancel craft")) {// 取消製造道具
-							pc.sendPackets(new S_CloseList(pc.getId()));
-							pc.set_craftkey(null);// 清空製造命令
-							return;
-						}
-					}
-					/** END */
-					if (npc.ACTION != null) {
-						if (s2 != null && s2.length() > 0) {
-							npc.ACTION.action(pc, npc, s + "," + s2, 0);
-							return;
-						}
-						npc.ACTION.action(pc, npc, s, 0);
-						return;
-					}
-					npc.onFinalAction(pc, s);
 				}
 
 				// 命令來自於PC
