@@ -699,40 +699,40 @@ public class C_NPCAction extends ClientBasePacket {
 															// 次攻城戰時間
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				if (npc.getNpcTemplate().get_npcId() == 60514) { // 城近衛兵
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.KENT_CASTLE_ID);
 					ctx.htmlid = "ktguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 60560) { // 近衛兵
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.OT_CASTLE_ID);
 					ctx.htmlid = "orcguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 60552) { // 城近衛兵
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.WW_CASTLE_ID);
 					ctx.htmlid = "wdguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60524) || // 街入口近衛兵(弓)
 						(npc.getNpcTemplate().get_npcId() == 60525) || // 街入口近衛兵
 						(npc.getNpcTemplate().get_npcId() == 60529)) { // 城近衛兵
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.GIRAN_CASTLE_ID);
 					ctx.htmlid = "grguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 70857) { // 城
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.HEINE_CASTLE_ID);
 					ctx.htmlid = "heguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60530) || // 城
 						(npc.getNpcTemplate().get_npcId() == 60531)) {
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.DOWA_CASTLE_ID);
 					ctx.htmlid = "dcguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60533) || // 城
 																			// 
 						(npc.getNpcTemplate().get_npcId() == 60534)) {
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.ADEN_CASTLE_ID);
 					ctx.htmlid = "adguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 81156) { // 偵察兵（要塞）
-					ctx.htmldata = this
+					ctx.htmldata = NpcActionWarTime
 							.makeWarTimeStrings(L1CastleLocation.DIAD_CASTLE_ID);
 					ctx.htmlid = "dfguard3";
 				}
@@ -3389,26 +3389,6 @@ public class C_NPCAction extends ClientBasePacket {
 	 * (!L1PetMatch.getInstance().enterPetMatch(pc, objid2)) { // 1182 遊戲已經開始了
 	 * pc.sendPackets(new S_ServerMessage(1182)); } return ""; }
 	 */
-
-
-
-
-
-
-
-	private String[] makeWarTimeStrings(final int castleId) {
-		final L1Castle castle = CastleReading.get().getCastleTable(castleId);
-		if (castle == null) {
-			return null;
-		}
-		return NpcActionWarTime.formatWarTimeStrings(castleId,
-				castle.getWarTime());
-	}
-
-
-
-
-
 
 
 
