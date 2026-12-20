@@ -80,7 +80,8 @@ public class L1NpcInstance extends L1Character {
 
 	private static final Random _random = new Random();
 
-	private L1Npc _npcTemplate;
+	// NPC 模板參照零件（實體拆解第一百一十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcTemplateRefState _templateRefState = new NpcTemplateRefState();
 
 	// NPC 出生零件（實體拆解第八十五輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final NpcSpawnState _spawnState = new NpcSpawnState();
@@ -951,7 +952,7 @@ public class L1NpcInstance extends L1Character {
 		int[] createitem = null;
 		int[] createcount = null;
 
-		if (this._npcTemplate.get_npcId() == 45032) { // 
+		if (this._templateRefState.getNpcTemplate().get_npcId() == 45032) { // 
 			// 刀身
 			if ((this.getExp() != 0) && !this._inventory.checkItem(20)) {
 				materials = new int[] { 40508, 40521, 40045 };
@@ -1032,9 +1033,9 @@ public class L1NpcInstance extends L1Character {
 				}
 			}
 
-		} else if ((this._npcTemplate.get_npcId() == 45166 // 
+		} else if ((this._templateRefState.getNpcTemplate().get_npcId() == 45166 // 
 		)
-		|| (this._npcTemplate.get_npcId() == 45167)) {
+		|| (this._templateRefState.getNpcTemplate().get_npcId() == 45167)) {
 			// 種
 			if ((this.getExp() != 0) && !this._inventory.checkItem(40726)) {
 				materials = new int[] { 40725 };
@@ -1231,7 +1232,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param template
 	 */
 	public void setting_template(final L1Npc template) {
-		this._npcTemplate = template;
+		this._templateRefState.setNpcTemplate(template);
 		int randomlevel = 0;
 		double rate = 0;
 		double diff = 0;
@@ -1554,11 +1555,11 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	public L1Npc getNpcTemplate() {
-		return this._npcTemplate;
+		return this._templateRefState.getNpcTemplate();
 	}
 
 	public int getNpcId() {
-		return this._npcTemplate.get_npcId();
+		return this._templateRefState.getNpcTemplate().get_npcId();
 	}
 
 	public void setPetcost(final int i) {
