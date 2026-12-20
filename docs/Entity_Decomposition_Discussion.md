@@ -1011,6 +1011,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   連動留呼叫端、零件不強制同步。Commit `d744ef6`，
   Build 50615562644（JDK 17/21，含新測試）／
   Smoke 50615566373 雙模式流程全串 success。tag `0.e.c`。
+- 第一百二十五輪（完成）：L1SkillUse 目標參照組
+  → `SkillUseTargetRefState`。L1SkillUse 3,113 → 3,112 行。
+  SkillUseTargetRefStateTest 13 邊界值 PASS；targetList
+  注入時機與清單本體回傳保留。Commit `cc0b1ed`，
+  Build 50616060398（JDK 17/21，含新測試）／
+  Smoke 50616063183 雙模式流程全串 success。tag `0.e.d`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
