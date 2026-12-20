@@ -27,6 +27,7 @@ import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
+import com.lineage.server.model.ItemUseState;
 import com.lineage.server.model.L1EquipmentTimer;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.L1PcInventory;
@@ -660,9 +661,9 @@ public class L1ItemInstance extends L1Object {
 				}
 			}
 		}
-		if (_time != null) {
+		if (this._useState.getTime() != null) {
 			final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-			name.append("[" + sdf.format(_time) + "]"); // 使用期限
+			name.append("[" + sdf.format(this._useState.getTime()) + "]"); // 使用期限
 		}
 		if (getCanAbilityType() == 1) {
 			name.append("[潛力:未鑑定]");
@@ -1254,7 +1255,7 @@ public class L1ItemInstance extends L1Object {
 		}
 		setAcByMagic(3);
 		_pc = pc;
-		_char_objid = _pc.getId();
+		this._useState.setCharObjid(_pc.getId());
 
 		_timer = new EnchantTimer();
 		(new Timer()).schedule(_timer, skillTime);
@@ -1304,7 +1305,7 @@ public class L1ItemInstance extends L1Object {
 		}
 
 		_pc = pc;
-		_char_objid = _pc.getId();
+		this._useState.setCharObjid(_pc.getId());
 		
 		_timer = new EnchantTimer();
 		(new Timer()).schedule(_timer, skillTime);
@@ -1345,14 +1346,15 @@ public class L1ItemInstance extends L1Object {
 		}
 	}
 
-	private boolean _isNowLighting = false;
+	// 物品使用狀態零件（實體拆解第一百二十一輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemUseState _useState = new ItemUseState();
 
 	public boolean isNowLighting() {
-		return _isNowLighting;
+		return this._useState.isNowLighting();
 	}
 
 	public void setNowLighting(final boolean flag) {
-		_isNowLighting = flag;
+		this._useState.setNowLighting(flag);
 	}
 	
 	/**
@@ -1370,15 +1372,13 @@ public class L1ItemInstance extends L1Object {
 	public void set_isEquippedTemp(final boolean isEquippedTemp) {
 		this._coreState.setEquippedTemp(isEquippedTemp);
 	}
-
-	private boolean _isMatch = false;
 	
 	/**
 	 * 完成套裝
 	 * @param isMatch
 	 */
 	public void setIsMatch(final boolean isMatch) {
-		_isMatch = isMatch;
+		this._useState.setMatch(isMatch);
 	}
 	
 	/**
@@ -1386,18 +1386,15 @@ public class L1ItemInstance extends L1Object {
 	 * @return true:完成套裝 false:未完成套裝
 	 */
 	public boolean isMatch() {
-		return _isMatch;
+		return this._useState.isMatch();
 	}
-
-	// 物品使用者OBJID
-	private int _char_objid = -1;
 	
 	/**
 	 * 設置物品使用者OBJID
 	 * @param char_objid
 	 */
 	public void set_char_objid(int char_objid) {
-		_char_objid = char_objid;
+		this._useState.setCharObjid(char_objid);
 	}
 	
 	/**
@@ -1405,18 +1402,15 @@ public class L1ItemInstance extends L1Object {
 	 * @return _skilltime
 	 */
 	public int get_char_objid() {
-		return _char_objid;
+		return this._useState.getCharObjid();
 	}
-
-	// 物品使用期限結束時間
-	private Timestamp _time = null;
 	
 	/**
 	 * 設置物品使用期限結束時間
 	 * @param time
 	 */
 	public void set_time(Timestamp time) {
-		_time = time;
+		this._useState.setTime(time);
 	}
 	
 	/**
@@ -1424,7 +1418,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return _skilltime
 	 */
 	public Timestamp get_time() {
-		return _time;
+		return this._useState.getTime();
 	}
 
 	public boolean isRunning() {
