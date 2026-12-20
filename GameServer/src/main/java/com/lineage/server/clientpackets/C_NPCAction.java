@@ -322,33 +322,7 @@ public class C_NPCAction extends ClientBasePacket {
 					return;
 				}
 			} else if (s.equalsIgnoreCase("get")) {
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				final int npcId = npc.getNpcTemplate().get_npcId();
-				//  or 
-				if ((npcId == 600007) // 庫伯--油布斗篷
-						|| (npcId == 70796)) {
-					final L1ItemInstance item = pc.getInventory().storeItem(
-							810005, 1); // 油布斗篷
-					final String npcName = npc.getNpcTemplate().get_name();
-					final String itemName = item.getItem().getNameId();
-					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					pc.getQuest().set_end(L1PcQuest.QUEST_OILSKINMANT);
-					ctx.htmlid = ""; // 消
-				}
-				// ：報酬
-				else if ((npcId == 70528) || (npcId == 70546)
-						|| (npcId == 70567) || (npcId == 70594)
-						|| (npcId == 70654) || (npcId == 70748)
-						|| (npcId == 70774) || (npcId == 70799)
-						|| (npcId == 70815) || (npcId == 70860)) {
-
-					if (pc.getHomeTownId() > 0) {
-
-					} else {
-
-					}
-				}
-
+				NpcActionGetReward.get(pc, (L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("room")) { // 租房間
 				NpcActionInnRent.room(pc, (L1NpcInstance) obj, ctx);
 			} else if (s.equalsIgnoreCase("hall") && (obj instanceof L1MerchantInstance)) { // 租會議廳
