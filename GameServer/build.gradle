@@ -756,6 +756,12 @@ task runNpcActionKarmaCrystalTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionKarmaCrystalTest"
 }
+task runSkillUseUserRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseUserRefStateTest (skill user/player ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseUserRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
