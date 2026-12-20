@@ -21,6 +21,7 @@ import com.lineage.data.event.GemItemSet;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.ItemAttachState;
+import com.lineage.server.model.ItemCoreState;
 import com.lineage.server.model.ItemDurabilityChargeState;
 import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemMagicModifierState;
@@ -48,34 +49,28 @@ public class L1ItemInstance extends L1Object {
 
 	private static final long serialVersionUID = 1L;
 
-	private long _count;
+	// 物品核心零件（實體拆解第一百零九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemCoreState _coreState = new ItemCoreState();
 
-	private int _itemId;
 
-	private boolean _isEquipped = false;
 
-	private boolean _isEquippedTemp = false;
 
 	// 物品強化零件（實體拆解第八十六輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final ItemEnchantState _enchantState = new ItemEnchantState();
 
-	private boolean _isIdentified = false;
 
 	// 物品耐久/次數零件（實體拆解第九十五輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final ItemDurabilityChargeState _durabilityChargeState = new ItemDurabilityChargeState();
 
-	private int _lastWeight;
 
 	private boolean _isRunning = false;// 裝備強化時間軸
 
 
 
 
-	private String _gamno = null;
 
 	private L1Item _item;
 
-	private Timestamp _lastUsed = null;
 	
 	private final LastStatus _lastStatus = new LastStatus();
 
@@ -138,7 +133,6 @@ public class L1ItemInstance extends L1Object {
 		this._protectState.setProctectType(i);
 	}
 	public L1ItemInstance() {
-		_count = 1;
 	}
 
 	public L1ItemInstance(final L1Item item, final long count) {
@@ -163,7 +157,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return 確認濟true、未確認false。
 	 */
 	public boolean isIdentified() {
-		return _isIdentified;
+		return this._coreState.isIdentified();
 	}
 
 	/**
@@ -173,7 +167,7 @@ public class L1ItemInstance extends L1Object {
 	 *            確認濟true、未確認false。
 	 */
 	public void setIdentified(final boolean identified) {
-		_isIdentified = identified;
+		this._coreState.setIdentified(identified);
 	}
 
 	/**
@@ -191,7 +185,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public long getCount() {
-		return _count;
+		return this._coreState.getCount();
 	}
 
 	/**
@@ -201,7 +195,7 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public void setCount(final long count) {
 		//System.out.println("數量設置:" + count);
-		_count = count;
+		this._coreState.setCount(count);
 	}
 
 	/**
@@ -209,7 +203,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public String getGamNo() {
-		return _gamno;
+		return this._coreState.getGamno();
 	}
 
 	/**
@@ -217,7 +211,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param gamno
 	 */
 	public void setGamNo(final String gamno) {
-		_gamno = gamno;
+		this._coreState.setGamno(gamno);
 	}
 
 	/**
@@ -226,7 +220,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return 已裝備true、未裝備false。
 	 */
 	public boolean isEquipped() {
-		return _isEquipped;
+		return this._coreState.isEquipped();
 	}
 
 	/**
@@ -235,7 +229,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param equipped 已裝備true、未裝備false。
 	 */
 	public void setEquipped(final boolean equipped) {
-		_isEquipped = equipped;
+		this._coreState.setEquipped(equipped);
 	}
 
 	public L1Item getItem() {
@@ -244,15 +238,15 @@ public class L1ItemInstance extends L1Object {
 
 	public void setItem(final L1Item item) {
 		_item = item;
-		_itemId = item.getItemId();
+		this._coreState.setItemId(item.getItemId());
 	}
 
 	public int getItemId() {
-		return _itemId;
+		return this._coreState.getItemId();
 	}
 
 	public void setItemId(final int itemId) {
-		_itemId = itemId;
+		this._coreState.setItemId(itemId);
 	}
 
 	/**
@@ -390,19 +384,19 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	public void setLastUsed(final Timestamp t) {
-		_lastUsed = t;
+		this._coreState.setLastUsed(t);
 	}
 
 	public Timestamp getLastUsed() {
-		return _lastUsed;
+		return this._coreState.getLastUsed();
 	}
 
 	public int getLastWeight() {
-		return _lastWeight;
+		return this._coreState.getLastWeight();
 	}
 
 	public void setLastWeight(final int weight) {
-		_lastWeight = weight;
+		this._coreState.setLastWeight(weight);
 	}
 
 	/**
@@ -874,7 +868,7 @@ public class L1ItemInstance extends L1Object {
 	 * 範例: +6 匕首 (揮舞)
 	 */
 	public String getViewName() {
-		return getNumberedViewName(_count);
+		return getNumberedViewName(this._coreState.getCount());
 	}
 
 	/**
@@ -882,7 +876,7 @@ public class L1ItemInstance extends L1Object {
 	 * 範例:強力治癒藥水(50) / +6 匕首
 	 */
 	public String getLogName() {
-		return getNumberedName(_count, true);
+		return getNumberedName(this._coreState.getCount(), true);
 	}
 	
 	/**
@@ -1365,7 +1359,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public boolean isEquippedTemp() {
-		return _isEquippedTemp;
+		return this._coreState.isEquippedTemp();
 	}
 
 	/**
@@ -1373,7 +1367,7 @@ public class L1ItemInstance extends L1Object {
 	 * @param isEquippedTemp
 	 */
 	public void set_isEquippedTemp(final boolean isEquippedTemp) {
-		_isEquippedTemp = isEquippedTemp;
+		this._coreState.setEquippedTemp(isEquippedTemp);
 	}
 
 	private boolean _isMatch = false;
