@@ -92,7 +92,8 @@ public class L1NpcInstance extends L1Character {
 	public L1MobSkillUse _mobSkill;// 技能
 
 	// 對像初發見。（用）
-	private boolean firstFound = true;
+	// NPC 雜項零件（實體拆解第一百零七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final NpcMiscState _miscState = new NpcMiscState();
 
 	// NPC 隨機移動零件（實體拆解第九十四輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final NpcRandomMoveState _randomMoveState = new NpcRandomMoveState();
@@ -129,22 +130,20 @@ public class L1NpcInstance extends L1Character {
 	
 	protected boolean ISASCAPE = false;// 脫逃
 
-	private int shop_obj_id = -1;
 
-	private int glanceError = 0;
 
 	// ■■■■■■■■■■■■■ ＡＩ關連 ■■■■■■■■■■■
 
 	public void addGlaneError() {
-		this.glanceError++;
+		this._miscState.addGlanceError();
 	}
 
 	public void clearGlaneError() {
-		this.glanceError = 0;
+		this._miscState.clearGlanceError();
 	}
 
 	public final int getGlanceError() {
-		return this.glanceError = 0;
+		return this._miscState.getGlanceError();
 	}
 
 
@@ -169,11 +168,11 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	public final void setShopObjectId(final int shop_obj_id) {
-		this.shop_obj_id = shop_obj_id;
+		this._miscState.setShopObjId(shop_obj_id);
 	}
 	
 	public final int getShopObjectId() {
-		return this.shop_obj_id;
+		return this._miscState.getShopObjId();
 	}
 
 	/**
@@ -441,10 +440,10 @@ public class L1NpcInstance extends L1Character {
 			if (getPassispeed() > 0) {
 				// 移動
 				final int distance = getLocation().getTileDistance(target.getLocation());
-				if (firstFound == true) {
+				if (this._miscState.isFirstFound() == true) {
 					if (getNpcTemplate().is_teleport() &&  (distance > 3) && (distance < DISTANCE)) {
 						if (nearTeleport(target.getX(), target.getY()) == true) {
-							firstFound = false;
+							this._miscState.setFirstFound(false);
 							return;
 						}
 					}
@@ -1179,7 +1178,6 @@ public class L1NpcInstance extends L1Character {
 		return true;
 	}
 
-	private boolean _mprRunning = false;// MP自然回復
 
 	/**
 	 * MP自然回復
@@ -1191,8 +1189,8 @@ public class L1NpcInstance extends L1Character {
 		if (this.getCurrentHp() <= 0) {
 			return;
 		}
-		if (!this._mprRunning) {
-			this._mprRunning = true;
+		if (!this._miscState.isMprRunning()) {
+			this._miscState.setMprRunning(true);
 		}
 	}
 
@@ -1201,15 +1199,15 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public final boolean isMpRegenerationX() {
-		return this._mprRunning;
+		return this._miscState.isMprRunning();
 	}
 
 	/**
 	 * 暫停MP回復
 	 */
 	public final void stopMpRegeneration() {
-		if (this._mprRunning) {
-			this._mprRunning = false;
+		if (this._miscState.isMprRunning()) {
+			this._miscState.setMprRunning(false);
 		}
 	}
 
@@ -2399,7 +2397,6 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	// 已經被吸取的MP數量
-	private int _drainedMana = 0;
 	
 	/**
 	 * 被吸取MP
@@ -2407,15 +2404,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public int drainMana(final int drain) {
-		if (this._drainedMana >= 40) {
-			return 0;
-		}
-		int result = Math.min(drain, this.getCurrentMp());
-		if (this._drainedMana + result > 40) {
-			result = 40 - this._drainedMana;
-		}
-		this._drainedMana += result;
-		return result;
+		return this._miscState.drainMana(drain, this.getCurrentMp());
 	}
 
 	public boolean _destroyed = false; // 進行刪除
@@ -2447,14 +2436,13 @@ public class L1NpcInstance extends L1Character {
 	}
 
 	// 設置 NPC 動作暫停
-	private boolean _rest = false;
 
 	/**
 	 * 設置 NPC 動作暫停
 	 * @param rest
 	 */
 	public void setRest(final boolean rest) {
-		this._rest = rest;
+		this._miscState.setRest(rest);
 	}
 
 	/**
@@ -2462,17 +2450,16 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public boolean isRest() {
-		return this._rest;
+		return this._miscState.isRest();
 	}
 
-	private boolean _isResurrect = false;// 是復活過的
 
 	/**
 	 * 是復活過的
 	 * @return
 	 */
 	public boolean isResurrect() {
-		return this._isResurrect;
+		return this._miscState.isResurrect();
 	}
 
 	/**
@@ -2480,7 +2467,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param flag
 	 */
 	public void setResurrect(final boolean flag) {
-		this._isResurrect = flag;
+		this._miscState.setResurrect(flag);
 	}
 
 	/**
@@ -2504,8 +2491,8 @@ public class L1NpcInstance extends L1Character {
 		skill.handleCommands(null, CANCELLATION, this.getId(), this.getX(), this.getY(), 0, L1SkillUse.TYPE_LOGIN, this);
 		
 		// 移出死亡清單
-		if (_deadTimerTemp != -1) {
-			_deadTimerTemp = -1;
+		if (this._miscState.getDeadTimerTemp() != -1) {
+			this._miscState.setDeadTimerTemp(-1);
 		}
 	}
 	
@@ -2514,13 +2501,12 @@ public class L1NpcInstance extends L1Character {
 	 * @param deltime 刪除時間(秒)
 	 */
 	protected void startDeleteTimer(int deltime) {
-		if (_deadTimerTemp != -1) {
+		if (this._miscState.getDeadTimerTemp() != -1) {
 			return;
 		}
-		_deadTimerTemp = deltime;
+		this._miscState.setDeadTimerTemp(deltime);
 	}
 
-	private L1MobGroupInfo _mobGroupInfo = null;// NPC隊伍資訊
 
 	/**
 	 * 是否在隊伍中
@@ -2535,7 +2521,7 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public L1MobGroupInfo getMobGroupInfo() {
-		return this._mobGroupInfo;
+		return this._miscState.getMobGroupInfo();
 	}
 
 	/**
@@ -2543,17 +2529,16 @@ public class L1NpcInstance extends L1Character {
 	 * @param m
 	 */
 	public void setMobGroupInfo(final L1MobGroupInfo m) {
-		this._mobGroupInfo = m;
+		this._miscState.setMobGroupInfo(m);
 	}
 
-	private int _mobGroupId = 0;// NPC隊伍 隊長NPCID
 
 	/**
 	 * NPC隊伍 隊長NPCID
 	 * @return
 	 */
 	public int getMobGroupId() {
-		return this._mobGroupId;
+		return this._miscState.getMobGroupId();
 	}
 
 	/**
@@ -2561,7 +2546,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param i
 	 */
 	public void setMobGroupId(final int i) {
-		this._mobGroupId = i;
+		this._miscState.setMobGroupId(i);
 	}
 
 	/**
@@ -2617,34 +2602,31 @@ public class L1NpcInstance extends L1Character {
 	}
 	
 	 // 妖森NPC道具重置时间
- 	private boolean _isDropitems = false;
 
  	public boolean isDropitems() {
- 		return _isDropitems;
+ 		return this._miscState.isDropitems();
  	}
 
  	public void setDropItems(boolean i) {
- 		_isDropitems = i;
+ 		this._miscState.setDropitems(i);
  	}
 
- 	private boolean _forDropitems = false;
 
  	public boolean forDropitems() {
- 		return _forDropitems;
+ 		return this._miscState.isForDropitems();
  	}
 
  	public void giveDropItems(boolean i) {
- 		_forDropitems = i;
+ 		this._miscState.setForDropitems(i);
  	}
-	private int _bowActId = -1;// 攻擊動畫
 	
 	/**
 	 * 攻擊動畫
 	 * @return
 	 */
 	public int getBowActId() {
-		if (_bowActId != -1) {
-			return _bowActId;
+		if (this._miscState.getBowActId() != -1) {
+			return this._miscState.getBowActId();
 		}
 		return this.getNpcTemplate().getBowActId();
 	}
@@ -2654,18 +2636,17 @@ public class L1NpcInstance extends L1Character {
 	 * @param bowActId
 	 */
 	public void setBowActId(int bowActId) {
-		_bowActId = bowActId;
+		this._miscState.setBowActId(bowActId);
 	}
 	
-	private int _ranged = -1;// 攻擊距離
 	
 	/**
 	 * 攻擊距離
 	 * @return
 	 */
 	public int get_ranged() {
-		if (_ranged != -1) {
-			return _ranged;
+		if (this._miscState.getRanged() != -1) {
+			return this._miscState.getRanged();
 		}
 		return this.getNpcTemplate().get_ranged();
 	}
@@ -2675,7 +2656,7 @@ public class L1NpcInstance extends L1Character {
 	 * @param ranged
 	 */
 	public void set_ranged(int ranged) {
-		_ranged = ranged;
+		this._miscState.setRanged(ranged);
 	}
 
 	
@@ -2704,14 +2685,13 @@ public class L1NpcInstance extends L1Character {
 		return this._spawnState.isSpawnTime();
 	}
 
-	private boolean _isremovearmor = false;// 施展過移除裝備
 	
 	/**
 	 * 施展過移除裝備
 	 * @return
 	 */
 	public boolean isremovearmor() {
-		return _isremovearmor;
+		return this._miscState.isRemoveArmor();
 	}
 
 	/**
@@ -2719,17 +2699,16 @@ public class L1NpcInstance extends L1Character {
 	 * @param _isremovearmor
 	 */
 	public void set_removearmor(boolean isremovearmor) {
-		_isremovearmor = isremovearmor;
+		this._miscState.setRemoveArmor(isremovearmor);
 	}
 
-	private int _deadTimerTemp = -1;// 死亡時間
 	
 	/**
 	 * 死亡時間(秒)
 	 * @param time
 	 */
 	public void set_deadTimerTemp(int time) {
-		_deadTimerTemp = time;
+		this._miscState.setDeadTimerTemp(time);
 	}
 	
 	/**
@@ -2737,17 +2716,16 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public int get_deadTimerTemp() {
-		return _deadTimerTemp;
+		return this._miscState.getDeadTimerTemp();
 	}
 
-	private int _stop_time = -1;// 動作暫停時間
 	
 	/**
 	 * 動作暫停時間(秒)
 	 * @param time
 	 */
 	public void set_stop_time(int time) {
-		_stop_time = time;
+		this._miscState.setStopTime(time);
 	}
 	
 	/**
@@ -2755,6 +2733,6 @@ public class L1NpcInstance extends L1Character {
 	 * @return
 	 */
 	public int get_stop_time() {
-		return _stop_time;
+		return this._miscState.getStopTime();
 	}
 }
