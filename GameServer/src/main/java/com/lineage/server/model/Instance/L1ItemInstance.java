@@ -24,6 +24,7 @@ import com.lineage.server.model.ItemAttachState;
 import com.lineage.server.model.ItemCoreState;
 import com.lineage.server.model.ItemDurabilityChargeState;
 import com.lineage.server.model.ItemEnchantState;
+import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
 import com.lineage.server.model.L1EquipmentTimer;
@@ -1893,41 +1894,39 @@ public class L1ItemInstance extends L1Object {
 		return ret;
 	}
 	/* 旅館資料 */
-	private int _keyId = 0;
-	private int _innNpcId = 0;
-	private Timestamp _dueTime;
-	private boolean _isHall;
+	// 物品旅館零件（實體拆解第一百二十輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemInnState _innState = new ItemInnState();
 
 	public int getKeyId() {
-		return this._keyId;
+		return this._innState.getKeyId();
 	}
 
 	public void setKeyId(int i) {
-		this._keyId = i;
+		this._innState.setKeyId(i);
 	}
 
 	public int getInnNpcId() {
-		return this._innNpcId;
+		return this._innState.getInnNpcId();
 	}
 
 	public void setInnNpcId(int i) {
-		this._innNpcId = i;
+		this._innState.setInnNpcId(i);
 	}
 
 	public boolean checkRoomOrHall() {
-		return this._isHall;
+		return this._innState.isHall();
 	}
 
 	public void setHall(boolean i) {
-		this._isHall = i;
+		this._innState.setHall(i);
 	}
 
 	public Timestamp getDueTime() {
-		return this._dueTime;
+		return this._innState.getDueTime();
 	}
 
 	public void setDueTime(Timestamp i) {
-		this._dueTime = i;
+		this._innState.setDueTime(i);
 	}
 }
 
