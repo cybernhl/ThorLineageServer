@@ -462,100 +462,10 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionAliceSmith.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80055) {
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmlid = NpcActionKarmaAccessory.getYaheeAmulet(pc, npc, s);
+			else if (NpcActionBarlogMeet.isBarlogNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionBarlogMeet.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
-			// 業管理者
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80056) {
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				if (pc.getKarma() <= -10000000) {
-					NpcActionKarmaCrystal.getBloodCrystalByKarma(pc, npc, s);
-				}
-				ctx.htmlid = "";
-			}
-			// 次元扉(部屋)
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80063) {
-				// 「中入」
-				if (s.equalsIgnoreCase("a")) {
-					if (pc.getInventory().checkItem(40921)) { // 元素支配者
-						L1Teleport.teleport(pc, 32674, 32832, (short) 603, 2,
-								true);
-					} else {
-						ctx.htmlid = "gpass02";
-					}
-				}
-			}
-			// 執政官
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80064) {
-				// 「私永遠主樣…」
-				if (s.equalsIgnoreCase("1")) {
-					ctx.htmlid = "meet005";
-				}
-				// 「私靈魂樣忠誠誓…」
-				else if (s.equalsIgnoreCase("2")) {
-					if (pc.getInventory().checkItem(40678)) { // 欠片
-						ctx.htmlid = "meet006";
-					} else {
-						ctx.htmlid = "meet010";
-					}
-				}
-				// 「欠片1個捧」
-				else if (s.equalsIgnoreCase("a")) {
-					if (pc.getInventory().consumeItem(40678, 1)) {
-						pc.addKarma((int) (100 * ConfigRate.RATE_KARMA));
-						// 笑聲腦裡強打。
-						pc.sendPackets(new S_ServerMessage(1078));
-						ctx.htmlid = "meet007";
-					} else {
-						ctx.htmlid = "meet004";
-					}
-				}
-				// 「欠片10個捧」
-				else if (s.equalsIgnoreCase("b")) {
-					if (pc.getInventory().consumeItem(40678, 10)) {
-						pc.addKarma((int) (1000 * ConfigRate.RATE_KARMA));
-						// 笑聲腦裡強打。
-						pc.sendPackets(new S_ServerMessage(1078));
-						ctx.htmlid = "meet008";
-					} else {
-						ctx.htmlid = "meet004";
-					}
-				}
-				// 「欠片100個捧」
-				else if (s.equalsIgnoreCase("c")) {
-					if (pc.getInventory().consumeItem(40678, 100)) {
-						pc.addKarma((int) (10000 * ConfigRate.RATE_KARMA));
-						// 笑聲腦裡強打。
-						pc.sendPackets(new S_ServerMessage(1078));
-						ctx.htmlid = "meet009";
-					} else {
-						ctx.htmlid = "meet004";
-					}
-				}
-				// 「樣會」
-				else if (s.equalsIgnoreCase("d")) {
-					if (pc.getInventory().checkItem(40909) // 地通行證
-							|| pc.getInventory().checkItem(40910) // 水通行證
-							|| pc.getInventory().checkItem(40911) // 火通行證
-							|| pc.getInventory().checkItem(40912) // 風通行證
-							|| pc.getInventory().checkItem(40913) // 地印章
-							|| pc.getInventory().checkItem(40914) // 水印章
-							|| pc.getInventory().checkItem(40915) // 火印章
-							|| pc.getInventory().checkItem(40916) // 風印章
-							|| pc.getInventory().checkItem(40917) // 地支配者
-							|| pc.getInventory().checkItem(40918) // 水支配者
-							|| pc.getInventory().checkItem(40919) // 火支配者
-							|| pc.getInventory().checkItem(40920) // 風支配者
-							|| pc.getInventory().checkItem(40921)) { // 元素支配者
-						ctx.htmlid = "";
-					} else {
-						L1Teleport.teleport(pc, 32674, 32832, (short) 602, 2,
-								true);
-					}
-				}
-			}
-			// 搖者
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80066) {
 				// 「意志受入」
 				if (s.equalsIgnoreCase("1")) {

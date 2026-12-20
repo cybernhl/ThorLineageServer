@@ -1237,6 +1237,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `15bed81`，Build 50638946215（JDK 17/21，含新
   測試）／Smoke 50638950311 雙模式流程全串 success。
   tag `0.f.l`。
+- 第一百六十輪（完成）：C_NPCAction 軍師/鍛冶屋 npcId 群
+  → `NpcActionAliceSmith`。C_NPCAction 2,544 → 2,415 行。
+  NpcActionAliceSmithTest 14 邊界值 PASS。Commit
+  `4b112be`，Build 50639293428（JDK 17/21，含新
+  測試）／Smoke 50639297710 雙模式流程全串 success。
+  tag `0.f.m`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
