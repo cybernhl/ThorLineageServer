@@ -989,6 +989,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   1,933 → 1,926，新增邊界測試 147 檢查；
   L1PcInstance 6,909 行/71 零件不變（參照端掃描
   文件輪），流程測試新增 g-chat。
+- 第一百二十二輪（完成）：C_NPCAction UB/鬼屋主題組
+  → `NpcActionUbHandler`。C_NPCAction 4,084 → 4,035 行。
+  NpcActionUbHandlerTest 16 邊界值 PASS；入場拒絕判定
+  順序鎖定（UB colos2→colos1→colos4、鬼屋 1182→1184），
+  主鏈分派優先序不變。首跑 Build 因 Maven Central 429
+  紅、空 commit `8edf0fe` 重觸發。Commit `7dfefb3`，
+  Build 50614139683（JDK 17/21，含新測試）／
+  Smoke 50614143344 雙模式流程全串 success。tag `0.e.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
