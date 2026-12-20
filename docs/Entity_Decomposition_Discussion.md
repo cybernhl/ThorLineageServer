@@ -884,6 +884,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CharacterProfileStateTest 16 邊界值 PASS。Commit `2825b19`，
   Build 50571202916（JDK 17/21，含新測試）／
   Smoke 50571205756 雙模式流程全串 success。tag `0.d.i`。
+- 第一百零五輪（完成）：L1Character 生命/雜項組
+  → `CharacterLifeState`。L1Character 2,380 → 2,360 行。
+  CharacterLifeStateTest 26 邊界值 PASS。Commit `5c27db5`，
+  Build 50571674441（JDK 17/21，含新測試）／
+  Smoke 50571677714 雙模式流程全串 success。tag `0.d.j`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
