@@ -1178,6 +1178,16 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `265eb82`，Build 50633334733（JDK 17/21，含新
   測試）／Smoke 50633341390 雙模式流程全串
   success。tag `0.f.c`。
+- 第一百五十一輪（完成）：流程戰鬥 oracle 評估＋
+  i-attack 空擊階（真打怪命中/傷害未覆蓋，理由與
+  前置見 Game_Flow_Test_Plan）。Commit `d0d475e`＋
+  `1a9c9aa`，Build 50634016708（JDK 17/21）／Smoke
+  50634024361 雙模式流程全串 success。tag `0.f.d`。
+- 本批一百四十二～一百五十一輪總結：C_NPCAction
+  3,423 → 2,900（八主題組）、PcPacketOutlet 技能
+  訊息小群切換、流程 i-attack 空擊階，新增邊界
+  測試 98 檢查；真打怪命中/傷害、NPC 對話副作用
+  仍未覆蓋。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
