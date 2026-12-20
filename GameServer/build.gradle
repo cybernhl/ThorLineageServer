@@ -966,6 +966,12 @@ task runNpcActionAliceSmithTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionAliceSmithTest"
 }
+task runNpcActionBarlogMeetTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionBarlogMeetTest (barlog meet params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionBarlogMeetTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
