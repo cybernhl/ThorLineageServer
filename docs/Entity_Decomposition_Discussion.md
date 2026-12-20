@@ -1024,6 +1024,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `fc45100` 後綠。Commit `879e8a2`，Build 50616845878
   （JDK 17/21，含新測試）／Smoke 50616850149 雙模式
   流程全串 success。tag `0.e.e`。
+- 第一百二十七輪（完成）：流程測試擴充 h-move 移動階。
+  無 production code 變更；desync 錯誤回覆
+  S_OwnCharPack 為座標 oracle（名字欄位辨識自身 pack，
+  移動廣播不回送本人）。Commit `3bfa484`＋修正三筆，
+  Build 50618473956（JDK 17/21）／Smoke 50618477997
+  雙模式流程全串 success。tag `0.e.f`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
