@@ -1135,6 +1135,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   rank/稱謂判定鎖定。Commit `c748dfb`，Build
   50630188667（JDK 17/21，含新測試）／Smoke
   50630192832 雙模式流程全串 success。tag `0.e.v`。
+- 第一百四十四輪（完成）：C_NPCAction 旅館 room/hall 組
+  → `NpcActionInnRent`。C_NPCAction 3,287 → 3,190 行。
+  NpcActionInnRentTest 12 邊界值 PASS；已租/滿房
+  判定鎖定。Commit `a449f12`，Build
+  50630565949（JDK 17/21，含新測試）／Smoke
+  50630570769 雙模式流程全串 success。tag `0.e.w`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
