@@ -1243,6 +1243,16 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `4b112be`，Build 50639293428（JDK 17/21，含新
   測試）／Smoke 50639297710 雙模式流程全串 success。
   tag `0.f.m`。
+- 第一百六十一輪（完成）：C_NPCAction 巴洛古會面 npcId 群
+  → `NpcActionBarlogMeet`。C_NPCAction 2,415 → 2,325 行。
+  NpcActionBarlogMeetTest 10 邊界值 PASS。Commit
+  `b10d014`，Build 50639641013（JDK 17/21，含新
+  測試）／Smoke 50639644267 雙模式流程全串 success。
+  tag `0.f.n`。
+- 本批一百五十二～一百六十一輪總結：C_NPCAction
+  2,900 → 2,325（九主題組）、PcPacketOutlet helper
+  小群切換，新增邊界測試 111 檢查；NPC 對話副作用
+  仍未覆蓋（Smoke 不觸發），真打怪命中/傷害未覆蓋。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
