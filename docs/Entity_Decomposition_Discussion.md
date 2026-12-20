@@ -1030,6 +1030,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   移動廣播不回送本人）。Commit `3bfa484`＋修正三筆，
   Build 50618473956（JDK 17/21）／Smoke 50618477997
   雙模式流程全串 success。tag `0.e.f`。
+- 第一百二十八輪（完成）：Pc 封包出口小介面
+  → `PcPacketOutlet`（只定義、L1PcInstance 實作，
+  不改呼叫點）。L1PcInstance 6,909 → 6,910 行。
+  PcPacketOutletTest 11 邊界值 PASS。Commit `ac6b2e0`，
+  Build 50619042167（JDK 17/21，含新測試）／
+  Smoke 50619045643 雙模式流程全串 success。tag `0.e.g`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
