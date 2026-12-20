@@ -1213,6 +1213,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PASS。Commit `31fae71`，Build 50636913301
   （JDK 17/21，含新測試）／Smoke 50636917458 雙模式
   流程全串 success。tag `0.f.h`。
+- 第一百五十六輪（完成）：C_NPCAction haste/nbmorph 組
+  → `NpcActionHasteMorph`。C_NPCAction 2,780 → 2,747 行。
+  NpcActionHasteMorphTest 12 邊界值 PASS；Smoke 首跑
+  Maven 429 重觸發後雙綠。Commit `c536e05`＋`047040f`，
+  Build 50637771390（JDK 17/21，含新測試）／Smoke
+  50637775441 雙模式流程全串 success。tag `0.f.i`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
