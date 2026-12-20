@@ -1048,6 +1048,19 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   順序與稅字串格式鎖定。Commit `5fef83f`，
   Build 50620108293（JDK 17/21，含新測試）／
   Smoke 50620112414 雙模式流程全串 success。tag `0.e.i`。
+- 第一百三十一輪（完成）：C_NPCAction karma 飾品主題組
+  → `NpcActionKarmaAccessory`。C_NPCAction 3,887 → 3,805 行。
+  NpcActionKarmaAccessoryTest 24 邊界值 PASS；選項 id 表
+  與低階回收怪癖鎖定。Commit `3454454`，
+  Build 50620608172（JDK 17/21，含新測試）／
+  Smoke 50620611711 雙模式流程全串 success。tag `0.e.j`。
+- 本批一百二十二～一百三十一輪總結：C_NPCAction
+  4,084 → 3,805（五主題組）、L1SkillUse 3,116 → 3,112
+  （參照兩零件）、L1ItemInstance 1,926 → 1,923、
+  流程 h-move 新增、PcPacketOutlet 介面定義
+  （L1PcInstance 6,909 → 6,910、71 零件不變），
+  新增邊界測試 141 檢查；兩次 Maven Central 429、
+  一次測試參數錯誤、h-move oracle 三次修正。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
