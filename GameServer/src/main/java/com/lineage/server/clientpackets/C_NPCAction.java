@@ -772,7 +772,7 @@ public class C_NPCAction extends ClientBasePacket {
 			} else if (s.equalsIgnoreCase("arrange")) { // 僱用傭兵配置
 
 			} else if (s.equalsIgnoreCase("castlegate")) { // 城門管理
-				this.repairGate(pc);
+				NpcActionClanGate.repairGate(pc);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("encw")) { // 武器專門家 / 武器強化魔法受
 				if (pc.getWeapon() == null) {
@@ -846,7 +846,7 @@ public class C_NPCAction extends ClientBasePacket {
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("expel")) { // 外部人間追出
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				this.expelOtherClan(pc, npc.getNpcTemplate().get_npcId());
+				NpcActionClanGate.expelOtherClan(pc, npc.getNpcTemplate().get_npcId());
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("pay")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
@@ -3395,54 +3395,6 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-
-	private void expelOtherClan(final L1PcInstance clanPc, final int keeperId) {
-		int houseId = 0;
-		final Collection<L1House> houseList = HouseReading.get()
-				.getHouseTableList().values();
-		for (final L1House house : houseList) {
-			if (house.getKeeperId() == keeperId) {
-				houseId = house.getHouseId();
-			}
-		}
-		if (houseId == 0) {
-			return;
-		}
-
-		int[] loc = new int[3];
-		for (final L1PcInstance pc : World.get().getAllPlayers()) {
-			if (L1HouseLocation.isInHouseLoc(houseId, pc.getX(), pc.getY(),
-					pc.getMapId())
-					&& (clanPc.getClanid() != pc.getClanid())) {
-				loc = L1HouseLocation.getHouseTeleportLoc(houseId, 0);
-				if (pc != null) {
-					L1Teleport.teleport(pc, loc[0], loc[1], (short) loc[2], 5,
-							true);
-				}
-			}
-		}
-	}
-
-	private void repairGate(final L1PcInstance pc) {
-		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-		if (clan != null) {
-			final int castleId = clan.getCastleId();
-			if (castleId != 0) { // 城主
-				if (!ServerWarExecutor.get().isNowWar(castleId)) {
-					// 城門元戾
-					for (final L1DoorInstance door : DoorSpawnTable.get()
-							.getDoorList()) {
-						if (L1CastleLocation.checkInWarArea(castleId, door)) {
-							door.repairGate();
-						}
-					}
-					pc.sendPackets(new S_ServerMessage(990)); // 城門自動修理命令。
-				} else {
-					pc.sendPackets(new S_ServerMessage(991)); // 城門自動修理命令取消。
-				}
-			}
-		}
-	}
 
 	private void payFee(final L1PcInstance pc, final L1NpcInstance npc) {
 		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
