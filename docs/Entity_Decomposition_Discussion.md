@@ -1079,6 +1079,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   訊息判定鎖定。Commit `059ab54`，Build
   50624450405（JDK 17/21，含新測試）／Smoke
   50624453760 雙模式流程全串 success。tag `0.e.m`。
+- 第一百三十五輪（完成）：C_NPCAction 血盟小屋稅金組
+  → `NpcActionHouseTax`。C_NPCAction 3,589 → 3,555 行。
+  NpcActionHouseTaxTest 12 邊界值 PASS；稅期計算
+  怪癖鎖定。Commit `3862303`，Build
+  50624986310（JDK 17/21，含新測試）／Smoke
+  50624990067 雙模式流程全串 success。tag `0.e.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
