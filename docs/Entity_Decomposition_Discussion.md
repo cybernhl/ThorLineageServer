@@ -1308,6 +1308,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `8983107`，Build 50647266624（JDK 17/21，含新
   測試）／Smoke 50647270619 雙模式流程全串 success。
   tag `0.f.w`。
+- 第一百七十一輪（完成）：C_NPCAction 占星術師 Keplisha npcId 群
+  → `NpcActionKeplisha`。C_NPCAction 1,673 → 1,568 行。
+  NpcActionKeplishaTest 14 邊界值 PASS。Commit
+  `a1101c4`，Build 50647760546（JDK 17/21，含新
+  測試）／Smoke 50647763947 雙模式流程全串 success。
+  tag `0.f.x`。
+- 本批一百六十二～一百七十一輪總結：C_NPCAction
+  2,325 → 1,568（十主題組 handler），新增邊界測試
+  133 檢查；166 首跑 JDK17 紅空 commit 重觸發，
+  167–171 首跑皆雙綠。NPC 對話副作用仍未覆蓋
+  （Smoke 不觸發）。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
