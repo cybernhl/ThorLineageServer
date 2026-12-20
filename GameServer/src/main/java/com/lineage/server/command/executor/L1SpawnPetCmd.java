@@ -6,6 +6,7 @@ import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1PetInstance;
 import com.lineage.server.serverpackets.S_ItemName;
 import com.lineage.server.serverpackets.S_NPCPack_Pet;
@@ -41,7 +42,7 @@ public class L1SpawnPetCmd implements L1CommandExecutor {
 		return new L1SpawnPetCmd();
 	}
 
-	private void sendErrorMessage(final L1PcInstance pc, final String cmdName) {
+	private void sendErrorMessage(final PcPacketOutlet pc, final String cmdName) {
 		final String errorMsg = cmdName + " npcid [等級]";
 		pc.sendPackets(new S_SystemMessage(errorMsg));
 	}
