@@ -1044,6 +1044,12 @@ task runNpcActionErisVoyagerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionErisVoyagerTest"
 }
+task runNpcActionPeritaTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionPeritaTest (perita params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionPeritaTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
