@@ -900,6 +900,12 @@ task runNpcActionEnchantPetTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionEnchantPetTest"
 }
+task runNpcActionHouseKeeperTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionHouseKeeperTest (house tel index boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionHouseKeeperTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
