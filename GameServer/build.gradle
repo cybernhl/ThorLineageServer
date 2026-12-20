@@ -1062,6 +1062,12 @@ task runNpcActionLasHistoryTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionLasHistoryTest"
 }
+task runNpcActionDesireAgentTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionDesireAgentTest (desire agent params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionDesireAgentTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
