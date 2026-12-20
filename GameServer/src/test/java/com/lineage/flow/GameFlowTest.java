@@ -34,9 +34,9 @@ import java.util.function.Predicate;
  *   g-chat    C_Chat type 0 normal channel -> own S_Chat echo with
  *             "FlowHero: FlowChatPing" (first in-game action stage)
  *   h-move    C_MoveChar one step from the f-enter S_OwnCharPack
- *             position; verified by the S_MoveCharPacket broadcast
- *             carrying our id/from-coords/heading (combat still
- *             uncovered)
+ *             position; verified by a desynced second C_MoveChar
+ *             whose error reply S_OwnCharPack carries the
+ *             authoritative position (combat still uncovered)
  *
  * Both CI legs (mysql/sqlite) expect the full chain to PASS since
  * B3-1 removed the MySQL write dialect. --expect-fail-stage remains
@@ -478,13 +478,13 @@ public final class GameFlowTest {
 
     private static void move(LineageProtocol.Session session) throws Exception {
         // C_MoveChar: opcode, current x H, current y H, heading C.
-        // Server moves to (x+dx, y+dy) and broadcasts
-        // S_MoveCharPacket (opcode 18, id D, fromX H, fromY H,
-        // heading C) to visible players including self. That
-        // broadcast with our id/from-coords/heading is the oracle;
-        // NPC movement packets (other ids) are skipped. An earlier
-        // desync-probe oracle flooded updateObject charpacks and
-        // timed out, so it was dropped.
+        // Server moves to (x+dx, y+dy); the S_MoveCharPacket
+        // broadcast goes to visible players and may exclude self,
+        // so the oracle is a deliberately desynced second
+        // C_MoveChar (both coords wrong): that is an error and the
+        // server replies S_OwnCharPack with the authoritative
+        // position without moving. Own pack is identified by the
+        // name field (opcode 11 is shared with other/NPC packs).
         if (ownId < 0) {
             throw new StageFailure("h-move", "no S_OwnCharPack captured in f-enter");
         }
@@ -500,8 +500,13 @@ public final class GameFlowTest {
             session.sendPacket(new LineageProtocol.PacketWriter()
                     .writeC(C_MOVECHAR).writeH(fromX).writeH(fromY)
                     .writeC(heading).bytes());
-            long deadline = System.currentTimeMillis() + 3000;
-            while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(400);
+            session.sendPacket(new LineageProtocol.PacketWriter()
+                    .writeC(C_MOVECHAR).writeH(fromX + 500)
+                    .writeH(fromY + 500).writeC(0).bytes());
+            boolean replied = false;
+            long deadline = System.currentTimeMillis() + 10000;
+            while (!replied && System.currentTimeMillis() < deadline) {
                 session.setReadTimeout((int) Math.max(
                         deadline - System.currentTimeMillis(), 1));
                 byte[] pkt;
@@ -515,19 +520,24 @@ public final class GameFlowTest {
                             + seenOpcodes);
                 }
                 seenOpcodes.add(LineageProtocol.opcode(pkt));
-                captureOwnCharPack(pkt);
-                if (LineageProtocol.opcode(pkt) == 18 && pkt.length >= 10
-                        && LineageProtocol.readD(pkt, 1) == ownId
-                        && readH(pkt, 5) == fromX && readH(pkt, 7) == fromY
-                        && (pkt[9] & 0xff) == heading) {
-                    ownX = fromX + dx[heading];
-                    ownY = fromY + dy[heading];
-                    pass("h-move", "from=" + startX + "," + startY
-                            + " heading=" + heading
-                            + " to=" + ownX + "," + ownY
-                            + " seen=" + seenOpcodes);
-                    return;
+                if (LineageProtocol.opcode(pkt) == S_CHARPACK
+                        && pkt.length > 21
+                        && TEST_CHAR.equals(readStringAt(pkt, 21))) {
+                    captureOwnCharPack(pkt);
+                    replied = true;
                 }
+            }
+            if (!replied) {
+                throw new StageFailure("h-move",
+                        "no S_OwnCharPack reply heading=" + heading
+                                + " seen=" + seenOpcodes);
+            }
+            if (ownX == fromX + dx[heading] && ownY == fromY + dy[heading]) {
+                pass("h-move", "from=" + startX + "," + startY
+                        + " heading=" + heading
+                        + " to=" + ownX + "," + ownY
+                        + " seen=" + seenOpcodes);
+                return;
             }
         }
         throw new StageFailure("h-move", "no heading moved from "
