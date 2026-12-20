@@ -834,6 +834,12 @@ task runItemTemplateRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemTemplateRefStateTest"
 }
+task runItemEquipmentTimerRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemEquipmentTimerRefStateTest (equipment timer ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemEquipmentTimerRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
