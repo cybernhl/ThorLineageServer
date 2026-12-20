@@ -690,6 +690,12 @@ task runItemCoreStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemCoreStateTest"
 }
+task runNpcActionContextTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionContextTest (npc action context boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionContextTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
