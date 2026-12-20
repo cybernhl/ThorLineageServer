@@ -259,7 +259,6 @@ public class L1Character extends L1Object {
 		return false;
 	}
 	
-	private int _innKeyId;
 	
 
 
@@ -1288,11 +1287,11 @@ public class L1Character extends L1Object {
 	}
 	
 	/*      */   public int getInnKeyId() {
-		/* 1740 */     return this._innKeyId;
+		/* 1740 */     return this._lifeState.getInnKeyId();
 		/*      */   }
 		/*      */ 
 		/*      */   public void setInnKeyId(int i) {
-		/* 1744 */     this._innKeyId = i;
+		/* 1744 */     this._lifeState.setInnKeyId(i);
 		/*      */   }
 
 	/**
@@ -1622,14 +1621,15 @@ public class L1Character extends L1Object {
 		this._combatModifierState.addSp(i);
 	}
 
-	private boolean _isDead; // 死亡狀態
+	// 角色生命/雜項零件（實體拆解第一百零五輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterLifeState _lifeState = new CharacterLifeState();
 
 	/**
 	 * 死亡狀態
 	 * @return
 	 */
 	public boolean isDead() {
-		return this._isDead;
+		return this._lifeState.isDead();
 	}
 
 	/**
@@ -1637,17 +1637,16 @@ public class L1Character extends L1Object {
 	 * @param flag
 	 */
 	public void setDead(final boolean flag) {
-		this._isDead = flag;
+		this._lifeState.setDead(flag);
 	}
 
-	private int _status; // 初始化狀態
 
 	/**
 	 * 初始化狀態
 	 * @return
 	 */
 	public int getStatus() {
-		return this._status;
+		return this._lifeState.getStatus();
 	}
 
 	/**
@@ -1655,7 +1654,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setStatus(final int i) {
-		this._status = i;
+		this._lifeState.setStatus(i);
 	}
 
 
@@ -2111,14 +2110,13 @@ public class L1Character extends L1Object {
 		this._speedGfxState.setOwnLightSize(i);
 	}
 
-	private int _tmp; // 緩存數據
 
 	/**
 	 * 傳出 緩存數據
 	 * @return the _tmp
 	 */
 	public int get_tmp() {
-		return _tmp;
+		return this._lifeState.getTmp();
 	}
 
 	/**
@@ -2126,17 +2124,16 @@ public class L1Character extends L1Object {
 	 * @param tmp 對 _tmp 進行設置
 	 */
 	public void set_tmp(int tmp) {
-		this._tmp = tmp;
+		this._lifeState.setTmp(tmp);
 	}
 
-	private int _tmp_mr; // 暫存數據(MR)
 
 	/**
 	 * 傳出 暫存數據(MR)
 	 * @return the _tmp_mr
 	 */
 	public int get_tmp_mr() {
-		return _tmp_mr;
+		return this._lifeState.getTmpMr();
 	}
 
 	/**
@@ -2144,18 +2141,17 @@ public class L1Character extends L1Object {
 	 * @param tmp 對 _tmp_mr 進行設置
 	 */
 	public void set_tmp_mr(int tmp) {
-		this._tmp_mr = tmp;
+		this._lifeState.setTmpMr(tmp);
 	}
 
 	// 閃避率 +
-	private int _dodge_up = 0;
 
 	/**
 	 * 閃避增加
 	 * @return
 	 */
 	public int get_dodge() {
-		return _dodge_up;
+		return this._lifeState.getDodge();
 	}
 
 	/**
@@ -2163,24 +2159,17 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void add_dodge(int i) {
-		_dodge_up += i;
-		if (_dodge_up > 10) {
-			_dodge_up = 10;
-			
-		} else if (_dodge_up < 0){
-			_dodge_up = 0;
-		}
+		this._lifeState.addDodge(i);
 	}
 
 	// 閃避率 -
-	private int _dodge_down = 0;
 
 	/**
 	 * 閃避減少
 	 * @return
 	 */
 	public int get_dodge_down() {
-		return _dodge_down;
+		return this._lifeState.getDodgeDown();
 	}
 
 	/**
@@ -2188,23 +2177,16 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void add_dodge_down(int i) {
-		_dodge_down += i;
-		if (_dodge_down > 10) {
-			_dodge_down = 10;
-			
-		} else if (_dodge_down < 0){
-			_dodge_down = 0;
-		}
+		this._lifeState.addDodgeDown(i);
 	}
 	
-	private int _Bloodletting;
 
 	/**
 	 * 傳回被施加施毒術次數
 	 * @return
 	 */
 	public int getBloodletting() {
-		return _Bloodletting;
+		return this._lifeState.getBloodletting();
 	}
 
 	/**
@@ -2212,7 +2194,7 @@ public class L1Character extends L1Object {
 	 * @param i
 	 */
 	public void setBloodletting(final int i) {
-		_Bloodletting = i;
+		this._lifeState.setBloodletting(i);
 	}
 	   /**
      * 是否為一般npc.
@@ -2358,23 +2340,21 @@ public class L1Character extends L1Object {
         return flag;
     }
 	// 旅館
-	private int _innRoomNumber;
 
 	public int getInnRoomNumber() {
-		return _innRoomNumber;
+		return this._lifeState.getInnRoomNumber();
 	}
 
 	public void setInnRoomNumber(int i) {
-		_innRoomNumber = i;
+		this._lifeState.setInnRoomNumber(i);
 	}
-	private boolean _isHall;
 
 	public boolean checkRoomOrHall() {
-		return _isHall;
+		return this._lifeState.isHall();
 	}
 
 	public void setHall(boolean i) {
-		_isHall = i;
+		this._lifeState.setHall(i);
 	}
 }
 
