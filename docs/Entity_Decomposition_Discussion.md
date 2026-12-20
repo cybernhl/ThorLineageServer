@@ -1302,6 +1302,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `cf7ce68`，Build 50646836567（JDK 17/21，含新
   測試）／Smoke 50646841025 雙模式流程全串 success。
   tag `0.f.v`。
+- 第一百七十輪（完成）：C_NPCAction 水晶試練/蜥蜴長老 npcId 群
+  → `NpcActionCrystalLizard`。C_NPCAction 1,762 → 1,673 行。
+  NpcActionCrystalLizardTest 16 邊界值 PASS。Commit
+  `8983107`，Build 50647266624（JDK 17/21，含新
+  測試）／Smoke 50647270619 雙模式流程全串 success。
+  tag `0.f.w`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
