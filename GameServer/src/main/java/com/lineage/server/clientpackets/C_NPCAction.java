@@ -445,71 +445,16 @@ public class C_NPCAction extends ClientBasePacket {
 			}
 
 			// ElfAttr:0.無屬性,1.地屬性,2.火屬性,4.水屬性,8.風屬性
-			else if (s.equalsIgnoreCase("fire")) // 屬性變更「火系列習」
-			{
-				if (pc.isElf()) {
-					if (pc.getElfAttr() != 0) {
-						return;
-					}
-					pc.setElfAttr(2);
-					pc.save(); // 資料存檔
-					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 1)); // 體隅火精靈力染。
-					ctx.htmlid = ""; // 消
+			else if (s.equalsIgnoreCase("fire")
+					|| s.equalsIgnoreCase("water")
+					|| s.equalsIgnoreCase("air")
+					|| s.equalsIgnoreCase("earth")) {
+				if (NpcActionElfAttr.setAttr(pc, s, ctx)) {
+					return;
 				}
-			} else if (s.equalsIgnoreCase("water")) { // 屬性變更「水系列習」
-				if (pc.isElf()) {
-					if (pc.getElfAttr() != 0) {
-						return;
-					}
-					pc.setElfAttr(4);
-					pc.save(); // 資料存檔
-					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 2)); // 體隅水精靈力染。
-					ctx.htmlid = ""; // 消
-				}
-			} else if (s.equalsIgnoreCase("air")) { // 屬性變更「風系列習」
-				if (pc.isElf()) {
-					if (pc.getElfAttr() != 0) {
-						return;
-					}
-					pc.setElfAttr(8);
-					pc.save(); // 資料存檔
-					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 3)); // 体の隅々に水の精霊力が染みこんできます。。
-					ctx.htmlid = ""; // 消
-				}
-			} else if (s.equalsIgnoreCase("earth")) { // 屬性變更「地系列習」
-				if (pc.isElf()) {
-					if (pc.getElfAttr() != 0) {
-						return;
-					}
-					pc.setElfAttr(1);
-					pc.save(); // 資料存檔
-					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 4)); // 体の隅々に風の精霊力が染みこんできます。
-					ctx.htmlid = ""; // 消
-				}
-			} else if (s.equalsIgnoreCase("init")) { // エルフの属性変更「精霊力を除去する」
-				if (pc.isElf()) {
-					if (pc.getElfAttr() == 0) {
-						return;
-					}
-					for (int cnt = 129; cnt <= 168; cnt++) {// 全エルフ魔法をチェック
-						final L1Skills l1skills1 = SkillsTable.get()
-								.getTemplate(cnt);
-						final int skill_attr = l1skills1.getAttr();
-						if (skill_attr != 0) {// 無属性魔法以外のエルフ魔法をDBから削除する
-							CharSkillReading.get().spellLost(pc.getId(),
-									l1skills1.getSkillId());
-						}
-					}
-					// エレメンタルプロテクションによって上昇している属性防御をリセット
-					if (pc.hasSkillEffect(ELEMENTAL_PROTECTION)) {
-						pc.removeSkillEffect(ELEMENTAL_PROTECTION);
-					}
-					pc.sendPackets(new S_DelSkill(pc, 0, 0, 0, 0, 0, 0, 0, 0,
-							0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 248, 252, 252, 255)); // 無属性魔法以外のエルフ魔法を魔法ウィンドウから削除する
-					pc.setElfAttr(0);
-					pc.save(); // 資料存檔
-					pc.sendPackets(new S_ServerMessage(678));
-					ctx.htmlid = ""; // ウィンドウを消す
+			} else if (s.equalsIgnoreCase("init")) {
+				if (NpcActionElfAttr.init(pc, ctx)) {
+					return;
 				}
 			} else if (s.equalsIgnoreCase("exp")) { // 「経験値を回復する」
 				if (pc.getExpRes() == 1) {

@@ -912,6 +912,12 @@ task runPcPacketOutletSkillSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPacketOutletSkillSwitchTest"
 }
+task runNpcActionElfAttrTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionElfAttrTest (elf attr/msg mapping boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionElfAttrTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
