@@ -27,6 +27,7 @@ import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
+import com.lineage.server.model.ItemTemplateRefState;
 import com.lineage.server.model.ItemTimerRefState;
 import com.lineage.server.model.ItemUseState;
 import com.lineage.server.model.L1EquipmentTimer;
@@ -71,7 +72,8 @@ public class L1ItemInstance extends L1Object {
 
 
 
-	private L1Item _item;
+	// 物品模板參照零件（實體拆解第一百三十七輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemTemplateRefState _templateRefState = new ItemTemplateRefState();
 
 	
 	private final LastStatus _lastStatus = new LastStatus();
@@ -174,8 +176,8 @@ public class L1ItemInstance extends L1Object {
 	 * @return
 	 */
 	public String getName() {
-		//_item.getName();
-		return _item.getNameId();
+		//this._templateRefState.getItem().getName();
+		return this._templateRefState.getItem().getNameId();
 	}
 
 	/**
@@ -232,11 +234,11 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	public L1Item getItem() {
-		return _item;
+		return this._templateRefState.getItem();
 	}
 
 	public void setItem(final L1Item item) {
-		_item = item;
+		this._templateRefState.setItem(item);
 		this._coreState.setItemId(item.getItemId());
 	}
 
@@ -253,7 +255,7 @@ public class L1ItemInstance extends L1Object {
 	 * @return true:可以 false:不可以
 	 */
 	public boolean isStackable() {
-		return _item.isStackable();
+		return this._templateRefState.getItem().isStackable();
 	}
 
 	@Override
@@ -339,7 +341,7 @@ public class L1ItemInstance extends L1Object {
 		this._attachState.setCanAbilityType(set);
 	}
 	public int get_gfxid() {
-		return _item.getGfxId();
+		return this._templateRefState.getItem().getGfxId();
 	}
 
 	/**
@@ -672,7 +674,7 @@ public class L1ItemInstance extends L1Object {
 			name.append("[三排潛]");
 		}
 		//武器寶石鑲嵌系統
-		if (get_Gem_name() != null && _item.getUseType() == 1) {
+		if (get_Gem_name() != null && this._templateRefState.getItem().getUseType() == 1) {
 			int dmgcount = 0;
 			dmgcount += get_Gem_name().get_punchcount();
 			name.append("[已鑲嵌:");
@@ -718,7 +720,7 @@ public class L1ItemInstance extends L1Object {
  			}
  		}*/
 		
-		switch (_item.getUseType()) {
+		switch (this._templateRefState.getItem().getUseType()) {
 		default:
 			if (isEquippedTemp()) {
 				// 防具/武器/道具 類型物件送出使用中物件上方會出現E
@@ -754,7 +756,7 @@ public class L1ItemInstance extends L1Object {
 			if (isNowLighting()) {
 				name.append(" ($10)");// 打開
 			}
-			switch (_item.getItemId()) {
+			switch (this._templateRefState.getItem().getItemId()) {
 			case 40001: // 燈
 			case 40002: // 燈籠
 				if (getRemainingTime() <= 0) {
@@ -796,7 +798,7 @@ public class L1ItemInstance extends L1Object {
 			}
 			break;
 		}
-		//name.append(":" + _item.getItemId());
+		//name.append(":" + this._templateRefState.getItem().getItemId());
 		if (getGemHoleIndex() > 0) {
 			if (getItem().getUseType() == 1) {
 				if (CustomHoleGemData.getInstance().containsKeyByIndex(getGemHoleIndex())) {
@@ -895,7 +897,7 @@ public class L1ItemInstance extends L1Object {
 		// 顯示特殊屬性物品額外名稱
 	
 		if (this.isIdentified()) {
-			switch (_item.getUseType()) {
+			switch (this._templateRefState.getItem().getUseType()) {
 			case 1:// 武器
 				// 追加值
 				if (getEnchantLevel() >= 0) {
@@ -935,10 +937,10 @@ public class L1ItemInstance extends L1Object {
 		}
 
 		if (mode) {
-			name.append(_item.getNameId());
+			name.append(this._templateRefState.getItem().getNameId());
 			
 		} else {
-			name.append(_item.getName());
+			name.append(this._templateRefState.getItem().getName());
 		}
 		if (this.getBless() == 0) {
 			switch (getItem().getUseType()) {
@@ -959,7 +961,7 @@ public class L1ItemInstance extends L1Object {
 			}
 		}
 
-		if (_item.getUseType() == -5) { // 食人妖精競賽票
+		if (this._templateRefState.getItem().getUseType() == -5) { // 食人妖精競賽票
 			name.append("\\f_[" + getGamNo() + "]");
 		}
 
@@ -969,7 +971,7 @@ public class L1ItemInstance extends L1Object {
 				name.append(" (" + getChargeCount() + ")");
 				
 			} else {
-				switch (_item.getItemId()) {
+				switch (this._templateRefState.getItem().getItemId()) {
 				case 20383: // 軍馬頭盔
 					name.append(" (" + getChargeCount() + ")");
 					break;
@@ -1458,7 +1460,7 @@ public class L1ItemInstance extends L1Object {
 			name.append(String.valueOf(getEnchantLevel()) + " ");
 		}
 		
-		switch (_item.getUseType()) {
+		switch (this._templateRefState.getItem().getUseType()) {
 		case 1:// 武器
 			// 附加屬性
 			final int attrEnchantLevel = getAttrEnchantLevel();
@@ -1521,13 +1523,13 @@ public class L1ItemInstance extends L1Object {
 			break;
 		}
 		
-		name.append(_item.getName());
+		name.append(this._templateRefState.getItem().getName());
 		// 資料庫原始最大可用次數大於0
 		if (getItem().getMaxChargeCount() > 0) {
 			name.append(" (" + getChargeCount() + ")");
 			
 		} else {
-			switch (_item.getItemId()) {
+			switch (this._templateRefState.getItem().getItemId()) {
 			case 20383: // 軍馬頭盔
 				name.append(" (" + getChargeCount() + ")");
 				break;
