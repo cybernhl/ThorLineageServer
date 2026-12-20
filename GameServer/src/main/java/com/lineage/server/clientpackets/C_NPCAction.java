@@ -3352,85 +3352,8 @@ public class C_NPCAction extends ClientBasePacket {
 				ctx.htmldata = this.makeUbInfoStrings(((L1NpcInstance) obj)
 						.getNpcTemplate().get_npcId());
 			}
-			if (ctx.createitem != null) { // 精製
-				boolean isCreate = true;
-				for (int j = 0; j < ctx.materials.length; j++) {
-					if (!pc.getInventory().checkItemNotEquipped(ctx.materials[j],
-							ctx.counts[j])) {
-						final L1Item temp = ItemTable.get().getTemplate(
-								ctx.materials[j]);
-						pc.sendPackets(new S_ServerMessage(337, temp
-								.getNameId())); // \f1%0不足。
-						isCreate = false;
-					}
-				}
-
-				if (isCreate) {
-					// 容量重量計算
-					int create_count = 0; // 個數（纏物1個）
-					int create_weight = 0;
-					for (int k = 0; k < ctx.createitem.length; k++) {
-						final L1Item temp = ItemTable.get().getTemplate(
-								ctx.createitem[k]);
-						if (temp.isStackable()) {
-							if (!pc.getInventory().checkItem(ctx.createitem[k])) {
-								create_count += 1;
-							}
-						} else {
-							create_count += ctx.createcount[k];
-						}
-						create_weight += temp.getWeight() * ctx.createcount[k]
-								/ 1000;
-					}
-					// 容量確認
-					if (pc.getInventory().getSize() + create_count > 180) {
-						pc.sendPackets(new S_ServerMessage(263)); // 263
-																	// \f1一個角色最多可攜帶180個道具。
-						return;
-					}
-					// 重量確認
-					if (pc.getMaxWeight() < pc.getInventory().getWeight()
-							+ create_weight) {
-						pc.sendPackets(new S_ServerMessage(82)); // 82
-																	// 此物品太重了，所以你無法攜帶。
-						return;
-					}
-
-					for (int j = 0; j < ctx.materials.length; j++) {
-						// 材料消費
-						pc.getInventory().consumeItem(ctx.materials[j], ctx.counts[j]);
-					}
-					for (int k = 0; k < ctx.createitem.length; k++) {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(ctx.createitem[k], ctx.createcount[k]);
-						if (item != null) {
-							final String itemName = ItemTable.get()
-									.getTemplate(ctx.createitem[k]).getNameId();
-							String createrName = "";
-							if (obj instanceof L1NpcInstance) {
-								createrName = ((L1NpcInstance) obj)
-										.getNpcTemplate().get_name();
-							}
-							if (ctx.createcount[k] > 1) {
-								pc.sendPackets(new S_ServerMessage(143,
-										createrName, itemName + " ("
-												+ ctx.createcount[k] + ")")); // \f1%0%1。
-							} else {
-								pc.sendPackets(new S_ServerMessage(143,
-										createrName, itemName)); // \f1%0%1。
-							}
-						}
-					}
-					if (ctx.successHtmlid != null) { // html指定場合表示
-						pc.sendPackets(new S_NPCTalkReturn(objid,
-								ctx.successHtmlid, ctx.htmldata));
-					}
-				} else { // 精製失敗
-					if (ctx.failureHtmlid != null) { // html指定場合表示
-						pc.sendPackets(new S_NPCTalkReturn(objid,
-								ctx.failureHtmlid, ctx.htmldata));
-					}
-				}
+			if (NpcActionCraftHandler.handle(pc, obj, objid, ctx)) {
+				return;
 			}
 
 			if (ctx.htmlid != null) { // html指定場合表示
