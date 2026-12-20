@@ -1367,6 +1367,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `fc18431`，Build 50661312425（JDK 17/21，含新
   測試）／Smoke 50661321352 雙模式流程全串 success。
   tag `0.g.f`。
+- 第一百八十輪（完成）：C_NPCAction Tebe/祭壇守門 npcId 群
+  → `NpcActionTebeGate`。C_NPCAction 755 → 719 行。
+  NpcActionTebeGateTest 7 邊界值 PASS。Commit
+  `a4be00e`，Build 50661715714（JDK 17/21，含新
+  測試）／Smoke 50661720478 雙模式流程全串 success。
+  tag `0.g.g`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
