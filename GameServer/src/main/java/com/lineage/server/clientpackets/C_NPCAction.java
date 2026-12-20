@@ -842,7 +842,7 @@ public class C_NPCAction extends ClientBasePacket {
 			} else if (s.equalsIgnoreCase("open") // 開
 					|| s.equalsIgnoreCase("close")) { // 閉
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				this.openCloseDoor(pc, npc, s);
+				NpcActionCastleDoor.openCloseDoor(pc, npc, s);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("expel")) { // 外部人間追出
 				final L1NpcInstance npc = (L1NpcInstance) obj;
@@ -3395,74 +3395,6 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-
-	private void openCloseDoor(final L1PcInstance pc, final L1NpcInstance npc,
-			final String s) {
-		final int doorId = 0;
-		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-		if (clan != null) {
-			final int houseId = clan.getHouseId();
-			if (houseId != 0) {
-				final L1House house = HouseReading.get().getHouseTable(houseId);
-				final int keeperId = house.getKeeperId();
-				if (npc.getNpcTemplate().get_npcId() == keeperId) {
-					L1DoorInstance door1 = null;
-					L1DoorInstance door2 = null;
-					L1DoorInstance door3 = null;
-					L1DoorInstance door4 = null;
-					for (final L1DoorInstance door : DoorSpawnTable.get()
-							.getDoorList()) {
-						if (door.getKeeperId() == keeperId) {
-							if (door1 == null) {
-								door1 = door;
-								continue;
-							}
-							if (door2 == null) {
-								door2 = door;
-								continue;
-							}
-							if (door3 == null) {
-								door3 = door;
-								continue;
-							}
-							if (door4 == null) {
-								door4 = door;
-								break;
-							}
-						}
-					}
-					if (door1 != null) {
-						if (s.equalsIgnoreCase("open")) {
-							door1.open();
-						} else if (s.equalsIgnoreCase("close")) {
-							door1.close();
-						}
-					}
-					if (door2 != null) {
-						if (s.equalsIgnoreCase("open")) {
-							door2.open();
-						} else if (s.equalsIgnoreCase("close")) {
-							door2.close();
-						}
-					}
-					if (door3 != null) {
-						if (s.equalsIgnoreCase("open")) {
-							door3.open();
-						} else if (s.equalsIgnoreCase("close")) {
-							door3.close();
-						}
-					}
-					if (door4 != null) {
-						if (s.equalsIgnoreCase("open")) {
-							door4.open();
-						} else if (s.equalsIgnoreCase("close")) {
-							door4.close();
-						}
-					}
-				}
-			}
-		}
-	}
 
 	private void openCloseGate(final L1PcInstance pc, final int keeperId,
 			final boolean isOpen) {
