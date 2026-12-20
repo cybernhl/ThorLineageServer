@@ -1478,7 +1478,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80056) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				if (pc.getKarma() <= -10000000) {
-					this.getBloodCrystalByKarma(pc, npc, s);
+					NpcActionKarmaCrystal.getBloodCrystalByKarma(pc, npc, s);
 				}
 				ctx.htmlid = "";
 			}
@@ -1703,7 +1703,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80074) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				if (pc.getKarma() >= 10000000) {
-					this.getSoulCrystalByKarma(pc, npc, s);
+					NpcActionKarmaCrystal.getSoulCrystalByKarma(pc, npc, s);
 				}
 				ctx.htmlid = "";
 			}
@@ -3818,83 +3818,9 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-	private void getBloodCrystalByKarma(final L1PcInstance pc,
-			final L1NpcInstance npc, final String s) {
-		L1ItemInstance item = null;
 
-		// 「欠片1個」
-		if (s.equalsIgnoreCase("1")) {
-			pc.addKarma((int) (500 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40718, 1);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 姿記憶難。
-			pc.sendPackets(new S_ServerMessage(1081));
-		}
-		// 「欠片10個」
-		else if (s.equalsIgnoreCase("2")) {
-			pc.addKarma((int) (5000 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40718, 10);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 姿記憶難。
-			pc.sendPackets(new S_ServerMessage(1081));
-		}
-		// 「欠片100個」
-		else if (s.equalsIgnoreCase("3")) {
-			pc.addKarma((int) (50000 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40718, 100);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 姿記憶難。
-			pc.sendPackets(new S_ServerMessage(1081));
-		}
-	}
 
-	private void getSoulCrystalByKarma(final L1PcInstance pc,
-			final L1NpcInstance npc, final String s) {
-		L1ItemInstance item = null;
 
-		// 「欠片1個」
-		if (s.equalsIgnoreCase("1")) {
-			pc.addKarma((int) (-500 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40678, 1);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 冷笑感惡寒走。
-			pc.sendPackets(new S_ServerMessage(1080));
-		}
-		// 「欠片10個」
-		else if (s.equalsIgnoreCase("2")) {
-			pc.addKarma((int) (-5000 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40678, 10);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 冷笑感惡寒走。
-			pc.sendPackets(new S_ServerMessage(1080));
-		}
-		// 「欠片100個」
-		else if (s.equalsIgnoreCase("3")) {
-			pc.addKarma((int) (-50000 * ConfigRate.RATE_KARMA));
-			item = pc.getInventory().storeItem(40678, 100);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			// 冷笑感惡寒走。
-			pc.sendPackets(new S_ServerMessage(1080));
-		}
-	}
 
 	/*
 	 * private boolean usePolyScroll(final L1PcInstance pc, final int itemId,
