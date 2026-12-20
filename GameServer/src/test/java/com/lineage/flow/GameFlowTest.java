@@ -32,8 +32,12 @@ import java.util.function.Predicate;
  *   f-enter   C_LoginToServer FlowHero -> S_EnterGame, then collect
  *             until S_OwnCharStatus + S_MapID + S_OwnCharPack arrive
  *   g-chat    C_Chat type 0 normal channel -> own S_Chat echo with
- *             "FlowHero: FlowChatPing" (first in-game action stage;
- *             movement/combat still uncovered)
+ *             "FlowHero: FlowChatPing" (first in-game action stage)
+ *   h-move    C_MoveChar one step from the f-enter S_OwnCharPack
+ *             position; verified by a deliberately desynced second
+ *             C_MoveChar (both coords wrong) which makes the server
+ *             reply S_OwnCharPack with the authoritative position
+ *             (combat still uncovered)
  *
  * Both CI legs (mysql/sqlite) expect the full chain to PASS since
  * B3-1 removed the MySQL write dialect. --expect-fail-stage remains
@@ -59,6 +63,7 @@ public final class GameFlowTest {
     private static final int C_NEWCHARWIN = 67;
     private static final int C_NEWCHAR = 112;
     private static final int C_CHAT = 19;
+    private static final int C_MOVECHAR = 10;
 
     // Server opcodes (OpcodesServer)
     private static final int S_SERVERVERSION = 0;
@@ -76,7 +81,7 @@ public final class GameFlowTest {
 
     private static final String[] STAGES =
             {"a-init", "b-connect", "c-login", "d-create", "e-list", "f-enter",
-            "g-chat"};
+            "g-chat", "h-move"};
 
     private GameFlowTest() {
     }
@@ -133,6 +138,9 @@ public final class GameFlowTest {
 
                 current = "g-chat";
                 chat(session);
+
+                current = "h-move";
+                move(session);
             }
             if (expectFailStage != null) {
                 System.out.println("FLOW-RESULT stage=" + expectFailStage
@@ -403,6 +411,7 @@ public final class GameFlowTest {
             }
             packets++;
             seen.add(LineageProtocol.opcode(p));
+            captureOwnCharPack(p);
         }
         // Drain briefly to report the full enter burst size.
         session.setReadTimeout(2000);
@@ -411,6 +420,7 @@ public final class GameFlowTest {
             while ((p = session.readPacket()) != null) {
                 packets++;
                 seen.add(LineageProtocol.opcode(p));
+                captureOwnCharPack(p);
             }
         } catch (IOException ignored) {
             // timeout (or close) ends the burst; counts already gathered
@@ -438,5 +448,67 @@ public final class GameFlowTest {
                     "chat type byte=" + (echo[1] & 0xff));
         }
         pass("g-chat", "echo=" + readStringAt(echo, 6));
+    }
+
+    // ---- h-move ------------------------------------------------------
+
+    // Authoritative own position/id from the latest S_OwnCharPack
+    // (opcode, x H, y H, id D, ...), captured during f-enter.
+    private static int ownX = -1;
+    private static int ownY = -1;
+    private static int ownId = -1;
+
+    private static void captureOwnCharPack(byte[] p) {
+        if (LineageProtocol.opcode(p) == S_CHARPACK && p.length >= 9) {
+            ownX = readH(p, 1);
+            ownY = readH(p, 3);
+            ownId = LineageProtocol.readD(p, 5);
+        }
+    }
+
+    private static int readH(byte[] packet, int offset) {
+        return (packet[offset] & 0xff)
+                | ((packet[offset + 1] & 0xff) << 8);
+    }
+
+    private static void move(LineageProtocol.Session session) throws Exception {
+        // C_MoveChar: opcode, current x H, current y H, heading C.
+        // Server moves to (x+dx, y+dy) if passable; broadcast goes to
+        // visible players, so self-verification uses the desync path:
+        // a second C_MoveChar with BOTH coords wrong is an error and
+        // the server replies S_OwnCharPack with the real position
+        // without moving. Try headings until one step lands exactly.
+        if (ownId < 0) {
+            throw new StageFailure("h-move", "no S_OwnCharPack captured in f-enter");
+        }
+        final int[] dx = {0, 1, 1, 1, 0, -1, -1, -1};
+        final int[] dy = {-1, -1, 0, 1, 1, 1, 0, -1};
+        final int[] order = {2, 6, 0, 4, 1, 3, 5, 7};
+        final int startX = ownX;
+        final int startY = ownY;
+        for (int heading : order) {
+            final int fromX = ownX;
+            final int fromY = ownY;
+            session.sendPacket(new LineageProtocol.PacketWriter()
+                    .writeC(C_MOVECHAR).writeH(fromX).writeH(fromY)
+                    .writeC(heading).bytes());
+            session.sendPacket(new LineageProtocol.PacketWriter()
+                    .writeC(C_MOVECHAR).writeH(fromX + 500)
+                    .writeH(fromY + 500).writeC(0).bytes());
+            byte[] pack = collectUntil(session, "h-move",
+                    p -> LineageProtocol.opcode(p) == S_CHARPACK
+                            && p.length >= 9
+                            && LineageProtocol.readD(p, 5) == ownId,
+                    "S_OwnCharPack after desync probe", 10000);
+            captureOwnCharPack(pack);
+            if (ownX == fromX + dx[heading] && ownY == fromY + dy[heading]) {
+                pass("h-move", "from=" + startX + "," + startY
+                        + " heading=" + heading
+                        + " to=" + ownX + "," + ownY);
+                return;
+            }
+        }
+        throw new StageFailure("h-move", "no heading moved from "
+                + startX + "," + startY + " last=" + ownX + "," + ownY);
     }
 }
