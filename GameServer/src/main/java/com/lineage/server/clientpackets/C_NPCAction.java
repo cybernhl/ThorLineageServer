@@ -457,24 +457,7 @@ public class C_NPCAction extends ClientBasePacket {
 					return;
 				}
 			} else if (s.equalsIgnoreCase("exp")) { // 「経験値を回復する」
-				if (pc.getExpRes() == 1) {
-					int cost = 0;
-					final int level = pc.getLevel();
-					final int lawful = pc.getLawful();
-					if (level < 45) {
-						cost = level * level * 100;
-					} else {
-						cost = level * level * 200;
-					}
-					if (lawful >= 0) {
-						cost = (cost / 2);
-					}
-					pc.sendPackets(new S_Message_YN(738, String.valueOf(cost))); // 経験値を回復するには%0のアデナが必要です。経験値を回復しますか？
-				} else {
-					pc.sendPackets(new S_ServerMessage(739)); // 今は経験値を回復することができません。。
-					ctx.htmlid = ""; // ウィンドウを消す
-				}
-
+				NpcActionExpRestore.exp(pc, ctx);
 			} else if (s.equalsIgnoreCase("ent")) {
 				NpcActionUbHandler.watchUb(pc, 50038);
 				// 「お化け屋敷に入る」

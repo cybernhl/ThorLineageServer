@@ -918,6 +918,12 @@ task runNpcActionElfAttrTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionElfAttrTest"
 }
+task runNpcActionExpRestoreTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionExpRestoreTest (exp restore cost boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionExpRestoreTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
