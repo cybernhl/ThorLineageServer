@@ -1122,7 +1122,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   3,805 → 3,423（六主題組）、L1ItemInstance
   1,923 → 1,928（三參照零件，私有參照全抽完）、
   PcPacketOutlet 參照端首群切換（信件三類），
-  新增邊界測試 101 檢查；流程戰鬥階未排入本批。
+  新增邊界測試 108 檢查；流程戰鬥階未排入本批。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
