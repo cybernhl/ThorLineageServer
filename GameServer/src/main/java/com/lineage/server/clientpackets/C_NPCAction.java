@@ -506,51 +506,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionKeplisha.handle(pc, obj, s, ctx, client, _random);
 			}
-
-			// 怪商人 
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80084) {
-				// 「資源」
-				if (s.equalsIgnoreCase("q")) {
-					if (pc.getInventory().checkItem(41356, 1)) {
-						ctx.htmlid = "rparum4";
-					} else {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(41356, 1);
-						if (item != null) {
-							pc.sendPackets(new S_ServerMessage(143,
-									((L1NpcInstance) obj).getNpcTemplate()
-											.get_name(), item.getItem()
-											.getNameId())); // \f1%0%1。
-						}
-						ctx.htmlid = "rparum3";
-					}
-				}
-			}
-			// 騎馬團員
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80105) {
-				// 恢復軍馬頭盔可用次數
-				if (s.equalsIgnoreCase("c")) {
-					if (pc.isCrown()) {
-						if (pc.getInventory().checkItem(20383, 1)) {// 軍馬頭盔
-							if (pc.getInventory().checkItem(L1ItemId.ADENA,
-									100000)) {
-								final L1ItemInstance item = pc.getInventory()
-										.findItemId(20383);
-								if ((item != null)
-										&& (item.getChargeCount() != 50)) {
-									item.setChargeCount(50);
-									pc.getInventory().updateItem(item,
-											L1PcInventory.COL_CHARGE_COUNT);
-									pc.getInventory().consumeItem(
-											L1ItemId.ADENA, 100000);
-									ctx.htmlid = "";
-								}
-							} else {
-								pc.sendPackets(new S_ServerMessage(337, "$4")); // 不足。
-							}
-						}
-					}
-				}
+			else if (NpcActionArumHelmet.isArumHelmetNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionArumHelmet.handle(pc, obj, s, ctx);
 			}
 			// 補佐官
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71126) {

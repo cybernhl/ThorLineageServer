@@ -1032,6 +1032,12 @@ task runNpcActionKeplishaTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionKeplishaTest"
 }
+task runNpcActionArumHelmetTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionArumHelmetTest (arum helmet params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionArumHelmetTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
