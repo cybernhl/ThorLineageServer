@@ -54,8 +54,7 @@ public final class NpcActionElfAttr {
 	}
 
 	/** 回 true 表示原建構子提前 return（跳過 html 收尾）。 */
-	public static boolean setAttr(final L1PcInstance pc, final String s,
-			final NpcActionContext ctx) {
+	public static boolean setAttr(final L1PcInstance pc, final String s,			final NpcActionContext ctx) throws Exception {
 		if (pc.isElf()) {
 			if (pc.getElfAttr() != 0) {
 				return true;
@@ -70,7 +69,7 @@ public final class NpcActionElfAttr {
 
 	/** 回 true 表示原建構子提前 return（跳過 html 收尾）。 */
 	public static boolean init(final L1PcInstance pc,
-			final NpcActionContext ctx) {
+			final NpcActionContext ctx) throws Exception {
 		if (pc.isElf()) {
 			if (pc.getElfAttr() == 0) {
 				return true;
