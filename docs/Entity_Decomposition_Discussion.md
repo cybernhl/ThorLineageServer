@@ -1195,6 +1195,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `18c4767`，Build 50635740149（JDK 17/21，含新
   測試）／Smoke 50635744011 雙模式流程全串 success。
   tag `0.f.e`。
+- 第一百五十三輪（完成）：C_NPCAction exp 恢復組
+  → `NpcActionExpRestore`。C_NPCAction 2,845 → 2,828 行。
+  NpcActionExpRestoreTest 10 邊界值 PASS。Commit
+  `8c6be6a`，Build 50636166880（JDK 17/21，含新
+  測試）／Smoke 50636170570 雙模式流程全串 success。
+  tag `0.f.f`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
