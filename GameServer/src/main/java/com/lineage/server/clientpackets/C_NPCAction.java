@@ -367,44 +367,20 @@ public class C_NPCAction extends ClientBasePacket {
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("askwartime")) {
 				NpcActionWarTime.askWarTime((L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("inex")) { // 收入/支出報告受
-				// 暫定的公金表示。
-				// 適當。
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int castle_id = clan.getCastleId();
-					if (castle_id != 0) { // 城主
-						final L1Castle l1castle = CastleReading.get()
-								.getCastleTable(castle_id);
-						pc.sendPackets(new S_ServerMessage(309, // %0精算總額%1。
-								l1castle.getName(), String.valueOf(l1castle
-										.getPublicMoney())));
-						ctx.htmlid = ""; // 消
-					}
-				}
-			} else if (s.equalsIgnoreCase("tax")) { // 稅率調節
-//				pc.sendPackets(new S_TaxRate(pc.getId()));
-
-			} else if (s.equalsIgnoreCase("withdrawal")) { // 資金引出
-				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-				if (clan != null) {
-					final int castle_id = clan.getCastleId();
-					if (castle_id != 0) { // 城主
-						final L1Castle l1castle = CastleReading.get()
-								.getCastleTable(castle_id);
-						pc.sendPackets(new S_Drawal(pc.getId(), l1castle
-								.getPublicMoney()));
-					}
-				}
-			} else if (s.equalsIgnoreCase("cdeposit")) { // 資金入金
-				pc.sendPackets(new S_Deposit(pc.getId()));
-			} else if (s.equalsIgnoreCase("employ")) { // 傭兵僱用
-
-			} else if (s.equalsIgnoreCase("arrange")) { // 僱用傭兵配置
-
-			} else if (s.equalsIgnoreCase("castlegate")) { // 城門管理
-				NpcActionClanGate.repairGate(pc);
-				ctx.htmlid = ""; // 消
+			} else if (s.equalsIgnoreCase("inex")) {
+				NpcActionCastleFinance.inex(pc, ctx);
+			} else if (s.equalsIgnoreCase("tax")) {
+				NpcActionCastleFinance.noOp(s);
+			} else if (s.equalsIgnoreCase("withdrawal")) {
+				NpcActionCastleFinance.withdrawal(pc);
+			} else if (s.equalsIgnoreCase("cdeposit")) {
+				NpcActionCastleFinance.cdeposit(pc);
+			} else if (s.equalsIgnoreCase("employ")) {
+				NpcActionCastleFinance.noOp(s);
+			} else if (s.equalsIgnoreCase("arrange")) {
+				NpcActionCastleFinance.noOp(s);
+			} else if (s.equalsIgnoreCase("castlegate")) {
+				NpcActionCastleFinance.castlegate(pc, ctx);
 			} else if (s.equalsIgnoreCase("encw")) { // 武器專門家 / 武器強化魔法受
 				if (pc.getWeapon() == null) {
 					pc.sendPackets(new S_ServerMessage(79));
