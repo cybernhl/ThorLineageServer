@@ -1061,6 +1061,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   （L1PcInstance 6,909 → 6,910、71 零件不變），
   新增邊界測試 141 檢查；兩次 Maven Central 429、
   一次測試參數錯誤、h-move oracle 三次修正。
+- 第一百三十二輪（完成）：C_NPCAction 城堡門主題組
+  → `NpcActionCastleDoor`。C_NPCAction 3,805 → 3,737 行。
+  NpcActionCastleDoorTest 11 邊界值 PASS；doorAction
+  判定與四門上限怪癖鎖定。Commit `05b9e33`，Build
+  50623750206（JDK 17/21，含新測試）／Smoke
+  50623753775 雙模式流程全串 success。tag `0.e.k`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
