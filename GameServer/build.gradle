@@ -954,6 +954,12 @@ task runPcPacketOutletHelperSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPacketOutletHelperSwitchTest"
 }
+task runNpcActionKarmaMeetTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKarmaMeetTest (karma meet params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKarmaMeetTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
