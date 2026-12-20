@@ -31,6 +31,7 @@ import com.lineage.server.model.L1Clan;
 import com.lineage.server.model.L1War;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1SummonInstance;
 import com.lineage.server.templates.L1BookMark;
 import com.lineage.server.templates.L1Config;
@@ -231,7 +232,7 @@ public class C_LoginToServer extends ClientBasePacket {
 	 * 送出王冠資料
 	 * @param pc
 	 */
-	private void crown(final L1PcInstance pc) {
+	private void crown(final PcPacketOutlet pc) {
 		try {
 			final Map<Integer, L1Clan> map = L1CastleLocation.mapCastle();
 			for (Integer key : map.keySet()) {

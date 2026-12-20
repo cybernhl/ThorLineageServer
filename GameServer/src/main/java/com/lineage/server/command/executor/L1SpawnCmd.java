@@ -8,6 +8,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.serverpackets.S_SystemMessage;
 import com.lineage.server.templates.L1Npc;
@@ -30,7 +31,7 @@ public class L1SpawnCmd implements L1CommandExecutor {
 		return new L1SpawnCmd();
 	}
 
-	private void sendErrorMessage(final L1PcInstance pc, final String cmdName) {
+	private void sendErrorMessage(final PcPacketOutlet pc, final String cmdName) {
 		final String errorMsg = cmdName + " npcid|name [數量] [範圍]。";
 		pc.sendPackets(new S_SystemMessage(errorMsg));
 	}
