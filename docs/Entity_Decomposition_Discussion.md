@@ -1123,6 +1123,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   1,923 → 1,928（三參照零件，私有參照全抽完）、
   PcPacketOutlet 參照端首群切換（信件三類），
   新增邊界測試 108 檢查；流程戰鬥階未排入本批。
+- 第一百四十二輪（完成）：C_NPCAction 商店 buy/sell 組
+  → `NpcActionShop`。C_NPCAction 3,423 → 3,363 行。
+  NpcActionShopTest 12 邊界值 PASS；sell 分流與房屋
+  NPC 清單鎖定。Commit `6837989`，Build
+  50627965667（JDK 17/21，含新測試）／Smoke
+  50627973076 雙模式流程全串 success。tag `0.e.u`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
