@@ -916,6 +916,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   逐字等價。Commit `c1fb2f6`，
   Build 50574631116（JDK 17/21，含新測試）／
   Smoke 50574634139 雙模式流程全串 success。tag `0.d.o`。
+- 第一百一十一輪（完成，文件輪）：L1PcInstance facade 化
+  評估 → `docs/L1PcInstance_Facade_Assessment.md`
+  （狀態零件到邊際、參照端小介面逐群切換、先補流程
+  測試；無 code 變更）。本批一百零二～一百一十一輪：
+  C_NPCAction 4,290 → 4,256、L1Character 2,384 → 2,360、
+  L1NpcInstance 2,763 → 2,738、L1SkillUse 3,117 → 3,118、
+  L1ItemInstance 1,939 → 1,933，新增邊界測試 164 檢查。
+  tag `0.d.p`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
