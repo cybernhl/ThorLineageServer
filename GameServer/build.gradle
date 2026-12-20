@@ -942,6 +942,12 @@ task runNpcActionHasteMorphTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionHasteMorphTest"
 }
+task runNpcActionOrcInvestigationTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionOrcInvestigationTest (investigation npc params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionOrcInvestigationTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
