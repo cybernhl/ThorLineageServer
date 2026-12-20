@@ -1253,6 +1253,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   2,900 → 2,325（九主題組）、PcPacketOutlet helper
   小群切換，新增邊界測試 112 檢查；NPC 對話副作用
   仍未覆蓋（Smoke 不觸發），真打怪命中/傷害未覆蓋。
+- 第一百六十二輪（完成）：C_NPCAction 雅希尾群 npcId 群
+  → `NpcActionYaheeTail`。C_NPCAction 2,325 → 2,289 行。
+  NpcActionYaheeTailTest 10 邊界值 PASS。Commit
+  `0862124`，Build 50643843435（JDK 17/21，含新
+  測試）／Smoke 50643847155 雙模式流程全串 success。
+  tag `0.f.o`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
