@@ -108,14 +108,12 @@ public class L1SkillUse {
 	/**執行者為pc*/
 	private L1PcInstance _player = null;
 	
-	/**執行者為npc*/
-	private L1NpcInstance _npc = null;
+	// 技能 NPC 參照零件（實體拆解第一百一十五輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseNpcRefState _npcRefState = new SkillUseNpcRefState();
 	
 	/**目標*/
 	private L1Character _target = null;
 	
-	/**目標為NPC*/
-	private L1NpcInstance _targetNpc = null;
 
 	private static final int PC_PC = 1;
 	private static final int PC_NPC = 2;
@@ -194,8 +192,8 @@ public class L1SkillUse {
 			
 		} else {
 			// npc
-			_npc = (L1NpcInstance) attacker;
-			_user = _npc;
+			this._npcRefState.setNpc((L1NpcInstance) attacker);
+			_user = this._npcRefState.getNpc();
 		}
 
 		if (_skill.getTarget().equals("none")) {
@@ -242,7 +240,7 @@ public class L1SkillUse {
 				
 			} else {
 				this._typeState.setCalcType(PC_NPC);
-				_targetNpc = (L1NpcInstance) object;
+				this._npcRefState.setTargetNpc((L1NpcInstance) object);
 			}
 			
 		} else if (_user instanceof L1NpcInstance) {
@@ -254,7 +252,7 @@ public class L1SkillUse {
 				
 			} else {
 				this._typeState.setCalcType(NPC_NPC);
-				_targetNpc = (L1NpcInstance) object;
+				this._npcRefState.setTargetNpc((L1NpcInstance) object);
 			}
 		}
 
@@ -486,19 +484,19 @@ public class L1SkillUse {
 			return false;
 		}
 		
-		if (_npc != null) {
+		if (this._npcRefState.getNpc() != null) {
 			// 在目標清單中
-			if (_npc.isHate(cha)) {
+			if (this._npcRefState.getNpc().isHate(cha)) {
 				return true;
 			}
 			// 施展者是寵物 XXX
-			if (_npc instanceof L1PetInstance) {
+			if (this._npcRefState.getNpc() instanceof L1PetInstance) {
 				if (cha instanceof L1MonsterInstance) {
 					return true;
 				}
 			}
 			// 施展者是召喚獸
-			if (_npc instanceof L1SummonInstance) {
+			if (this._npcRefState.getNpc() instanceof L1SummonInstance) {
 				if (cha instanceof L1MonsterInstance) {
 					return true;
 				}
@@ -1084,8 +1082,8 @@ public class L1SkillUse {
 		int currentHp = 0;
 
 		if (this._user instanceof L1NpcInstance) {
-			currentMp = _npc.getCurrentMp();
-			currentHp = _npc.getCurrentHp();
+			currentMp = this._npcRefState.getNpc().getCurrentMp();
+			currentHp = this._npcRefState.getNpc().getCurrentHp();
 			
 		} else {
 			currentMp = _player.getCurrentMp();
@@ -1266,13 +1264,13 @@ public class L1SkillUse {
 	private void useConsume() {
 		if (this._user instanceof L1NpcInstance) {
 			// NPC場合、HP、MP
-			if (!(this._npc instanceof L1PetInstance)) {
-				final int current_hp = this._npc.getCurrentHp() - this._consumeState.getHpConsume();
-				this._npc.setCurrentHp(current_hp);
+			if (!(this._npcRefState.getNpc() instanceof L1PetInstance)) {
+				final int current_hp = this._npcRefState.getNpc().getCurrentHp() - this._consumeState.getHpConsume();
+				this._npcRefState.getNpc().setCurrentHp(current_hp);
 			}
 
-			final int current_mp = this._npc.getCurrentMp() - this._consumeState.getMpConsume();
-			this._npc.setCurrentMp(current_mp);
+			final int current_mp = this._npcRefState.getNpc().getCurrentMp() - this._consumeState.getMpConsume();
+			this._npcRefState.getNpc().setCurrentMp(current_mp);
 			return;
 		}
 
@@ -1836,18 +1834,18 @@ public class L1SkillUse {
 				cha = ts.getTarget();
 
 				//System.out.println("發動技能效果");
-				if (_npc != null) {
+				if (this._npcRefState.getNpc() != null) {
 					// 施展者是寵物 XXX
-					if (_npc instanceof L1PetInstance) {
-						if (isParty(_npc, cha)) {
+					if (this._npcRefState.getNpc() instanceof L1PetInstance) {
+						if (isParty(this._npcRefState.getNpc(), cha)) {
 							ts.isCalc(false);
 							this._damageState.setDmg(0);
 							continue;
 						}
 					}
 					// 施展者是召喚獸
-					if (_npc instanceof L1SummonInstance) {
-						if (isParty(_npc, cha)) {
+					if (this._npcRefState.getNpc() instanceof L1SummonInstance) {
+						if (isParty(this._npcRefState.getNpc(), cha)) {
 							ts.isCalc(false);
 							this._damageState.setDmg(0);
 							continue;
@@ -1981,7 +1979,7 @@ public class L1SkillUse {
 					}
 					// 施展者是NPC
 					if (this._user instanceof L1NpcInstance) {
-						this._damageState.setDmg(mode.start(this._npc, cha, magic, this._durationState.getBuffIconDuration()));
+						this._damageState.setDmg(mode.start(this._npcRefState.getNpc(), cha, magic, this._durationState.getBuffIconDuration()));
 					}
 					
 				} else {
@@ -2045,7 +2043,7 @@ public class L1SkillUse {
 				} else if ((this._skillId == 10026) || (this._skillId == 10027)
 						|| (this._skillId == 10028) || (this._skillId == 10029)) { // 安息攻擊
 					if (this._user instanceof L1NpcInstance) {
-						this._user.broadcastPacketX8(new S_NpcChat(this._npc, "$3717")); // 、安息與。
+						this._user.broadcastPacketX8(new S_NpcChat(this._npcRefState.getNpc(), "$3717")); // 、安息與。
 
 					} else {
 						this._player.broadcastPacketX8(new S_Chat(this._player, "$3717")); // 、安息與。
@@ -2799,7 +2797,7 @@ public class L1SkillUse {
 						charisma -= petcost;
 						if (charisma >= 6) { // 確認
 							final L1SummonInstance summon = new L1SummonInstance(
-									this._targetNpc, this._user, false);
+									this._npcRefState.getTargetNpc(), this._user, false);
 							this._target = summon; // 入替
 							
 						} else {
@@ -2823,7 +2821,7 @@ public class L1SkillUse {
 						charisma -= petcost;
 						if (charisma >= 6) { // 確認
 							final L1SummonInstance summon = new L1SummonInstance(
-									this._targetNpc, this._user, true);
+									this._npcRefState.getTargetNpc(), this._user, true);
 							this._target = summon; // 入替
 						} else {
 							this._player.sendPackets(new S_ServerMessage(319)); // \f1以上操。
