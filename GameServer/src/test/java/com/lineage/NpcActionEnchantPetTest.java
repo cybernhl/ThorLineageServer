@@ -38,7 +38,7 @@ public class NpcActionEnchantPetTest {
 		} catch (final NullPointerException e) {
 			npe = true;
 		}
-		check("nullNpe", npe, 1);
+		check("nullNpe", npe ? 1 : 0, 1);
 		if (failures > 0) {
 			System.out.println("NpcActionEnchantPetTest FAILED: " + failures);
 			System.exit(1);
