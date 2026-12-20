@@ -997,6 +997,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   紅、空 commit `8edf0fe` 重觸發。Commit `7dfefb3`，
   Build 50614139683（JDK 17/21，含新測試）／
   Smoke 50614143344 雙模式流程全串 success。tag `0.e.a`。
+- 第一百二十三輪（完成）：C_NPCAction karma 水晶主題組
+  → `NpcActionKarmaCrystal`。C_NPCAction 4,035 → 3,961 行。
+  NpcActionKarmaCrystalTest 18 邊界值 PASS；選項參數表
+  與未知選項全 0 無事發生鎖定，主鏈優先序不變。首跑
+  Build 因 Maven Central 429 紅、空 commit `e578f2d`
+  重觸發。Commit `f831649`，Build 50614987860
+  （JDK 17/21，含新測試）／Smoke 50614992183 雙模式
+  流程全串 success。tag `0.e.b`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
