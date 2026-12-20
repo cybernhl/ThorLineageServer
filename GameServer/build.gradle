@@ -732,6 +732,12 @@ task runSkillUseSkillRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SkillUseSkillRefStateTest"
 }
+task runItemInnStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemInnStateTest (item inn boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemInnStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
