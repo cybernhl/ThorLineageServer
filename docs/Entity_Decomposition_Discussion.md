@@ -924,6 +924,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   L1NpcInstance 2,763 → 2,738、L1SkillUse 3,117 → 3,118、
   L1ItemInstance 1,939 → 1,933，新增邊界測試 151 檢查。
   tag `0.d.p`。
+- 第一百一十二輪（完成）：C_NPCAction 前置分派判斷
+  → `NpcActionPreDispatch`。C_NPCAction 4,256 → 4,240 行。
+  NpcActionPreDispatchTest 44 邊界值 PASS；分派順序、
+  guard、條件式 readS 與 fallthrough 不變。
+  Commit `8f78253`，
+  Build 50575835494（JDK 17/21，含新測試）／
+  Smoke 50576601925 雙模式流程全串 success。tag `0.d.q`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
