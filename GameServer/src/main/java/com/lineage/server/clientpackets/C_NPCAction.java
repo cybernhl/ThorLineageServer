@@ -306,69 +306,9 @@ public class C_NPCAction extends ClientBasePacket {
 			 * 其他命令處理
 			 */
 			if (s.equalsIgnoreCase("buy")) {// 買
-				try {
-					// 出售物品列表
-					pc.sendPackets(new S_ShopSellList(objid));
-
-				} catch (final Exception e) {
-
-				}
-
+				NpcActionShop.buy(pc, objid);
 			} else if (s.equalsIgnoreCase("sell")) {// 賣
-				final int npcid = ((L1NpcInstance) obj).getNpcTemplate()
-						.get_npcId();
-				if ((npcid == 70523) || (npcid == 70805)) { //  or 
-					ctx.htmlid = "ladar2";
-
-				} else if ((npcid == 70537) || (npcid == 70807)) { //  or
-																	// 
-					ctx.htmlid = "farlin2";
-
-				} else if ((npcid == 600006) // 連 說話之島骨頭碎片npc
-						|| (npcid == 70804)) { //  or 
-					ctx.htmlid = "lien2";
-
-				} else if ((npcid == 50527) || (npcid == 50505)
-						|| (npcid == 50519) || (npcid == 50545)
-						|| (npcid == 50531) || (npcid == 50529)
-						|| (npcid == 50516) || (npcid == 50538)
-						|| (npcid == 50518) || (npcid == 50509)
-						|| (npcid == 50536) || (npcid == 50520)
-						|| (npcid == 50543) || (npcid == 50526)
-						|| (npcid == 50512) || (npcid == 50510)
-						|| (npcid == 50504) || (npcid == 50525)
-						|| (npcid == 50534) || (npcid == 50540)
-						|| (npcid == 50515) || (npcid == 50513)
-						|| (npcid == 50528) || (npcid == 50533)
-						|| (npcid == 50542) || (npcid == 50511)
-						|| (npcid == 50501) || (npcid == 50503)
-						|| (npcid == 50508) || (npcid == 50514)
-						|| (npcid == 50532) || (npcid == 50544)
-						|| (npcid == 50524) || (npcid == 50535)
-						|| (npcid == 50521) || (npcid == 50517)
-						|| (npcid == 50537) || (npcid == 50539)
-						|| (npcid == 50507) || (npcid == 50530)
-						|| (npcid == 50502) || (npcid == 50506)
-						|| (npcid == 50522) || (npcid == 50541)
-						|| (npcid == 50523) || (npcid == 50620)
-						|| (npcid == 50623) || (npcid == 50619)
-						|| (npcid == 50621) || (npcid == 50622)
-						|| (npcid == 50624) || (npcid == 50617)
-						|| (npcid == 50614) || (npcid == 50618)
-						|| (npcid == 50616) || (npcid == 50615)
-						|| (npcid == 50626) || (npcid == 50627)
-						|| (npcid == 50628) || (npcid == 50629)
-						|| (npcid == 50630) || (npcid == 50631)) { // NPC
-					final String sellHouseMessage = NpcActionHouseHandler.sellHouse(pc, objid,
-							npcid);
-					if (sellHouseMessage != null) {
-						ctx.htmlid = sellHouseMessage;
-					}
-				} else { // 一般商人
-					// 買取表示
-					pc.sendPackets(new S_ShopBuyList(objid, pc));
-				}
-
+				NpcActionShop.sell(pc, (L1NpcInstance) obj, objid, ctx);
 			} else if (s.equalsIgnoreCase("retrieve")) { // 「個人倉庫：受取」
 				if (pc.getLevel() >= 5) {
 					final int size = pc.getDwarfInventory().getItems().size();
