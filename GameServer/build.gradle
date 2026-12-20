@@ -978,6 +978,12 @@ task runNpcActionYaheeTailTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionYaheeTailTest"
 }
+task runNpcActionBarlogSmithTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionBarlogSmithTest (barlog smith params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionBarlogSmithTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
