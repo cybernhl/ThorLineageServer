@@ -648,6 +648,12 @@ task runNpcActionKarmaHtmlTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionKarmaHtmlTest"
 }
+task runNpcActionWarTimeTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionWarTimeTest (war time format boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionWarTimeTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

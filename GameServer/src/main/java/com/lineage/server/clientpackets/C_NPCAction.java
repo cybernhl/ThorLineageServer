@@ -3870,23 +3870,8 @@ public class C_NPCAction extends ClientBasePacket {
 		if (castle == null) {
 			return null;
 		}
-		final Calendar warTime = castle.getWarTime();
-		final int year = warTime.get(Calendar.YEAR);
-		final int month = warTime.get(Calendar.MONTH) + 1;
-		final int day = warTime.get(Calendar.DATE);
-		final int hour = warTime.get(Calendar.HOUR_OF_DAY);
-		final int minute = warTime.get(Calendar.MINUTE);
-		String[] result;
-		if (castleId == L1CastleLocation.OT_CASTLE_ID) {
-			result = new String[] { String.valueOf(year),
-					String.valueOf(month), String.valueOf(day),
-					String.valueOf(hour), String.valueOf(minute) };
-		} else {
-			result = new String[] { "", String.valueOf(year),
-					String.valueOf(month), String.valueOf(day),
-					String.valueOf(hour), String.valueOf(minute) };
-		}
-		return result;
+		return NpcActionWarTime.formatWarTimeStrings(castleId,
+				castle.getWarTime());
 	}
 
 	private String getYaheeAmulet(final L1PcInstance pc,
