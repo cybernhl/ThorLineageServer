@@ -71,7 +71,9 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
 | d-create | NewCharWin 擲骰總和 75 → CreateChar `FlowHero`（騎士、六圍 17/13/15/9/12/9=75）→ CharCreateStatus OK＋NewCharPacket 名字／職業核對 | PASS | PASS |
 | e-list | CommonClick → CharAmount 已創 1＋CharPacks 含 FlowHero | PASS | PASS（B3-1 方言清理後） |
 | f-enter | LoginToServer FlowHero → 收到 EnterGame op7，續收集至 OwnCharStatus op12／MapID op40／OwnCharPack op11，統計封包數與 opcode 集合 | PASS | PASS |
-| g-chat | C_Chat op19 type 0 一般頻道送 `FlowChatPing` → 自己收到 S_Chat op19 echo `FlowHero: FlowChatPing`（第一百一十七輪新增，進遊戲後操作首階；移動／戰鬥仍未覆蓋） | PASS | PASS |
+| g-chat | C_Chat op19 type 0 一般頻道送 `FlowChatPing` → 自己收到 S_Chat op19 echo `FlowHero: FlowChatPing`（第一百一十七輪新增，進遊戲後操作首階；移動/戰鬥見 h-move/i-attack） | PASS | PASS |
+| h-move | C_MoveChar 一步 → desync 第二包逼 S_OwnCharPack 權威座標核對 | PASS | PASS |
+| i-attack | C_Attack 不存在 targetId 空擊 → S_ChangeHeading 朝東(2)＋S_AttackPacketPc target 0（第一百五十一輪新增；只證攻擊分派/面向，不證命中/傷害） | PASS | PASS |
 | g-db-verify | DB 事後驗證：accounts 有 flowtest01、characters 有 FlowHero 且 account_name 正確、character_items 有該人物新手道具 ≥1 | PASS | PASS |
 
 測試帳號／人物只建在 CI 臨時 DB（mysql service／sqlite 轉換檔），不 commit 任何營運資料；
@@ -92,7 +94,7 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
    需另案確認真客戶端行為。
 4. **真客戶端未測**：本串是協定層模擬 client；真客戶端的版本握手細節、
    創角畫面互動、進遊戲後操作僅 g-chat 驗一般頻道聊天 echo，
-   移動／戰鬥仍不在本串範圍。
+   移動已由 h-move 覆蓋；戰鬥僅 i-attack 空擊，命中/傷害未覆蓋。
 5. **decoder 未擋長度切段（本串抓到、已修）**：`LineagePacketDecoder.doDecode`
    直接讀 2 byte 長度，TCP 把長度切成 1+1 segment 時 `BufferUnderflowException`
    經 `exceptionCaught` 關閉連線，表現為流程中隨機斷線（CI 前幾輪 mysql 分別卡
@@ -102,3 +104,19 @@ CI 轉成 `SMOKE-FLOW-*` annotation，失敗紅燈。
 6. bundle fat jar 與 repo source 有細部差異（例：帳號 auto-create 寫入失敗時
    bundle 仍回登入 OK，source 的 `AccountTable.create` 會回 null）；
    本串測的是 CI 實際跑的 bundle＋overlay runtime，seed 帳號避開 auto-create 差異。
+
+## 戰鬥階 oracle 評估（第一百五十一輪）
+
+- 空擊 oracle（已實作 i-attack）：`C_Attack` op23（targetId D、x H、y H）
+  帶不存在 targetId 走空擊分支，確定性回 `S_ChangeHeading` op28
+  （id＋heading）與 `S_AttackPacketPc` op35（attacker id、target 0），
+  朝東一格 heading 必為 2。證攻擊分派、面向計算、廣播到自己；
+  不證命中、傷害、受傷。
+- 真打怪 oracle 尚不可行（不硬做假綠）：出生點 (32714,32877,map69)
+  附近確定性可打目標不在 repo 資料內（spawn 在 CI bundle DB），
+  NPC pack 與 OwnCharPack 共用 opcode 11 且欄位佈局不同、目前只解析
+  自己名字定位；命中含隨機、加速檢查間隔、怪 AI 移動/仇恨，
+  一級人物傷害/受傷數值皆非確定。硬湊「送攻擊沒斷線」會是假綠。
+- 下一步前置：先解析 NPC pack 取得可見 NPC id/座標（或 seed 一隻
+  確定位置的怪進 CI DB），再以多次攻擊收集 S_AttackPacketPc
+  damage byte 與目標 HP 變化作統計 oracle，並處理攻擊間隔。

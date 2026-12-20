@@ -36,7 +36,11 @@ import java.util.function.Predicate;
  *   h-move    C_MoveChar one step from the f-enter S_OwnCharPack
  *             position; verified by a desynced second C_MoveChar
  *             whose error reply S_OwnCharPack carries the
- *             authoritative position (combat still uncovered)
+ *             authoritative position
+ *   i-attack  C_Attack with a nonexistent target id (empty swing):
+ *             S_ChangeHeading to east + S_AttackPacketPc target 0
+ *             prove attack dispatch; hit/damage on a real mob is
+ *             not yet deterministic (see plan doc oracle notes)
  *
  * Both CI legs (mysql/sqlite) expect the full chain to PASS since
  * B3-1 removed the MySQL write dialect. --expect-fail-stage remains
@@ -63,6 +67,7 @@ public final class GameFlowTest {
     private static final int C_NEWCHAR = 112;
     private static final int C_CHAT = 19;
     private static final int C_MOVECHAR = 10;
+    private static final int C_ATTACK = 23;
 
     // Server opcodes (OpcodesServer)
     private static final int S_SERVERVERSION = 0;
@@ -77,10 +82,12 @@ public final class GameFlowTest {
     private static final int S_COMMONNEWS = 56;
     private static final int S_CREATEDICE = 72;
     private static final int S_NORMALCHAT = 19;
+    private static final int S_CHANGEHEADING = 28;
+    private static final int S_ATTACKPACKET = 35;
 
     private static final String[] STAGES =
             {"a-init", "b-connect", "c-login", "d-create", "e-list", "f-enter",
-            "g-chat", "h-move"};
+            "g-chat", "h-move", "i-attack"};
 
     private GameFlowTest() {
     }
@@ -140,6 +147,9 @@ public final class GameFlowTest {
 
                 current = "h-move";
                 move(session);
+
+                current = "i-attack";
+                attack(session);
             }
             if (expectFailStage != null) {
                 System.out.println("FLOW-RESULT stage=" + expectFailStage
@@ -543,6 +553,63 @@ public final class GameFlowTest {
         throw new StageFailure("h-move", "no heading moved from "
                 + startX + "," + startY + " last=" + ownX + "," + ownY
                 + " seen=" + seenOpcodes);
+    }
+
+    // ---- i-attack ----------------------------------------------------
+
+    // Empty-swing oracle: C_Attack (targetId D, x H, y H) with a
+    // nonexistent target takes the empty-attack branch, which sets
+    // heading toward (x,y), replies S_ChangeHeading (opcode, id D,
+    // heading C) to self and broadcasts S_AttackPacketPc (opcode,
+    // action C, attacker id D, target id 0, ...) to self+visible.
+    // Aiming one tile east must yield heading 2. This proves attack
+    // dispatch and heading, NOT hit/damage: a real-mob oracle still
+    // needs a deterministic spawn/target and hit randomness handling
+    // (docs/Game_Flow_Test_Plan.md combat oracle evaluation).
+    private static void attack(LineageProtocol.Session session) throws Exception {
+        if (ownId < 0) {
+            throw new StageFailure("i-attack", "no S_OwnCharPack captured in f-enter");
+        }
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_ATTACK).writeD(0).writeH(ownX + 1).writeH(ownY)
+                .bytes());
+        boolean headingOk = false;
+        boolean attackOk = false;
+        final List<Integer> seenOpcodes = new ArrayList<>();
+        long deadline = System.currentTimeMillis() + 10000;
+        while (!(headingOk && attackOk)
+                && System.currentTimeMillis() < deadline) {
+            session.setReadTimeout((int) Math.max(
+                    deadline - System.currentTimeMillis(), 1));
+            byte[] pkt;
+            try {
+                pkt = session.readPacket();
+            } catch (SocketTimeoutException e) {
+                break;
+            }
+            if (pkt == null) {
+                throw new StageFailure("i-attack",
+                        "server closed seen=" + seenOpcodes);
+            }
+            seenOpcodes.add(LineageProtocol.opcode(pkt));
+            if (LineageProtocol.opcode(pkt) == S_CHANGEHEADING
+                    && pkt.length >= 6
+                    && LineageProtocol.readD(pkt, 1) == ownId
+                    && (pkt[5] & 0xff) == 2) {
+                headingOk = true;
+            }
+            if (LineageProtocol.opcode(pkt) == S_ATTACKPACKET
+                    && pkt.length >= 10
+                    && LineageProtocol.readD(pkt, 2) == ownId
+                    && LineageProtocol.readD(pkt, 6) == 0) {
+                attackOk = true;
+            }
+        }
+        if (!(headingOk && attackOk)) {
+            throw new StageFailure("i-attack", "headingOk=" + headingOk
+                    + " attackOk=" + attackOk + " seen=" + seenOpcodes);
+        }
+        pass("i-attack", "emptySwing heading=2 target=0 seen=" + seenOpcodes);
     }
 
 }
