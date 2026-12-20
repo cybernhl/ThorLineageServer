@@ -854,7 +854,7 @@ public class C_NPCAction extends ClientBasePacket {
 				ctx.htmlid = "agpay";
 			} else if (s.equalsIgnoreCase("payfee")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				this.payFee(pc, npc);
+				NpcActionHouseTax.payFee(pc, npc);
 				ctx.htmlid = "";
 			} else if (s.equalsIgnoreCase("name")) { // 家名前決
 				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
@@ -3393,40 +3393,6 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-
-
-
-	private void payFee(final L1PcInstance pc, final L1NpcInstance npc) {
-		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-		if (clan != null) {
-			final int houseId = clan.getHouseId();
-			if (houseId != 0) {
-				final L1House house = HouseReading.get().getHouseTable(houseId);
-				final int keeperId = house.getKeeperId();
-				if (npc.getNpcTemplate().get_npcId() == keeperId) {
-					long money = ConfigOther.CLAN_HOUSE_TAXES;
-					if (pc.getInventory().checkItem(L1ItemId.ADENA, money)) {
-						pc.getInventory().consumeItem(L1ItemId.ADENA, money);
-						final TimeZone tz = TimeZone
-								.getTimeZone(Config.TIME_ZONE);
-						final Calendar cal = Calendar.getInstance(tz);
-						cal.add(Calendar.DATE, ConfigAlt.HOUSE_TAX_INTERVAL);
-						cal.set(Calendar.MINUTE, 0); // 分、秒切捨
-						cal.set(Calendar.SECOND, 0);
-						house.setTaxDeadline(cal);
-						SimpleDateFormat format1 = new SimpleDateFormat("yyyy-MM-dd");
-						String formatted = format1.format(cal.getTime());
-						pc.sendPackets(new S_ServerMessage(String.format("成功支付稅金 %,d 元，下次支付日期 『%s』", money, formatted)));
-						World.get().broadcastPacketToAll(new S_ServerMessage(String.format("血盟『%s』成功支付稅金 %,d 元", clan.getClanName(), money)));
-						HouseReading.get().updateHouse(house); // DB書迂
-					} else {
-						pc.sendPackets(new S_ServerMessage(189)); // 189
-																	// \f1金幣不足。
-					}
-				}
-			}
-		}
-	}
 
 
 
