@@ -1166,6 +1166,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   雙綠。Commit `f65a72e`＋`2500af1`，Build
   50632688858（JDK 17/21，含新測試）／Smoke
   50632695265 雙模式流程全串 success。tag `0.f.a`。
+- 第一百四十九輪（完成）：C_NPCAction 小屋 keeper 組
+  → `NpcActionHouseKeeper`。C_NPCAction
+  2,995 → 2,900 行。NpcActionHouseKeeperTest 10
+  邊界值 PASS。Commit `36424dd`，Build
+  50632983088（JDK 17/21，含新測試）／Smoke
+  50632986582 雙模式流程全串 success。tag `0.f.b`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
