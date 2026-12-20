@@ -786,6 +786,12 @@ task runNpcActionPolyHandlerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionPolyHandlerTest"
 }
+task runNpcActionHouseHandlerTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionHouseHandlerTest (house sell/tax boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionHouseHandlerTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

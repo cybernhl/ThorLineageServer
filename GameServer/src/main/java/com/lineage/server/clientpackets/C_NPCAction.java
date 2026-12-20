@@ -359,7 +359,7 @@ public class C_NPCAction extends ClientBasePacket {
 						|| (npcid == 50626) || (npcid == 50627)
 						|| (npcid == 50628) || (npcid == 50629)
 						|| (npcid == 50630) || (npcid == 50631)) { // NPC
-					final String sellHouseMessage = this.sellHouse(pc, objid,
+					final String sellHouseMessage = NpcActionHouseHandler.sellHouse(pc, objid,
 							npcid);
 					if (sellHouseMessage != null) {
 						ctx.htmlid = sellHouseMessage;
@@ -850,7 +850,7 @@ public class C_NPCAction extends ClientBasePacket {
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("pay")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmldata = this.makeHouseTaxStrings(pc, npc);
+				ctx.htmldata = NpcActionHouseHandler.makeHouseTaxStrings(pc, npc);
 				ctx.htmlid = "agpay";
 			} else if (s.equalsIgnoreCase("payfee")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
@@ -3394,37 +3394,7 @@ public class C_NPCAction extends ClientBasePacket {
 
 
 
-	private String sellHouse(final L1PcInstance pc, final int objectId,
-			final int npcId) {
-		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-		if (clan == null) {
-			return ""; // 消
-		}
-		final int houseId = clan.getHouseId();
-		if (houseId == 0) {
-			return ""; // 消
-		}
 
-		final L1House house = HouseReading.get().getHouseTable(houseId);
-		final int keeperId = house.getKeeperId();
-		if (npcId != keeperId) {
-			return ""; // 消
-		}
-		if (!pc.isCrown()) {
-			pc.sendPackets(new S_ServerMessage(518)); // 命令血盟君主利用。
-			return ""; // 消
-		}
-		if (pc.getId() != clan.getLeaderId()) {
-			pc.sendPackets(new S_ServerMessage(518)); // 命令血盟君主利用。
-			return ""; // 消
-		}
-		if (house.isOnSale()) {
-			return "agonsale";
-		}
-
-		pc.sendPackets(new S_SellHouse(objectId, String.valueOf(houseId)));
-		return null;
-	}
 
 	private void openCloseDoor(final L1PcInstance pc, final L1NpcInstance npc,
 			final String s) {
@@ -3674,30 +3644,7 @@ public class C_NPCAction extends ClientBasePacket {
 		}
 	}
 
-	private String[] makeHouseTaxStrings(final L1PcInstance pc,
-			final L1NpcInstance npc) {
-		final String name = npc.getNpcTemplate().get_name();
-		String[] result;
-		result = new String[] { name, "2000", "1", "1", "00" };
-		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
-		if (clan != null) {
-			final int houseId = clan.getHouseId();
-			if (houseId != 0) {
-				final L1House house = HouseReading.get().getHouseTable(houseId);
-				final int keeperId = house.getKeeperId();
-				if (npc.getNpcTemplate().get_npcId() == keeperId) {
-					final Calendar cal = house.getTaxDeadline();
-					final int month = cal.get(Calendar.MONTH) + 1;
-					final int day = cal.get(Calendar.DATE);
-					final int hour = cal.get(Calendar.HOUR_OF_DAY);
-					result = new String[] { name, String.valueOf(clan.getAllMembersSize() * 10000),
-							String.valueOf(month), String.valueOf(day),
-							String.valueOf(hour) };
-				}
-			}
-		}
-		return result;
-	}
+
 
 	private String[] makeWarTimeStrings(final int castleId) {
 		final L1Castle castle = CastleReading.get().getCastleTable(castleId);
