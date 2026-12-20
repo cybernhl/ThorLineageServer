@@ -708,6 +708,12 @@ task runNpcActionCraftHandlerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionCraftHandlerTest"
 }
+task runNpcActionDimensionDoorTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionDimensionDoorTest (dimension door params characterization)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionDimensionDoorTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
