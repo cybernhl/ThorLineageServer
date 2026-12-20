@@ -996,6 +996,12 @@ task runNpcActionTownMasterTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionTownMasterTest"
 }
+task runNpcActionAdvisorHealerTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionAdvisorHealerTest (advisor healer params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionAdvisorHealerTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
