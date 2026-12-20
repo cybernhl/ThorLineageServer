@@ -1159,6 +1159,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   邊界值 PASS。Commit `b0a6e9c`＋`a29c32d`，Build
   50631970433（JDK 17/21，含新測試）／Smoke
   50631974313 雙模式流程全串 success。tag `0.e.z`。
+- 第一百四十八輪（完成）：C_NPCAction 強化/寵物組
+  → `NpcActionEnchantPet`。C_NPCAction
+  3,030 → 2,995 行。NpcActionEnchantPetTest 10
+  邊界值 PASS；首跑 Build 真紅（測試型別）修正後
+  雙綠。Commit `f65a72e`＋`2500af1`，Build
+  50632688858（JDK 17/21，含新測試）／Smoke
+  50632695265 雙模式流程全串 success。tag `0.f.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
