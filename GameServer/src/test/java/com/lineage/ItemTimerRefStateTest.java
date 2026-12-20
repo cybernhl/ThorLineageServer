@@ -52,7 +52,7 @@ public class ItemTimerRefStateTest {
 
 		final CustomAttachStatTable.CustomAttachStat stat =
 				new CustomAttachStatTable.CustomAttachStat(1, "test", 1, 0, 0,
-						0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		s.setAttachStat(stat);
 		check("attachStatIdentity", s.getAttachStat() == stat, true);
 		s.setAttachStat(null);
