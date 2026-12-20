@@ -13,6 +13,7 @@ import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1PcUnlock;
 import com.lineage.server.model.Instance.L1PetInstance;
 import com.lineage.server.model.Instance.L1SummonInstance;
@@ -972,7 +973,7 @@ public class L1SkillStop {
 	}
 
 	// 表示（終了）
-	private static void sendStopMessage(final L1PcInstance charaPc, final int skillid) {
+	private static void sendStopMessage(final PcPacketOutlet charaPc, final int skillid) {
 		final L1Skills l1skills = SkillsTable.get().getTemplate(skillid);
 		if ((l1skills == null) || (charaPc == null)) {
 			return;

@@ -35,6 +35,7 @@ import com.lineage.server.model.Instance.L1MerchantInstance;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1PetInstance;
 import com.lineage.server.model.Instance.L1SummonInstance;
 import com.lineage.server.model.Instance.L1TeleporterInstance;
@@ -1023,7 +1024,7 @@ public class L1SkillUse {
 	 * 訊息發送
 	 * @param pc
 	 */
-	private void sendHappenMessage(final L1PcInstance pc) {
+	private void sendHappenMessage(final PcPacketOutlet pc) {
 		final int msgID = this._skillRefState.getSkill().getSysmsgIdHappen();
 		if (msgID > 0) {
 			pc.sendPackets(new S_ServerMessage(msgID));
