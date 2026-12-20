@@ -986,7 +986,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
 - 本批一百一十二～一百二十一輪總結：C_NPCAction
   4,256 → 4,084、L1SkillUse 3,118 → 3,116、
   L1NpcInstance 2,738 → 2,739、L1ItemInstance
-  1,933 → 1,926，新增邊界測試 146 檢查；
+  1,933 → 1,926，新增邊界測試 147 檢查；
   L1PcInstance 6,909 行/71 零件不變（參照端掃描
   文件輪），流程測試新增 g-chat。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
