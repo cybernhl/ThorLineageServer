@@ -1153,6 +1153,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   邊界值 PASS。Commit `903b738`，Build
   50631237129（JDK 17/21，含新測試）／Smoke
   50631245385 雙模式流程全串 success。tag `0.e.y`。
+- 第一百四十七輪（完成）：C_NPCAction 城堡財務組
+  → `NpcActionCastleFinance`。C_NPCAction
+  3,054 → 3,030 行。NpcActionCastleFinanceTest 12
+  邊界值 PASS。Commit `b0a6e9c`＋`a29c32d`，Build
+  50631970433（JDK 17/21，含新測試）／Smoke
+  50631974313 雙模式流程全串 success。tag `0.e.z`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
