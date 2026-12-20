@@ -108,8 +108,8 @@ public class L1SkillUse {
 	// 技能 NPC 參照零件（實體拆解第一百一十五輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseNpcRefState _npcRefState = new SkillUseNpcRefState();
 	
-	/**目標*/
-	private L1Character _target = null;
+	// 技能目標參照零件（實體拆解第一百二十五輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseTargetRefState _targetRefState = new SkillUseTargetRefState();
 	
 
 	private static final int PC_PC = 1;
@@ -117,7 +117,6 @@ public class L1SkillUse {
 	private static final int NPC_PC = 3;
 	private static final int NPC_NPC = 4;
 
-	private ArrayList<TargetStatus> _targetList;
 
 	private static final int[] EXCEPT_COUNTER_MAGIC = { 1, 2, 3, 5, 8, 9, 12,
 		13, 14, 19, 21, 26, 31, 32, 35, 37, 42, 43, 44/*, 46*/ ,48, 49, 52, 54, 55,
@@ -169,7 +168,7 @@ public class L1SkillUse {
 			final L1Character attacker) {
 		// 初期設定
 		setCheckedUseSkill(true);
-		_targetList = new ArrayList<TargetStatus>(); // 初期化
+		this._targetRefState.setTargetList(new ArrayList<TargetStatus>()); // 初期化
 
 		this._skillRefState.setSkill(SkillsTable.get().getTemplate(skillid));
 		if (this._skillRefState.getSkill() == null) {
@@ -270,9 +269,9 @@ public class L1SkillUse {
 			break;
 		}
 		
-		_target = (L1Character) object;
+		this._targetRefState.setTarget((L1Character) object);
 
-		if (!(_target instanceof L1MonsterInstance)
+		if (!(this._targetRefState.getTarget() instanceof L1MonsterInstance)
 				&& this._skillRefState.getSkill().getTarget().equals("attack")
 				&& (this._userRefState.getUser().getId() != target_id)) {
 			this._typeState.setPK(true); // 以外攻擊系、自分以外場合PK。
@@ -288,7 +287,7 @@ public class L1SkillUse {
 		// 技能發動 目標清單判定
 		makeTargetList();
 		
-		if ((_targetList.size() == 0) 
+		if ((this._targetRefState.getTargetList().size() == 0) 
 				&& (this._userRefState.getUser() instanceof L1NpcInstance)) {
 			checkedResult = false;
 		}
@@ -399,11 +398,11 @@ public class L1SkillUse {
 				if (!this._flagState.isGlanceCheckFail() || 
 						(this._skillRefState.getSkill().getArea() > 0) || 
 						this._skillRefState.getSkill().getTarget().equals("none")) {
-					if ((this._skillRefState.getSkill().getType() == L1Skills.TYPE_ATTACK) && _targetList.isEmpty() && skillId != 70 && skillId != 59 && skillId != 53 && skillId != 62) {
+					if ((this._skillRefState.getSkill().getType() == L1Skills.TYPE_ATTACK) && this._targetRefState.getTargetList().isEmpty() && skillId != 70 && skillId != 59 && skillId != 53 && skillId != 62) {
 							final L1PcInstance pc = (L1PcInstance) this._userRefState.getUser();
 							pc.sendPackets(new S_ServerMessage("距離太遠了"));
 					} else {
-						if (this._skillRefState.getSkillId() == SHOCK_STUN && _targetList.isEmpty()) {
+						if (this._skillRefState.getSkillId() == SHOCK_STUN && this._targetRefState.getTargetList().isEmpty()) {
 							break;
 						}
 						runSkill();
@@ -552,11 +551,11 @@ public class L1SkillUse {
 		// 元Pet、Summon以外NPC場合、PC、Pet、Summon對像外
 		if ((this._typeState.getCalcType() == PC_NPC)
 				// 目標是NPC
-				&& (_target instanceof L1NpcInstance)
+				&& (this._targetRefState.getTarget() instanceof L1NpcInstance)
 				// 不能是寵物
-				&& !(_target instanceof L1PetInstance)
+				&& !(this._targetRefState.getTarget() instanceof L1PetInstance)
 				// 不能是召喚獸
-				&& !(_target instanceof L1SummonInstance)
+				&& !(this._targetRefState.getTarget() instanceof L1SummonInstance)
 				&& ((cha instanceof L1PetInstance)
 						|| (cha instanceof L1SummonInstance)
 						|| (cha instanceof L1PcInstance))) {
@@ -565,8 +564,8 @@ public class L1SkillUse {
 
 		// 元以外NPC場合、對像外
 		if ((this._typeState.getCalcType() == PC_NPC) && 
-				(_target instanceof L1NpcInstance) && 
-				!(_target instanceof L1GuardInstance) && 
+				(this._targetRefState.getTarget() instanceof L1NpcInstance) && 
+				!(this._targetRefState.getTarget() instanceof L1GuardInstance) && 
 				(cha instanceof L1GuardInstance)) {
 			return false;
 		}
@@ -649,7 +648,7 @@ public class L1SkillUse {
 				// 不是PK狀態
 				&& (this._typeState.isPK() == false)
 				// 目標是人物
-				&& (_target instanceof L1PcInstance)) {
+				&& (this._targetRefState.getTarget() instanceof L1PcInstance)) {
 
 			L1PcInstance enemy = null;
 
@@ -891,31 +890,31 @@ public class L1SkillUse {
 	private void makeTargetList() {
 		try {
 			if (this._typeState.getType() == TYPE_LOGIN) { // 時(死亡時、化屋敷含)使用者
-				this._targetList.add(new TargetStatus(this._userRefState.getUser()));
+				this._targetRefState.getTargetList().add(new TargetStatus(this._userRefState.getUser()));
 				return;
 			}
 			
 			if ((this._skillRefState.getSkill().getTargetTo() == L1Skills.TARGET_TO_ME) && 
 					((this._skillRefState.getSkill().getType() & L1Skills.TYPE_ATTACK) != L1Skills.TYPE_ATTACK)) {
-				this._targetList.add(new TargetStatus(this._userRefState.getUser())); // 使用者
+				this._targetRefState.getTargetList().add(new TargetStatus(this._userRefState.getUser())); // 使用者
 				return;
 			}
 
 			// 具有攻擊範圍設置
 			if (this._skillRefState.getSkill().getRanged() != -1) {
 				if (this._userRefState.getUser().getLocation().getTileLineDistance(
-						this._target.getLocation()) > this._skillRefState.getSkill().getRanged()) {
+						this._targetRefState.getTarget().getLocation()) > this._skillRefState.getSkill().getRanged()) {
 					return; // 射程範圍外
 				}
 				
 			} else {
 				// 距離不可見
-				if (!this._userRefState.getUser().getLocation().isInScreen(this._target.getLocation())) {
+				if (!this._userRefState.getUser().getLocation().isInScreen(this._targetRefState.getTarget().getLocation())) {
 					return; // 射程範圍外
 				}
 			}
 
-			if ((this.isTarget(this._target) == false)
+			if ((this.isTarget(this._targetRefState.getTarget()) == false)
 					&& !(this._skillRefState.getSkill().getTarget().equals("none"))) {
 				// 對像違發動。
 				return;
@@ -925,7 +924,7 @@ public class L1SkillUse {
 			switch (this._typeState.getCalcType()) {
 			case LIGHTNING:
 				final ArrayList<L1Object> al1object = 
-					World.get().getVisibleLineObjects(this._userRefState.getUser(), this._target);
+					World.get().getVisibleLineObjects(this._userRefState.getUser(), this._targetRefState.getTarget());
 				for (final L1Object tgobj : al1object) {
 					if (tgobj == null) {
 						continue;
@@ -940,7 +939,7 @@ public class L1SkillUse {
 						continue;
 					}
 					// 技能發動 目標清單判定:直線上目標列舉
-					this._targetList.add(new TargetStatus(cha));
+					this._targetRefState.getTargetList().add(new TargetStatus(cha));
 				}
 				al1object.clear();
 				return;
@@ -948,30 +947,30 @@ public class L1SkillUse {
 
 			// 單一目標攻擊
 			if (this._skillRefState.getSkill().getArea() == 0) {
-				if (!this._userRefState.getUser().glanceCheck(this._target.getX(), this._target.getY())) { // 直線上障害物
+				if (!this._userRefState.getUser().glanceCheck(this._targetRefState.getTarget().getX(), this._targetRefState.getTarget().getY())) { // 直線上障害物
 					if (((this._skillRefState.getSkill().getType() & L1Skills.TYPE_ATTACK) == L1Skills.TYPE_ATTACK)
 							&& (this._skillRefState.getSkillId() != 10026)
 							&& (this._skillRefState.getSkillId() != 10027)
 							&& (this._skillRefState.getSkillId() != 10028) 
 							&& (this._skillRefState.getSkillId() != 10029)) { // 安息攻擊以外攻擊
 						// 發生、發生、發動
-						this._targetList.add(new TargetStatus(this._target, false));
+						this._targetRefState.getTargetList().add(new TargetStatus(this._targetRefState.getTarget(), false));
 						return;
 					}
 				}
-				this._targetList.add(new TargetStatus(this._target));
+				this._targetRefState.getTargetList().add(new TargetStatus(this._targetRefState.getTarget()));
 				
 			// 範圍攻擊
 			} else {
 				if (!this._skillRefState.getSkill().getTarget().equals("none")) {
-					this._targetList.add(new TargetStatus(this._target));
+					this._targetRefState.getTargetList().add(new TargetStatus(this._targetRefState.getTarget()));
 				}
 
 				if ((this._skillRefState.getSkillId() != HEAL_ALL) && 
 						!(this._skillRefState.getSkill().getTarget().equals("attack") ||
 								(this._skillRefState.getSkill().getType() == L1Skills.TYPE_ATTACK))) {
 					// 攻擊系以外H-A以外自身含
-					this._targetList.add(new TargetStatus(this._userRefState.getUser()));
+					this._targetRefState.getTargetList().add(new TargetStatus(this._userRefState.getUser()));
 				}
 
 				List<L1Object> objects;
@@ -981,7 +980,7 @@ public class L1SkillUse {
 					
 				// 指定範圍物件
 				} else {
-					objects = World.get().getVisibleObjects(this._target, this._skillRefState.getSkill().getArea());
+					objects = World.get().getVisibleObjects(this._targetRefState.getTarget(), this._skillRefState.getSkill().getArea());
 				}
 				//System.out.println("攻擊範圍物件數量:"+objects.size());
 				for (final L1Object tgobj : objects) {
@@ -1010,7 +1009,7 @@ public class L1SkillUse {
 					}
 
 					// 技能發動 目標清單判定:加入目標清單 - 迴圈
-					this._targetList.add(new TargetStatus(cha));
+					this._targetRefState.getTargetList().add(new TargetStatus(cha));
 				}
 				return;
 			}
@@ -1037,7 +1036,7 @@ public class L1SkillUse {
 		// ※攻擊障害物成功時同。
 		if ((this._skillRefState.getSkill().getType() != L1Skills.TYPE_ATTACK)
 				&& !this._skillRefState.getSkill().getTarget().equals("none")
-				&& (_targetList.size() == 0)) {
+				&& (this._targetRefState.getTargetList().size() == 0)) {
 			sendFailMessage();
 		}
 	}
@@ -1501,30 +1500,30 @@ public class L1SkillUse {
 				return;
 			}
 
-			final int targetid = this._target.getId();
+			final int targetid = this._targetRefState.getTarget().getId();
 
 			if (this._skillRefState.getSkillId() == SHOCK_STUN) {
-				if (_targetList.size() == 0) { // 失敗
+				if (this._targetRefState.getTargetList().size() == 0) { // 失敗
 					return;
 					
 				} else {
-					if (_target instanceof L1PcInstance) {
-						final L1PcInstance pc = (L1PcInstance) _target;
+					if (this._targetRefState.getTarget() instanceof L1PcInstance) {
+						final L1PcInstance pc = (L1PcInstance) this._targetRefState.getTarget();
 						pc.sendPacketsAll(new S_SkillSound(pc.getId(), 4434));
 						
-					} else if (_target instanceof L1NpcInstance) {
-						_target.broadcastPacketX10(new S_SkillSound(_target.getId(), 4434));
+					} else if (this._targetRefState.getTarget() instanceof L1NpcInstance) {
+						this._targetRefState.getTarget().broadcastPacketX10(new S_SkillSound(this._targetRefState.getTarget().getId(), 4434));
 					}
 					return;
 				}
 			}
 
 			if (this._skillRefState.getSkillId() == LIGHT) {
-				final L1PcInstance pc = (L1PcInstance) _target;
+				final L1PcInstance pc = (L1PcInstance) this._targetRefState.getTarget();
 				pc.sendPackets(new S_Sound(145));
 			}
 
-			if ((_targetList.size() == 0) && !(this._skillRefState.getSkill().getTarget().equals("none"))) {
+			if ((this._targetRefState.getTargetList().size() == 0) && !(this._skillRefState.getSkill().getTarget().equals("none"))) {
 				// 數０對像指定場合、魔法使用表示終了
 				final int tempchargfx = this._userRefState.getPlayer().getTempCharGfx();
 				switch (tempchargfx) {
@@ -1547,10 +1546,10 @@ public class L1SkillUse {
 
 			if (this._skillRefState.getSkill().getTarget().equals("attack") && (this._skillRefState.getSkillId() != 18)) {
 				// 目標對像 是否為寵物 召喚獸 虛擬人物
-				if (isPcSummonPet(_target)) {
+				if (isPcSummonPet(this._targetRefState.getTarget())) {
 					if (this._userRefState.getPlayer().isSafetyZone() || // 自己位於安全區
-							_target.isSafetyZone() || // 目標位於安全區
-							this._userRefState.getPlayer().checkNonPvP(this._userRefState.getPlayer(), _target) // 檢查是否可以攻擊
+							this._targetRefState.getTarget().isSafetyZone() || // 目標位於安全區
+							this._userRefState.getPlayer().checkNonPvP(this._userRefState.getPlayer(), this._targetRefState.getTarget()) // 檢查是否可以攻擊
 							) {
 						// 封包:物件攻擊(NPC / PC 技能使用)
 						this._userRefState.getPlayer().sendPacketsX10(
@@ -1600,7 +1599,7 @@ public class L1SkillUse {
 						this._userRefState.getPlayer().sendPacketsX10(
 								new S_RangeSkill(
 										this._userRefState.getPlayer(),
-										_targetList,
+										this._targetRefState.getTargetList(),
 										castgfx,
 										actionId,
 										S_RangeSkill.TYPE_DIR, false
@@ -1609,7 +1608,7 @@ public class L1SkillUse {
 						this._userRefState.getPlayer().sendPacketsX10(
 								new S_RangeSkill(
 										this._userRefState.getPlayer(),
-										_targetList,
+										this._targetRefState.getTargetList(),
 										castgfx,
 										actionId,
 										S_RangeSkill.TYPE_DIR, true
@@ -1619,11 +1618,11 @@ public class L1SkillUse {
 				
 			} else if (this._skillRefState.getSkill().getTarget().equals("none")
 					&& (this._skillRefState.getSkill().getType() == L1Skills.TYPE_ATTACK)) { // 無方向範圍攻擊魔法
-				//System.out.println("無方向範圍攻擊魔法 目標物件數量:" + _targetList.size());
+				//System.out.println("無方向範圍攻擊魔法 目標物件數量:" + this._targetRefState.getTargetList().size());
 				this._userRefState.getPlayer().sendPacketsX10(
 						new S_RangeSkill(
 								this._userRefState.getPlayer(), 
-								_targetList, 
+								this._targetRefState.getTargetList(), 
 								castgfx, 
 								actionId, 
 								S_RangeSkill.TYPE_NODIR
@@ -1652,7 +1651,7 @@ public class L1SkillUse {
 				}
 
 				// 表示全員、必要性、送信
-				for (final TargetStatus ts : _targetList) {
+				for (final TargetStatus ts : this._targetRefState.getTargetList()) {
 					final L1Character cha = ts.getTarget();
 					if (cha instanceof L1PcInstance) {
 						final L1PcInstance pc = (L1PcInstance) cha;
@@ -1663,14 +1662,14 @@ public class L1SkillUse {
 			
 		// TODO 施展者是NPC
 		} else if (this._userRefState.getUser() instanceof L1NpcInstance) { // NPC使場合
-			final int targetid = this._target.getId();
+			final int targetid = this._targetRefState.getTarget().getId();
 
 			if (this._userRefState.getUser() instanceof L1MerchantInstance) {
 				this._userRefState.getUser().broadcastPacketX10(new S_SkillSound(targetid, castgfx));
 				return;
 			}
 
-			if ((this._targetList.size() == 0) && !(this._skillRefState.getSkill().getTarget().equals("none"))) {
+			if ((this._targetRefState.getTargetList().size() == 0) && !(this._skillRefState.getSkill().getTarget().equals("none"))) {
 				// 數０對像指定場合、魔法使用表示終了
 				this._userRefState.getUser().broadcastPacketX10(new S_DoActionGFX(this._userRefState.getUser().getId(), this._skillRefState.getSkill().getActionId()));
 				return;
@@ -1693,7 +1692,7 @@ public class L1SkillUse {
 					this._userRefState.getUser().broadcastPacketX10(
 							new S_RangeSkill(
 									this._userRefState.getUser(), 
-									this._targetList, 
+									this._targetRefState.getTargetList(), 
 									castgfx, 
 									actionId, 
 									S_RangeSkill.TYPE_DIR
@@ -1706,7 +1705,7 @@ public class L1SkillUse {
 				this._userRefState.getUser().broadcastPacketX10(
 						new S_RangeSkill(
 								this._userRefState.getUser(), 
-								this._targetList, 
+								this._targetRefState.getTargetList(), 
 								castgfx, 
 								actionId, 
 								S_RangeSkill.TYPE_NODIR
@@ -1803,10 +1802,10 @@ public class L1SkillUse {
 		// NPC使用onActionNullPointerException發生
 		// PC使用時
 		if ((this._skillRefState.getSkillId() == SHOCK_STUN) && (this._userRefState.getUser() instanceof L1PcInstance)) {
-			_target.onAction(this._userRefState.getPlayer());
+			this._targetRefState.getTarget().onAction(this._userRefState.getPlayer());
 		}
 		
-		if (!this.isTargetCalc(_target)) {
+		if (!this.isTargetCalc(this._targetRefState.getTarget())) {
 			return;
 		}
 
@@ -1819,7 +1818,7 @@ public class L1SkillUse {
 			boolean isSuccess = false;
 			int undeadType = 0;
 
-			for (final Iterator<TargetStatus> iter = _targetList.iterator(); iter.hasNext();) {
+			for (final Iterator<TargetStatus> iter = this._targetRefState.getTargetList().iterator(); iter.hasNext();) {
 				ts = null;
 				cha = null;
 				//dmg = 0;
@@ -2795,7 +2794,7 @@ public class L1SkillUse {
 						if (charisma >= 6) { // 確認
 							final L1SummonInstance summon = new L1SummonInstance(
 									this._npcRefState.getTargetNpc(), this._userRefState.getUser(), false);
-							this._target = summon; // 入替
+							this._targetRefState.setTarget(summon); // 入替
 							
 						} else {
 							this._userRefState.getPlayer().sendPackets(new S_ServerMessage(319)); // \f1以上操。
@@ -2819,7 +2818,7 @@ public class L1SkillUse {
 						if (charisma >= 6) { // 確認
 							final L1SummonInstance summon = new L1SummonInstance(
 									this._npcRefState.getTargetNpc(), this._userRefState.getUser(), true);
-							this._target = summon; // 入替
+							this._targetRefState.setTarget(summon); // 入替
 						} else {
 							this._userRefState.getPlayer().sendPackets(new S_ServerMessage(319)); // \f1以上操。
 						}
