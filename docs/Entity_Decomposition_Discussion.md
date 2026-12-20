@@ -1129,6 +1129,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   NPC 清單鎖定。Commit `6837989`，Build
   50627965667（JDK 17/21，含新測試）／Smoke
   50627973076 雙模式流程全串 success。tag `0.e.u`。
+- 第一百四十三輪（完成）：C_NPCAction 倉庫 retrieve 組
+  → `NpcActionWarehouse`。C_NPCAction 3,363 → 3,287 行。
+  NpcActionWarehouseTest 12 邊界值 PASS；密碼與
+  rank/稱謂判定鎖定。Commit `c748dfb`，Build
+  50630188667（JDK 17/21，含新測試）／Smoke
+  50630192832 雙模式流程全串 success。tag `0.e.v`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
