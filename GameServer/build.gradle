@@ -738,6 +738,12 @@ task runItemInnStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemInnStateTest"
 }
+task runItemUseStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemUseStateTest (item use state boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemUseStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
