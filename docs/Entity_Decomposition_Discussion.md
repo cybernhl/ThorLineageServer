@@ -1355,6 +1355,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `4f87d77`，Build 50660113785（JDK 17/21，含新
   測試）／Smoke 50660121626 雙模式流程全串 success。
   tag `0.g.d`。
+- 第一百七十八輪（完成）：C_NPCAction 影諜報員 npcId 群
+  → `NpcActionShadowAgent`。C_NPCAction 888 → 828 行。
+  NpcActionShadowAgentTest 8 邊界值 PASS。Commit
+  `498e7f3`，Build 50660617106（JDK 17/21，含新
+  測試）／Smoke 50660630687 雙模式流程全串 success。
+  tag `0.g.e`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

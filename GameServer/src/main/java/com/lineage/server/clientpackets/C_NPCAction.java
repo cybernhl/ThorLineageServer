@@ -534,82 +534,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionShadowAgent.handle(pc, obj, s, ctx, client);
 			}
-			// 
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71252) {
-				int weapon1 = 0;
-				int weapon2 = 0;
-				int newWeapon = 0;
-				if (s.equalsIgnoreCase("A")) {
-					weapon1 = 5; // +7
-					weapon2 = 10; // +7
-					newWeapon = 259; // 
-					ctx.htmlid = "joegolem9";
-				} else if (s.equalsIgnoreCase("B")) {
-					weapon1 = 145; // +7
-					weapon2 = 148; // +7
-					newWeapon = 260; // 
-					ctx.htmlid = "joegolem10";
-				} else if (s.equalsIgnoreCase("C")) {
-					weapon1 = 52; // +7
-					weapon2 = 64; // +7
-					newWeapon = 262; // 
-					ctx.htmlid = "joegolem11";
-				} else if (s.equalsIgnoreCase("D")) {
-					weapon1 = 125; // +7
-					weapon2 = 129; // +7
-					newWeapon = 261; // 
-					ctx.htmlid = "joegolem12";
-				} else if (s.equalsIgnoreCase("E")) {
-					weapon1 = 99; // +7
-					weapon2 = 104; // +7
-					newWeapon = 263; // 
-					ctx.htmlid = "joegolem13";
-				} else if (s.equalsIgnoreCase("F")) {
-					weapon1 = 32; // +7
-					weapon2 = 42; // +7
-					newWeapon = 264; // 
-					ctx.htmlid = "joegolem14";
-				}
-				if (pc.getInventory().checkEnchantItem(weapon1, 7, 1)
-						&& pc.getInventory().checkEnchantItem(weapon2, 7, 1)
-						&& pc.getInventory().checkItem(41246, 1000) // 結晶體
-						&& pc.getInventory().checkItem(49143, 10)) { // 勇氣結晶
-					pc.getInventory().consumeEnchantItem(weapon1, 7, 1);
-					pc.getInventory().consumeEnchantItem(weapon2, 7, 1);
-					pc.getInventory().consumeItem(41246, 1000);
-					pc.getInventory().consumeItem(49143, 10);
-					final L1ItemInstance item = pc.getInventory().storeItem(
-							newWeapon, 1);
-					pc.sendPackets(new S_ServerMessage(143,
-							((L1NpcInstance) obj).getNpcTemplate().get_name(),
-							item.getItem().getNameId()));
-				} else {
-					ctx.htmlid = "joegolem15";
-					if (!pc.getInventory().checkEnchantItem(weapon1, 7, 1)) {
-						pc.sendPackets(new S_ServerMessage(337, "+7 "
-								+ ItemTable.get().getTemplate(weapon1)
-										.getNameId())); // \f1%0不足。
-					}
-					if (!pc.getInventory().checkEnchantItem(weapon2, 7, 1)) {
-						pc.sendPackets(new S_ServerMessage(337, "+7 "
-								+ ItemTable.get().getTemplate(weapon2)
-										.getNameId())); // \f1%0不足。
-					}
-					if (!pc.getInventory().checkItem(41246, 1000)) {
-						long itemCount = 0;
-						itemCount = 1000 - pc.getInventory().countItems(41246);
-						pc.sendPackets(new S_ServerMessage(337, ItemTable.get()
-								.getTemplate(41246).getNameId()
-								+ "(" + itemCount + ")")); // \f1%0不足。
-					}
-					if (!pc.getInventory().checkItem(49143, 10)) {
-						long itemCount = 0;
-						itemCount = 10 - pc.getInventory().countItems(49143);
-						pc.sendPackets(new S_ServerMessage(337, ItemTable.get()
-								.getTemplate(49143).getNameId()
-								+ "(" + itemCount + ")")); // \f1%0不足。
-					}
-				}
+			else if (NpcActionJoeGolem.isJoeGolemNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionJoeGolem.handle(pc, obj, s, ctx);
 			}
 			//  砂漠
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71253) {
