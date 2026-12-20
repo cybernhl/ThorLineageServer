@@ -486,53 +486,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionAdvisorHealer.handle(pc, obj, s, ctx, _random);
 			}
-			// 師
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71002) {
-				// 魔法
-				if (s.equalsIgnoreCase("0")) {
-					if (pc.getLevel() <= 13) {
-						final L1SkillUse skillUse = new L1SkillUse();
-						skillUse.handleCommands(pc, CANCELLATION, pc.getId(),
-								pc.getX(), pc.getY(), 0,
-								L1SkillUse.TYPE_NPCBUFF, (L1NpcInstance) obj);
-						ctx.htmlid = ""; // 消
-					}
-				}
-			}
-			// (歌島)
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71025) {
-				if (s.equalsIgnoreCase("0")) {
-					final int[] item_ids = { 41225, };
-					final int[] item_amounts = { 1, };
-					for (int i = 0; i < item_ids.length; i++) {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(item_ids[i], item_amounts[i]);
-						pc.sendPackets(new S_ServerMessage(143,
-								((L1NpcInstance) obj).getNpcTemplate()
-										.get_name(), item.getItem().getNameId()));
-					}
-					ctx.htmlid = "jpe0083";
-				}
-			}
-			// (海賊島)
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71055) {
-				// 受取
-				if (s.equalsIgnoreCase("0")) {
-					final int[] item_ids = { 40701, };
-					final int[] item_amounts = { 1, };
-					for (int i = 0; i < item_ids.length; i++) {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(item_ids[i], item_amounts[i]);
-						pc.sendPackets(new S_ServerMessage(143,
-								((L1NpcInstance) obj).getNpcTemplate()
-										.get_name(), item.getItem().getNameId()));
-					}
-					pc.getQuest().set_step(L1PcQuest.QUEST_LUKEIN1, 1);
-					ctx.htmlid = "lukein8";
-				} else if (s.equalsIgnoreCase("2")) {
-					ctx.htmlid = "lukein12";
-					pc.getQuest().set_step(L1PcQuest.QUEST_RESTA, 3);
-				}
+			else if (NpcActionCancelQuestStart.isCancelQuestNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionCancelQuestStart.handle(pc, obj, s, ctx);
 			}
 			// 小箱-1番目
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71063) {

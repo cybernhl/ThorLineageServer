@@ -1002,6 +1002,12 @@ task runNpcActionAdvisorHealerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionAdvisorHealerTest"
 }
+task runNpcActionCancelQuestStartTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionCancelQuestStartTest (cancel quest start params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionCancelQuestStartTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
