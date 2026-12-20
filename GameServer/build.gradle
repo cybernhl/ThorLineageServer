@@ -810,6 +810,12 @@ task runNpcActionCastleGateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionCastleGateTest"
 }
+task runNpcActionClanGateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionClanGateTest (clan expel/repair gate boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionClanGateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
