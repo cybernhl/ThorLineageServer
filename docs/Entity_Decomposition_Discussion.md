@@ -1085,6 +1085,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   怪癖鎖定。Commit `3862303`，Build
   50624986310（JDK 17/21，含新測試）／Smoke
   50624990067 雙模式流程全串 success。tag `0.e.n`。
+- 第一百三十六輪（完成）：C_NPCAction 製作清單組
+  → `NpcActionCraftList`。C_NPCAction 3,555 → 3,443 行。
+  NpcActionCraftListTest 18 邊界值 PASS；空清單與
+  缺鍵 null 怪癖鎖定。Commit `c526d1b`，Build
+  50625285350（JDK 17/21，含新測試）／Smoke
+  50625288972 雙模式流程全串 success。tag `0.e.o`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
