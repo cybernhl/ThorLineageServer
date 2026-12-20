@@ -762,6 +762,12 @@ task runSkillUseUserRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SkillUseUserRefStateTest"
 }
+task runSkillUseTargetRefStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillUseTargetRefStateTest (skill target/targetList ref boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillUseTargetRefStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
