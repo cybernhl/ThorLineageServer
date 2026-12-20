@@ -157,6 +157,12 @@ public final class LineageProtocol {
             return this;
         }
 
+        public PacketWriter writeH(int value) {
+            out.write(value & 0xff);
+            out.write((value >> 8) & 0xff);
+            return this;
+        }
+
         public PacketWriter writeS(String text) {
             byte[] bytes = text.getBytes(CLIENT_CHARSET);
             out.write(bytes, 0, bytes.length);
