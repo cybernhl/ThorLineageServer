@@ -906,6 +906,12 @@ task runNpcActionHouseKeeperTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionHouseKeeperTest"
 }
+task runPcPacketOutletSkillSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletSkillSwitchTest (skill outlet switch boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletSkillSwitchTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
