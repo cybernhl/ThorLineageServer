@@ -642,6 +642,12 @@ task runCharacterStatusFlagStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharacterStatusFlagStateTest"
 }
+task runNpcActionKarmaHtmlTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKarmaHtmlTest (karma htmlid boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKarmaHtmlTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

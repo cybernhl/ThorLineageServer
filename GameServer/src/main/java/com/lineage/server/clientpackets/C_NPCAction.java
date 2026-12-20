@@ -1731,7 +1731,7 @@ public class C_NPCAction extends ClientBasePacket {
 			}
 			// 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80057) {
-				htmlid = this.karmaLevelToHtmlId(pc.getKarmaLevel());
+				htmlid = NpcActionKarmaHtml.karmaLevelToHtmlId(pc.getKarmaLevel());
 				htmldata = new String[] { String.valueOf(pc.getKarmaPercent()) };
 			}
 			// 次元扉(土風水火)
@@ -3465,19 +3465,6 @@ public class C_NPCAction extends ClientBasePacket {
 		} finally {
 			this.over();
 		}
-	}
-
-	private String karmaLevelToHtmlId(final int level) {
-		if ((level == 0) || (level < -7) || (7 < level)) {
-			return "";
-		}
-		String htmlid = "";
-		if (0 < level) {
-			htmlid = "vbk" + level;
-		} else if (level < 0) {
-			htmlid = "vyk" + Math.abs(level);
-		}
-		return htmlid;
 	}
 
 	private String watchUb(final L1PcInstance pc, final int npcId) {
