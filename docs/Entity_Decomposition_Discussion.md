@@ -905,6 +905,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   SkillUseDamageStateTest 10 邊界值 PASS。Commit `213728d`，
   Build 50573581335（JDK 17/21，含新測試）／
   Smoke 50573584869 雙模式流程全串 success。tag `0.d.m`。
+- 第一百零九輪（完成）：L1ItemInstance 核心組
+  → `ItemCoreState`。L1ItemInstance 1,939 → 1,933 行。
+  ItemCoreStateTest 18 邊界值 PASS。Commit `deb4a91`，
+  Build 50574116236（JDK 17/21，含新測試）／
+  Smoke 50574119815 雙模式流程全串 success。tag `0.d.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
