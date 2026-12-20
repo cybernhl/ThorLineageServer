@@ -1036,6 +1036,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   PcPacketOutletTest 11 邊界值 PASS。Commit `ac6b2e0`，
   Build 50619042167（JDK 17/21，含新測試）／
   Smoke 50619045643 雙模式流程全串 success。tag `0.e.g`。
+- 第一百二十九輪（完成）：C_NPCAction 變身主題組
+  → `NpcActionPolyHandler`。C_NPCAction 3,961 → 3,940 行。
+  NpcActionPolyHandlerTest 13 邊界值 PASS；參數表與
+  morphType 差異鎖定。Commit `25039c5`，
+  Build 50619610679（JDK 17/21，含新測試）／
+  Smoke 50619614540 雙模式流程全串 success。tag `0.e.h`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
