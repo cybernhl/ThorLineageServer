@@ -27,6 +27,7 @@ import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemEquipmentTimerRefState;
 import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
+import com.lineage.server.model.ItemNameRefState;
 import com.lineage.server.model.ItemProtectState;
 import com.lineage.server.model.ItemTemplateRefState;
 import com.lineage.server.model.ItemTimerRefState;
@@ -687,24 +688,24 @@ public class L1ItemInstance extends L1Object {
 		String string = "";
 
 
-		if (_power_name != null) {
+		if (this._nameRefState.getPowerName() != null) {
 			name.append(" \\fT");
-			for (int i = 0 ; i < _power_name.get_hole_count() ; i++) {
+			for (int i = 0 ; i < this._nameRefState.getPowerName().get_hole_count() ; i++) {
 				switch (i) {
 				case 0:
-					name.append(set_hole_name(_power_name.get_hole_1()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_1()));
 					break;
 				case 1:
-					name.append(set_hole_name(_power_name.get_hole_2()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_2()));
 					break;
 				case 2:
-					name.append(set_hole_name(_power_name.get_hole_3()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_3()));
 					break;
 				case 3:
-					name.append(set_hole_name(_power_name.get_hole_4()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_4()));
 					break;
 				case 4:
-					name.append(set_hole_name(_power_name.get_hole_5()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_5()));
 					break;
 				}
 			}
@@ -1145,28 +1146,28 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public int getDmgByMagic() {
 		int adddmg = 0;
-		if (_power_name != null && this.getItem().getType2() == 1) {
-			switch (_power_name.get_hole_1()) {
+		if (this._nameRefState.getPowerName() != null && this.getItem().getType2() == 1) {
+			switch (this._nameRefState.getPowerName().get_hole_1()) {
 			case 9:// 攻  額外攻擊+3
 				adddmg += 3;
 				break;
 			}
-			switch (_power_name.get_hole_2()) {
+			switch (this._nameRefState.getPowerName().get_hole_2()) {
 			case 9:// 攻  額外攻擊+3
 				adddmg += 3;
 				break;
 			}
-			switch (_power_name.get_hole_3()) {
+			switch (this._nameRefState.getPowerName().get_hole_3()) {
 			case 9:// 攻  額外攻擊+3
 				adddmg += 3;
 				break;
 			}
-			switch (_power_name.get_hole_4()) {
+			switch (this._nameRefState.getPowerName().get_hole_4()) {
 			case 9:// 攻  額外攻擊+3
 				adddmg += 3;
 				break;
 			}
-			switch (_power_name.get_hole_5()) {
+			switch (this._nameRefState.getPowerName().get_hole_5()) {
 			case 9:// 攻  額外攻擊+3
 				adddmg += 3;
 				break;
@@ -1427,14 +1428,15 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	// 凹槽
-	private L1ItemPower_name _power_name = null;
+	// 物品凹槽/寶石參照零件（實體拆解第一百三十九輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemNameRefState _nameRefState = new ItemNameRefState();
 
 	public void set_power_name(L1ItemPower_name power_name) {
-		_power_name = power_name;
+		this._nameRefState.setPowerName(power_name);
 	}
 	
 	public L1ItemPower_name get_power_name() {
-		return _power_name;
+		return this._nameRefState.getPowerName();
 	}
 	
 	// 屬性武器
@@ -1541,23 +1543,23 @@ public class L1ItemInstance extends L1Object {
 			}
 		}
 
-		if (_power_name != null) {
-			for (int i = 0 ; i < _power_name.get_hole_count() ; i++) {
+		if (this._nameRefState.getPowerName() != null) {
+			for (int i = 0 ; i < this._nameRefState.getPowerName().get_hole_count() ; i++) {
 				switch (i) {
 				case 0:
-					name.append(set_hole_name(_power_name.get_hole_1()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_1()));
 					break;
 				case 1:
-					name.append(set_hole_name(_power_name.get_hole_2()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_2()));
 					break;
 				case 2:
-					name.append(set_hole_name(_power_name.get_hole_3()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_3()));
 					break;
 				case 3:
-					name.append(set_hole_name(_power_name.get_hole_4()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_4()));
 					break;
 				case 4:
-					name.append(set_hole_name(_power_name.get_hole_5()));
+					name.append(set_hole_name(this._nameRefState.getPowerName().get_hole_5()));
 					break;
 				}
 			}
@@ -1577,12 +1579,11 @@ public class L1ItemInstance extends L1Object {
 	
 	
 	//武器寶石鑲嵌系統
-	private L1ItemGem _Gem_name = null;
 	public void set_Gem_name(L1ItemGem Gem_name) {
-		_Gem_name = Gem_name;
+		this._nameRefState.setGemName(Gem_name);
 	}
 	public L1ItemGem get_Gem_name() {
-		return _Gem_name;
+		return this._nameRefState.getGemName();
 	}
 	//end
 
