@@ -522,39 +522,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionRumtis.handle(pc, obj, s, ctx);
 			}
-			// 
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71119) {
-				// 「歷史書1章8章全部渡」
-				if (s.equalsIgnoreCase("request las history book")) {
-					ctx.materials = new int[] { 41019, 41020, 41021, 41022, 41023,
-							41024, 41025, 41026 };
-					ctx.counts = new int[] { 1, 1, 1, 1, 1, 1, 1, 1 };
-					ctx.createitem = new int[] { 41027 };
-					ctx.createcount = new int[] { 1 };
-					ctx.htmlid = "";
-				}
-			}
-			// 長老隨行員
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71170) {
-				// 「歷史書渡」
-				if (s.equalsIgnoreCase("request las weapon manual")) {
-					ctx.materials = new int[] { 41027 };
-					ctx.counts = new int[] { 1 };
-					ctx.createitem = new int[] { 40965 };
-					ctx.createcount = new int[] { 1 };
-					ctx.htmlid = "";
-				}
-			}
-			// 真冥王 
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71168) {
-				// 「異界魔物場所送」
-				if (s.equalsIgnoreCase("a")) {
-					if (pc.getInventory().checkItem(41028, 1)) {
-						L1Teleport.teleport(pc, 32648, 32921, (short) 535, 6,
-								true);
-						pc.getInventory().consumeItem(41028, 1);
-					}
-				}
+			else if (NpcActionLasHistory.isLasHistoryNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionLasHistory.handle(pc, obj, s, ctx);
 			}
 			// 諜報員(慾望洞窟側)
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80067) {
