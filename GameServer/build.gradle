@@ -744,6 +744,12 @@ task runItemUseStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemUseStateTest"
 }
+task runNpcActionUbHandlerTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionUbHandlerTest (UB/haunted-house entry rejection boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionUbHandlerTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
