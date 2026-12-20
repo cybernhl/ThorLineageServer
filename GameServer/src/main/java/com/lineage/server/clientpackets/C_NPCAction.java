@@ -538,45 +538,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionJoeGolem.handle(pc, obj, s, ctx);
 			}
-			//  砂漠
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71253) {
-				// 「歪作」
-				if (s.equalsIgnoreCase("A")) {
-					if (pc.getInventory().checkItem(49101, 100)) {
-						ctx.materials = new int[] { 49101 };
-						ctx.counts = new int[] { 100 };
-						ctx.createitem = new int[] { 49092 };
-						ctx.createcount = new int[] { 1 };
-						ctx.htmlid = "joegolem18";
-					} else {
-						ctx.htmlid = "joegolem19";
-					}
-				} else if (s.equalsIgnoreCase("B")) {
-					if (pc.getInventory().checkItem(49101, 1)) {
-						pc.getInventory().consumeItem(49101, 1);
-						L1Teleport.teleport(pc, 33966, 33253, (short) 4, 5,
-								true);
-						ctx.htmlid = "";
-					} else {
-						ctx.htmlid = "joegolem20";
-					}
-				}
-			}
-			//  祭壇
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71255) {
-				// 「祭壇鍵持、祭壇送。」
-				if (s.equalsIgnoreCase("e")) {
-					if (pc.getInventory().checkItem(49242, 1)) { // 鍵(20人限定/時歪現2h30未實裝)
-						pc.getInventory().consumeItem(49242, 1);
-						L1Teleport.teleport(pc, 32735, 32831, (short) 782, 2,
-								true);
-						ctx.htmlid = "";
-					} else {
-						ctx.htmlid = "tebegate3";
-						// 「上限人數達場合」
-						// ctx.htmlid = "tebegate4";
-					}
-				}
+			else if (NpcActionTebeGate.isTebeGateNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionTebeGate.handle(pc, obj, s, ctx);
 			}
 
 			// 治安團長
