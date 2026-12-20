@@ -55,7 +55,6 @@ public class L1Character extends L1Object {
 	
 
 	public L1Character() {
-		this._level = 1;
 	}
 
 	public final HashMap<Integer, L1SkillTimer> getSkillEffects() {
@@ -1002,7 +1001,8 @@ public class L1Character extends L1Object {
 		return getZoneType() == 0;
 	}
 
-	private long _exp; // ● 經驗值
+	// 角色基本資料零件（實體拆解第一百零四輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final CharacterProfileState _profileState = new CharacterProfileState();
 
 	/**
 	 * 保持經驗值返。
@@ -1010,7 +1010,7 @@ public class L1Character extends L1Object {
 	 * @return 經驗值。
 	 */
 	public long getExp() {
-		return this._exp;
+		return this._profileState.getExp();
 	}
 
 	/**
@@ -1020,7 +1020,7 @@ public class L1Character extends L1Object {
 	 *            經驗值。
 	 */
 	public void setExp(final long exp) {
-		this._exp = exp;
+		this._profileState.setExp(exp);
 	}
 
 	// ■■■■■■■■■■ L1PcInstance移動 ■■■■■■■■■■
@@ -1082,24 +1082,22 @@ public class L1Character extends L1Object {
 
 	// ■■■■■■■■■■  ■■■■■■■■■■
 
-	private String _name; // ● 名前
 
 	public String getName() {
-		return this._name;
+		return this._profileState.getName();
 	}
 
 	public void setName(final String s) {
-		this._name = s;
+		this._profileState.setName(s);
 	}
 
-	private int _level; // ● 
 
 	public int getLevel() {
-		return this._level;
+		return this._profileState.getLevel();
 	}
 
 	public void setLevel(final int level) {
-		this._level = level;
+		this._profileState.setLevel(level);
 	}
 
 	// 基礎能力零件（實體拆解第七十五輪抽出）；舊方法轉呼叫，外部介面不變。
@@ -1660,14 +1658,13 @@ public class L1Character extends L1Object {
 		this._status = i;
 	}
 
-	private String _title; // 封號
 
 	/**
 	 * 封號
 	 * @return
 	 */
 	public String getTitle() {
-		return this._title;
+		return this._profileState.getTitle();
 	}
 
 	/**
@@ -1675,7 +1672,7 @@ public class L1Character extends L1Object {
 	 * @param s
 	 */
 	public void setTitle(final String s) {
-		this._title = s;
+		this._profileState.setTitle(s);
 	}
 
 	// 正義值/面向零件（實體拆解第八十二輪抽出）；舊方法轉呼叫，外部介面不變。
@@ -2002,7 +1999,6 @@ public class L1Character extends L1Object {
 		this.setCurrentHp(this.getCurrentHp() + pt);
 	}
 
-	private int _karma;
 
 	/**
 	 * 保持返。
@@ -2010,7 +2006,7 @@ public class L1Character extends L1Object {
 	 * @return 。
 	 */
 	public int getKarma() {
-		return this._karma;
+		return this._profileState.getKarma();
 	}
 
 	/**
@@ -2020,7 +2016,7 @@ public class L1Character extends L1Object {
 	 *            。
 	 */
 	public void setKarma(final int karma) {
-		this._karma = karma;
+		this._profileState.setKarma(karma);
 	}
 
 	public void setMr(final int i) {

@@ -654,6 +654,12 @@ task runNpcActionWarTimeTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionWarTimeTest"
 }
+task runCharacterProfileStateTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharacterProfileStateTest (character profile boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharacterProfileStateTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
