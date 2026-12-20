@@ -27,6 +27,7 @@ import com.lineage.server.model.ItemEnchantState;
 import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
+import com.lineage.server.model.ItemTimerRefState;
 import com.lineage.server.model.ItemUseState;
 import com.lineage.server.model.L1EquipmentTimer;
 import com.lineage.server.model.L1Object;
@@ -65,7 +66,6 @@ public class L1ItemInstance extends L1Object {
 	private final ItemDurabilityChargeState _durabilityChargeState = new ItemDurabilityChargeState();
 
 
-	private boolean _isRunning = false;// 裝備強化時間軸
 
 
 
@@ -76,11 +76,8 @@ public class L1ItemInstance extends L1Object {
 	
 	private final LastStatus _lastStatus = new LastStatus();
 
-	private L1PcInstance _pc;
-
-	private EnchantTimer _timer;
-
-	private CustomAttachStatTable.CustomAttachStat custom_attach_stat;
+	// 物品計時/鑲嵌參照零件（實體拆解第一百二十六輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemTimerRefState _timerRefState = new ItemTimerRefState();
 
 	// 物品鑲嵌/能力零件（實體拆解第八十九輪抽出）；舊方法轉呼叫，外部介面不變。
 	private final ItemAttachState _attachState = new ItemAttachState();
@@ -144,11 +141,11 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	public final void setAttachStat(final CustomAttachStatTable.CustomAttachStat stat) {
-		this.custom_attach_stat = stat;
+		this._timerRefState.setAttachStat(stat);
 	}
 
 	public final CustomAttachStatTable.CustomAttachStat getAttachStat() {
-		return this.custom_attach_stat;
+		return this._timerRefState.getAttachStat();
 	}
 	
 	
@@ -1098,10 +1095,10 @@ public class L1ItemInstance extends L1Object {
 				final int type = getItem().getType();
 				final int type2 = getItem().getType2();
 				final int objid = getId();
-				if ((_pc != null) && _pc.getInventory().getItem(objid) != null) {
+				if ((L1ItemInstance.this._timerRefState.getPc() != null) && L1ItemInstance.this._timerRefState.getPc().getInventory().getItem(objid) != null) {
 					if ((type == 2) && (type2 == 2) && isEquipped()) {
-						_pc.addAc(3);
-						_pc.sendPackets(new S_OwnCharStatus(_pc));
+						L1ItemInstance.this._timerRefState.getPc().addAc(3);
+						L1ItemInstance.this._timerRefState.getPc().sendPackets(new S_OwnCharStatus(L1ItemInstance.this._timerRefState.getPc()));
 					}
 				}
 				setAcByMagic(0);
@@ -1109,9 +1106,9 @@ public class L1ItemInstance extends L1Object {
 				setHolyDmgByMagic(0);
 				setHitByMagic(0);
 				// 308 你的 %0%o 失去了光芒。
-				_pc.sendPackets(new S_ServerMessage(308, getLogName()));
-				_isRunning = false;
-				_timer = null;
+				L1ItemInstance.this._timerRefState.getPc().sendPackets(new S_ServerMessage(308, getLogName()));
+				L1ItemInstance.this._timerRefState.setRunning(false);
+				L1ItemInstance.this._timerRefState.setTimer(null);
 
 			} catch (final Exception e) {
 				_log.warn("EnchantTimer: " + getItemId());
@@ -1235,8 +1232,8 @@ public class L1ItemInstance extends L1Object {
 	public void setSkillArmorEnchant(final L1PcInstance pc, final int skillId, final int skillTime) {
 		final int type = getItem().getType();
 		final int type2 = getItem().getType2();
-		if (_isRunning) {
-			_timer.cancel();
+		if (this._timerRefState.isRunning()) {
+			this._timerRefState.getTimer().cancel();
 			final int objid = this.getId();
 			if ((pc != null) && pc.getInventory().getItem(objid) != null) {
 				if ((type == 2) && (type2 == 2) && isEquipped()) {
@@ -1245,8 +1242,8 @@ public class L1ItemInstance extends L1Object {
 				}
 			}
 			setAcByMagic(0);
-			_isRunning = false;
-			_timer = null;
+			this._timerRefState.setRunning(false);
+			this._timerRefState.setTimer(null);
 		}
 
 		if ((type == 2) && (type2 == 2) && isEquipped()) {
@@ -1254,12 +1251,12 @@ public class L1ItemInstance extends L1Object {
 			pc.sendPackets(new S_OwnCharStatus(pc));
 		}
 		setAcByMagic(3);
-		_pc = pc;
-		this._useState.setCharObjid(_pc.getId());
+		this._timerRefState.setPc(pc);
+		this._useState.setCharObjid(this._timerRefState.getPc().getId());
 
-		_timer = new EnchantTimer();
-		(new Timer()).schedule(_timer, skillTime);
-		_isRunning = true;
+		this._timerRefState.setTimer(new EnchantTimer());
+		(new Timer()).schedule(this._timerRefState.getTimer(), skillTime);
+		this._timerRefState.setRunning(true);
 	}
 
 	/**
@@ -1272,13 +1269,13 @@ public class L1ItemInstance extends L1Object {
 		if (getItem().getType2() != 1) {
 			return;
 		}
-		if (_isRunning) {
-			_timer.cancel();
+		if (this._timerRefState.isRunning()) {
+			this._timerRefState.getTimer().cancel();
 			setDmgByMagic(0);
 			setHolyDmgByMagic(0);
 			setHitByMagic(0);
-			_isRunning = false;
-			_timer = null;
+			this._timerRefState.setRunning(false);
+			this._timerRefState.setTimer(null);
 		}
 
 		switch (skillId) {
@@ -1304,12 +1301,12 @@ public class L1ItemInstance extends L1Object {
 			break;
 		}
 
-		_pc = pc;
-		this._useState.setCharObjid(_pc.getId());
+		this._timerRefState.setPc(pc);
+		this._useState.setCharObjid(this._timerRefState.getPc().getId());
 		
-		_timer = new EnchantTimer();
-		(new Timer()).schedule(_timer, skillTime);
-		_isRunning = true;
+		this._timerRefState.setTimer(new EnchantTimer());
+		(new Timer()).schedule(this._timerRefState.getTimer(), skillTime);
+		this._timerRefState.setRunning(true);
 	}
 
 
@@ -1422,7 +1419,7 @@ public class L1ItemInstance extends L1Object {
 	}
 
 	public boolean isRunning() {
-		return _timer != null;
+		return this._timerRefState.getTimer() != null;
 	}
 
 	// 凹槽
@@ -1591,8 +1588,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachDmgSmall() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get小怪傷害();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get小怪傷害();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1611,8 +1608,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachDmgLarge() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get大怪傷害();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get大怪傷害();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1630,8 +1627,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachMagicDamage() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get魔法攻擊();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get魔法攻擊();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1650,8 +1647,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachDrainHp() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get吸血();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get吸血();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1670,8 +1667,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachDrainMp() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get吸魔();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get吸魔();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1690,8 +1687,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachHit() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get命中();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get命中();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1710,8 +1707,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachOtherDamage() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get額外攻擊();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get額外攻擊();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1730,8 +1727,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachPVPDamage() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.getPVP增傷();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().getPVP增傷();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1749,8 +1746,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachAc() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get防禦();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get防禦();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1768,8 +1765,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachHp() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get血量();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get血量();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1788,8 +1785,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachMp() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get魔力();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get魔力();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1808,8 +1805,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachHpR() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get回血();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get回血();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1828,8 +1825,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachMpR() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get回魔();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get回魔();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1843,8 +1840,8 @@ public class L1ItemInstance extends L1Object {
 	}
 	public final int getAttachExpAdd() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get經驗();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get經驗();
 		}
 		return ret;
 	}
@@ -1855,8 +1852,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachMr() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get抗魔();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get抗魔();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
@@ -1874,8 +1871,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public final int getAttachReductionDamage() {
 		int ret = 0;
-		if (this.custom_attach_stat != null) {
-			ret += this.custom_attach_stat.get物理減傷();
+		if (this._timerRefState.getAttachStat() != null) {
+			ret += this._timerRefState.getAttachStat().get物理減傷();
 		}
 		if (this._attachState.getSpecialStat() > 0) {
 			final int itemId = this.getItemId();
