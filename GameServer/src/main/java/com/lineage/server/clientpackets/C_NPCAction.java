@@ -107,15 +107,9 @@ public class C_NPCAction extends ClientBasePacket {
 			final int objid = this.readD();
 			final String s = this.readS();
 
-			int[] materials = null;
-			int[] counts = null;
-			int[] createitem = null;
-			int[] createcount = null;
+			// NPC 對話共享變數 context（實體拆解第一百一十輪抽出）；分派順序不變。
+			final NpcActionContext ctx = new NpcActionContext();
 
-			String htmlid = null;
-			String success_htmlid = null;
-			String failure_htmlid = null;
-			String[] htmldata = null;
 			L1Npc npctemp = null;
 			final L1Object obj = World.get().findObject(objid);
 			final L1NpcInstance npcObj = WorldPcShop.get().get(objid);
@@ -320,7 +314,7 @@ public class C_NPCAction extends ClientBasePacket {
 
 			if (NpcQuest.forNpcQuest(s, pc, (L1NpcInstance) obj,
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId(), objid)) {
-				htmlid = "";
+				ctx.htmlid = "";
 				return;
 			}
 
@@ -340,15 +334,15 @@ public class C_NPCAction extends ClientBasePacket {
 				final int npcid = ((L1NpcInstance) obj).getNpcTemplate()
 						.get_npcId();
 				if ((npcid == 70523) || (npcid == 70805)) { //  or 
-					htmlid = "ladar2";
+					ctx.htmlid = "ladar2";
 
 				} else if ((npcid == 70537) || (npcid == 70807)) { //  or
 																	// 
-					htmlid = "farlin2";
+					ctx.htmlid = "farlin2";
 
 				} else if ((npcid == 600006) // 連 說話之島骨頭碎片npc
 						|| (npcid == 70804)) { //  or 
-					htmlid = "lien2";
+					ctx.htmlid = "lien2";
 
 				} else if ((npcid == 50527) || (npcid == 50505)
 						|| (npcid == 50519) || (npcid == 50545)
@@ -384,7 +378,7 @@ public class C_NPCAction extends ClientBasePacket {
 					final String sellHouseMessage = this.sellHouse(pc, objid,
 							npcid);
 					if (sellHouseMessage != null) {
-						htmlid = sellHouseMessage;
+						ctx.htmlid = sellHouseMessage;
 					}
 				} else { // 一般商人
 					// 買取表示
@@ -491,7 +485,7 @@ public class C_NPCAction extends ClientBasePacket {
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
 					pc.getQuest().set_end(L1PcQuest.QUEST_OILSKINMANT);
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 				// ：報酬
 				else if ((npcId == 70528) || (npcId == 70546)
@@ -544,12 +538,12 @@ public class C_NPCAction extends ClientBasePacket {
 
 				if (isRent) {
 					if (isHall) {
-						htmlid = "inn15"; // 真是抱歉，你已經租借過會議廳了。
+						ctx.htmlid = "inn15"; // 真是抱歉，你已經租借過會議廳了。
 					} else {
-						htmlid = "inn5"; // 對不起，你已經有租房間了。
+						ctx.htmlid = "inn5"; // 對不起，你已經有租房間了。
 					}
 				} else if (roomCount >= 12) {
-					htmlid = "inn6"; // 真不好意思，現在沒有房間了。
+					ctx.htmlid = "inn6"; // 真不好意思，現在沒有房間了。
 				} else if (canRent) {
 					pc.setInnRoomNumber(roomNumber); // 房間編號
 					pc.setHall(false); // 一般房間
@@ -593,12 +587,12 @@ public class C_NPCAction extends ClientBasePacket {
 
 					if (isRent) {
 						if (isHall) {
-							htmlid = "inn15"; // 真是抱歉，你已經租借過會議廳了。
+							ctx.htmlid = "inn15"; // 真是抱歉，你已經租借過會議廳了。
 						} else {
-							htmlid = "inn5"; // 對不起，你已經有租房間了。
+							ctx.htmlid = "inn5"; // 對不起，你已經有租房間了。
 						}
 					} else if (roomCount >= 4) {
-						htmlid = "inn16"; // 不好意思，目前正好沒有空的會議廳。
+						ctx.htmlid = "inn16"; // 不好意思，目前正好沒有空的會議廳。
 					} else if (canRent) {
 						pc.setInnRoomNumber(roomNumber); // 房間編號
 						pc.setHall(true); // 會議室
@@ -606,7 +600,7 @@ public class C_NPCAction extends ClientBasePacket {
 					}
 				} else {
 					// 王子和公主才能租用會議廳。
-					htmlid = "inn10";
+					ctx.htmlid = "inn10";
 				}
 			} else if (s.equalsIgnoreCase("return")) { // 退租
 				L1NpcInstance npc = (L1NpcInstance) obj;
@@ -648,11 +642,11 @@ public class C_NPCAction extends ClientBasePacket {
 				}
 
 				if (isBreak) {
-					htmldata = new String[] { npc.getName(), String.valueOf(price) };
-					htmlid = "inn20";
+					ctx.htmldata = new String[] { npc.getName(), String.valueOf(price) };
+					ctx.htmlid = "inn20";
 					pc.getInventory().storeItem(L1ItemId.ADENA, price); // 取得金幣
 				} else {
-					htmlid = "";
+					ctx.htmlid = "";
 				}
 			} else if (s.equalsIgnoreCase("enter")) { // 進入房間或會議廳
 				L1NpcInstance npc = (L1NpcInstance) obj;
@@ -712,51 +706,51 @@ public class C_NPCAction extends ClientBasePacket {
 			} else if (s.equalsIgnoreCase("openigate")) { //  / 城門開
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				this.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), true);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("closeigate")) { //  / 城門閉
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				this.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), false);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("askwartime")) { // 近衛兵 /
 															// 次攻城戰時間
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				if (npc.getNpcTemplate().get_npcId() == 60514) { // 城近衛兵
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.KENT_CASTLE_ID);
-					htmlid = "ktguard7";
+					ctx.htmlid = "ktguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 60560) { // 近衛兵
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.OT_CASTLE_ID);
-					htmlid = "orcguard7";
+					ctx.htmlid = "orcguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 60552) { // 城近衛兵
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.WW_CASTLE_ID);
-					htmlid = "wdguard7";
+					ctx.htmlid = "wdguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60524) || // 街入口近衛兵(弓)
 						(npc.getNpcTemplate().get_npcId() == 60525) || // 街入口近衛兵
 						(npc.getNpcTemplate().get_npcId() == 60529)) { // 城近衛兵
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.GIRAN_CASTLE_ID);
-					htmlid = "grguard7";
+					ctx.htmlid = "grguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 70857) { // 城
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.HEINE_CASTLE_ID);
-					htmlid = "heguard7";
+					ctx.htmlid = "heguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60530) || // 城
 						(npc.getNpcTemplate().get_npcId() == 60531)) {
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.DOWA_CASTLE_ID);
-					htmlid = "dcguard7";
+					ctx.htmlid = "dcguard7";
 				} else if ((npc.getNpcTemplate().get_npcId() == 60533) || // 城
 																			// 
 						(npc.getNpcTemplate().get_npcId() == 60534)) {
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.ADEN_CASTLE_ID);
-					htmlid = "adguard7";
+					ctx.htmlid = "adguard7";
 				} else if (npc.getNpcTemplate().get_npcId() == 81156) { // 偵察兵（要塞）
-					htmldata = this
+					ctx.htmldata = this
 							.makeWarTimeStrings(L1CastleLocation.DIAD_CASTLE_ID);
-					htmlid = "dfguard3";
+					ctx.htmlid = "dfguard3";
 				}
 			} else if (s.equalsIgnoreCase("inex")) { // 收入/支出報告受
 				// 暫定的公金表示。
@@ -770,7 +764,7 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.sendPackets(new S_ServerMessage(309, // %0精算總額%1。
 								l1castle.getName(), String.valueOf(l1castle
 										.getPublicMoney())));
-						htmlid = ""; // 消
+						ctx.htmlid = ""; // 消
 					}
 				}
 			} else if (s.equalsIgnoreCase("tax")) { // 稅率調節
@@ -795,7 +789,7 @@ public class C_NPCAction extends ClientBasePacket {
 
 			} else if (s.equalsIgnoreCase("castlegate")) { // 城門管理
 				this.repairGate(pc);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("encw")) { // 武器專門家 / 武器強化魔法受
 				if (pc.getWeapon() == null) {
 					pc.sendPackets(new S_ServerMessage(79));
@@ -811,7 +805,7 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("enca")) { // 防具專門家 / 防具強化魔法受
 				final L1ItemInstance item = pc.getInventory().getItemEquipped(
 						2, 2);
@@ -822,7 +816,7 @@ public class C_NPCAction extends ClientBasePacket {
 				} else {
 					pc.sendPackets(new S_ServerMessage(79));
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 
 			} else if (s.equalsIgnoreCase("depositnpc")) { // 「動物預」
 				final Object[] petList = pc.getPetList().values().toArray();
@@ -835,7 +829,7 @@ public class C_NPCAction extends ClientBasePacket {
 						pet.deleteMe();
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 
 			} else if (s.equalsIgnoreCase("withdrawnpc")) { // 「動物受取」
 				pc.sendPackets(new S_PetList(objid, pc));
@@ -853,31 +847,31 @@ public class C_NPCAction extends ClientBasePacket {
 				 * clan.getLeaderId())) { // 君主、、血盟主 if (pc.getLevel() >= 15)
 				 * { if (clan.getHouseId() == 0) { pc.sendPackets(new
 				 * S_ApplyAuction(objid, s2)); } else { pc.sendPackets(new
-				 * S_ServerMessage(521)); // 家所有。 htmlid = ""; //
+				 * S_ServerMessage(521)); // 家所有。 ctx.htmlid = ""; //
 				 * 消 } } else { pc.sendPackets(new S_ServerMessage(519));
-				 * // 15未滿君主競賣參加。 htmlid = ""; // 消 } } else {
+				 * // 15未滿君主競賣參加。 ctx.htmlid = ""; // 消 } } else {
 				 * pc.sendPackets(new S_ServerMessage(518)); //
-				 * 命令血盟君主利用。 htmlid = ""; // 消 } } else {
+				 * 命令血盟君主利用。 ctx.htmlid = ""; // 消 } } else {
 				 * pc.sendPackets(new S_ServerMessage(518)); //
-				 * 命令血盟君主利用。 htmlid = ""; // 消 }
+				 * 命令血盟君主利用。 ctx.htmlid = ""; // 消 }
 				 */
 			} else if (s.equalsIgnoreCase("open") // 開
 					|| s.equalsIgnoreCase("close")) { // 閉
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				this.openCloseDoor(pc, npc, s);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("expel")) { // 外部人間追出
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				this.expelOtherClan(pc, npc.getNpcTemplate().get_npcId());
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("pay")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				htmldata = this.makeHouseTaxStrings(pc, npc);
-				htmlid = "agpay";
+				ctx.htmldata = this.makeHouseTaxStrings(pc, npc);
+				ctx.htmlid = "agpay";
 			} else if (s.equalsIgnoreCase("payfee")) { // 稅金納
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				this.payFee(pc, npc);
-				htmlid = "";
+				ctx.htmlid = "";
 			} else if (s.equalsIgnoreCase("name")) { // 家名前決
 				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
 				if (clan != null) {
@@ -893,7 +887,7 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("rem")) { // 家中傢俱取除
 			} else if (s.equalsIgnoreCase("tel0") // (倉庫)
 					|| s.equalsIgnoreCase("tel1") // (保管所)
@@ -927,7 +921,7 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("upgrade")) { // 地下作
 				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
 				if (clan != null) {
@@ -962,7 +956,7 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("hall")
 					&& (obj instanceof L1HousekeeperInstance)) { // 地下
 				final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
@@ -986,7 +980,7 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 				}
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			}
 
 			// ElfAttr:0.無屬性,1.地屬性,2.火屬性,4.水屬性,8.風屬性
@@ -999,7 +993,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.setElfAttr(2);
 					pc.save(); // 資料存檔
 					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 1)); // 體隅火精靈力染。
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			} else if (s.equalsIgnoreCase("water")) { // 屬性變更「水系列習」
 				if (pc.isElf()) {
@@ -1009,7 +1003,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.setElfAttr(4);
 					pc.save(); // 資料存檔
 					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 2)); // 體隅水精靈力染。
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			} else if (s.equalsIgnoreCase("air")) { // 屬性變更「風系列習」
 				if (pc.isElf()) {
@@ -1019,7 +1013,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.setElfAttr(8);
 					pc.save(); // 資料存檔
 					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 3)); // 体の隅々に水の精霊力が染みこんできます。。
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			} else if (s.equalsIgnoreCase("earth")) { // 屬性變更「地系列習」
 				if (pc.isElf()) {
@@ -1029,7 +1023,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.setElfAttr(1);
 					pc.save(); // 資料存檔
 					pc.sendPackets(new S_PacketBox(S_PacketBox.MSG_ELF, 4)); // 体の隅々に風の精霊力が染みこんできます。
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			} else if (s.equalsIgnoreCase("init")) { // エルフの属性変更「精霊力を除去する」
 				if (pc.isElf()) {
@@ -1054,7 +1048,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.setElfAttr(0);
 					pc.save(); // 資料存檔
 					pc.sendPackets(new S_ServerMessage(678));
-					htmlid = ""; // ウィンドウを消す
+					ctx.htmlid = ""; // ウィンドウを消す
 				}
 			} else if (s.equalsIgnoreCase("exp")) { // 「経験値を回復する」
 				if (pc.getExpRes() == 1) {
@@ -1072,7 +1066,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.sendPackets(new S_Message_YN(738, String.valueOf(cost))); // 経験値を回復するには%0のアデナが必要です。経験値を回復しますか？
 				} else {
 					pc.sendPackets(new S_ServerMessage(739)); // 今は経験値を回復することができません。。
-					htmlid = ""; // ウィンドウを消す
+					ctx.htmlid = ""; // ウィンドウを消す
 				}
 
 			} else if (s.equalsIgnoreCase("ent")) {
@@ -1083,28 +1077,28 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「ステータス再分配」
 				final int npcId = ((L1NpcInstance) obj).getNpcId();
 				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
-					htmlid = this.enterHauntedHouse(pc);
+					ctx.htmlid = this.enterHauntedHouse(pc);
 
 				} else if ((npcId == 50038) || (npcId == 50042)
 						|| (npcId == 50029) || (npcId == 50019)
 						|| (npcId == 50062)) { // 副管理人の場合は観戦
-					htmlid = this.watchUb(pc, npcId);
+					ctx.htmlid = this.watchUb(pc, npcId);
 
 				} else {
-					htmlid = this.enterUb(pc, npcId);
+					ctx.htmlid = this.enterUb(pc, npcId);
 				}
 			} else if (s.equalsIgnoreCase("par")) { // UB関連「アルティメット バトルに参加する」
 													// 副管理人経由
-				htmlid = this.enterUb(pc, ((L1NpcInstance) obj).getNpcId());
+				ctx.htmlid = this.enterUb(pc, ((L1NpcInstance) obj).getNpcId());
 			} else if (s.equalsIgnoreCase("info")) { // 「情報を確認する」「競技情報を確認する」
 				final int npcId = ((L1NpcInstance) obj).getNpcId();
 				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
 				} else {
-					htmlid = "colos2";
+					ctx.htmlid = "colos2";
 				}
 			} else if (s.equalsIgnoreCase("sco")) { // UB關連「高得點者一覽確認」
-				htmldata = new String[10];
-				htmlid = "colos3";
+				ctx.htmldata = new String[10];
+				ctx.htmlid = "colos3";
 			}
 
 			else if (s.equalsIgnoreCase("haste")) { // 師
@@ -1117,34 +1111,34 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.sendPacketsX8(new S_SkillSound(pc.getId(), 755));
 					pc.setMoveSpeed(1);
 					pc.setSkillEffect(STATUS_HASTE, 1600 * 1000);
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			}
 			// 變身專門家
 			else if (s.equalsIgnoreCase("skeleton nbmorph")) {
 				this.poly(client, 2374);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("lycanthrope nbmorph")) {
 				this.poly(client, 3874);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("shelob nbmorph")) {
 				this.poly(client, 95);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("ghoul nbmorph")) {
 				this.poly(client, 3873);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("ghast nbmorph")) {
 				this.poly(client, 3875);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("atuba orc nbmorph")) {
 				this.poly(client, 3868);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("skeleton axeman nbmorph")) {
 				this.poly(client, 2376);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("troll nbmorph")) {
 				this.poly(client, 3878);
-				htmlid = ""; // 消
+				ctx.htmlid = ""; // 消
 			}
 			// 長老 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71038) {
@@ -1156,12 +1150,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfnoname9";
+					ctx.htmlid = "orcfnoname9";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41060, 1)) {
-						htmlid = "orcfnoname11";
+						ctx.htmlid = "orcfnoname11";
 					}
 				}
 			}
@@ -1169,7 +1163,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71039) {
 				// 「、場所送」
 				if (s.equalsIgnoreCase("teleportURL")) {
-					htmlid = "orcfbuwoo2";
+					ctx.htmlid = "orcfbuwoo2";
 				}
 			}
 			// 調查團長  
@@ -1182,12 +1176,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfnoa4";
+					ctx.htmlid = "orcfnoa4";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41065, 1)) {
-						htmlid = "orcfnoa7";
+						ctx.htmlid = "orcfnoa7";
 					}
 				}
 			}
@@ -1201,12 +1195,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfhuwoomo4";
+					ctx.htmlid = "orcfhuwoomo4";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41064, 1)) {
-						htmlid = "orcfhuwoomo6";
+						ctx.htmlid = "orcfhuwoomo6";
 					}
 				}
 			}
@@ -1220,12 +1214,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfbakumo4";
+					ctx.htmlid = "orcfbakumo4";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41062, 1)) {
-						htmlid = "orcfbakumo6";
+						ctx.htmlid = "orcfbakumo6";
 					}
 				}
 			}
@@ -1239,12 +1233,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfbuka4";
+					ctx.htmlid = "orcfbuka4";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41063, 1)) {
-						htmlid = "orcfbuka6";
+						ctx.htmlid = "orcfbuka6";
 					}
 				}
 			}
@@ -1258,12 +1252,12 @@ public class C_NPCAction extends ClientBasePacket {
 					final String npcName = npc.getNpcTemplate().get_name();
 					final String itemName = item.getItem().getNameId();
 					pc.sendPackets(new S_ServerMessage(143, npcName, itemName)); // \f1%0%1。
-					htmlid = "orcfkame4";
+					ctx.htmlid = "orcfkame4";
 				}
 				// 「調查」
 				else if (s.equalsIgnoreCase("Z")) {
 					if (pc.getInventory().consumeItem(41061, 1)) {
-						htmlid = "orcfkame6";
+						ctx.htmlid = "orcfkame6";
 					}
 				}
 			}
@@ -1271,21 +1265,21 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71078) {
 				// 「入」
 				if (s.equalsIgnoreCase("teleportURL")) {
-					htmlid = "usender2";
+					ctx.htmlid = "usender2";
 				}
 			}
 			// 治安團長
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71080) {
 				// 「私手伝」
 				if (s.equalsIgnoreCase("teleportURL")) {
-					htmlid = "amisoo2";
+					ctx.htmlid = "amisoo2";
 				}
 			}
 			// 空間歪
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80048) {
 				// 「」
 				if (s.equalsIgnoreCase("2")) {
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			}
 			// 搖者
@@ -1296,7 +1290,7 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.setKarma(1000000);
 						// 笑聲腦裡強打。
 						pc.sendPackets(new S_ServerMessage(1078));
-						htmlid = "betray13";
+						ctx.htmlid = "betray13";
 					}
 				}
 			}
@@ -1304,14 +1298,14 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80050) {
 				// 「私靈魂樣…」
 				if (s.equalsIgnoreCase("1")) {
-					htmlid = "meet105";
+					ctx.htmlid = "meet105";
 				}
 				// 「私靈魂樣忠誠誓…」
 				else if (s.equalsIgnoreCase("2")) {
 					if (pc.getInventory().checkItem(40718)) { // 欠片
-						htmlid = "meet106";
+						ctx.htmlid = "meet106";
 					} else {
-						htmlid = "meet110";
+						ctx.htmlid = "meet110";
 					}
 				}
 				// 「欠片1個捧」
@@ -1320,9 +1314,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (-100 * ConfigRate.RATE_KARMA));
 						// 姿近感。
 						pc.sendPackets(new S_ServerMessage(1079));
-						htmlid = "meet107";
+						ctx.htmlid = "meet107";
 					} else {
-						htmlid = "meet104";
+						ctx.htmlid = "meet104";
 					}
 				}
 				// 「欠片10個捧」
@@ -1331,9 +1325,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (-1000 * ConfigRate.RATE_KARMA));
 						// 姿近感。
 						pc.sendPackets(new S_ServerMessage(1079));
-						htmlid = "meet108";
+						ctx.htmlid = "meet108";
 					} else {
-						htmlid = "meet104";
+						ctx.htmlid = "meet104";
 					}
 				}
 				// 「欠片100個捧」
@@ -1342,16 +1336,16 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (-10000 * ConfigRate.RATE_KARMA));
 						// 姿近感。
 						pc.sendPackets(new S_ServerMessage(1079));
-						htmlid = "meet109";
+						ctx.htmlid = "meet109";
 					} else {
-						htmlid = "meet104";
+						ctx.htmlid = "meet104";
 					}
 				}
 				// 「樣會」
 				else if (s.equalsIgnoreCase("d")) {
 					if (pc.getInventory().checkItem(40615) // 影神殿2階鍵
 							|| pc.getInventory().checkItem(40616)) { // 影神殿3階鍵
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
 						L1Teleport.teleport(pc, 32683, 32895, (short) 608, 5,
 								true);
@@ -1397,104 +1391,104 @@ public class C_NPCAction extends ClientBasePacket {
 						}
 					}
 					if (aliceMaterialId == 0) {
-						htmlid = "alice_no";
+						ctx.htmlid = "alice_no";
 					} else if (aliceMaterialId == 40991) {
 						if (karmaLevel <= -1) {
-							materials = new int[] { 40995, 40718, 40991 };
-							counts = new int[] { 100, 100, 1 };
-							createitem = new int[] { 196 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_1";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40995, 40718, 40991 };
+							ctx.counts = new int[] { 100, 100, 1 };
+							ctx.createitem = new int[] { 196 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_1";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "aliceyet";
+							ctx.htmlid = "aliceyet";
 						}
 					} else if (aliceMaterialId == 196) {
 						if (karmaLevel <= -2) {
-							materials = new int[] { 40997, 40718, 196 };
-							counts = new int[] { 100, 100, 1 };
-							createitem = new int[] { 197 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_2";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40997, 40718, 196 };
+							ctx.counts = new int[] { 100, 100, 1 };
+							ctx.createitem = new int[] { 197 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_2";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_1";
+							ctx.htmlid = "alice_1";
 						}
 					} else if (aliceMaterialId == 197) {
 						if (karmaLevel <= -3) {
-							materials = new int[] { 40990, 40718, 197 };
-							counts = new int[] { 100, 100, 1 };
-							createitem = new int[] { 198 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_3";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40990, 40718, 197 };
+							ctx.counts = new int[] { 100, 100, 1 };
+							ctx.createitem = new int[] { 198 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_3";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_2";
+							ctx.htmlid = "alice_2";
 						}
 					} else if (aliceMaterialId == 198) {
 						if (karmaLevel <= -4) {
-							materials = new int[] { 40994, 40718, 198 };
-							counts = new int[] { 50, 100, 1 };
-							createitem = new int[] { 199 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_4";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40994, 40718, 198 };
+							ctx.counts = new int[] { 50, 100, 1 };
+							ctx.createitem = new int[] { 199 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_4";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_3";
+							ctx.htmlid = "alice_3";
 						}
 					} else if (aliceMaterialId == 199) {
 						if (karmaLevel <= -5) {
-							materials = new int[] { 40993, 40718, 199 };
-							counts = new int[] { 50, 100, 1 };
-							createitem = new int[] { 200 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_5";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40993, 40718, 199 };
+							ctx.counts = new int[] { 50, 100, 1 };
+							ctx.createitem = new int[] { 200 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_5";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_4";
+							ctx.htmlid = "alice_4";
 						}
 					} else if (aliceMaterialId == 200) {
 						if (karmaLevel <= -6) {
-							materials = new int[] { 40998, 40718, 200 };
-							counts = new int[] { 50, 100, 1 };
-							createitem = new int[] { 201 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_6";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40998, 40718, 200 };
+							ctx.counts = new int[] { 50, 100, 1 };
+							ctx.createitem = new int[] { 201 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_6";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_5";
+							ctx.htmlid = "alice_5";
 						}
 					} else if (aliceMaterialId == 201) {
 						if (karmaLevel <= -7) {
-							materials = new int[] { 40996, 40718, 201 };
-							counts = new int[] { 10, 100, 1 };
-							createitem = new int[] { 202 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_7";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40996, 40718, 201 };
+							ctx.counts = new int[] { 10, 100, 1 };
+							ctx.createitem = new int[] { 202 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_7";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_6";
+							ctx.htmlid = "alice_6";
 						}
 					} else if (aliceMaterialId == 202) {
 						if (karmaLevel <= -8) {
-							materials = new int[] { 40992, 40718, 202 };
-							counts = new int[] { 10, 100, 1 };
-							createitem = new int[] { 203 };
-							createcount = new int[] { 1 };
-							success_htmlid = "alice_8";
-							failure_htmlid = "alice_no";
+							ctx.materials = new int[] { 40992, 40718, 202 };
+							ctx.counts = new int[] { 10, 100, 1 };
+							ctx.createitem = new int[] { 203 };
+							ctx.createcount = new int[] { 1 };
+							ctx.successHtmlid = "alice_8";
+							ctx.failureHtmlid = "alice_no";
 						} else {
-							htmlid = "alice_7";
+							ctx.htmlid = "alice_7";
 						}
 					} else if (aliceMaterialId == 203) {
-						htmlid = "alice_8";
+						ctx.htmlid = "alice_8";
 					}
 				}
 			}
 			// 補佐官
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80055) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				htmlid = this.getYaheeAmulet(pc, npc, s);
+				ctx.htmlid = this.getYaheeAmulet(pc, npc, s);
 			}
 			// 業管理者
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80056) {
@@ -1502,7 +1496,7 @@ public class C_NPCAction extends ClientBasePacket {
 				if (pc.getKarma() <= -10000000) {
 					this.getBloodCrystalByKarma(pc, npc, s);
 				}
-				htmlid = "";
+				ctx.htmlid = "";
 			}
 			// 次元扉(部屋)
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80063) {
@@ -1512,7 +1506,7 @@ public class C_NPCAction extends ClientBasePacket {
 						L1Teleport.teleport(pc, 32674, 32832, (short) 603, 2,
 								true);
 					} else {
-						htmlid = "gpass02";
+						ctx.htmlid = "gpass02";
 					}
 				}
 			}
@@ -1520,14 +1514,14 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80064) {
 				// 「私永遠主樣…」
 				if (s.equalsIgnoreCase("1")) {
-					htmlid = "meet005";
+					ctx.htmlid = "meet005";
 				}
 				// 「私靈魂樣忠誠誓…」
 				else if (s.equalsIgnoreCase("2")) {
 					if (pc.getInventory().checkItem(40678)) { // 欠片
-						htmlid = "meet006";
+						ctx.htmlid = "meet006";
 					} else {
-						htmlid = "meet010";
+						ctx.htmlid = "meet010";
 					}
 				}
 				// 「欠片1個捧」
@@ -1536,9 +1530,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (100 * ConfigRate.RATE_KARMA));
 						// 笑聲腦裡強打。
 						pc.sendPackets(new S_ServerMessage(1078));
-						htmlid = "meet007";
+						ctx.htmlid = "meet007";
 					} else {
-						htmlid = "meet004";
+						ctx.htmlid = "meet004";
 					}
 				}
 				// 「欠片10個捧」
@@ -1547,9 +1541,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (1000 * ConfigRate.RATE_KARMA));
 						// 笑聲腦裡強打。
 						pc.sendPackets(new S_ServerMessage(1078));
-						htmlid = "meet008";
+						ctx.htmlid = "meet008";
 					} else {
-						htmlid = "meet004";
+						ctx.htmlid = "meet004";
 					}
 				}
 				// 「欠片100個捧」
@@ -1558,9 +1552,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.addKarma((int) (10000 * ConfigRate.RATE_KARMA));
 						// 笑聲腦裡強打。
 						pc.sendPackets(new S_ServerMessage(1078));
-						htmlid = "meet009";
+						ctx.htmlid = "meet009";
 					} else {
-						htmlid = "meet004";
+						ctx.htmlid = "meet004";
 					}
 				}
 				// 「樣會」
@@ -1578,7 +1572,7 @@ public class C_NPCAction extends ClientBasePacket {
 							|| pc.getInventory().checkItem(40919) // 火支配者
 							|| pc.getInventory().checkItem(40920) // 風支配者
 							|| pc.getInventory().checkItem(40921)) { // 元素支配者
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
 						L1Teleport.teleport(pc, 32674, 32832, (short) 602, 2,
 								true);
@@ -1593,14 +1587,14 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.setKarma(-1000000);
 						// 姿近感。
 						pc.sendPackets(new S_ServerMessage(1079));
-						htmlid = "betray03";
+						ctx.htmlid = "betray03";
 					}
 				}
 			}
 			// 補佐官
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80071) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				htmlid = this.getBarlogEarring(pc, npc, s);
+				ctx.htmlid = this.getBarlogEarring(pc, npc, s);
 			}
 			// 軍師
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80073) {
@@ -1630,95 +1624,95 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80072) {
 				final int karmaLevel = pc.getKarmaLevel();
 				if (s.equalsIgnoreCase("0")) {
-					htmlid = "lsmitha";
+					ctx.htmlid = "lsmitha";
 				} else if (s.equalsIgnoreCase("1")) {
-					htmlid = "lsmithb";
+					ctx.htmlid = "lsmithb";
 				} else if (s.equalsIgnoreCase("2")) {
-					htmlid = "lsmithc";
+					ctx.htmlid = "lsmithc";
 				} else if (s.equalsIgnoreCase("3")) {
-					htmlid = "lsmithd";
+					ctx.htmlid = "lsmithd";
 				} else if (s.equalsIgnoreCase("4")) {
-					htmlid = "lsmithe";
+					ctx.htmlid = "lsmithe";
 				} else if (s.equalsIgnoreCase("5")) {
-					htmlid = "lsmithf";
+					ctx.htmlid = "lsmithf";
 				} else if (s.equalsIgnoreCase("6")) {
-					htmlid = "";
+					ctx.htmlid = "";
 				} else if (s.equalsIgnoreCase("7")) {
-					htmlid = "lsmithg";
+					ctx.htmlid = "lsmithg";
 				} else if (s.equalsIgnoreCase("8")) {
-					htmlid = "lsmithh";
+					ctx.htmlid = "lsmithh";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("a") && (karmaLevel >= 1)) {
-					materials = new int[] { 20158, 40669, 40678 };
-					counts = new int[] { 1, 50, 100 };
-					createitem = new int[] { 20083 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithaa";
+					ctx.materials = new int[] { 20158, 40669, 40678 };
+					ctx.counts = new int[] { 1, 50, 100 };
+					ctx.createitem = new int[] { 20083 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithaa";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("b") && (karmaLevel >= 2)) {
-					materials = new int[] { 20144, 40672, 40678 };
-					counts = new int[] { 1, 50, 100 };
-					createitem = new int[] { 20131 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithbb";
+					ctx.materials = new int[] { 20144, 40672, 40678 };
+					ctx.counts = new int[] { 1, 50, 100 };
+					ctx.createitem = new int[] { 20131 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithbb";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("c") && (karmaLevel >= 3)) {
-					materials = new int[] { 20075, 40671, 40678 };
-					counts = new int[] { 1, 50, 100 };
-					createitem = new int[] { 20069 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithcc";
+					ctx.materials = new int[] { 20075, 40671, 40678 };
+					ctx.counts = new int[] { 1, 50, 100 };
+					ctx.createitem = new int[] { 20069 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithcc";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("d") && (karmaLevel >= 4)) {
-					materials = new int[] { 20183, 40674, 40678 };
-					counts = new int[] { 1, 20, 100 };
-					createitem = new int[] { 20179 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithdd";
+					ctx.materials = new int[] { 20183, 40674, 40678 };
+					ctx.counts = new int[] { 1, 20, 100 };
+					ctx.createitem = new int[] { 20179 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithdd";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("e") && (karmaLevel >= 5)) {
-					materials = new int[] { 20190, 40674, 40678 };
-					counts = new int[] { 1, 40, 100 };
-					createitem = new int[] { 20209 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithee";
+					ctx.materials = new int[] { 20190, 40674, 40678 };
+					ctx.counts = new int[] { 1, 40, 100 };
+					ctx.createitem = new int[] { 20209 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithee";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("f") && (karmaLevel >= 6)) {
-					materials = new int[] { 20078, 40674, 40678 };
-					counts = new int[] { 1, 5, 100 };
-					createitem = new int[] { 20290 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithff";
+					ctx.materials = new int[] { 20078, 40674, 40678 };
+					ctx.counts = new int[] { 1, 5, 100 };
+					ctx.createitem = new int[] { 20290 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithff";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("g") && (karmaLevel >= 7)) {
-					materials = new int[] { 20078, 40670, 40678 };
-					counts = new int[] { 1, 1, 100 };
-					createitem = new int[] { 20261 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithgg";
+					ctx.materials = new int[] { 20078, 40670, 40678 };
+					ctx.counts = new int[] { 1, 1, 100 };
+					ctx.createitem = new int[] { 20261 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithgg";
 				}
 				//  / 鍛冶屋
 				else if (s.equalsIgnoreCase("h") && (karmaLevel >= 8)) {
-					materials = new int[] { 40719, 40673, 40678 };
-					counts = new int[] { 1, 1, 100 };
-					createitem = new int[] { 20031 };
-					createcount = new int[] { 1 };
-					success_htmlid = "";
-					failure_htmlid = "lsmithhh";
+					ctx.materials = new int[] { 40719, 40673, 40678 };
+					ctx.counts = new int[] { 1, 1, 100 };
+					ctx.createitem = new int[] { 20031 };
+					ctx.createcount = new int[] { 1 };
+					ctx.successHtmlid = "";
+					ctx.failureHtmlid = "lsmithhh";
 				}
 			}
 			// 業管理者
@@ -1727,19 +1721,19 @@ public class C_NPCAction extends ClientBasePacket {
 				if (pc.getKarma() >= 10000000) {
 					this.getSoulCrystalByKarma(pc, npc, s);
 				}
-				htmlid = "";
+				ctx.htmlid = "";
 			}
 			// 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80057) {
-				htmlid = NpcActionKarmaHtml.karmaLevelToHtmlId(pc.getKarmaLevel());
-				htmldata = new String[] { String.valueOf(pc.getKarmaPercent()) };
+				ctx.htmlid = NpcActionKarmaHtml.karmaLevelToHtmlId(pc.getKarmaLevel());
+				ctx.htmldata = new String[] { String.valueOf(pc.getKarmaPercent()) };
 			}
 			// 次元扉(土風水火)
 			else if ((((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80059)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80060)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80061)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80062)) {
-				htmlid = this.talkToDimensionDoor(pc, (L1NpcInstance) obj, s);
+				ctx.htmlid = this.talkToDimensionDoor(pc, (L1NpcInstance) obj, s);
 			}
 
 			// 最近物價
@@ -1749,12 +1743,12 @@ public class C_NPCAction extends ClientBasePacket {
 					|| s.equalsIgnoreCase("balsim3")
 					|| s.equalsIgnoreCase("mellin3")
 					|| s.equalsIgnoreCase("glen3")) {
-				htmlid = s;
+				ctx.htmlid = s;
 				final int npcid = ((L1NpcInstance) obj).getNpcTemplate()
 						.get_npcId();
 				final int taxRatesCastle = L1CastleLocation
 						.getCastleTaxRateByNpcId(npcid);
-				htmldata = new String[] { String.valueOf(taxRatesCastle) };
+				ctx.htmldata = new String[] { String.valueOf(taxRatesCastle) };
 			}
 			// （村住民登錄）
 			else if (s.equalsIgnoreCase("set")) {
@@ -1767,7 +1761,7 @@ public class C_NPCAction extends ClientBasePacket {
 						if (pc.getHomeTownId() == -1) {
 							// \f1新住民登錄行時間。時間置登錄。
 							pc.sendPackets(new S_ServerMessage(759));
-							htmlid = "";
+							ctx.htmlid = "";
 						} else if (pc.getHomeTownId() > 0) {
 							// 既登錄
 							if (pc.getHomeTownId() != town_id) {
@@ -1778,17 +1772,17 @@ public class C_NPCAction extends ClientBasePacket {
 									pc.sendPackets(new S_ServerMessage(758,
 											town.get_name()));
 								}
-								htmlid = "";
+								ctx.htmlid = "";
 							} else {
 								// ？
-								htmlid = "";
+								ctx.htmlid = "";
 							}
 						} else if (pc.getHomeTownId() == 0) {
 							// 登錄
 							if (pc.getLevel() < 10) {
 								// \f1住民登錄10以上。
 								pc.sendPackets(new S_ServerMessage(757));
-								htmlid = "";
+								ctx.htmlid = "";
 							} else {
 								final int level = pc.getLevel();
 								final int cost = level * level * 10;
@@ -1802,7 +1796,7 @@ public class C_NPCAction extends ClientBasePacket {
 									pc.sendPackets(new S_ServerMessage(337,
 											"$4"));
 								}
-								htmlid = "";
+								ctx.htmlid = "";
 							}
 						}
 					}
@@ -1825,7 +1819,7 @@ public class C_NPCAction extends ClientBasePacket {
 								pc.sendPackets(new S_ServerMessage(756));
 							}
 						}
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 				}
 			}
@@ -1841,10 +1835,10 @@ public class C_NPCAction extends ClientBasePacket {
 								town_id);
 						final String leader = town.get_leader_name();
 						if ((leader != null) && (leader.length() != 0)) {
-							htmlid = "owner";
-							htmldata = new String[] { leader };
+							ctx.htmlid = "owner";
+							ctx.htmldata = new String[] { leader };
 						} else {
-							htmlid = "noowner";
+							ctx.htmlid = "noowner";
 						}
 					}
 				}
@@ -1891,7 +1885,7 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.sendPackets(new S_SkillSound(pc.getId(), 830));
 
 					pc.sendPackets(new S_HPUpdate(pc));
-					htmlid = ""; // 消
+					ctx.htmlid = ""; // 消
 				}
 			}
 			// 治療師（訓練場：HPMP回復）
@@ -1940,7 +1934,7 @@ public class C_NPCAction extends ClientBasePacket {
 						skillUse.handleCommands(pc, CANCELLATION, pc.getId(),
 								pc.getX(), pc.getY(), 0,
 								L1SkillUse.TYPE_NPCBUFF, (L1NpcInstance) obj);
-						htmlid = ""; // 消
+						ctx.htmlid = ""; // 消
 					}
 				}
 			}
@@ -1956,7 +1950,7 @@ public class C_NPCAction extends ClientBasePacket {
 								((L1NpcInstance) obj).getNpcTemplate()
 										.get_name(), item.getItem().getNameId()));
 					}
-					htmlid = "jpe0083";
+					ctx.htmlid = "jpe0083";
 				}
 			}
 			// (海賊島)
@@ -1973,20 +1967,20 @@ public class C_NPCAction extends ClientBasePacket {
 										.get_name(), item.getItem().getNameId()));
 					}
 					pc.getQuest().set_step(L1PcQuest.QUEST_LUKEIN1, 1);
-					htmlid = "lukein8";
+					ctx.htmlid = "lukein8";
 				} else if (s.equalsIgnoreCase("2")) {
-					htmlid = "lukein12";
+					ctx.htmlid = "lukein12";
 					pc.getQuest().set_step(L1PcQuest.QUEST_RESTA, 3);
 				}
 			}
 			// 小箱-1番目
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71063) {
 				if (s.equalsIgnoreCase("0")) {
-					materials = new int[] { 40701 }; // 小寶地圖
-					counts = new int[] { 1 };
-					createitem = new int[] { 40702 }; // 小袋
-					createcount = new int[] { 1 };
-					htmlid = "maptbox1";
+					ctx.materials = new int[] { 40701 }; // 小寶地圖
+					ctx.counts = new int[] { 1 };
+					ctx.createitem = new int[] { 40702 }; // 小袋
+					ctx.createcount = new int[] { 1 };
+					ctx.htmlid = "maptbox1";
 					pc.getQuest().set_end(L1PcQuest.QUEST_TBOX1);
 					final int[] nextbox = { 1, 2, 3 };
 					final int pid = _random.nextInt(nextbox.length);
@@ -2005,11 +1999,11 @@ public class C_NPCAction extends ClientBasePacket {
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71065)
 					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71066)) {
 				if (s.equalsIgnoreCase("0")) {
-					materials = new int[] { 40701 }; // 小寶地圖
-					counts = new int[] { 1 };
-					createitem = new int[] { 40702 }; // 小袋
-					createcount = new int[] { 1 };
-					htmlid = "maptbox1";
+					ctx.materials = new int[] { 40701 }; // 小寶地圖
+					ctx.counts = new int[] { 1 };
+					ctx.createitem = new int[] { 40702 }; // 小袋
+					ctx.createcount = new int[] { 1 };
+					ctx.htmlid = "maptbox1";
 					pc.getQuest().set_end(L1PcQuest.QUEST_TBOX2);
 					final int[] nextbox2 = { 1, 2, 3, 4, 5, 6 };
 					final int pid = _random.nextInt(nextbox2.length);
@@ -2034,22 +2028,22 @@ public class C_NPCAction extends ClientBasePacket {
 				// 息子搜
 				if (s.equalsIgnoreCase("a")) {
 					pc.getQuest().set_step(L1PcQuest.QUEST_SIMIZZ, 1);
-					htmlid = "SIMIZZ7";
+					ctx.htmlid = "SIMIZZ7";
 				} else if (s.equalsIgnoreCase("b")) {
 					if (pc.getInventory().checkItem(40661)
 							&& pc.getInventory().checkItem(40662)
 							&& pc.getInventory().checkItem(40663)) {
-						htmlid = "SIMIZZ8";
+						ctx.htmlid = "SIMIZZ8";
 						pc.getQuest().set_step(L1PcQuest.QUEST_SIMIZZ, 2);
-						materials = new int[] { 40661, 40662, 40663 };
-						counts = new int[] { 1, 1, 1 };
-						createitem = new int[] { 20044 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 40661, 40662, 40663 };
+						ctx.counts = new int[] { 1, 1, 1 };
+						ctx.createitem = new int[] { 20044 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "SIMIZZ9";
+						ctx.htmlid = "SIMIZZ9";
 					}
 				} else if (s.equalsIgnoreCase("d")) {
-					htmlid = "SIMIZZ12";
+					ctx.htmlid = "SIMIZZ12";
 					pc.getQuest().set_step(L1PcQuest.QUEST_SIMIZZ,
 							L1PcQuest.QUEST_END);
 				}
@@ -2058,20 +2052,20 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71057) {
 				// 聞
 				if (s.equalsIgnoreCase("3")) {
-					htmlid = "doil4";
+					ctx.htmlid = "doil4";
 				} else if (s.equalsIgnoreCase("6")) {
-					htmlid = "doil6";
+					ctx.htmlid = "doil6";
 				} else if (s.equalsIgnoreCase("1")) {
 					if (pc.getInventory().checkItem(40714)) {
-						htmlid = "doil8";
-						materials = new int[] { 40714 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 40647 };
-						createcount = new int[] { 1 };
+						ctx.htmlid = "doil8";
+						ctx.materials = new int[] { 40714 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 40647 };
+						ctx.createcount = new int[] { 1 };
 						pc.getQuest().set_step(L1PcQuest.QUEST_DOIL,
 								L1PcQuest.QUEST_END);
 					} else {
-						htmlid = "doil7";
+						ctx.htmlid = "doil7";
 					}
 				}
 			}
@@ -2079,7 +2073,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71059) {
 				// 賴受入
 				if (s.equalsIgnoreCase("A")) {
-					htmlid = "rudian6";
+					ctx.htmlid = "rudian6";
 					final int[] item_ids = { 40700 };
 					final int[] item_amounts = { 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -2092,15 +2086,15 @@ public class C_NPCAction extends ClientBasePacket {
 					pc.getQuest().set_step(L1PcQuest.QUEST_RUDIAN, 1);
 				} else if (s.equalsIgnoreCase("B")) {
 					if (pc.getInventory().checkItem(40710)) {
-						htmlid = "rudian8";
-						materials = new int[] { 40700, 40710 };
-						counts = new int[] { 1, 1 };
-						createitem = new int[] { 40647 };
-						createcount = new int[] { 1 };
+						ctx.htmlid = "rudian8";
+						ctx.materials = new int[] { 40700, 40710 };
+						ctx.counts = new int[] { 1, 1 };
+						ctx.createitem = new int[] { 40647 };
+						ctx.createcount = new int[] { 1 };
 						pc.getQuest().set_step(L1PcQuest.QUEST_RUDIAN,
 								L1PcQuest.QUEST_END);
 					} else {
-						htmlid = "rudian9";
+						ctx.htmlid = "rudian9";
 					}
 				}
 			}
@@ -2109,12 +2103,12 @@ public class C_NPCAction extends ClientBasePacket {
 				// 仲間
 				if (s.equalsIgnoreCase("A")) {
 					if (pc.getQuest().get_step(L1PcQuest.QUEST_RUDIAN) == L1PcQuest.QUEST_END) {
-						htmlid = "resta6";
+						ctx.htmlid = "resta6";
 					} else {
-						htmlid = "resta4";
+						ctx.htmlid = "resta4";
 					}
 				} else if (s.equalsIgnoreCase("B")) {
-					htmlid = "resta10";
+					ctx.htmlid = "resta10";
 					pc.getQuest().set_step(L1PcQuest.QUEST_RESTA, 2);
 				}
 			}
@@ -2123,11 +2117,11 @@ public class C_NPCAction extends ClientBasePacket {
 				// 地圖組合
 				if (s.equalsIgnoreCase("A")) {
 					if (pc.getInventory().checkItem(40647, 3)) {
-						htmlid = "cadmus6";
+						ctx.htmlid = "cadmus6";
 						pc.getInventory().consumeItem(40647, 3);
 						pc.getQuest().set_step(L1PcQuest.QUEST_CADMUS, 2);
 					} else {
-						htmlid = "cadmus5";
+						ctx.htmlid = "cadmus5";
 						pc.getQuest().set_step(L1PcQuest.QUEST_CADMUS, 1);
 					}
 				}
@@ -2135,18 +2129,18 @@ public class C_NPCAction extends ClientBasePacket {
 			// (海賊島)
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71036) {
 				if (s.equalsIgnoreCase("a")) {
-					htmlid = "kamyla7";
+					ctx.htmlid = "kamyla7";
 					pc.getQuest().set_step(L1PcQuest.QUEST_KAMYLA, 1);
 				} else if (s.equalsIgnoreCase("c")) {
-					htmlid = "kamyla10";
+					ctx.htmlid = "kamyla10";
 					pc.getInventory().consumeItem(40644, 1);
 					pc.getQuest().set_step(L1PcQuest.QUEST_KAMYLA, 3);
 				} else if (s.equalsIgnoreCase("e")) {
-					htmlid = "kamyla13";
+					ctx.htmlid = "kamyla13";
 					pc.getInventory().consumeItem(40630, 1);
 					pc.getQuest().set_step(L1PcQuest.QUEST_KAMYLA, 4);
 				} else if (s.equalsIgnoreCase("i")) {
-					htmlid = "kamyla25";
+					ctx.htmlid = "kamyla25";
 				} else if (s.equalsIgnoreCase("b")) { // （迷宮）
 					if (pc.getQuest().get_step(L1PcQuest.QUEST_KAMYLA) == 1) {
 						L1Teleport.teleport(pc, 32679, 32742, (short) 482, 5,
@@ -2168,7 +2162,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71089) {
 				// 潔白證明
 				if (s.equalsIgnoreCase("a")) {
-					htmlid = "francu10";
+					ctx.htmlid = "francu10";
 					final int[] item_ids = { 40644 };
 					final int[] item_amounts = { 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -2185,7 +2179,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71090) {
 				// 、武器
 				if (s.equalsIgnoreCase("a")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					final int[] item_ids = { 246, 247, 248, 249, 40660 };
 					final int[] item_amounts = { 1, 1, 1, 1, 5 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -2201,9 +2195,9 @@ public class C_NPCAction extends ClientBasePacket {
 							|| pc.getInventory().checkEquipped(247)
 							|| pc.getInventory().checkEquipped(248)
 							|| pc.getInventory().checkEquipped(249)) {
-						htmlid = "jcrystal5";
+						ctx.htmlid = "jcrystal5";
 					} else if (pc.getInventory().checkItem(40660)) {
-						htmlid = "jcrystal4";
+						ctx.htmlid = "jcrystal4";
 					} else {
 						pc.getInventory().consumeItem(246, 1);
 						pc.getInventory().consumeItem(247, 1);
@@ -2219,7 +2213,7 @@ public class C_NPCAction extends ClientBasePacket {
 							|| pc.getInventory().checkEquipped(247)
 							|| pc.getInventory().checkEquipped(248)
 							|| pc.getInventory().checkEquipped(249)) {
-						htmlid = "jcrystal5";
+						ctx.htmlid = "jcrystal5";
 					} else {
 						pc.getInventory().checkItem(40660);
 						final L1ItemInstance l1iteminstance = pc.getInventory()
@@ -2244,7 +2238,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71091) {
 				// ！！
 				if (s.equalsIgnoreCase("a")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					pc.getInventory().consumeItem(40654, 1);
 					pc.getQuest().set_step(L1PcQuest.QUEST_CRYSTAL,
 							L1PcQuest.QUEST_END);
@@ -2255,21 +2249,21 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71074) {
 				// 戰士今？
 				if (s.equalsIgnoreCase("A")) {
-					htmlid = "lelder5";
+					ctx.htmlid = "lelder5";
 					pc.getQuest().set_step(L1PcQuest.QUEST_LIZARD, 1);
 					// 寶取戾
 				} else if (s.equalsIgnoreCase("B")) {
-					htmlid = "lelder10";
+					ctx.htmlid = "lelder10";
 					pc.getInventory().consumeItem(40633, 1);
 					pc.getQuest().set_step(L1PcQuest.QUEST_LIZARD, 3);
 				} else if (s.equalsIgnoreCase("C")) {
-					htmlid = "lelder13";
+					ctx.htmlid = "lelder13";
 					if (pc.getQuest().get_step(L1PcQuest.QUEST_LIZARD) == L1PcQuest.QUEST_END) {
 					}
-					materials = new int[] { 40634 };
-					counts = new int[] { 1 };
-					createitem = new int[] { 20167 }; // 
-					createcount = new int[] { 1 };
+					ctx.materials = new int[] { 40634 };
+					ctx.counts = new int[] { 1 };
+					ctx.createitem = new int[] { 20167 }; // 
+					ctx.createcount = new int[] { 1 };
 					pc.getQuest().set_step(L1PcQuest.QUEST_LIZARD,
 							L1PcQuest.QUEST_END);
 				}
@@ -2289,44 +2283,44 @@ public class C_NPCAction extends ClientBasePacket {
 							pc.getQuest().set_step(L1PcQuest.QUEST_KEPLISHA,
 									L1PcQuest.QUEST_END);
 						}
-						htmlid = "keplisha7";
+						ctx.htmlid = "keplisha7";
 					}
 				}
 				// 援助金出運勢見
 				else if (s.equalsIgnoreCase("1")) {
 					if (!pc.getInventory().checkItem(41314)) { // 占星術師守
 						if (pc.getInventory().checkItem(L1ItemId.ADENA, 1000)) {
-							materials = new int[] { L1ItemId.ADENA, 41313 }; // 、占星術師玉
-							counts = new int[] { 1000, 1 };
-							createitem = new int[] { 41314 }; // 占星術師守
-							createcount = new int[] { 1 };
+							ctx.materials = new int[] { L1ItemId.ADENA, 41313 }; // 、占星術師玉
+							ctx.counts = new int[] { 1000, 1 };
+							ctx.createitem = new int[] { 41314 }; // 占星術師守
+							ctx.createcount = new int[] { 1 };
 							final int htmlA = _random.nextInt(3) + 1;
 							final int htmlB = _random.nextInt(100) + 1;
 							switch (htmlA) {
 							case 1:
-								htmlid = "horosa" + htmlB; // horosa1 ~
+								ctx.htmlid = "horosa" + htmlB; // horosa1 ~
 								// horosa100
 								break;
 							case 2:
-								htmlid = "horosb" + htmlB; // horosb1 ~
+								ctx.htmlid = "horosb" + htmlB; // horosb1 ~
 								// horosb100
 								break;
 							case 3:
-								htmlid = "horosc" + htmlB; // horosc1 ~
+								ctx.htmlid = "horosc" + htmlB; // horosc1 ~
 								// horosc100
 								break;
 							default:
 								break;
 							}
 						} else {
-							htmlid = "keplisha8";
+							ctx.htmlid = "keplisha8";
 						}
 					}
 				}
 				// 祝福受
 				else if (s.equalsIgnoreCase("2")) {
 					if (pc.getTempCharGfx() != pc.getClassId()) {
-						htmlid = "keplisha9";
+						ctx.htmlid = "keplisha9";
 					} else {
 						if (pc.getInventory().checkItem(41314)) { // 占星術師守
 							pc.getInventory().consumeItem(41314, 1); // 占星術師守
@@ -2335,31 +2329,31 @@ public class C_NPCAction extends ClientBasePacket {
 							this.polyByKeplisha(client, PolyId);
 							switch (html) {
 							case 1:
-								htmlid = "horomon11";
+								ctx.htmlid = "horomon11";
 								break;
 							case 2:
-								htmlid = "horomon12";
+								ctx.htmlid = "horomon12";
 								break;
 							case 3:
-								htmlid = "horomon13";
+								ctx.htmlid = "horomon13";
 								break;
 							case 4:
-								htmlid = "horomon21";
+								ctx.htmlid = "horomon21";
 								break;
 							case 5:
-								htmlid = "horomon22";
+								ctx.htmlid = "horomon22";
 								break;
 							case 6:
-								htmlid = "horomon23";
+								ctx.htmlid = "horomon23";
 								break;
 							case 7:
-								htmlid = "horomon31";
+								ctx.htmlid = "horomon31";
 								break;
 							case 8:
-								htmlid = "horomon32";
+								ctx.htmlid = "horomon32";
 								break;
 							case 9:
-								htmlid = "horomon33";
+								ctx.htmlid = "horomon33";
 								break;
 							default:
 								break;
@@ -2371,15 +2365,15 @@ public class C_NPCAction extends ClientBasePacket {
 				else if (s.equalsIgnoreCase("3")) {
 					if (pc.getInventory().checkItem(41312)) { // 占星術師壺
 						pc.getInventory().consumeItem(41312, 1);
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 					if (pc.getInventory().checkItem(41313)) { // 占星術師玉
 						pc.getInventory().consumeItem(41313, 1);
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 					if (pc.getInventory().checkItem(41314)) { // 占星術師守
 						pc.getInventory().consumeItem(41314, 1);
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 				}
 			}
@@ -2389,7 +2383,7 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「資源」
 				if (s.equalsIgnoreCase("q")) {
 					if (pc.getInventory().checkItem(41356, 1)) {
-						htmlid = "rparum4";
+						ctx.htmlid = "rparum4";
 					} else {
 						final L1ItemInstance item = pc.getInventory()
 								.storeItem(41356, 1);
@@ -2399,7 +2393,7 @@ public class C_NPCAction extends ClientBasePacket {
 											.get_name(), item.getItem()
 											.getNameId())); // \f1%0%1。
 						}
-						htmlid = "rparum3";
+						ctx.htmlid = "rparum3";
 					}
 				}
 			}
@@ -2420,7 +2414,7 @@ public class C_NPCAction extends ClientBasePacket {
 											L1PcInventory.COL_CHARGE_COUNT);
 									pc.getInventory().consumeItem(
 											L1ItemId.ADENA, 100000);
-									htmlid = "";
+									ctx.htmlid = "";
 								}
 							} else {
 								pc.sendPackets(new S_ServerMessage(337, "$4")); // 不足。
@@ -2434,7 +2428,7 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「。私協力」
 				if (s.equalsIgnoreCase("B")) {
 					if (pc.getInventory().checkItem(41007, 1)) { // 命令書：靈魂安息
-						htmlid = "eris10";
+						ctx.htmlid = "eris10";
 					} else {
 						final L1NpcInstance npc = (L1NpcInstance) obj;
 						final L1ItemInstance item = pc.getInventory()
@@ -2443,11 +2437,11 @@ public class C_NPCAction extends ClientBasePacket {
 						final String itemName = item.getItem().getNameId();
 						pc.sendPackets(new S_ServerMessage(143, npcName,
 								itemName));
-						htmlid = "eris6";
+						ctx.htmlid = "eris6";
 					}
 				} else if (s.equalsIgnoreCase("C")) {
 					if (pc.getInventory().checkItem(41009, 1)) { // 命令書：同盟意思
-						htmlid = "eris10";
+						ctx.htmlid = "eris10";
 					} else {
 						final L1NpcInstance npc = (L1NpcInstance) obj;
 						final L1ItemInstance item = pc.getInventory()
@@ -2456,86 +2450,86 @@ public class C_NPCAction extends ClientBasePacket {
 						final String itemName = item.getItem().getNameId();
 						pc.sendPackets(new S_ServerMessage(143, npcName,
 								itemName));
-						htmlid = "eris8";
+						ctx.htmlid = "eris8";
 					}
 				} else if (s.equalsIgnoreCase("A")) {
 					if (pc.getInventory().checkItem(41007, 1)) { // 命令書：靈魂安息
 						if (pc.getInventory().checkItem(40969, 20)) { // 魂結晶體
-							htmlid = "eris18";
-							materials = new int[] { 40969, 41007 };
-							counts = new int[] { 20, 1 };
-							createitem = new int[] { 41008 }; // 
-							createcount = new int[] { 1 };
+							ctx.htmlid = "eris18";
+							ctx.materials = new int[] { 40969, 41007 };
+							ctx.counts = new int[] { 20, 1 };
+							ctx.createitem = new int[] { 41008 }; // 
+							ctx.createcount = new int[] { 1 };
 						} else {
-							htmlid = "eris5";
+							ctx.htmlid = "eris5";
 						}
 					} else {
-						htmlid = "eris2";
+						ctx.htmlid = "eris2";
 					}
 				} else if (s.equalsIgnoreCase("E")) {
 					if (pc.getInventory().checkItem(41010, 1)) { // 推薦書
-						htmlid = "eris19";
+						ctx.htmlid = "eris19";
 					} else {
-						htmlid = "eris7";
+						ctx.htmlid = "eris7";
 					}
 				} else if (s.equalsIgnoreCase("D")) {
 					if (pc.getInventory().checkItem(41010, 1)) { // 推薦書
-						htmlid = "eris19";
+						ctx.htmlid = "eris19";
 					} else {
 						if (pc.getInventory().checkItem(41009, 1)) { // 命令書：同盟意思
 							if (pc.getInventory().checkItem(40959, 1)) { // 冥法軍王印章
-								htmlid = "eris17";
-								materials = new int[] { 40959, 41009 }; // 冥法軍王印章
-								counts = new int[] { 1, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris17";
+								ctx.materials = new int[] { 40959, 41009 }; // 冥法軍王印章
+								ctx.counts = new int[] { 1, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40960, 1)) { // 魔靈軍王印章
-								htmlid = "eris16";
-								materials = new int[] { 40960, 41009 }; // 魔靈軍王印章
-								counts = new int[] { 1, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris16";
+								ctx.materials = new int[] { 40960, 41009 }; // 魔靈軍王印章
+								ctx.counts = new int[] { 1, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40961, 1)) { // 魔獸靈軍王印章
-								htmlid = "eris15";
-								materials = new int[] { 40961, 41009 }; // 魔獸軍王印章
-								counts = new int[] { 1, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris15";
+								ctx.materials = new int[] { 40961, 41009 }; // 魔獸軍王印章
+								ctx.counts = new int[] { 1, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40962, 1)) { // 暗殺軍王印章
-								htmlid = "eris14";
-								materials = new int[] { 40962, 41009 }; // 暗殺軍王印章
-								counts = new int[] { 1, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris14";
+								ctx.materials = new int[] { 40962, 41009 }; // 暗殺軍王印章
+								ctx.counts = new int[] { 1, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40635, 10)) { // 魔靈軍
-								htmlid = "eris12";
-								materials = new int[] { 40635, 41009 }; // 魔靈軍
-								counts = new int[] { 10, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris12";
+								ctx.materials = new int[] { 40635, 41009 }; // 魔靈軍
+								ctx.counts = new int[] { 10, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40638, 10)) { // 魔獸軍
-								htmlid = "eris11";
-								materials = new int[] { 40638, 41009 }; // 魔靈軍
-								counts = new int[] { 10, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris11";
+								ctx.materials = new int[] { 40638, 41009 }; // 魔靈軍
+								ctx.counts = new int[] { 10, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40642, 10)) { // 冥法軍
-								htmlid = "eris13";
-								materials = new int[] { 40642, 41009 }; // 冥法軍
-								counts = new int[] { 10, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris13";
+								ctx.materials = new int[] { 40642, 41009 }; // 冥法軍
+								ctx.counts = new int[] { 10, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else if (pc.getInventory().checkItem(40667, 10)) { // 暗殺軍
-								htmlid = "eris13";
-								materials = new int[] { 40667, 41009 }; // 暗殺軍
-								counts = new int[] { 10, 1 };
-								createitem = new int[] { 41010 }; // 推薦書
-								createcount = new int[] { 1 };
+								ctx.htmlid = "eris13";
+								ctx.materials = new int[] { 40667, 41009 }; // 暗殺軍
+								ctx.counts = new int[] { 10, 1 };
+								ctx.createitem = new int[] { 41010 }; // 推薦書
+								ctx.createcount = new int[] { 1 };
 							} else {
-								htmlid = "eris8";
+								ctx.htmlid = "eris8";
 							}
 						} else {
-							htmlid = "eris7";
+							ctx.htmlid = "eris7";
 						}
 					}
 				}
@@ -2547,7 +2541,7 @@ public class C_NPCAction extends ClientBasePacket {
 					final int pid = _random.nextInt(diaryno.length);
 					final int di = diaryno[pid];
 					if (di == 49082) { // 奇數拔
-						htmlid = "voyager6a";
+						ctx.htmlid = "voyager6a";
 						final L1NpcInstance npc = (L1NpcInstance) obj;
 						final L1ItemInstance item = pc.getInventory()
 								.storeItem(di, 1);
@@ -2556,7 +2550,7 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.sendPackets(new S_ServerMessage(143, npcName,
 								itemName));
 					} else if (di == 49083) { // 偶數拔
-						htmlid = "voyager6b";
+						ctx.htmlid = "voyager6b";
 						final L1NpcInstance npc = (L1NpcInstance) obj;
 						final L1ItemInstance item = pc.getInventory()
 								.storeItem(di, 1);
@@ -2571,81 +2565,81 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71128) {
 				if (s.equals("A")) {
 					if (pc.getInventory().checkItem(41010, 1)) { // 推薦書
-						htmlid = "perita2";
+						ctx.htmlid = "perita2";
 					} else {
-						htmlid = "perita3";
+						ctx.htmlid = "perita3";
 					}
 				} else if (s.equals("p")) {
 					// 咒判別
 					if (pc.getInventory().checkItem(40987, 1) // 
 							&& pc.getInventory().checkItem(40988, 1) // 
 							&& pc.getInventory().checkItem(40989, 1)) { // 
-						htmlid = "perita43";
+						ctx.htmlid = "perita43";
 					} else if (pc.getInventory().checkItem(40987, 1) // 
 							&& pc.getInventory().checkItem(40989, 1)) { // 
-						htmlid = "perita44";
+						ctx.htmlid = "perita44";
 					} else if (pc.getInventory().checkItem(40987, 1) // 
 							&& pc.getInventory().checkItem(40988, 1)) { // 
-						htmlid = "perita45";
+						ctx.htmlid = "perita45";
 					} else if (pc.getInventory().checkItem(40988, 1) // 
 							&& pc.getInventory().checkItem(40989, 1)) { // 
-						htmlid = "perita47";
+						ctx.htmlid = "perita47";
 					} else if (pc.getInventory().checkItem(40987, 1)) { // 
-						htmlid = "perita46";
+						ctx.htmlid = "perita46";
 					} else if (pc.getInventory().checkItem(40988, 1)) { // 
-						htmlid = "perita49";
+						ctx.htmlid = "perita49";
 					} else if (pc.getInventory().checkItem(40987, 1)) { // 
-						htmlid = "perita48";
+						ctx.htmlid = "perita48";
 					} else {
-						htmlid = "perita50";
+						ctx.htmlid = "perita50";
 					}
 				} else if (s.equals("q")) {
 					// 判別
 					if (pc.getInventory().checkItem(41173, 1) // 
 							&& pc.getInventory().checkItem(41174, 1) // 
 							&& pc.getInventory().checkItem(41175, 1)) { // 
-						htmlid = "perita54";
+						ctx.htmlid = "perita54";
 					} else if (pc.getInventory().checkItem(41173, 1) // 
 							&& pc.getInventory().checkItem(41175, 1)) { // 
-						htmlid = "perita55";
+						ctx.htmlid = "perita55";
 					} else if (pc.getInventory().checkItem(41173, 1) // 
 							&& pc.getInventory().checkItem(41174, 1)) { // 
-						htmlid = "perita56";
+						ctx.htmlid = "perita56";
 					} else if (pc.getInventory().checkItem(41174, 1) // 
 							&& pc.getInventory().checkItem(41175, 1)) { // 
-						htmlid = "perita58";
+						ctx.htmlid = "perita58";
 					} else if (pc.getInventory().checkItem(41174, 1)) { // 
-						htmlid = "perita57";
+						ctx.htmlid = "perita57";
 					} else if (pc.getInventory().checkItem(41175, 1)) { // 
-						htmlid = "perita60";
+						ctx.htmlid = "perita60";
 					} else if (pc.getInventory().checkItem(41176, 1)) { // 
-						htmlid = "perita59";
+						ctx.htmlid = "perita59";
 					} else {
-						htmlid = "perita61";
+						ctx.htmlid = "perita61";
 					}
 				} else if (s.equals("s")) {
 					//  判別
 					if (pc.getInventory().checkItem(41161, 1) // 
 							&& pc.getInventory().checkItem(41162, 1) // 
 							&& pc.getInventory().checkItem(41163, 1)) { // 
-						htmlid = "perita62";
+						ctx.htmlid = "perita62";
 					} else if (pc.getInventory().checkItem(41161, 1) // 
 							&& pc.getInventory().checkItem(41163, 1)) { // 
-						htmlid = "perita63";
+						ctx.htmlid = "perita63";
 					} else if (pc.getInventory().checkItem(41161, 1) // 
 							&& pc.getInventory().checkItem(41162, 1)) { // 
-						htmlid = "perita64";
+						ctx.htmlid = "perita64";
 					} else if (pc.getInventory().checkItem(41162, 1) // 
 							&& pc.getInventory().checkItem(41163, 1)) { // 
-						htmlid = "perita66";
+						ctx.htmlid = "perita66";
 					} else if (pc.getInventory().checkItem(41161, 1)) { // 
-						htmlid = "perita65";
+						ctx.htmlid = "perita65";
 					} else if (pc.getInventory().checkItem(41162, 1)) { // 
-						htmlid = "perita68";
+						ctx.htmlid = "perita68";
 					} else if (pc.getInventory().checkItem(41163, 1)) { // 
-						htmlid = "perita67";
+						ctx.htmlid = "perita67";
 					} else {
-						htmlid = "perita69";
+						ctx.htmlid = "perita69";
 					}
 				} else if (s.equals("B")) {
 					// 淨化
@@ -2656,14 +2650,14 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40676, 10) // 闇息吹
 							&& pc.getInventory().checkItem(40442, 5) // 胃液
 							&& pc.getInventory().checkItem(40051, 1)) { // 高級
-						htmlid = "perita7";
-						materials = new int[] { 40651, 40643, 40618, 40645,
+						ctx.htmlid = "perita7";
+						ctx.materials = new int[] { 40651, 40643, 40618, 40645,
 								40676, 40442, 40051 };
-						counts = new int[] { 10, 10, 10, 10, 20, 5, 1 };
-						createitem = new int[] { 40925 }; // 淨化
-						createcount = new int[] { 1 };
+						ctx.counts = new int[] { 10, 10, 10, 10, 20, 5, 1 };
+						ctx.createitem = new int[] { 40925 }; // 淨化
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita8";
+						ctx.htmlid = "perita8";
 					}
 				} else if (s.equals("G") || s.equals("h") || s.equals("i")) {
 					//  ：１段階
@@ -2675,14 +2669,14 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40675, 5) // 闇礦石
 							&& pc.getInventory().checkItem(40049, 3) // 高級
 							&& pc.getInventory().checkItem(40051, 1)) { // 高級
-						htmlid = "perita27";
-						materials = new int[] { 40651, 40643, 40618, 40645,
+						ctx.htmlid = "perita27";
+						ctx.materials = new int[] { 40651, 40643, 40618, 40645,
 								40676, 40675, 40049, 40051 };
-						counts = new int[] { 5, 5, 5, 5, 10, 10, 3, 1 };
-						createitem = new int[] { 40926 }; // ：１段階
-						createcount = new int[] { 1 };
+						ctx.counts = new int[] { 5, 5, 5, 5, 10, 10, 3, 1 };
+						ctx.createitem = new int[] { 40926 }; // ：１段階
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita28";
+						ctx.htmlid = "perita28";
 					}
 				} else if (s.equals("H") || s.equals("j") || s.equals("k")) {
 					//  ：２段階
@@ -2694,14 +2688,14 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40675, 10) // 闇礦石
 							&& pc.getInventory().checkItem(40048, 3) // 高級
 							&& pc.getInventory().checkItem(40051, 1)) { // 高級
-						htmlid = "perita29";
-						materials = new int[] { 40651, 40643, 40618, 40645,
+						ctx.htmlid = "perita29";
+						ctx.materials = new int[] { 40651, 40643, 40618, 40645,
 								40676, 40675, 40048, 40051 };
-						counts = new int[] { 10, 10, 10, 10, 20, 10, 3, 1 };
-						createitem = new int[] { 40927 }; // ：２段階
-						createcount = new int[] { 1 };
+						ctx.counts = new int[] { 10, 10, 10, 10, 20, 10, 3, 1 };
+						ctx.createitem = new int[] { 40927 }; // ：２段階
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita30";
+						ctx.htmlid = "perita30";
 					}
 				} else if (s.equals("I") || s.equals("l") || s.equals("m")) {
 					//  ：３段階
@@ -2713,14 +2707,14 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40675, 10) // 闇礦石
 							&& pc.getInventory().checkItem(40050, 3) // 高級
 							&& pc.getInventory().checkItem(40051, 1)) { // 高級
-						htmlid = "perita31";
-						materials = new int[] { 40651, 40643, 40618, 40645,
+						ctx.htmlid = "perita31";
+						ctx.materials = new int[] { 40651, 40643, 40618, 40645,
 								40676, 40675, 40050, 40051 };
-						counts = new int[] { 20, 20, 20, 20, 30, 10, 3, 1 };
-						createitem = new int[] { 40928 }; // ：３段階
-						createcount = new int[] { 1 };
+						ctx.counts = new int[] { 20, 20, 20, 20, 30, 10, 3, 1 };
+						ctx.createitem = new int[] { 40928 }; // ：３段階
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita32";
+						ctx.htmlid = "perita32";
 					}
 				} else if (s.equals("J") || s.equals("n") || s.equals("o")) {
 					//  ：４段階
@@ -2732,14 +2726,14 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40675, 20) // 闇礦石
 							&& pc.getInventory().checkItem(40052, 1) // 最高級
 							&& pc.getInventory().checkItem(40051, 1)) { // 高級
-						htmlid = "perita33";
-						materials = new int[] { 40651, 40643, 40618, 40645,
+						ctx.htmlid = "perita33";
+						ctx.materials = new int[] { 40651, 40643, 40618, 40645,
 								40676, 40675, 40052, 40051 };
-						counts = new int[] { 30, 30, 30, 30, 30, 20, 1, 1 };
-						createitem = new int[] { 40928 }; // ：４段階
-						createcount = new int[] { 1 };
+						ctx.counts = new int[] { 30, 30, 30, 30, 30, 20, 1, 1 };
+						ctx.createitem = new int[] { 40928 }; // ：４段階
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita34";
+						ctx.htmlid = "perita34";
 					}
 				} else if (s.equals("K")) { // １段階(靈魂)
 					int earinga = 0;
@@ -2747,7 +2741,7 @@ public class C_NPCAction extends ClientBasePacket {
 					if (pc.getInventory().checkEquipped(21014)
 							|| pc.getInventory().checkEquipped(21006)
 							|| pc.getInventory().checkEquipped(21007)) {
-						htmlid = "perita36";
+						ctx.htmlid = "perita36";
 					} else if (pc.getInventory().checkItem(21014, 1)) { // 
 						earinga = 21014;
 						earingb = 41176;
@@ -2758,177 +2752,177 @@ public class C_NPCAction extends ClientBasePacket {
 						earinga = 21007;
 						earingb = 41178;
 					} else {
-						htmlid = "perita36";
+						ctx.htmlid = "perita36";
 					}
 					if (earinga > 0) {
-						materials = new int[] { earinga };
-						counts = new int[] { 1 };
-						createitem = new int[] { earingb };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { earinga };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { earingb };
+						ctx.createcount = new int[] { 1 };
 					}
 				} else if (s.equals("L")) { // ２段階(知惠)
 					if (pc.getInventory().checkEquipped(21015)) {
-						htmlid = "perita22";
+						ctx.htmlid = "perita22";
 					} else if (pc.getInventory().checkItem(21015, 1)) {
-						materials = new int[] { 21015 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41179 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21015 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41179 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita22";
+						ctx.htmlid = "perita22";
 					}
 				} else if (s.equals("M")) { // ３段階(真實)
 					if (pc.getInventory().checkEquipped(21016)) {
-						htmlid = "perita26";
+						ctx.htmlid = "perita26";
 					} else if (pc.getInventory().checkItem(21016, 1)) {
-						materials = new int[] { 21016 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41182 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21016 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41182 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita26";
+						ctx.htmlid = "perita26";
 					}
 				} else if (s.equals("b")) { // ２段階(情熱)
 					if (pc.getInventory().checkEquipped(21009)) {
-						htmlid = "perita39";
+						ctx.htmlid = "perita39";
 					} else if (pc.getInventory().checkItem(21009, 1)) {
-						materials = new int[] { 21009 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41180 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21009 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41180 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita39";
+						ctx.htmlid = "perita39";
 					}
 				} else if (s.equals("d")) { // ３段階(名譽)
 					if (pc.getInventory().checkEquipped(21012)) {
-						htmlid = "perita41";
+						ctx.htmlid = "perita41";
 					} else if (pc.getInventory().checkItem(21012, 1)) {
-						materials = new int[] { 21012 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41183 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21012 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41183 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita41";
+						ctx.htmlid = "perita41";
 					}
 				} else if (s.equals("a")) { // ２段階(憤怒)
 					if (pc.getInventory().checkEquipped(21008)) {
-						htmlid = "perita38";
+						ctx.htmlid = "perita38";
 					} else if (pc.getInventory().checkItem(21008, 1)) {
-						materials = new int[] { 21008 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41181 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21008 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41181 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita38";
+						ctx.htmlid = "perita38";
 					}
 				} else if (s.equals("c")) { // ３段階(勇猛)
 					if (pc.getInventory().checkEquipped(21010)) {
-						htmlid = "perita40";
+						ctx.htmlid = "perita40";
 					} else if (pc.getInventory().checkItem(21010, 1)) {
-						materials = new int[] { 21010 };
-						counts = new int[] { 1 };
-						createitem = new int[] { 41184 };
-						createcount = new int[] { 1 };
+						ctx.materials = new int[] { 21010 };
+						ctx.counts = new int[] { 1 };
+						ctx.createitem = new int[] { 41184 };
+						ctx.createcount = new int[] { 1 };
 					} else {
-						htmlid = "perita40";
+						ctx.htmlid = "perita40";
 					}
 				}
 			}
 			// 寶石細工師 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71129) {
 				if (s.equals("Z")) {
-					htmlid = "rumtis2";
+					ctx.htmlid = "rumtis2";
 				} else if (s.equals("Y")) {
 					if (pc.getInventory().checkItem(41010, 1)) { // 推薦書
-						htmlid = "rumtis3";
+						ctx.htmlid = "rumtis3";
 					} else {
-						htmlid = "rumtis4";
+						ctx.htmlid = "rumtis4";
 					}
 				} else if (s.equals("q")) {
-					htmlid = "rumtis92";
+					ctx.htmlid = "rumtis92";
 				} else if (s.equals("A")) {
 					if (pc.getInventory().checkItem(41161, 1)) {
 						// 
-						htmlid = "rumtis6";
+						ctx.htmlid = "rumtis6";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("B")) {
 					if (pc.getInventory().checkItem(41164, 1)) {
 						// 
-						htmlid = "rumtis7";
+						ctx.htmlid = "rumtis7";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("C")) {
 					if (pc.getInventory().checkItem(41167, 1)) {
 						// 
-						htmlid = "rumtis8";
+						ctx.htmlid = "rumtis8";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("T")) {
 					if (pc.getInventory().checkItem(41167, 1)) {
 						// 
-						htmlid = "rumtis9";
+						ctx.htmlid = "rumtis9";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("w")) {
 					if (pc.getInventory().checkItem(41162, 1)) {
 						// 
-						htmlid = "rumtis14";
+						ctx.htmlid = "rumtis14";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("x")) {
 					if (pc.getInventory().checkItem(41165, 1)) {
 						// 
-						htmlid = "rumtis15";
+						ctx.htmlid = "rumtis15";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("y")) {
 					if (pc.getInventory().checkItem(41168, 1)) {
 						// 
-						htmlid = "rumtis16";
+						ctx.htmlid = "rumtis16";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("z")) {
 					if (pc.getInventory().checkItem(41171, 1)) {
 						// 
-						htmlid = "rumtis17";
+						ctx.htmlid = "rumtis17";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("U")) {
 					if (pc.getInventory().checkItem(41163, 1)) {
 						// 
-						htmlid = "rumtis10";
+						ctx.htmlid = "rumtis10";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("V")) {
 					if (pc.getInventory().checkItem(41166, 1)) {
 						// 
-						htmlid = "rumtis11";
+						ctx.htmlid = "rumtis11";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("W")) {
 					if (pc.getInventory().checkItem(41169, 1)) {
 						// 
-						htmlid = "rumtis12";
+						ctx.htmlid = "rumtis12";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("X")) {
 					if (pc.getInventory().checkItem(41172, 1)) {
 						// 
-						htmlid = "rumtis13";
+						ctx.htmlid = "rumtis13";
 					} else {
-						htmlid = "rumtis101";
+						ctx.htmlid = "rumtis101";
 					}
 				} else if (s.equals("D") || s.equals("E") || s.equals("F")
 						|| s.equals("G")) {
@@ -2976,15 +2970,15 @@ public class C_NPCAction extends ClientBasePacket {
 							&& pc.getInventory().checkItem(40651, 5) // 火息吹
 							&& pc.getInventory().checkItem(40676, 5)) { // 闇息吹
 						if ((insn == 1) || (bacn == 1)) {
-							htmlid = "rumtis60";
-							materials = new int[] { me, mr, mj, an, 40046,
+							ctx.htmlid = "rumtis60";
+							ctx.materials = new int[] { me, mr, mj, an, 40046,
 									40618, 40643, 40651, 40676 };
-							counts = new int[] { men, mrn, mjn, ann, 1, 5, 5,
+							ctx.counts = new int[] { men, mrn, mjn, ann, 1, 5, 5,
 									5, 5, 5 };
-							createitem = new int[] { 40926 }; // 加工：１段階
-							createcount = new int[] { 1 };
+							ctx.createitem = new int[] { 40926 }; // 加工：１段階
+							ctx.createcount = new int[] { 1 };
 						} else {
-							htmlid = "rumtis18";
+							ctx.htmlid = "rumtis18";
 						}
 					}
 				}
@@ -2993,23 +2987,23 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71119) {
 				// 「歷史書1章8章全部渡」
 				if (s.equalsIgnoreCase("request las history book")) {
-					materials = new int[] { 41019, 41020, 41021, 41022, 41023,
+					ctx.materials = new int[] { 41019, 41020, 41021, 41022, 41023,
 							41024, 41025, 41026 };
-					counts = new int[] { 1, 1, 1, 1, 1, 1, 1, 1 };
-					createitem = new int[] { 41027 };
-					createcount = new int[] { 1 };
-					htmlid = "";
+					ctx.counts = new int[] { 1, 1, 1, 1, 1, 1, 1, 1 };
+					ctx.createitem = new int[] { 41027 };
+					ctx.createcount = new int[] { 1 };
+					ctx.htmlid = "";
 				}
 			}
 			// 長老隨行員
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71170) {
 				// 「歷史書渡」
 				if (s.equalsIgnoreCase("request las weapon manual")) {
-					materials = new int[] { 41027 };
-					counts = new int[] { 1 };
-					createitem = new int[] { 40965 };
-					createcount = new int[] { 1 };
-					htmlid = "";
+					ctx.materials = new int[] { 41027 };
+					ctx.counts = new int[] { 1 };
+					ctx.createitem = new int[] { 40965 };
+					ctx.createcount = new int[] { 1 };
+					ctx.htmlid = "";
 				}
 			}
 			// 真冥王 
@@ -3027,7 +3021,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80067) {
 				// 「動搖承諾」
 				if (s.equalsIgnoreCase("n")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					this.poly(client, 6034);
 					final int[] item_ids = { 41132, 41133, 41134 };
 					final int[] item_amounts = { 1, 1, 1 };
@@ -3041,12 +3035,12 @@ public class C_NPCAction extends ClientBasePacket {
 					}
 					// 「任務」
 				} else if (s.equalsIgnoreCase("d")) {
-					htmlid = "minicod09";
+					ctx.htmlid = "minicod09";
 					pc.getInventory().consumeItem(41130, 1);
 					pc.getInventory().consumeItem(41131, 1);
 					// 「初期化」
 				} else if (s.equalsIgnoreCase("k")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					pc.getInventory().consumeItem(41132, 1); // 血痕墮落粉
 					pc.getInventory().consumeItem(41133, 1); // 血痕無力粉
 					pc.getInventory().consumeItem(41134, 1); // 血痕我執粉
@@ -3059,10 +3053,10 @@ public class C_NPCAction extends ClientBasePacket {
 				} else if (s.equalsIgnoreCase("e")) {
 					if ((pc.getQuest().get_step(L1PcQuest.QUEST_DESIRE) == L1PcQuest.QUEST_END)
 							|| (pc.getKarmaLevel() >= 1)) {
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
 						if (pc.getInventory().checkItem(41138)) {
-							htmlid = "";
+							ctx.htmlid = "";
 							pc.addKarma((int) (1600 * ConfigRate.RATE_KARMA));
 							pc.getInventory().consumeItem(41130, 1); // 血痕契約書
 							pc.getInventory().consumeItem(41131, 1); // 血痕指令書
@@ -3070,12 +3064,12 @@ public class C_NPCAction extends ClientBasePacket {
 							pc.getQuest().set_step(L1PcQuest.QUEST_DESIRE,
 									L1PcQuest.QUEST_END);
 						} else {
-							htmlid = "minicod04";
+							ctx.htmlid = "minicod04";
 						}
 					}
 					// 
 				} else if (s.equalsIgnoreCase("g")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					final int[] item_ids = { 41130 }; // 血痕契約書
 					final int[] item_amounts = { 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -3091,7 +3085,7 @@ public class C_NPCAction extends ClientBasePacket {
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 81202) {
 				// 「頭承諾」
 				if (s.equalsIgnoreCase("n")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					this.poly(client, 6035);
 					final int[] item_ids = { 41123, 41124, 41125 };
 					final int[] item_amounts = { 1, 1, 1 };
@@ -3105,12 +3099,12 @@ public class C_NPCAction extends ClientBasePacket {
 					}
 					// 「任務」
 				} else if (s.equalsIgnoreCase("d")) {
-					htmlid = "minitos09";
+					ctx.htmlid = "minitos09";
 					pc.getInventory().consumeItem(41121, 1);
 					pc.getInventory().consumeItem(41122, 1);
 					// 「初期化」
 				} else if (s.equalsIgnoreCase("k")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					pc.getInventory().consumeItem(41123, 1); // 墮落粉
 					pc.getInventory().consumeItem(41124, 1); // 無力粉
 					pc.getInventory().consumeItem(41125, 1); // 我執粉
@@ -3123,10 +3117,10 @@ public class C_NPCAction extends ClientBasePacket {
 				} else if (s.equalsIgnoreCase("e")) {
 					if ((pc.getQuest().get_step(L1PcQuest.QUEST_SHADOWS) == L1PcQuest.QUEST_END)
 							|| (pc.getKarmaLevel() >= 1)) {
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
 						if (pc.getInventory().checkItem(41129)) {
-							htmlid = "";
+							ctx.htmlid = "";
 							pc.addKarma((int) (-1600 * ConfigRate.RATE_KARMA));
 							pc.getInventory().consumeItem(41121, 1); // 契約書
 							pc.getInventory().consumeItem(41122, 1); // 指令書
@@ -3134,12 +3128,12 @@ public class C_NPCAction extends ClientBasePacket {
 							pc.getQuest().set_step(L1PcQuest.QUEST_SHADOWS,
 									L1PcQuest.QUEST_END);
 						} else {
-							htmlid = "minitos04";
+							ctx.htmlid = "minitos04";
 						}
 					}
 					// 素早受取
 				} else if (s.equalsIgnoreCase("g")) {
-					htmlid = "";
+					ctx.htmlid = "";
 					final int[] item_ids = { 41121 }; // 契約書
 					final int[] item_amounts = { 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -3160,32 +3154,32 @@ public class C_NPCAction extends ClientBasePacket {
 					weapon1 = 5; // +7
 					weapon2 = 10; // +7
 					newWeapon = 259; // 
-					htmlid = "joegolem9";
+					ctx.htmlid = "joegolem9";
 				} else if (s.equalsIgnoreCase("B")) {
 					weapon1 = 145; // +7
 					weapon2 = 148; // +7
 					newWeapon = 260; // 
-					htmlid = "joegolem10";
+					ctx.htmlid = "joegolem10";
 				} else if (s.equalsIgnoreCase("C")) {
 					weapon1 = 52; // +7
 					weapon2 = 64; // +7
 					newWeapon = 262; // 
-					htmlid = "joegolem11";
+					ctx.htmlid = "joegolem11";
 				} else if (s.equalsIgnoreCase("D")) {
 					weapon1 = 125; // +7
 					weapon2 = 129; // +7
 					newWeapon = 261; // 
-					htmlid = "joegolem12";
+					ctx.htmlid = "joegolem12";
 				} else if (s.equalsIgnoreCase("E")) {
 					weapon1 = 99; // +7
 					weapon2 = 104; // +7
 					newWeapon = 263; // 
-					htmlid = "joegolem13";
+					ctx.htmlid = "joegolem13";
 				} else if (s.equalsIgnoreCase("F")) {
 					weapon1 = 32; // +7
 					weapon2 = 42; // +7
 					newWeapon = 264; // 
-					htmlid = "joegolem14";
+					ctx.htmlid = "joegolem14";
 				}
 				if (pc.getInventory().checkEnchantItem(weapon1, 7, 1)
 						&& pc.getInventory().checkEnchantItem(weapon2, 7, 1)
@@ -3201,7 +3195,7 @@ public class C_NPCAction extends ClientBasePacket {
 							((L1NpcInstance) obj).getNpcTemplate().get_name(),
 							item.getItem().getNameId()));
 				} else {
-					htmlid = "joegolem15";
+					ctx.htmlid = "joegolem15";
 					if (!pc.getInventory().checkEnchantItem(weapon1, 7, 1)) {
 						pc.sendPackets(new S_ServerMessage(337, "+7 "
 								+ ItemTable.get().getTemplate(weapon1)
@@ -3233,22 +3227,22 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「歪作」
 				if (s.equalsIgnoreCase("A")) {
 					if (pc.getInventory().checkItem(49101, 100)) {
-						materials = new int[] { 49101 };
-						counts = new int[] { 100 };
-						createitem = new int[] { 49092 };
-						createcount = new int[] { 1 };
-						htmlid = "joegolem18";
+						ctx.materials = new int[] { 49101 };
+						ctx.counts = new int[] { 100 };
+						ctx.createitem = new int[] { 49092 };
+						ctx.createcount = new int[] { 1 };
+						ctx.htmlid = "joegolem18";
 					} else {
-						htmlid = "joegolem19";
+						ctx.htmlid = "joegolem19";
 					}
 				} else if (s.equalsIgnoreCase("B")) {
 					if (pc.getInventory().checkItem(49101, 1)) {
 						pc.getInventory().consumeItem(49101, 1);
 						L1Teleport.teleport(pc, 33966, 33253, (short) 4, 5,
 								true);
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
-						htmlid = "joegolem20";
+						ctx.htmlid = "joegolem20";
 					}
 				}
 			}
@@ -3260,11 +3254,11 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.getInventory().consumeItem(49242, 1);
 						L1Teleport.teleport(pc, 32735, 32831, (short) 782, 2,
 								true);
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
-						htmlid = "tebegate3";
+						ctx.htmlid = "tebegate3";
 						// 「上限人數達場合」
-						// htmlid = "tebegate4";
+						// ctx.htmlid = "tebegate4";
 					}
 				}
 			}
@@ -3277,9 +3271,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.getInventory().storeItem(41315, 1);
 						pc.getQuest().set_step(
 								L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT, 1);
-						htmlid = "rarson16";
+						ctx.htmlid = "rarson16";
 					} else if (!pc.getInventory().checkItem(40308, 300)) {
-						htmlid = "rarson7";
+						ctx.htmlid = "rarson7";
 					}
 				} else if (s.equalsIgnoreCase("B")) {
 					if ((pc.getQuest().get_step(
@@ -3290,9 +3284,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.getInventory().storeItem(41317, 1);
 						pc.getQuest().set_step(
 								L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT, 2);
-						htmlid = "rarson9";
+						ctx.htmlid = "rarson9";
 					} else {
-						htmlid = "rarson10";
+						ctx.htmlid = "rarson10";
 					}
 				} else if (s.equalsIgnoreCase("C")) {
 					if ((pc.getQuest().get_step(
@@ -3300,11 +3294,11 @@ public class C_NPCAction extends ClientBasePacket {
 							&& (pc.getInventory().checkItem(41326, 1))) {
 						pc.getInventory().storeItem(40308, 30000);
 						pc.getInventory().consumeItem(41326, 1);
-						htmlid = "rarson12";
+						ctx.htmlid = "rarson12";
 						pc.getQuest().set_step(
 								L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT, 5);
 					} else {
-						htmlid = "rarson17";
+						ctx.htmlid = "rarson17";
 					}
 				} else if (s.equalsIgnoreCase("D")) {
 					if ((pc.getQuest().get_step(
@@ -3318,9 +3312,9 @@ public class C_NPCAction extends ClientBasePacket {
 									.set_step(
 											L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT,
 											1);
-							htmlid = "rarson16";
+							ctx.htmlid = "rarson16";
 						} else if (!pc.getInventory().checkItem(40308, 300)) {
-							htmlid = "rarson7";
+							ctx.htmlid = "rarson7";
 						}
 					} else if ((pc.getQuest().get_step(
 							L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT) >= 2)
@@ -3329,9 +3323,9 @@ public class C_NPCAction extends ClientBasePacket {
 						if (pc.getInventory().checkItem(40308, 300)) {
 							pc.getInventory().consumeItem(40308, 300);
 							pc.getInventory().storeItem(41315, 1);
-							htmlid = "rarson16";
+							ctx.htmlid = "rarson16";
 						} else if (!pc.getInventory().checkItem(40308, 300)) {
-							htmlid = "rarson7";
+							ctx.htmlid = "rarson7";
 						}
 					}
 				}
@@ -3346,9 +3340,9 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.getInventory().storeItem(41318, 1);
 						pc.getQuest().set_step(
 								L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT, 3);
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 				} else if (s.equalsIgnoreCase("request holy mithril dust")) {
 					if ((pc.getQuest().get_step(
@@ -3362,25 +3356,25 @@ public class C_NPCAction extends ClientBasePacket {
 						pc.getInventory().storeItem(41316, 1);
 						pc.getQuest().set_step(
 								L1PcQuest.QUEST_GENERALHAMELOFRESENTMENT, 4);
-						htmlid = "";
+						ctx.htmlid = "";
 					} else {
-						htmlid = "";
+						ctx.htmlid = "";
 					}
 				}
 			}
 
 			// else System.out.println("C_NpcAction: " + s);
-			if ((htmlid != null) && htmlid.equalsIgnoreCase("colos2")) {
-				htmldata = this.makeUbInfoStrings(((L1NpcInstance) obj)
+			if ((ctx.htmlid != null) && ctx.htmlid.equalsIgnoreCase("colos2")) {
+				ctx.htmldata = this.makeUbInfoStrings(((L1NpcInstance) obj)
 						.getNpcTemplate().get_npcId());
 			}
-			if (createitem != null) { // 精製
+			if (ctx.createitem != null) { // 精製
 				boolean isCreate = true;
-				for (int j = 0; j < materials.length; j++) {
-					if (!pc.getInventory().checkItemNotEquipped(materials[j],
-							counts[j])) {
+				for (int j = 0; j < ctx.materials.length; j++) {
+					if (!pc.getInventory().checkItemNotEquipped(ctx.materials[j],
+							ctx.counts[j])) {
 						final L1Item temp = ItemTable.get().getTemplate(
-								materials[j]);
+								ctx.materials[j]);
 						pc.sendPackets(new S_ServerMessage(337, temp
 								.getNameId())); // \f1%0不足。
 						isCreate = false;
@@ -3391,17 +3385,17 @@ public class C_NPCAction extends ClientBasePacket {
 					// 容量重量計算
 					int create_count = 0; // 個數（纏物1個）
 					int create_weight = 0;
-					for (int k = 0; k < createitem.length; k++) {
+					for (int k = 0; k < ctx.createitem.length; k++) {
 						final L1Item temp = ItemTable.get().getTemplate(
-								createitem[k]);
+								ctx.createitem[k]);
 						if (temp.isStackable()) {
-							if (!pc.getInventory().checkItem(createitem[k])) {
+							if (!pc.getInventory().checkItem(ctx.createitem[k])) {
 								create_count += 1;
 							}
 						} else {
-							create_count += createcount[k];
+							create_count += ctx.createcount[k];
 						}
-						create_weight += temp.getWeight() * createcount[k]
+						create_weight += temp.getWeight() * ctx.createcount[k]
 								/ 1000;
 					}
 					// 容量確認
@@ -3418,45 +3412,45 @@ public class C_NPCAction extends ClientBasePacket {
 						return;
 					}
 
-					for (int j = 0; j < materials.length; j++) {
+					for (int j = 0; j < ctx.materials.length; j++) {
 						// 材料消費
-						pc.getInventory().consumeItem(materials[j], counts[j]);
+						pc.getInventory().consumeItem(ctx.materials[j], ctx.counts[j]);
 					}
-					for (int k = 0; k < createitem.length; k++) {
+					for (int k = 0; k < ctx.createitem.length; k++) {
 						final L1ItemInstance item = pc.getInventory()
-								.storeItem(createitem[k], createcount[k]);
+								.storeItem(ctx.createitem[k], ctx.createcount[k]);
 						if (item != null) {
 							final String itemName = ItemTable.get()
-									.getTemplate(createitem[k]).getNameId();
+									.getTemplate(ctx.createitem[k]).getNameId();
 							String createrName = "";
 							if (obj instanceof L1NpcInstance) {
 								createrName = ((L1NpcInstance) obj)
 										.getNpcTemplate().get_name();
 							}
-							if (createcount[k] > 1) {
+							if (ctx.createcount[k] > 1) {
 								pc.sendPackets(new S_ServerMessage(143,
 										createrName, itemName + " ("
-												+ createcount[k] + ")")); // \f1%0%1。
+												+ ctx.createcount[k] + ")")); // \f1%0%1。
 							} else {
 								pc.sendPackets(new S_ServerMessage(143,
 										createrName, itemName)); // \f1%0%1。
 							}
 						}
 					}
-					if (success_htmlid != null) { // html指定場合表示
+					if (ctx.successHtmlid != null) { // html指定場合表示
 						pc.sendPackets(new S_NPCTalkReturn(objid,
-								success_htmlid, htmldata));
+								ctx.successHtmlid, ctx.htmldata));
 					}
 				} else { // 精製失敗
-					if (failure_htmlid != null) { // html指定場合表示
+					if (ctx.failureHtmlid != null) { // html指定場合表示
 						pc.sendPackets(new S_NPCTalkReturn(objid,
-								failure_htmlid, htmldata));
+								ctx.failureHtmlid, ctx.htmldata));
 					}
 				}
 			}
 
-			if (htmlid != null) { // html指定場合表示
-				pc.sendPackets(new S_NPCTalkReturn(objid, htmlid, htmldata));
+			if (ctx.htmlid != null) { // html指定場合表示
+				pc.sendPackets(new S_NPCTalkReturn(objid, ctx.htmlid, ctx.htmldata));
 			}
 
 		} catch (final Exception e) {
