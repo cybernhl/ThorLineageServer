@@ -938,6 +938,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `9c0259b`，
   Build 50577134925（JDK 17/21，含新測試）／
   Smoke 50577137333 雙模式流程全串 success。tag `0.d.r`。
+- 第一百一十四輪（完成）：C_NPCAction npcId 主題組第一組
+  次元之門 → `NpcActionDimensionDoor`。
+  C_NPCAction 4,163 → 4,084 行。
+  NpcActionDimensionDoorTest 37 邊界值 PASS；
+  主鏈優先序不變。Commit `9b11b6b`，
+  Build 50577734298（JDK 17/21，含新測試）／
+  Smoke 50577737653 雙模式流程全串 success。tag `0.d.s`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
