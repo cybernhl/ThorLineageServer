@@ -1,5 +1,6 @@
 package com.lineage.data.item_etcitem;
 
+import com.lineage.server.model.PcPacketOutlet;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.TimeZone;
@@ -85,7 +86,7 @@ public class Letter extends ItemExecutor {
 		return true;
 	}
 
-	private boolean sendLetter(final L1PcInstance pc, final String name,
+	private boolean sendLetter(final PcPacketOutlet pc, final String name,
 			final L1ItemInstance item, final boolean isFailureMessage) {
 		final L1PcInstance target = World.get().getPlayer(name);
 		if (target != null) {
