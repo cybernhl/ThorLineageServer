@@ -35,33 +35,32 @@ public final class NpcActionCastleFinance {
 				|| s.equalsIgnoreCase("arrange");
 	}
 
-	private static L1Castle castleOf(final L1PcInstance pc) {
+	public static void inex(final L1PcInstance pc,
+			final NpcActionContext ctx) {
 		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
 		if (clan != null) {
 			final int castleId = clan.getCastleId();
 			if (isCastleOwner(castleId)) {
-				return CastleReading.get().getCastleTable(castleId);
+				final L1Castle l1castle = CastleReading.get()
+						.getCastleTable(castleId);
+				pc.sendPackets(new S_ServerMessage(309,
+						l1castle.getName(),
+						String.valueOf(l1castle.getPublicMoney())));
+				ctx.htmlid = "";
 			}
-		}
-		return null;
-	}
-
-	public static void inex(final L1PcInstance pc,
-			final NpcActionContext ctx) {
-		final L1Castle l1castle = castleOf(pc);
-		if (l1castle != null) {
-			pc.sendPackets(new S_ServerMessage(309,
-					l1castle.getName(),
-					String.valueOf(l1castle.getPublicMoney())));
-			ctx.htmlid = "";
 		}
 	}
 
 	public static void withdrawal(final L1PcInstance pc) {
-		final L1Castle l1castle = castleOf(pc);
-		if (l1castle != null) {
-			pc.sendPackets(new S_Drawal(pc.getId(),
-					l1castle.getPublicMoney()));
+		final L1Clan clan = WorldClan.get().getClan(pc.getClanname());
+		if (clan != null) {
+			final int castleId = clan.getCastleId();
+			if (isCastleOwner(castleId)) {
+				final L1Castle l1castle = CastleReading.get()
+						.getCastleTable(castleId);
+				pc.sendPackets(new S_Drawal(pc.getId(),
+						l1castle.getPublicMoney()));
+			}
 		}
 	}
 
