@@ -466,45 +466,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionBarlogMeet.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80066) {
-				// 「意志受入」
-				if (s.equalsIgnoreCase("1")) {
-					if (pc.getKarma() >= 10000000) {
-						pc.setKarma(-1000000);
-						// 姿近感。
-						pc.sendPackets(new S_ServerMessage(1079));
-						ctx.htmlid = "betray03";
-					}
-				}
-			}
-			// 補佐官
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80071) {
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmlid = NpcActionKarmaAccessory.getBarlogEarring(pc, npc, s);
-			}
-			// 軍師
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80073) {
-				// 私力・・・
-				if (s.equalsIgnoreCase("a")) {
-					if (pc.hasSkillEffect(DE_LV30)) {
-						pc.removeSkillEffect(DE_LV30);
-					}
-					if (pc.hasSkillEffect(CKEW_LV50)) {
-						pc.removeSkillEffect(CKEW_LV50);
-					}
-					if (pc.hasSkillEffect(STATUS_CURSE_BARLOG)) {
-						// 沒有任何事情發生
-						pc.sendPackets(new S_ServerMessage(79));
-
-					} else {
-						pc.setSkillEffect(STATUS_CURSE_YAHEE, 1020 * 1000);
-						pc.sendPacketsX8(new S_SkillSound(pc.getId(), 7247));
-						// pc.sendPackets(new S_SkillIconBlessOfEva(pc.getId(),
-						// 1020));
-						// pc.sendPacketsX8(new S_SkillSound(pc.getId(), 750));
-						pc.sendPackets(new S_ServerMessage(1127));
-					}
-				}
+			else if (NpcActionYaheeTail.isYaheeNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionYaheeTail.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
 			// 鍛冶屋
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80072) {
