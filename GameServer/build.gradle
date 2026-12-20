@@ -888,6 +888,12 @@ task runNpcActionWarTimeGuardTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionWarTimeGuardTest"
 }
+task runNpcActionCastleFinanceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionCastleFinanceTest (castle finance boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionCastleFinanceTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
