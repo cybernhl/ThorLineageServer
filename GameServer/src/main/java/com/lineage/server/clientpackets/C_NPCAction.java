@@ -1054,26 +1054,26 @@ public class C_NPCAction extends ClientBasePacket {
 				}
 
 			} else if (s.equalsIgnoreCase("ent")) {
-				this.watchUb(pc, 50038);
+				NpcActionUbHandler.watchUb(pc, 50038);
 				// 「お化け屋敷に入る」
 				// 「アルティメット バトルに参加する」または
 				// 「観覧モードで闘技場に入る」
 				// 「ステータス再分配」
 				final int npcId = ((L1NpcInstance) obj).getNpcId();
 				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
-					ctx.htmlid = this.enterHauntedHouse(pc);
+					ctx.htmlid = NpcActionUbHandler.enterHauntedHouse(pc);
 
 				} else if ((npcId == 50038) || (npcId == 50042)
 						|| (npcId == 50029) || (npcId == 50019)
 						|| (npcId == 50062)) { // 副管理人の場合は観戦
-					ctx.htmlid = this.watchUb(pc, npcId);
+					ctx.htmlid = NpcActionUbHandler.watchUb(pc, npcId);
 
 				} else {
-					ctx.htmlid = this.enterUb(pc, npcId);
+					ctx.htmlid = NpcActionUbHandler.enterUb(pc, npcId);
 				}
 			} else if (s.equalsIgnoreCase("par")) { // UB関連「アルティメット バトルに参加する」
 													// 副管理人経由
-				ctx.htmlid = this.enterUb(pc, ((L1NpcInstance) obj).getNpcId());
+				ctx.htmlid = NpcActionUbHandler.enterUb(pc, ((L1NpcInstance) obj).getNpcId());
 			} else if (s.equalsIgnoreCase("info")) { // 「情報を確認する」「競技情報を確認する」
 				final int npcId = ((L1NpcInstance) obj).getNpcId();
 				if ((npcId == 80085) || (npcId == 80086) || (npcId == 80087)) {
@@ -3349,7 +3349,7 @@ public class C_NPCAction extends ClientBasePacket {
 
 			// else System.out.println("C_NpcAction: " + s);
 			if ((ctx.htmlid != null) && ctx.htmlid.equalsIgnoreCase("colos2")) {
-				ctx.htmldata = this.makeUbInfoStrings(((L1NpcInstance) obj)
+				ctx.htmldata = NpcActionUbHandler.makeUbInfoStrings(((L1NpcInstance) obj)
 						.getNpcTemplate().get_npcId());
 			}
 			if (NpcActionCraftHandler.handle(pc, obj, objid, ctx)) {
@@ -3368,57 +3368,11 @@ public class C_NPCAction extends ClientBasePacket {
 		}
 	}
 
-	private String watchUb(final L1PcInstance pc, final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
-		final L1Location loc = ub.getLocation();
-		if (pc.getInventory().consumeItem(L1ItemId.ADENA, 100)) {
-			try {
-				pc.save();
-				pc.beginGhost(loc.getX(), loc.getY(), (short) loc.getMapId(),
-						true);
 
-			} catch (final Exception e) {
-				_log.error(e.getLocalizedMessage(), e);
-			}
 
-		} else {
-			pc.sendPackets(new S_ServerMessage(189)); // 189 \f1金幣不足。
-		}
-		return "";
-	}
 
-	private String enterUb(final L1PcInstance pc, final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
-		if (!ub.isActive() || !ub.canPcEnter(pc)) { // 時間外
-			return "colos2";
-		}
-		if (ub.isNowUb()) { // 競技中
-			return "colos1";
-		}
-		if (ub.getMembersCount() >= ub.getMaxPlayer()) { // 定員
-			return "colos4";
-		}
 
-		ub.addMember(pc); // 追加
-		final L1Location loc = ub.getLocation().randomLocation(10, false);
-		L1Teleport.teleport(pc, loc.getX(), loc.getY(), ub.getMapId(), 5, true);
-		return "";
-	}
 
-	private String enterHauntedHouse(final L1PcInstance pc) {
-		if (L1HauntedHouse.getInstance().getHauntedHouseStatus() == L1HauntedHouse.STATUS_PLAYING) { // 競技中
-			pc.sendPackets(new S_ServerMessage(1182)); // 始。
-			return "";
-		}
-		if (L1HauntedHouse.getInstance().getMembersCount() >= 10) { // 定員
-			pc.sendPackets(new S_ServerMessage(1184)); // 化屋敷人。
-			return "";
-		}
-
-		L1HauntedHouse.getInstance().addMember(pc); // 追加
-		L1Teleport.teleport(pc, 32722, 32830, (short) 5140, 2, true);
-		return "";
-	}
 
 	/**
 	 * 寵物競賽
@@ -3861,10 +3815,7 @@ public class C_NPCAction extends ClientBasePacket {
 		return htmlid;
 	}
 
-	private String[] makeUbInfoStrings(final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
-		return ub.makeUbInfoStrings();
-	}
+
 
 
 	private void getBloodCrystalByKarma(final L1PcInstance pc,
