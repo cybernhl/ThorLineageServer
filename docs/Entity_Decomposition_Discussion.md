@@ -1067,6 +1067,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   判定與四門上限怪癖鎖定。Commit `05b9e33`，Build
   50623750206（JDK 17/21，含新測試）／Smoke
   50623753775 雙模式流程全串 success。tag `0.e.k`。
+- 第一百三十三輪（完成）：C_NPCAction 城門柵欄主題組
+  → `NpcActionCastleGate`。C_NPCAction 3,737 → 3,637 行。
+  NpcActionCastleGateTest 20 邊界值 PASS；keeper 對照表
+  與未知 keeper 行為鎖定。Commit `a61cbf8`，Build
+  50624079424（JDK 17/21，含新測試）／Smoke
+  50624083197 雙模式流程全串 success。tag `0.e.l`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
