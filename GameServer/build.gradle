@@ -846,6 +846,12 @@ task runItemNameRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemNameRefStateTest"
 }
+task runPcPacketOutletLetterSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletLetterSwitchTest (letter outlet switch boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletLetterSwitchTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
