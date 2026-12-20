@@ -1331,6 +1331,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `3bcbc37`，Build 50656796027（JDK 17/21，含新
   測試）／Smoke 50656803117 雙模式流程全串 success。
   tag `0.f.z`。
+- 第一百七十四輪（完成）：C_NPCAction 煉金術師 Perita npcId 群
+  → `NpcActionPerita`。C_NPCAction 1,392 → 1,129 行。
+  NpcActionPeritaTest 11 邊界值 PASS。Commit
+  `92550f2`，Build 50658105409（JDK 17/21，含新
+  測試）／Smoke 50658109437 雙模式流程全串 success。
+  tag `0.g.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
