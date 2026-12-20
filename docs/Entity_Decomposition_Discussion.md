@@ -900,6 +900,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Central 429 紅、空 commit `862db7b` 重觸發。Commit `0dba776`，
   Build 50572922978（JDK 17/21，含新測試）／
   Smoke 50572925338 雙模式流程全串 success。tag `0.d.l`。
+- 第一百零八輪（完成）：L1SkillUse 傷害值組
+  → `SkillUseDamageState`。L1SkillUse 3,117 → 3,118 行。
+  SkillUseDamageStateTest 10 邊界值 PASS。Commit `213728d`，
+  Build 50573581335（JDK 17/21，含新測試）／
+  Smoke 50573584869 雙模式流程全串 success。tag `0.d.m`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
