@@ -95,7 +95,8 @@ public class L1SkillUse {
 	private final SkillUseConsumeState _consumeState = new SkillUseConsumeState();
 	// 技能目標座標零件（實體拆解第九十六輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseTargetCoordState _targetCoordState = new SkillUseTargetCoordState();
-	private int _dmg = 0;// 傷害
+	// 技能傷害值零件（實體拆解第一百零八輪抽出）；內部存取轉呼叫，外部介面不變。
+	private final SkillUseDamageState _damageState = new SkillUseDamageState();
 	// 技能施放類型零件（實體拆解第九十七輪抽出）；內部存取轉呼叫，外部介面不變。
 	private final SkillUseTypeState _typeState = new SkillUseTypeState();
 	// 技能施放旗標零件（實體拆解第八十一輪抽出）；舊方法/內部存取轉呼叫，外部介面不變。
@@ -1565,7 +1566,7 @@ public class L1SkillUse {
 										this._targetCoordState.getTargetX(), 
 										this._targetCoordState.getTargetY(), 
 										actionId,
-										_dmg
+										this._damageState.getDmg()
 										));
 						return;
 					}
@@ -1583,7 +1584,7 @@ public class L1SkillUse {
 										this._targetCoordState.getTargetX(),
 										this._targetCoordState.getTargetY(),
 										actionId,
-										_dmg, false
+										this._damageState.getDmg(), false
 								));
 					} else {
 						_player.sendPacketsX10(
@@ -1594,7 +1595,7 @@ public class L1SkillUse {
 										this._targetCoordState.getTargetX(),
 										this._targetCoordState.getTargetY(),
 										actionId,
-										_dmg, true
+										this._damageState.getDmg(), true
 								));
 					}
 				// 有方向範圍魔法
@@ -1690,7 +1691,7 @@ public class L1SkillUse {
 									this._targetCoordState.getTargetX(), 
 									this._targetCoordState.getTargetY(), 
 									actionId,
-									this._dmg
+									this._damageState.getDmg()
 									));
 
 				} else { // 有方向範圍攻擊魔法
@@ -1840,7 +1841,7 @@ public class L1SkillUse {
 					if (_npc instanceof L1PetInstance) {
 						if (isParty(_npc, cha)) {
 							ts.isCalc(false);
-							_dmg = 0;
+							this._damageState.setDmg(0);
 							continue;
 						}
 					}
@@ -1848,7 +1849,7 @@ public class L1SkillUse {
 					if (_npc instanceof L1SummonInstance) {
 						if (isParty(_npc, cha)) {
 							ts.isCalc(false);
-							_dmg = 0;
+							this._damageState.setDmg(0);
 							continue;
 						}
 					}
@@ -1896,7 +1897,7 @@ public class L1SkillUse {
 							iter.remove();
 							continue;
 						}
-						_dmg = magic.calcMagicDamage(_skillId);
+						this._damageState.setDmg(magic.calcMagicDamage(_skillId));
 						cha.removeSkillEffect(ERASE_MAGIC); // 魔法消除
 					}
 					break;
@@ -1934,25 +1935,25 @@ public class L1SkillUse {
 					
 				case L1Skills.TYPE_HEAL: // 回復系
 					// 回復量表現
-					this._dmg = -1 * magic.calcHealing(this._skillId);
+					this._damageState.setDmg(-1 * magic.calcHealing(this._skillId));
 					if (cha.hasSkillEffect(WATER_LIFE)) { // 水之元氣(回復量2倍)
 						//this._dmg *= 2;
 						// (>> 1: 除)  (<< 1: 乘)
-						this._dmg = (this._dmg << 1);
+						this._damageState.doubleDmg();
 					}
 					
 					if (cha.hasSkillEffect(POLLUTE_WATER)) { // 污濁之水(回復量1/2倍)
 						//this._dmg /= 2;
 						// (>> 1: 除)  (<< 1: 乘)
-						this._dmg = (this._dmg >> 1);
+						this._damageState.halveDmg();
 					}
 					
 					if (cha.hasSkillEffect(ADLV80_2_2)) {// 污濁的水流(水龍副本 回復量1/2倍)
-						this._dmg = (this._dmg >> 1);
+						this._damageState.halveDmg();
 					}
 					
 					if (cha.hasSkillEffect(ADLV80_2_3)) {
-						this._dmg *= -1;
+						this._damageState.negateDmg();
 					}
 					break;
 				}
@@ -1965,22 +1966,22 @@ public class L1SkillUse {
 						switch (this._skillId) {
 						case TELEPORT:// 指定傳送5
 						case MASS_TELEPORT:// 集體傳送術69
-							this._dmg = mode.start(this._player, cha, magic, this._flagState.getBookmarkId());
+							this._damageState.setDmg(mode.start(this._player, cha, magic, this._flagState.getBookmarkId()));
 							break;
 							
 						case CALL_CLAN:// 呼喚盟友
 						case RUN_CLAN:// 援護盟友118
-							this._dmg = mode.start(this._player, cha, magic, this._targetCoordState.getTargetID());
+							this._damageState.setDmg(mode.start(this._player, cha, magic, this._targetCoordState.getTargetID()));
 							break;
 							
 						default:
-							this._dmg = mode.start(this._player, cha, magic, _skill.getBuffDuration());
+							this._damageState.setDmg(mode.start(this._player, cha, magic, _skill.getBuffDuration()));
 							break;
 						}
 					}
 					// 施展者是NPC
 					if (this._user instanceof L1NpcInstance) {
-						this._dmg = mode.start(this._npc, cha, magic, this._durationState.getBuffIconDuration());
+						this._damageState.setDmg(mode.start(this._npc, cha, magic, this._durationState.getBuffIconDuration()));
 					}
 					
 				} else {
@@ -2007,7 +2008,7 @@ public class L1SkillUse {
 					
 				} else if (this._skillId == COUNTER_DETECTION) { // 無所遁形術
 					if (cha instanceof L1PcInstance) {
-						this._dmg = magic.calcMagicDamage(this._skillId);
+						this._damageState.setDmg(magic.calcMagicDamage(this._skillId));
 						
 					} else if (cha instanceof L1NpcInstance) {
 						final L1NpcInstance npc = (L1NpcInstance) cha;
@@ -2015,11 +2016,11 @@ public class L1SkillUse {
 						if (hiddenStatus == L1NpcInstance.HIDDEN_STATUS_SINK) {
 							npc.appearOnGround(this._player);
 						} else {
-							this._dmg = 0;
+							this._damageState.setDmg(0);
 						}
 						
 					} else {
-						this._dmg = 0;
+						this._damageState.setDmg(0);
 					}
 
 				// ★★★ 回復系 ★★★ 恢復系技能
@@ -2039,7 +2040,7 @@ public class L1SkillUse {
 				// ★★★ 攻擊系 ★★★ 攻擊系技能
 				// 、
 				} else if ((this._skillId == CHILL_TOUCH) || (this._skillId == VAMPIRIC_TOUCH)) {
-					heal = this._dmg;
+					heal = this._damageState.getDmg();
 
 				} else if ((this._skillId == 10026) || (this._skillId == 10027)
 						|| (this._skillId == 10028) || (this._skillId == 10029)) { // 安息攻擊
@@ -2300,7 +2301,7 @@ public class L1SkillUse {
 				} else if (this._skillId == TURN_UNDEAD) {
 					if ((undeadType == 1) || (undeadType == 3)) {
 						// 對像HP。
-						this._dmg = cha.getCurrentHp();
+						this._damageState.setDmg(cha.getCurrentHp());
 					}
 					
 				} else if (this._skillId == MANA_DRAIN) { //  
@@ -2864,22 +2865,22 @@ public class L1SkillUse {
 
 				if ((this._skill.getType() == L1Skills.TYPE_HEAL)
 						&& (this._typeState.getCalcType() == PC_NPC) && (undeadType == 1)) {
-					this._dmg *= -1; // 、回復系。
+					this._damageState.negateDmg(); // 、回復系。
 				}
 
 				if ((this._skill.getType() == L1Skills.TYPE_HEAL)
 						&& (this._typeState.getCalcType() == PC_NPC) && (undeadType == 3)) {
-					this._dmg = 0; // 、系回復系無效
+					this._damageState.setDmg(0); // 、系回復系無效
 				}
 
-				if (((cha instanceof L1TowerInstance) || (cha instanceof L1DoorInstance)) && (this._dmg < 0)) { // 、使用
-					this._dmg = 0;
+				if (((cha instanceof L1TowerInstance) || (cha instanceof L1DoorInstance)) && (this._damageState.getDmg() < 0)) { // 、使用
+					this._damageState.setDmg(0);
 				}
 
 				//System.out.println("dmg1:"+dmg); XXX
-				if ((this._dmg != 0) || (drainMana != 0)) {
+				if ((this._damageState.getDmg() != 0) || (drainMana != 0)) {
 					//System.out.println("結果質2:(HP) " + this._dmg);
-					magic.commit(this._dmg, drainMana); // 系、回復系值。
+					magic.commit(this._damageState.getDmg(), drainMana); // 系、回復系值。
 				}
 
 				//System.out.println("dmg2:"+dmg);
