@@ -774,6 +774,12 @@ task runItemTimerRefStateTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemTimerRefStateTest"
 }
+task runPcPacketOutletTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletTest (Pc packet outlet interface boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

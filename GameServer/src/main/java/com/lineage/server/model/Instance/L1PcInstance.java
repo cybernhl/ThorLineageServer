@@ -80,6 +80,7 @@ import com.lineage.server.model.L1AttackPc;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.PcActionState;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.PcAdvenStatsState;
 import com.lineage.server.model.PcAiState;
 import com.lineage.server.model.PcArmorModifiers;
@@ -199,7 +200,7 @@ import java.util.Base64;
  * @author dexc
  *
  */
-public class L1PcInstance extends L1Character {
+public class L1PcInstance extends L1Character implements PcPacketOutlet {
 
 	private static final Log _log = LogFactory.getLog(L1PcInstance.class);
 
