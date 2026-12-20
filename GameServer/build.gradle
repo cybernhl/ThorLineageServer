@@ -984,6 +984,12 @@ task runNpcActionBarlogSmithTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionBarlogSmithTest"
 }
+task runNpcActionKarmaDoorTaxTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKarmaDoorTaxTest (karma door tax params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKarmaDoorTaxTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

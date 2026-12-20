@@ -474,40 +474,10 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionBarlogSmith.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
-			// 業管理者
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80074) {
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				if (pc.getKarma() >= 10000000) {
-					NpcActionKarmaCrystal.getSoulCrystalByKarma(pc, npc, s);
-				}
-				ctx.htmlid = "";
-			}
-			// 
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80057) {
-				ctx.htmlid = NpcActionKarmaHtml.karmaLevelToHtmlId(pc.getKarmaLevel());
-				ctx.htmldata = new String[] { String.valueOf(pc.getKarmaPercent()) };
-			}
-			// 次元扉(土風水火)
-			else if ((((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80059)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80060)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80061)
-					|| (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80062)) {
-				ctx.htmlid = NpcActionDimensionDoor.talk(pc, (L1NpcInstance) obj, s);
-			}
-
-			// 最近物價
-			// 、、、、
-			else if (s.equalsIgnoreCase("pandora6")
-					|| s.equalsIgnoreCase("cold6")
-					|| s.equalsIgnoreCase("balsim3")
-					|| s.equalsIgnoreCase("mellin3")
-					|| s.equalsIgnoreCase("glen3")) {
-				ctx.htmlid = s;
-				final int npcid = ((L1NpcInstance) obj).getNpcTemplate()
-						.get_npcId();
-				final int taxRatesCastle = L1CastleLocation
-						.getCastleTaxRateByNpcId(npcid);
-				ctx.htmldata = new String[] { String.valueOf(taxRatesCastle) };
+			else if (NpcActionKarmaDoorTax.isKarmaDoorNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())
+					|| NpcActionKarmaDoorTax.isTaxAction(s)) {
+				NpcActionKarmaDoorTax.handle(pc, (L1NpcInstance) obj, s, ctx);
 			}
 			// （村住民登錄）
 			else if (s.equalsIgnoreCase("set")) {
