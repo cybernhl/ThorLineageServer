@@ -1026,6 +1026,12 @@ task runNpcActionCrystalLizardTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionCrystalLizardTest"
 }
+task runNpcActionKeplishaTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKeplishaTest (keplisha params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKeplishaTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
