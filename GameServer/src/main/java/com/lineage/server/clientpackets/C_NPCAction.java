@@ -309,94 +309,18 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionShop.buy(pc, objid);
 			} else if (s.equalsIgnoreCase("sell")) {// 賣
 				NpcActionShop.sell(pc, (L1NpcInstance) obj, objid, ctx);
-			} else if (s.equalsIgnoreCase("retrieve")) { // 「個人倉庫：受取」
-				if (pc.getLevel() >= 5) {
-					final int size = pc.getDwarfInventory().getItems().size();
-					if (size > 0) {
-						// 834：倉庫密碼。
-						int srcpwd = client.getAccount().get_warehouse();
-						if (srcpwd != -256) {
-							pc.sendPackets(new S_ServerMessage(834));
-							return;
-						}
-						pc.sendPackets(new S_RetrieveList(objid, pc));
-
-					} else {
-						// noitemret
-						pc.sendPackets(new S_NPCTalkReturn(objid, "noitemret"));
-					}
+			} else if (s.equalsIgnoreCase("retrieve")) {
+				if (NpcActionWarehouse.retrieve(pc, client, objid)) {
+					return;
 				}
-
-			} else if (s.equalsIgnoreCase("retrieve-elven")) { // 「倉庫：荷物受取」
-				if ((pc.getLevel() >= 5) && pc.isElf()) {
-					final int size = pc.getDwarfForElfInventory().getSize();
-					if (size > 0) {
-						// 834：倉庫密碼。
-						int srcpwd = client.getAccount().get_warehouse();
-						if (srcpwd != -256) {
-							pc.sendPackets(new S_ServerMessage(834));
-							return;
-						}
-						pc.sendPackets(new S_RetrieveElfList(objid, pc));
-
-					} else {
-						// noitemret
-						pc.sendPackets(new S_NPCTalkReturn(objid, "noitemret"));
-					}
+			} else if (s.equalsIgnoreCase("retrieve-elven")) {
+				if (NpcActionWarehouse.retrieveElven(pc, client, objid)) {
+					return;
 				}
-
-			} else if (s.equalsIgnoreCase("retrieve-pledge")) { // 「血盟倉庫：荷物受取」
-				if (pc.getLevel() >= 5) {
-					if (pc.getClanid() == 0) {
-						// \f1血盟倉庫使用血盟加入。
-						pc.sendPackets(new S_ServerMessage(208));
-						return;
-					}
-
-					// final L1Clan clan =
-					// WorldClan.get().getClan(pc.getClanname());
-					final int size = pc.getClan().getDwarfForClanInventory()
-							.getSize();
-
-					if (size > 0) {
-						final int rank = pc.getClanRank();
-						switch (rank) {
-						case L1Clan.CLAN_RANK_PUBLIC:// 2:一般
-						case L1Clan.CLAN_RANK_GUARDIAN:// 3:副君主
-						case L1Clan.ALLIANCE_CLAN_RANK_ATTEND:// 5:修習騎士
-						case L1Clan.ALLIANCE_CLAN_RANK_GUARDIAN:// 6:守護騎士
-						case L1Clan.NORMAL_CLAN_RANK_GENERAL:// 7:一般
-						case L1Clan.NORMAL_CLAN_RANK_ATTEND:// 8:修習騎士
-						case L1Clan.NORMAL_CLAN_RANK_GUARDIAN:// 9:守護騎士
-							if (pc.getTitle().equalsIgnoreCase("")) {
-								// 只有收到稱謂的人才能使用血盟倉庫。
-								pc.sendPackets(new S_ServerMessage(728));
-								return;
-							}
-							break;
-
-						case L1Clan.CLAN_RANK_PRINCE:// 4:聯盟君主
-						case L1Clan.NORMAL_CLAN_RANK_PRINCE:// 10:聯盟君主
-							break;
-						default:
-							// 只有收到稱謂的人才能使用血盟倉庫。
-							pc.sendPackets(new S_ServerMessage(728));
-							return;
-						}
-						// 834：倉庫密碼。
-						int srcpwd = client.getAccount().get_warehouse();
-						if (srcpwd != -256) {
-							pc.sendPackets(new S_ServerMessage(834));
-							return;
-						}
-						pc.sendPackets(new S_RetrievePledgeList(objid, pc));
-
-					} else {
-						// noitemret
-						pc.sendPackets(new S_NPCTalkReturn(objid, "noitemret"));
-					}
+			} else if (s.equalsIgnoreCase("retrieve-pledge")) {
+				if (NpcActionWarehouse.retrievePledge(pc, client, objid)) {
+					return;
 				}
-
 			} else if (s.equalsIgnoreCase("get")) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				final int npcId = npc.getNpcTemplate().get_npcId();

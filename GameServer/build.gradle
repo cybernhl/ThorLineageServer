@@ -864,6 +864,12 @@ task runNpcActionShopTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionShopTest"
 }
+task runNpcActionWarehouseTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionWarehouseTest (warehouse retrieve boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionWarehouseTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
