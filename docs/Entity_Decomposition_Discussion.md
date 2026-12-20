@@ -1172,6 +1172,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   邊界值 PASS。Commit `36424dd`，Build
   50632983088（JDK 17/21，含新測試）／Smoke
   50632986582 雙模式流程全串 success。tag `0.f.b`。
+- 第一百五十輪（完成）：PcPacketOutlet 小群切換
+  （技能訊息兩方法）。PcPacketOutletSkillSwitchTest
+  5 邊界值 PASS；呼叫點不變、行為等價。Commit
+  `265eb82`，Build 50633334733（JDK 17/21，含新
+  測試）／Smoke 50633341390 雙模式流程全串
+  success。tag `0.f.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
