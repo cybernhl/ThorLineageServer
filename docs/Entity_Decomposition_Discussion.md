@@ -1343,6 +1343,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `b98b185`，Build 50658857878（JDK 17/21，含新
   測試）／Smoke 50658867269 雙模式流程全串 success。
   tag `0.g.b`。
+- 第一百七十六輪（完成）：C_NPCAction 歷史書/真冥王 npcId 群
+  → `NpcActionLasHistory`。C_NPCAction 978 → 948 行。
+  NpcActionLasHistoryTest 11 邊界值 PASS。Commit
+  `4fff86c`，Build 50659562118（JDK 17/21，含新
+  測試）／Smoke 50659574113 雙模式流程全串 success。
+  tag `0.g.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
