@@ -750,6 +750,12 @@ task runNpcActionUbHandlerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionUbHandlerTest"
 }
+task runNpcActionKarmaCrystalTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKarmaCrystalTest (karma crystal choice params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKarmaCrystalTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
