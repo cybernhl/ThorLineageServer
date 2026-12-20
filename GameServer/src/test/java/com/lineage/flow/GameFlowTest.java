@@ -484,6 +484,7 @@ public final class GameFlowTest {
         final int[] dx = {0, 1, 1, 1, 0, -1, -1, -1};
         final int[] dy = {-1, -1, 0, 1, 1, 1, 0, -1};
         final int[] order = {2, 6, 0, 4, 1, 3, 5, 7};
+        final List<Integer> seenOpcodes = new ArrayList<>();
         final int startX = ownX;
         final int startY = ownY;
         for (int heading : order) {
@@ -492,23 +493,48 @@ public final class GameFlowTest {
             session.sendPacket(new LineageProtocol.PacketWriter()
                     .writeC(C_MOVECHAR).writeH(fromX).writeH(fromY)
                     .writeC(heading).bytes());
+            Thread.sleep(400);
             session.sendPacket(new LineageProtocol.PacketWriter()
                     .writeC(C_MOVECHAR).writeH(fromX + 500)
                     .writeH(fromY + 500).writeC(0).bytes());
-            byte[] pack = collectUntil(session, "h-move",
-                    p -> LineageProtocol.opcode(p) == S_CHARPACK
-                            && p.length >= 9
-                            && LineageProtocol.readD(p, 5) == ownId,
-                    "S_OwnCharPack after desync probe", 10000);
+            byte[] pack = null;
+            long deadline = System.currentTimeMillis() + 10000;
+            while (pack == null) {
+                long remain = deadline - System.currentTimeMillis();
+                if (remain <= 0) {
+                    throw new StageFailure("h-move",
+                            "timeout waiting S_OwnCharPack seen=" + seenOpcodes);
+                }
+                session.setReadTimeout((int) Math.max(remain, 1));
+                byte[] pkt;
+                try {
+                    pkt = session.readPacket();
+                } catch (SocketTimeoutException e) {
+                    throw new StageFailure("h-move",
+                            "timeout waiting S_OwnCharPack seen=" + seenOpcodes);
+                }
+                if (pkt == null) {
+                    throw new StageFailure("h-move", "server closed seen="
+                            + seenOpcodes);
+                }
+                seenOpcodes.add(LineageProtocol.opcode(pkt));
+                if (LineageProtocol.opcode(pkt) == S_CHARPACK
+                        && pkt.length >= 9
+                        && LineageProtocol.readD(pkt, 5) == ownId) {
+                    pack = pkt;
+                }
+            }
             captureOwnCharPack(pack);
             if (ownX == fromX + dx[heading] && ownY == fromY + dy[heading]) {
                 pass("h-move", "from=" + startX + "," + startY
                         + " heading=" + heading
-                        + " to=" + ownX + "," + ownY);
+                        + " to=" + ownX + "," + ownY
+                        + " seen=" + seenOpcodes);
                 return;
             }
         }
         throw new StageFailure("h-move", "no heading moved from "
-                + startX + "," + startY + " last=" + ownX + "," + ownY);
+                + startX + "," + startY + " last=" + ownX + "," + ownY
+                + " seen=" + seenOpcodes);
     }
 }
