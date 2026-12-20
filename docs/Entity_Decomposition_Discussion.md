@@ -1188,6 +1188,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   訊息小群切換、流程 i-attack 空擊階，新增邊界
   測試 98 檢查；真打怪命中/傷害、NPC 對話副作用
   仍未覆蓋。
+- 第一百五十二輪（完成）：C_NPCAction 精靈屬性組
+  → `NpcActionElfAttr`。C_NPCAction 2,900 → 2,845 行。
+  NpcActionElfAttrTest 12 邊界值 PASS；首跑真紅
+  （pc.save throws）修正後雙綠。Commit `0752682`＋
+  `18c4767`，Build 50635740149（JDK 17/21，含新
+  測試）／Smoke 50635744011 雙模式流程全串 success。
+  tag `0.f.e`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
