@@ -31,6 +31,9 @@ import java.util.function.Predicate;
  *             response alone does not, it is sent before the DB write)
  *   f-enter   C_LoginToServer FlowHero -> S_EnterGame, then collect
  *             until S_OwnCharStatus + S_MapID + S_OwnCharPack arrive
+ *   g-chat    C_Chat type 0 normal channel -> own S_Chat echo with
+ *             "FlowHero: FlowChatPing" (first in-game action stage;
+ *             movement/combat still uncovered)
  *
  * Both CI legs (mysql/sqlite) expect the full chain to PASS since
  * B3-1 removed the MySQL write dialect. --expect-fail-stage remains
@@ -55,6 +58,7 @@ public final class GameFlowTest {
     private static final int C_COMMONCLICK = 51;
     private static final int C_NEWCHARWIN = 67;
     private static final int C_NEWCHAR = 112;
+    private static final int C_CHAT = 19;
 
     // Server opcodes (OpcodesServer)
     private static final int S_SERVERVERSION = 0;
@@ -68,9 +72,11 @@ public final class GameFlowTest {
     private static final int S_MAPID = 40;
     private static final int S_COMMONNEWS = 56;
     private static final int S_CREATEDICE = 72;
+    private static final int S_NORMALCHAT = 19;
 
     private static final String[] STAGES =
-            {"a-init", "b-connect", "c-login", "d-create", "e-list", "f-enter"};
+            {"a-init", "b-connect", "c-login", "d-create", "e-list", "f-enter",
+            "g-chat"};
 
     private GameFlowTest() {
     }
@@ -124,6 +130,9 @@ public final class GameFlowTest {
 
                 current = "f-enter";
                 enterGame(session);
+
+                current = "g-chat";
+                chat(session);
             }
             if (expectFailStage != null) {
                 System.out.println("FLOW-RESULT stage=" + expectFailStage
@@ -407,5 +416,27 @@ public final class GameFlowTest {
             // timeout (or close) ends the burst; counts already gathered
         }
         pass("f-enter", "char=" + TEST_CHAR + " packets=" + packets + " opcodes=" + seen);
+    }
+
+    // ---- g-chat ------------------------------------------------------
+
+    private static void chat(LineageProtocol.Session session) throws Exception {
+        // C_Chat: opcode, chatType 0 (normal channel), text. Server
+        // echoes S_Chat to the speaker: opcode, 0, speaker id (dword),
+        // "name: text". Collect until that exact echo arrives; other
+        // in-game packets (weather, HP/MP, dummy 51) are skipped.
+        session.sendPacket(new LineageProtocol.PacketWriter()
+                .writeC(C_CHAT).writeC(0).writeS("FlowChatPing")
+                .bytes());
+        byte[] echo = collectUntil(session, "g-chat",
+                p -> LineageProtocol.opcode(p) == S_NORMALCHAT
+                        && (TEST_CHAR + ": FlowChatPing")
+                                .equals(readStringAt(p, 6)),
+                "S_Chat echo FlowHero: FlowChatPing", 10000);
+        if ((echo[1] & 0xff) != 0) {
+            throw new StageFailure("g-chat",
+                    "chat type byte=" + (echo[1] & 0xff));
+        }
+        pass("g-chat", "echo=" + readStringAt(echo, 6));
     }
 }
