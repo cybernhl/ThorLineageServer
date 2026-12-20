@@ -1100,28 +1100,28 @@ public class C_NPCAction extends ClientBasePacket {
 			}
 			// 變身專門家
 			else if (s.equalsIgnoreCase("skeleton nbmorph")) {
-				this.poly(client, 2374);
+				NpcActionPolyHandler.poly(client, 2374);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("lycanthrope nbmorph")) {
-				this.poly(client, 3874);
+				NpcActionPolyHandler.poly(client, 3874);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("shelob nbmorph")) {
-				this.poly(client, 95);
+				NpcActionPolyHandler.poly(client, 95);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("ghoul nbmorph")) {
-				this.poly(client, 3873);
+				NpcActionPolyHandler.poly(client, 3873);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("ghast nbmorph")) {
-				this.poly(client, 3875);
+				NpcActionPolyHandler.poly(client, 3875);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("atuba orc nbmorph")) {
-				this.poly(client, 3868);
+				NpcActionPolyHandler.poly(client, 3868);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("skeleton axeman nbmorph")) {
-				this.poly(client, 2376);
+				NpcActionPolyHandler.poly(client, 2376);
 				ctx.htmlid = ""; // 消
 			} else if (s.equalsIgnoreCase("troll nbmorph")) {
-				this.poly(client, 3878);
+				NpcActionPolyHandler.poly(client, 3878);
 				ctx.htmlid = ""; // 消
 			}
 			// 長老 
@@ -2310,7 +2310,7 @@ public class C_NPCAction extends ClientBasePacket {
 							pc.getInventory().consumeItem(41314, 1); // 占星術師守
 							final int html = _random.nextInt(9) + 1;
 							final int PolyId = 6180 + _random.nextInt(64);
-							this.polyByKeplisha(client, PolyId);
+							NpcActionPolyHandler.polyByKeplisha(client, PolyId);
 							switch (html) {
 							case 1:
 								ctx.htmlid = "horomon11";
@@ -3006,7 +3006,7 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「動搖承諾」
 				if (s.equalsIgnoreCase("n")) {
 					ctx.htmlid = "";
-					this.poly(client, 6034);
+					NpcActionPolyHandler.poly(client, 6034);
 					final int[] item_ids = { 41132, 41133, 41134 };
 					final int[] item_amounts = { 1, 1, 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -3070,7 +3070,7 @@ public class C_NPCAction extends ClientBasePacket {
 				// 「頭承諾」
 				if (s.equalsIgnoreCase("n")) {
 					ctx.htmlid = "";
-					this.poly(client, 6035);
+					NpcActionPolyHandler.poly(client, 6035);
 					final int[] item_ids = { 41123, 41124, 41125 };
 					final int[] item_amounts = { 1, 1, 1 };
 					for (int i = 0; i < item_ids.length; i++) {
@@ -3390,30 +3390,9 @@ public class C_NPCAction extends ClientBasePacket {
 	 * pc.sendPackets(new S_ServerMessage(1182)); } return ""; }
 	 */
 
-	private void poly(final ClientExecutor clientthread, final int polyId) {
-		final L1PcInstance pc = clientthread.getActiveChar();
 
-		if (pc.getInventory().checkItem(L1ItemId.ADENA, 100)) { // check
-			pc.getInventory().consumeItem(L1ItemId.ADENA, 100); // del
 
-			L1PolyMorph.doPoly(pc, polyId, 1800, L1PolyMorph.MORPH_BY_NPC);
-		} else {
-			pc.sendPackets(new S_ServerMessage(337, "$4")); // 不足。
-		}
-	}
 
-	private void polyByKeplisha(final ClientExecutor clientthread,
-			final int polyId) {
-		final L1PcInstance pc = clientthread.getActiveChar();
-
-		if (pc.getInventory().checkItem(L1ItemId.ADENA, 100)) { // check
-			pc.getInventory().consumeItem(L1ItemId.ADENA, 100); // del
-
-			L1PolyMorph.doPoly(pc, polyId, 1800, L1PolyMorph.MORPH_BY_KEPLISHA);
-		} else {
-			pc.sendPackets(new S_ServerMessage(337, "$4")); // 不足。
-		}
-	}
 
 	private String sellHouse(final L1PcInstance pc, final int objectId,
 			final int npcId) {

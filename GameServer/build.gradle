@@ -780,6 +780,12 @@ task runPcPacketOutletTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPacketOutletTest"
 }
+task runNpcActionPolyHandlerTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionPolyHandlerTest (poly morph params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionPolyHandlerTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
