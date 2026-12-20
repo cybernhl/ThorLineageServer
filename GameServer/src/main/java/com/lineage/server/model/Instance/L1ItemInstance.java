@@ -24,6 +24,7 @@ import com.lineage.server.model.ItemAttachState;
 import com.lineage.server.model.ItemCoreState;
 import com.lineage.server.model.ItemDurabilityChargeState;
 import com.lineage.server.model.ItemEnchantState;
+import com.lineage.server.model.ItemEquipmentTimerRefState;
 import com.lineage.server.model.ItemInnState;
 import com.lineage.server.model.ItemMagicModifierState;
 import com.lineage.server.model.ItemProtectState;
@@ -1320,7 +1321,8 @@ public class L1ItemInstance extends L1Object {
 		this._protectState.setItemOwnerId(i);
 	}
 
-	private L1EquipmentTimer _equipmentTimer;
+	// 物品裝備計時參照零件（實體拆解第一百三十八輪抽出）；舊方法轉呼叫，外部介面不變。
+	private final ItemEquipmentTimerRefState _equipmentTimerRefState = new ItemEquipmentTimerRefState();
 
 	/**
 	 * 計時物件啟用
@@ -1328,9 +1330,9 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public void startEquipmentTimer(final L1PcInstance pc) {
 		if (getRemainingTime() > 0) {
-			_equipmentTimer = new L1EquipmentTimer(pc, this);
+			this._equipmentTimerRefState.setEquipmentTimer(new L1EquipmentTimer(pc, this));
 			final Timer timer = new Timer(true);
-			timer.scheduleAtFixedRate(_equipmentTimer, 1000, 1000);
+			timer.scheduleAtFixedRate(this._equipmentTimerRefState.getEquipmentTimer(), 1000, 1000);
 		}
 	}
 
@@ -1340,8 +1342,8 @@ public class L1ItemInstance extends L1Object {
 	 */
 	public void stopEquipmentTimer(final L1PcInstance pc) {
 		if (getRemainingTime() > 0) {
-			_equipmentTimer.cancel();
-			_equipmentTimer = null;
+			this._equipmentTimerRefState.getEquipmentTimer().cancel();
+			this._equipmentTimerRefState.setEquipmentTimer(null);
 		}
 	}
 
