@@ -1068,6 +1068,12 @@ task runNpcActionDesireAgentTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionDesireAgentTest"
 }
+task runNpcActionShadowAgentTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionShadowAgentTest (shadow agent params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionShadowAgentTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

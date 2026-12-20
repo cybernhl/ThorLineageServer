@@ -530,69 +530,9 @@ public class C_NPCAction extends ClientBasePacket {
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionDesireAgent.handle(pc, obj, s, ctx, client);
 			}
-			// 諜報員(影神殿側)
-			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 81202) {
-				// 「頭承諾」
-				if (s.equalsIgnoreCase("n")) {
-					ctx.htmlid = "";
-					NpcActionPolyHandler.poly(client, 6035);
-					final int[] item_ids = { 41123, 41124, 41125 };
-					final int[] item_amounts = { 1, 1, 1 };
-					for (int i = 0; i < item_ids.length; i++) {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(item_ids[i], item_amounts[i]);
-						pc.sendPackets(new S_ServerMessage(143,
-								((L1NpcInstance) obj).getNpcTemplate()
-										.get_name(), item.getItem().getNameId()));
-						pc.getQuest().set_step(L1PcQuest.QUEST_SHADOWS, 1);
-					}
-					// 「任務」
-				} else if (s.equalsIgnoreCase("d")) {
-					ctx.htmlid = "minitos09";
-					pc.getInventory().consumeItem(41121, 1);
-					pc.getInventory().consumeItem(41122, 1);
-					// 「初期化」
-				} else if (s.equalsIgnoreCase("k")) {
-					ctx.htmlid = "";
-					pc.getInventory().consumeItem(41123, 1); // 墮落粉
-					pc.getInventory().consumeItem(41124, 1); // 無力粉
-					pc.getInventory().consumeItem(41125, 1); // 我執粉
-					pc.getInventory().consumeItem(41126, 1); // 血痕墮落精髓
-					pc.getInventory().consumeItem(41127, 1); // 血痕無力精髓
-					pc.getInventory().consumeItem(41128, 1); // 血痕我執精髓
-					pc.getInventory().consumeItem(41129, 1); // 血痕精髓
-					pc.getQuest().set_step(L1PcQuest.QUEST_SHADOWS, 0);
-					// 精髓渡
-				} else if (s.equalsIgnoreCase("e")) {
-					if ((pc.getQuest().get_step(L1PcQuest.QUEST_SHADOWS) == L1PcQuest.QUEST_END)
-							|| (pc.getKarmaLevel() >= 1)) {
-						ctx.htmlid = "";
-					} else {
-						if (pc.getInventory().checkItem(41129)) {
-							ctx.htmlid = "";
-							pc.addKarma((int) (-1600 * ConfigRate.RATE_KARMA));
-							pc.getInventory().consumeItem(41121, 1); // 契約書
-							pc.getInventory().consumeItem(41122, 1); // 指令書
-							pc.getInventory().consumeItem(41129, 1); // 血痕精髓
-							pc.getQuest().set_step(L1PcQuest.QUEST_SHADOWS,
-									L1PcQuest.QUEST_END);
-						} else {
-							ctx.htmlid = "minitos04";
-						}
-					}
-					// 素早受取
-				} else if (s.equalsIgnoreCase("g")) {
-					ctx.htmlid = "";
-					final int[] item_ids = { 41121 }; // 契約書
-					final int[] item_amounts = { 1 };
-					for (int i = 0; i < item_ids.length; i++) {
-						final L1ItemInstance item = pc.getInventory()
-								.storeItem(item_ids[i], item_amounts[i]);
-						pc.sendPackets(new S_ServerMessage(143,
-								((L1NpcInstance) obj).getNpcTemplate()
-										.get_name(), item.getItem().getNameId()));
-					}
-				}
+			else if (NpcActionShadowAgent.isShadowAgentNpc(
+					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
+				NpcActionShadowAgent.handle(pc, obj, s, ctx, client);
 			}
 			// 
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 71252) {
