@@ -1050,6 +1050,12 @@ task runNpcActionPeritaTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionPeritaTest"
 }
+task runNpcActionRumtisTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionRumtisTest (rumtisl params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionRumtisTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
