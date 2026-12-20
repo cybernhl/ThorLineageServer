@@ -381,49 +381,14 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionCastleFinance.noOp(s);
 			} else if (s.equalsIgnoreCase("castlegate")) {
 				NpcActionCastleFinance.castlegate(pc, ctx);
-			} else if (s.equalsIgnoreCase("encw")) { // 武器專門家 / 武器強化魔法受
-				if (pc.getWeapon() == null) {
-					pc.sendPackets(new S_ServerMessage(79));
-				} else {
-					for (final L1ItemInstance item : pc.getInventory()
-							.getItems()) {
-						if (pc.getWeapon().equals(item)) {
-							final L1SkillUse l1skilluse = new L1SkillUse();
-							l1skilluse.handleCommands(pc, ENCHANT_WEAPON,
-									item.getId(), 0, 0, 0,
-									L1SkillUse.TYPE_SPELLSC);
-							break;
-						}
-					}
-				}
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("enca")) { // 防具專門家 / 防具強化魔法受
-				final L1ItemInstance item = pc.getInventory().getItemEquipped(
-						2, 2);
-				if (item != null) {
-					final L1SkillUse l1skilluse = new L1SkillUse();
-					l1skilluse.handleCommands(pc, BLESSED_ARMOR, item.getId(),
-							0, 0, 0, L1SkillUse.TYPE_SPELLSC);
-				} else {
-					pc.sendPackets(new S_ServerMessage(79));
-				}
-				ctx.htmlid = ""; // 消
-
-			} else if (s.equalsIgnoreCase("depositnpc")) { // 「動物預」
-				final Object[] petList = pc.getPetList().values().toArray();
-				for (final Object petObject : petList) {
-					if (petObject instanceof L1PetInstance) { // 
-						final L1PetInstance pet = (L1PetInstance) petObject;
-						pet.collect(true);
-						pc.removePet(pet);
-						// pc.getPetList().remove(pet.getId());
-						pet.deleteMe();
-					}
-				}
-				ctx.htmlid = ""; // 消
-
-			} else if (s.equalsIgnoreCase("withdrawnpc")) { // 「動物受取」
-				pc.sendPackets(new S_PetList(objid, pc));
+			} else if (s.equalsIgnoreCase("encw")) {
+				NpcActionEnchantPet.encw(pc, ctx);
+			} else if (s.equalsIgnoreCase("enca")) {
+				NpcActionEnchantPet.enca(pc, ctx);
+			} else if (s.equalsIgnoreCase("depositnpc")) {
+				NpcActionEnchantPet.depositNpc(pc, ctx);
+			} else if (s.equalsIgnoreCase("withdrawnpc")) {
+				NpcActionEnchantPet.withdrawNpc(pc, objid);
 
 				/*
 				 * } else if (s.equalsIgnoreCase("select")) { // 競賣揭示板
