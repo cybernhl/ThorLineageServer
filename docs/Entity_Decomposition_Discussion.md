@@ -1112,6 +1112,17 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   6 邊界值 PASS；呼叫點不變、行為等價。Commit
   `12e7fe9`，Build 50626947326（JDK 17/21，含新測試）／
   Smoke 50626954219 雙模式流程全串 success。tag `0.e.s`。
+- 第一百四十一輪（完成）：C_NPCAction 攻城時間查找組
+  → `NpcActionWarTime.makeWarTimeStrings`。C_NPCAction
+  3,443 → 3,423 行，尾段 private helper 清空。
+  NpcActionWarTimeLookupTest 9 邊界值 PASS。Commit
+  `b308797`，Build 50627450287（JDK 17/21，含新測試）／
+  Smoke 50627457193 雙模式流程全串 success。tag `0.e.t`。
+- 本批一百三十二～一百四十一輪總結：C_NPCAction
+  3,805 → 3,423（六主題組）、L1ItemInstance
+  1,923 → 1,928（三參照零件，私有參照全抽完）、
+  PcPacketOutlet 參照端首群切換（信件三類），
+  新增邊界測試 101 檢查；流程戰鬥階未排入本批。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
