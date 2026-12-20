@@ -1073,6 +1073,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   與未知 keeper 行為鎖定。Commit `a61cbf8`，Build
   50624079424（JDK 17/21，含新測試）／Smoke
   50624083197 雙模式流程全串 success。tag `0.e.l`。
+- 第一百三十四輪（完成）：C_NPCAction 血盟驅逐/修理組
+  → `NpcActionClanGate`。C_NPCAction 3,637 → 3,589 行。
+  NpcActionClanGateTest 10 邊界值 PASS；驅逐與修理
+  訊息判定鎖定。Commit `059ab54`，Build
+  50624450405（JDK 17/21，含新測試）／Smoke
+  50624453760 雙模式流程全串 success。tag `0.e.m`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
