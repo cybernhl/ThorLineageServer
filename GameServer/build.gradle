@@ -792,6 +792,12 @@ task runNpcActionHouseHandlerTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionHouseHandlerTest"
 }
+task runNpcActionKarmaAccessoryTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionKarmaAccessoryTest (karma accessory choice boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionKarmaAccessoryTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"

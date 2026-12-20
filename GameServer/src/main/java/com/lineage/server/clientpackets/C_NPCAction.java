@@ -1472,7 +1472,7 @@ public class C_NPCAction extends ClientBasePacket {
 			// 補佐官
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80055) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmlid = this.getYaheeAmulet(pc, npc, s);
+				ctx.htmlid = NpcActionKarmaAccessory.getYaheeAmulet(pc, npc, s);
 			}
 			// 業管理者
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80056) {
@@ -1578,7 +1578,7 @@ public class C_NPCAction extends ClientBasePacket {
 			// 補佐官
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80071) {
 				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmlid = this.getBarlogEarring(pc, npc, s);
+				ctx.htmlid = NpcActionKarmaAccessory.getBarlogEarring(pc, npc, s);
 			}
 			// 軍師
 			else if (((L1NpcInstance) obj).getNpcTemplate().get_npcId() == 80073) {
@@ -3655,91 +3655,9 @@ public class C_NPCAction extends ClientBasePacket {
 				castle.getWarTime());
 	}
 
-	private String getYaheeAmulet(final L1PcInstance pc,
-			final L1NpcInstance npc, final String s) {
-		final int[] amuletIdList = { 20358, 20359, 20360, 20361, 20362, 20363,
-				20364, 20365 };
-		int amuletId = 0;
-		L1ItemInstance item = null;
-		String htmlid = null;
-		if (s.equalsIgnoreCase("1")) {
-			amuletId = amuletIdList[0];
-		} else if (s.equalsIgnoreCase("2")) {
-			amuletId = amuletIdList[1];
-		} else if (s.equalsIgnoreCase("3")) {
-			amuletId = amuletIdList[2];
-		} else if (s.equalsIgnoreCase("4")) {
-			amuletId = amuletIdList[3];
-		} else if (s.equalsIgnoreCase("5")) {
-			amuletId = amuletIdList[4];
-		} else if (s.equalsIgnoreCase("6")) {
-			amuletId = amuletIdList[5];
-		} else if (s.equalsIgnoreCase("7")) {
-			amuletId = amuletIdList[6];
-		} else if (s.equalsIgnoreCase("8")) {
-			amuletId = amuletIdList[7];
-		}
-		if (amuletId != 0) {
-			item = pc.getInventory().storeItem(amuletId, 1);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			for (final int id : amuletIdList) {
-				if (id == amuletId) {
-					break;
-				}
-				if (pc.getInventory().checkItem(id)) {
-					pc.getInventory().consumeItem(id, 1);
-				}
-			}
-			htmlid = "";
-		}
-		return htmlid;
-	}
 
-	private String getBarlogEarring(final L1PcInstance pc,
-			final L1NpcInstance npc, final String s) {
-		final int[] earringIdList = { 21020, 21021, 21022, 21023, 21024, 21025,
-				21026, 21027 };
-		int earringId = 0;
-		L1ItemInstance item = null;
-		String htmlid = null;
-		if (s.equalsIgnoreCase("1")) {
-			earringId = earringIdList[0];
-		} else if (s.equalsIgnoreCase("2")) {
-			earringId = earringIdList[1];
-		} else if (s.equalsIgnoreCase("3")) {
-			earringId = earringIdList[2];
-		} else if (s.equalsIgnoreCase("4")) {
-			earringId = earringIdList[3];
-		} else if (s.equalsIgnoreCase("5")) {
-			earringId = earringIdList[4];
-		} else if (s.equalsIgnoreCase("6")) {
-			earringId = earringIdList[5];
-		} else if (s.equalsIgnoreCase("7")) {
-			earringId = earringIdList[6];
-		} else if (s.equalsIgnoreCase("8")) {
-			earringId = earringIdList[7];
-		}
-		if (earringId != 0) {
-			item = pc.getInventory().storeItem(earringId, 1);
-			if (item != null) {
-				pc.sendPackets(new S_ServerMessage(143, npc.getNpcTemplate()
-						.get_name(), item.getLogName())); // \f1%0%1。
-			}
-			for (final int id : earringIdList) {
-				if (id == earringId) {
-					break;
-				}
-				if (pc.getInventory().checkItem(id)) {
-					pc.getInventory().consumeItem(id, 1);
-				}
-			}
-			htmlid = "";
-		}
-		return htmlid;
-	}
+
+
 
 
 
