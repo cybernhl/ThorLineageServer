@@ -957,6 +957,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `d722425`，
   Build 50578845914（JDK 17/21，含新測試）／
   Smoke 50578849335 雙模式流程全串 success。tag `0.d.u`。
+- 第一百一十七輪（完成）：流程測試擴充 g-chat 一般頻道
+  聊天 echo。無 production code 變更，移動/戰鬥未覆蓋。
+  Commit `20bc6ab`，
+  Build 50579534689（JDK 17/21）／
+  Smoke 50579538002 雙模式流程全串 success。tag `0.d.v`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
