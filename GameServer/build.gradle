@@ -1014,6 +1014,12 @@ task runNpcActionTreasureSimizzTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionTreasureSimizzTest"
 }
+task runNpcActionPirateQuestTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionPirateQuestTest (pirate quest params boundaries)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionPirateQuestTest"
+}
 task runPacketCodecTest(type: JavaExec) {
     group = "verification"
     description = "Runs PacketCodecTest (codec round-trip/dummy/mask, no DB/server needed)"
