@@ -1421,6 +1421,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   13 邊界值 PASS。Commit `970bf8e`，Build 50823586114
   （JDK 17/21，含新測試）／Smoke 50823592168
   雙模式流程全串 success。tag `0.g.m`。
+- 第一百八十七輪（完成）：C_NPCAction npcId 主題組
+  分派段（24 組）→ `NpcActionNpcIdDispatch`，順序
+  不重排。首跑紅：TownMaster.handle throws Exception
+  未宣告，補 throws 修復。C_NPCAction 421 → 325 行。
+  NpcActionNpcIdDispatchTest 28 邊界值 PASS。Commit
+  `19e1832`＋`b6dbb06`，Build 50824786256
+  （JDK 17/21，含新測試）／Smoke 50824796558
+  雙模式流程全串 success。tag `0.g.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
