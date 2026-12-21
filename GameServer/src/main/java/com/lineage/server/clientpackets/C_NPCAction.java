@@ -1,27 +1,8 @@
 package com.lineage.server.clientpackets;
 
-import static com.lineage.server.model.skill.L1SkillId.BLESSED_ARMOR;
-import static com.lineage.server.model.skill.L1SkillId.CANCELLATION;
-import static com.lineage.server.model.skill.L1SkillId.CKEW_LV50;
-import static com.lineage.server.model.skill.L1SkillId.ELEMENTAL_PROTECTION;
-import static com.lineage.server.model.skill.L1SkillId.ENCHANT_WEAPON;
-import static com.lineage.server.model.skill.L1SkillId.STATUS_CURSE_BARLOG;
-import static com.lineage.server.model.skill.L1SkillId.STATUS_CURSE_YAHEE;
-import static com.lineage.server.model.skill.L1SkillId.STATUS_HASTE;
-import static com.lineage.server.model.skill.L1SkillId.DE_LV30;
 
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
 import java.util.Random;
-import java.util.TimeZone;
 
-import com.add.CustomBaccarat;
-import com.add.CustomTaiwanMahjong;
-import com.lineage.config.ConfigOther;
 import com.lineage.server.datatables.*;
 import com.lineage.server.serverpackets.*;
 import com.lineage.server.templates.*;
@@ -29,43 +10,15 @@ import com.lineage.server.world.WorldPcShop;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
-import com.lineage.config.Config;
-import com.lineage.config.ConfigAlt;
-import com.lineage.config.ConfigRate;
 import com.lineage.echo.ClientExecutor;
-import com.lineage.server.datatables.lock.CastleReading;
-import com.lineage.server.datatables.lock.CharSkillReading;
-import com.lineage.server.datatables.lock.HouseReading;
-import com.lineage.server.datatables.lock.TownReading;
-import com.lineage.server.model.L1CastleLocation;
-import com.lineage.server.model.L1Clan;
-import com.lineage.server.model.L1HauntedHouse;
-import com.lineage.server.model.L1HouseLocation;
-import com.lineage.server.model.L1Location;
 import com.lineage.server.model.L1Object;
-import com.lineage.server.model.L1PcInventory;
-import com.lineage.server.model.L1PolyMorph;
-import com.lineage.server.model.L1PcQuest;
-import com.lineage.server.model.L1Teleport;
-import com.lineage.server.model.L1TownLocation;
-import com.lineage.server.model.L1UltimateBattle;
-import com.lineage.server.model.Instance.L1DoorInstance;
-import com.lineage.server.model.Instance.L1HousekeeperInstance;
-import com.lineage.server.model.Instance.L1ItemInstance;
-import com.lineage.server.model.Instance.L1MerchantInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.model.Instance.L1PetInstance;
 import com.lineage.server.model.Instance.L1SummonInstance;
-import com.lineage.server.model.item.L1ItemId;
 import com.lineage.server.model.npc.L1NpcHtml;
 import com.lineage.server.model.npc.action.L1NpcAction;
-import com.lineage.server.model.skill.L1SkillUse;
-import com.lineage.server.timecontroller.server.ServerWarExecutor;
 import com.lineage.server.world.World;
-import com.lineage.server.world.WorldClan;
-import com.william.L1Blend;
-import com.william.L1BlendTable;
 import com.william.NpcQuest;
 
 /**
@@ -227,17 +180,8 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionNpcIdDispatch.handle(pc, obj, s, ctx, client,
 						_random);
 			}
-			// else System.out.println("C_NpcAction: " + s);
-			if ((ctx.htmlid != null) && ctx.htmlid.equalsIgnoreCase("colos2")) {
-				ctx.htmldata = NpcActionUbHandler.makeUbInfoStrings(((L1NpcInstance) obj)
-						.getNpcTemplate().get_npcId());
-			}
-			if (NpcActionCraftHandler.handle(pc, obj, objid, ctx)) {
+			if (NpcActionHtmlTail.handle(pc, obj, objid, ctx)) {
 				return;
-			}
-
-			if (ctx.htmlid != null) { // html指定場合表示
-				pc.sendPackets(new S_NPCTalkReturn(objid, ctx.htmlid, ctx.htmldata));
 			}
 
 		} catch (final Exception e) {
@@ -247,53 +191,6 @@ public class C_NPCAction extends ClientBasePacket {
 			this.over();
 		}
 	}
-
-
-
-
-
-
-
-	/**
-	 * 寵物競賽
-	 * 
-	 * @param pc
-	 * @param objid2
-	 * @return
-	 */
-	/*
-	 * private String enterPetMatch(final L1PcInstance pc, final int objid2) {
-	 * final Object[] petlist = pc.getPetList().values().toArray(); if
-	 * (petlist.length > 0) { // 1187 寵物項鏈正在使用中。 pc.sendPackets(new
-	 * S_ServerMessage(1187)); return ""; } if
-	 * (!L1PetMatch.getInstance().enterPetMatch(pc, objid2)) { // 1182 遊戲已經開始了
-	 * pc.sendPackets(new S_ServerMessage(1182)); } return ""; }
-	 */
-
-
-
-
-
-
-
-	/*
-	 * private boolean usePolyScroll(final L1PcInstance pc, final int itemId,
-	 * final String s) { int time = 0; if ((itemId == 40088) || (itemId ==
-	 * 40096)) { // 變身、象牙塔變身 time = 1800; } else if (itemId ==
-	 * 140088) { // 祝福變身 time = 2100; }
-	 * 
-	 * final L1PolyMorph poly = PolyTable.get().getTemplate(s); final
-	 * L1ItemInstance item = pc.getInventory().findItemId(itemId); boolean
-	 * isUseItem = false; if ((poly != null) || s.equals("none")) { if
-	 * (s.equals("none")) { if ((pc.getTempCharGfx() == 6034) ||
-	 * (pc.getTempCharGfx() == 6035)) { isUseItem = true; } else {
-	 * pc.removeSkillEffect(SHAPE_CHANGE); isUseItem = true; } } else if
-	 * ((poly.getMinLevel() <= pc.getLevel()) || pc.isGm()) {
-	 * L1PolyMorph.doPoly(pc, poly.getPolyId(), time,
-	 * L1PolyMorph.MORPH_BY_ITEMMAGIC); isUseItem = true; } } if (isUseItem) {
-	 * pc.getInventory().removeItem(item, 1); } else { pc.sendPackets(new
-	 * S_ServerMessage(181)); // \f1變身。 } return isUseItem; }
-	 */
 
 	@Override
 	public String getType() {
