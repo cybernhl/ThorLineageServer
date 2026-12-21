@@ -394,7 +394,7 @@ public class L1Party {
 	 * @param sendTo
 	 * @param left
 	 */
-	private void sendLeftMessage(final L1PcInstance sendTo, final L1PcInstance left) {
+	private void sendLeftMessage(final PcPacketOutlet sendTo, final L1PcInstance left) {
 		// %0%s 離開了隊伍。
 		sendTo.sendPackets(new S_ServerMessage(420, left.getName()));
 	}

@@ -1147,6 +1147,13 @@ task runNpcActionHtmlTailTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionHtmlTailTest"
 }
+
+task runPcPacketOutletPartySwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletPartySwitchTest (party outlet switch)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletPartySwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
