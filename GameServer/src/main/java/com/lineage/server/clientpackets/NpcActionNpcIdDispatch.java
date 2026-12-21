@@ -83,7 +83,8 @@ public final class NpcActionNpcIdDispatch {
 
 	public static int handle(final L1PcInstance pc, final L1Object obj,
 			final String s, final NpcActionContext ctx,
-			final ClientExecutor client, final Random random) {
+			final ClientExecutor client, final Random random)
+			throws Exception {
 		final int npcId = ((L1NpcInstance) obj).getNpcTemplate()
 				.get_npcId();
 		switch (route(npcId, s)) {
