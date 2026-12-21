@@ -16,7 +16,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 
-public class L1BlendTable {
+public class L1BlendTable implements BlendTable {
 	private static final Log _log = LogFactory.getLog(L1BlendTable.class);
 
 	private static L1BlendTable _instance;
@@ -34,6 +34,7 @@ public class L1BlendTable {
 		return _instance;
 	}
 
+	@Override
 	public void loadBlendTable() {
 		PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -188,6 +189,7 @@ public class L1BlendTable {
 	 * @param craftkey
 	 * @return
 	 */
+	@Override
 	public L1Blend getTemplate(String craftkey) {
 		return _CraftIndex.get(craftkey);
 	}
@@ -197,11 +199,13 @@ public class L1BlendTable {
 	 * 
 	 * @return
 	 */
+	@Override
 	public Map<String, String> get_craftlist() {
 		return _CraftList;
 	}
 
 
+	@Override
 	public final boolean containsKey(final int npcId) {
 		return this.indexs.contains(npcId);
 	}

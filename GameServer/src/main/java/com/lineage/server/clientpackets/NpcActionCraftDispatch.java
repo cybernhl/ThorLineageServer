@@ -3,6 +3,7 @@ package com.lineage.server.clientpackets;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_CloseList;
+import com.william.BlendTable;
 import com.william.L1Blend;
 import com.william.L1BlendTable;
 
@@ -54,7 +55,8 @@ public final class NpcActionCraftDispatch {
 
 		/** 顯示條件清單 */
 		String craftkey = npc.getNpcTemplate().get_npcId() + s;// 製造命令
-		L1Blend ItemBlend = L1BlendTable.getInstance().getTemplate(
+		final BlendTable blendTable = L1BlendTable.getInstance();
+		L1Blend ItemBlend = blendTable.getTemplate(
 				craftkey);
 		if (ItemBlend != null) {
 			ItemBlend.ShowCraftHtml(pc, npc, ItemBlend);// 顯示條件清單
@@ -65,8 +67,7 @@ public final class NpcActionCraftDispatch {
 
 		/** 確認或取消製造道具 */
 		String craftkey2 = pc.get_craftkey();// 取回製造命令
-		L1Blend ItemBlend2 = L1BlendTable.getInstance()
-				.getTemplate(craftkey2);
+		L1Blend ItemBlend2 = blendTable.getTemplate(craftkey2);
 		if (ItemBlend2 != null) {
 			if (isConfirmCraft(s)) {// 確認製造道具
 				ItemBlend2.CheckCraftItem(pc, npc, ItemBlend2, 1,

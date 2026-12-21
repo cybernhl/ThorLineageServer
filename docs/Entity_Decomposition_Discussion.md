@@ -1443,6 +1443,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   7 邊界值 PASS。Commit `ced7937`，Build 50826318949
   （JDK 17/21，含新測試）／Smoke 50826324877
   雙模式流程全串 success。tag `0.g.p`。
+- 第一百九十輪（完成）：PcPacketOutlet 參照端小群
+  切換 L1Party/L1ChatParty sendLeftMessage。
+  PcPacketOutletPartySwitchTest 4 檢查 PASS。Commit
+  `81edf45`，Build 50827032005（JDK 17/21）；首跑
+  Smoke mysql 腿 Maven Central 429 紅，空 commit
+  `b68087c` 重觸發 Smoke 50827773383 雙模式全串
+  success。tag `0.g.q`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
