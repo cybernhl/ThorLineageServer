@@ -228,60 +228,9 @@ public class C_NPCAction extends ClientBasePacket {
 				return;
 			} else if (basicResult == NpcActionBasicDispatch.HANDLED) {
 				// 基本段已處理，落回收尾 html（原 else-if 鏈語意）
-			} else if (s.equalsIgnoreCase("openigate")) { //  / 城門開
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				NpcActionCastleGate.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), true);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("closeigate")) { //  / 城門閉
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				NpcActionCastleGate.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), false);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("askwartime")) {
-				NpcActionWarTime.askWarTime((L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("inex")) {
-				NpcActionCastleFinance.inex(pc, ctx);
-			} else if (s.equalsIgnoreCase("tax")) {
-				NpcActionCastleFinance.noOp(s);
-			} else if (s.equalsIgnoreCase("withdrawal")) {
-				NpcActionCastleFinance.withdrawal(pc);
-			} else if (s.equalsIgnoreCase("cdeposit")) {
-				NpcActionCastleFinance.cdeposit(pc);
-			} else if (s.equalsIgnoreCase("employ")) {
-				NpcActionCastleFinance.noOp(s);
-			} else if (s.equalsIgnoreCase("arrange")) {
-				NpcActionCastleFinance.noOp(s);
-			} else if (s.equalsIgnoreCase("castlegate")) {
-				NpcActionCastleFinance.castlegate(pc, ctx);
-			} else if (s.equalsIgnoreCase("encw")) {
-				NpcActionEnchantPet.encw(pc, ctx);
-			} else if (s.equalsIgnoreCase("enca")) {
-				NpcActionEnchantPet.enca(pc, ctx);
-			} else if (s.equalsIgnoreCase("depositnpc")) {
-				NpcActionEnchantPet.depositNpc(pc, ctx);
-			} else if (s.equalsIgnoreCase("withdrawnpc")) {
-				NpcActionEnchantPet.withdrawNpc(pc, objid);
-
-				/*
-				 * } else if (s.equalsIgnoreCase("select")) { // 競賣揭示板
-				 * pc.sendPackets(new S_AuctionBoardRead(objid, s2));
-				 * 
-				 * } else if (s.equalsIgnoreCase("map")) { // 位置確
-				 * pc.sendPackets(new S_HouseMap(objid, s2));
-				 * 
-				 * } else if (s.equalsIgnoreCase("apply")) { // 競賣參加 final
-				 * L1Clan clan = WorldClan.get().getClan(pc.getClanname()); if
-				 * (clan != null) { if (pc.isCrown() && (pc.getId() ==
-				 * clan.getLeaderId())) { // 君主、、血盟主 if (pc.getLevel() >= 15)
-				 * { if (clan.getHouseId() == 0) { pc.sendPackets(new
-				 * S_ApplyAuction(objid, s2)); } else { pc.sendPackets(new
-				 * S_ServerMessage(521)); // 家所有。 ctx.htmlid = ""; //
-				 * 消 } } else { pc.sendPackets(new S_ServerMessage(519));
-				 * // 15未滿君主競賣參加。 ctx.htmlid = ""; // 消 } } else {
-				 * pc.sendPackets(new S_ServerMessage(518)); //
-				 * 命令血盟君主利用。 ctx.htmlid = ""; // 消 } } else {
-				 * pc.sendPackets(new S_ServerMessage(518)); //
-				 * 命令血盟君主利用。 ctx.htmlid = ""; // 消 }
-				 */
+			} else if (NpcActionCastleDispatch.handle(pc, obj, objid, s,
+					ctx) == NpcActionCastleDispatch.HANDLED) {
+				// 城堡段已處理，落回收尾 html
 			} else if (s.equalsIgnoreCase("open") // 開
 					|| s.equalsIgnoreCase("close")) { // 閉
 				final L1NpcInstance npc = (L1NpcInstance) obj;
