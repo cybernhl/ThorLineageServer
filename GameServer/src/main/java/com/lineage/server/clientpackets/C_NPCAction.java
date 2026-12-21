@@ -222,52 +222,31 @@ public class C_NPCAction extends ClientBasePacket {
 			/*
 			 * 其他命令處理
 			 */
-			final int basicResult = NpcActionBasicDispatch.handle(pc, obj,
+			// action 字串鏈分段分派（183-186 輪抽出）：段序即原
+			// else-if 鏈順序，前段命中後段不評估；RETURN 立即
+			// return、HANDLED 落回收尾 html。
+			int dispatchResult = NpcActionBasicDispatch.handle(pc, obj,
 					client, objid, s, ctx);
-			if (basicResult == NpcActionBasicDispatch.RETURN) {
+			if (dispatchResult == NpcActionBasicDispatch.RETURN) {
 				return;
-			} else if (basicResult == NpcActionBasicDispatch.HANDLED) {
-				// 基本段已處理，落回收尾 html（原 else-if 鏈語意）
-			} else if (NpcActionCastleDispatch.handle(pc, obj, objid, s,
-					ctx) == NpcActionCastleDispatch.HANDLED) {
-				// 城堡段已處理，落回收尾 html
-			} else if (NpcActionHouseDispatch.handle(pc, obj, s,
-					ctx) == NpcActionHouseDispatch.HANDLED) {
-				// 房屋段已處理，落回收尾 html
 			}
-
-			// ElfAttr:0.無屬性,1.地屬性,2.火屬性,4.水屬性,8.風屬性
-			else if (s.equalsIgnoreCase("fire")
-					|| s.equalsIgnoreCase("water")
-					|| s.equalsIgnoreCase("air")
-					|| s.equalsIgnoreCase("earth")) {
-				if (NpcActionElfAttr.setAttr(pc, s, ctx)) {
+			if (dispatchResult == NpcActionBasicDispatch.NOT_MATCHED) {
+				dispatchResult = NpcActionCastleDispatch.handle(pc, obj,
+						objid, s, ctx);
+			}
+			if (dispatchResult == NpcActionBasicDispatch.NOT_MATCHED) {
+				dispatchResult = NpcActionHouseDispatch.handle(pc, obj, s,
+						ctx);
+			}
+			if (dispatchResult == NpcActionBasicDispatch.NOT_MATCHED) {
+				dispatchResult = NpcActionElfUbDispatch.handle(pc, obj,
+						client, s, ctx);
+				if (dispatchResult == NpcActionElfUbDispatch.RETURN) {
 					return;
 				}
-			} else if (s.equalsIgnoreCase("init")) {
-				if (NpcActionElfAttr.init(pc, ctx)) {
-					return;
-				}
-			} else if (s.equalsIgnoreCase("exp")) { // 「経験値を回復する」
-				NpcActionExpRestore.exp(pc, ctx);
-			} else if (s.equalsIgnoreCase("ent")) {
-				NpcActionUbHandler.ent(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("par")) { // UB関連「アルティメット バトルに参加する」
-				NpcActionUbHandler.par(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("info")) { // 「情報を確認する」「競技情報を確認する」
-				NpcActionUbHandler.info((L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("sco")) { // UB關連「高得點者一覽確認」
-				NpcActionUbHandler.sco(ctx);
 			}
-
-			else if (s.equalsIgnoreCase("haste")) { // 加速師
-				NpcActionHasteMorph.haste(pc, (L1NpcInstance) obj, ctx);
-			}
-			// 變身專門家
-			else if (NpcActionHasteMorph.morphPolyId(s) != -1) {
-				NpcActionHasteMorph.morph(client, s, ctx);
-			}
-			else if (NpcActionOrcInvestigation.isInvestigationNpc(
+			if (dispatchResult == NpcActionBasicDispatch.NOT_MATCHED) {
+				if (NpcActionOrcInvestigation.isInvestigationNpc(
 					((L1NpcInstance) obj).getNpcTemplate().get_npcId())) {
 				NpcActionOrcInvestigation.handle(pc,
 						(L1NpcInstance) obj, s, ctx);
@@ -365,6 +344,7 @@ public class C_NPCAction extends ClientBasePacket {
 				NpcActionRarsonKuen.handle(pc, obj, s, ctx);
 			}
 
+			}
 			// else System.out.println("C_NpcAction: " + s);
 			if ((ctx.htmlid != null) && ctx.htmlid.equalsIgnoreCase("colos2")) {
 				ctx.htmldata = NpcActionUbHandler.makeUbInfoStrings(((L1NpcInstance) obj)
