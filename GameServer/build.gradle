@@ -1140,6 +1140,13 @@ task runNpcActionNpcIdDispatchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionNpcIdDispatchTest"
 }
+
+task runNpcActionHtmlTailTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionHtmlTailTest (html tail predicates)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionHtmlTailTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

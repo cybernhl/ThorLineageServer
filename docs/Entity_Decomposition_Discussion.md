@@ -1429,6 +1429,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `19e1832`＋`b6dbb06`，Build 50824786256
   （JDK 17/21，含新測試）／Smoke 50824796558
   雙模式流程全串 success。tag `0.g.n`。
+- 第一百八十八輪（完成）：C_NPCAction 前置 guard
+  去重 → `NpcActionPreDispatch.handleGuards`
+  （兩分支順序不重排）。C_NPCAction 325 → 303 行。
+  NpcActionPreDispatchTest +8 檢查 PASS。Commit
+  `c0067aa`，Build 50825706838（JDK 17/21）／
+  Smoke 50825716826 雙模式流程全串 success。
+  tag `0.g.o`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
