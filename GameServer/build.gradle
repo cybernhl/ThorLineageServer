@@ -1154,6 +1154,13 @@ task runPcPacketOutletPartySwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPacketOutletPartySwitchTest"
 }
+
+task runBlendTableInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs BlendTableInterfaceTest (blend table interface)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.BlendTableInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
