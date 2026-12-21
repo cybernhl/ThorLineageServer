@@ -1373,6 +1373,19 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `a4be00e`，Build 50661715714（JDK 17/21，含新
   測試）／Smoke 50661720478 雙模式流程全串 success。
   tag `0.g.g`。
+- 第一百八十一輪（完成）：C_NPCAction Rarson/Kuen npcId 群
+  → `NpcActionRarsonKuen`。C_NPCAction 719 → 623 行。
+  NpcActionRarsonKuenTest 5 邊界值 PASS。Commit
+  `e37811c`，Build 50663073470（JDK 17/21，含新
+  測試）／Smoke 50663076684 雙模式流程全串 success。
+  tag `0.g.h`。
+- 本批一百七十二～一百八十一輪總結：C_NPCAction
+  1,568 → 623（十主題組 handler，主鏈 npcId 長尾
+  全數抽完），新增邊界測試 92 檢查；十輪首跑
+  皆雙綠。NPC 對話副作用仍未覆蓋（Smoke 不觸發）。
+  下一步候選：C_NPCAction 主鏈分派殼整理、
+  PcPacketOutlet 逐群切換、singleton 介面小步、
+  NPC pack 解析評估。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

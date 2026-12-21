@@ -1098,6 +1098,13 @@ task runPacketCodecTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PacketCodecTest"
 }
+
+task runNpcActionCraftDispatchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionCraftDispatchTest (craft dispatch predicates)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionCraftDispatchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
