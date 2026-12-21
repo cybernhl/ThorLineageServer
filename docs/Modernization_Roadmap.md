@@ -184,3 +184,18 @@ L1PcInstance 維持 6,909 行（71 零件，facade 化評估點）。
 全程合計估計修正為約 0–60 輪（原 5–70，扣本批 10 輪；
 下限趨近零表示狀態零件接近抽完，剩行為拆分與介面階段），
 之後才進 Kotlin 階段。估計隨掃描修正。
+
+第一百九十一輪後更新（2026-12-21）：第一百零二至一百九十一輪
+完成（九批）。C_NPCAction 行為拆分完成：4,290 → 200 行
+（context 化、51+ 主題組 handler、action 鏈分段分派、
+前置 guard/收尾出口抽取、死碼清理，58 個 NpcAction* 檔）；
+PcPacketOutlet 介面定義並逐群切換中（Letter/Skill/Helper/
+Party 四小群）；BlendTable singleton 介面首步。
+其他大類別量測：L1PcInstance 6,910（71 零件、facade 評估點）、
+L1SkillUse 3,113、L1NpcInstance 2,739、L1Character 2,360、
+L1AttackPc 2,031、L1ItemInstance 1,928、World 1,081，
+狀態零件接近邊際。剩餘主要是介面階段：PcPacketOutlet
+逐群切換、singleton 背後介面逐個、NPC pack 解析評估、
+L1PcInstance facade 小步、public/package-private 欄位
+兩階段收斂；估計約 20–60 輪（介面群大小不一，隨掃描修正），
+之後才進 Kotlin 階段。

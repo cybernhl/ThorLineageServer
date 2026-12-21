@@ -1450,6 +1450,20 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Smoke mysql 腿 Maven Central 429 紅，空 commit
   `b68087c` 重觸發 Smoke 50827773383 雙模式全串
   success。tag `0.g.q`。
+- 第一百九十一輪（完成）：singleton 介面小步
+  `BlendTable`（L1BlendTable 實作、getInstance
+  入口不變、CraftDispatch 首切）。BlendTableInterfaceTest
+  6 檢查 PASS。Commit `a4bf605`，Build 50828367773
+  （JDK 17/21，含新測試）／Smoke 50828374223
+  雙模式流程全串 success。tag `0.g.r`。
+- 本批第十八批一百八十二～一百九十一輪總結：
+  C_NPCAction 623 → 200（分派殼整理完成，58 個
+  NpcAction* 檔）、PcPacketOutlet 小群、BlendTable
+  介面；新增邊界測試 124 檢查。187 throws 紅修復、
+  190 Maven 429 重觸發。NPC 對話副作用仍未覆蓋
+  （Smoke 不觸發）。下一步候選：PcPacketOutlet
+  逐群、singleton 介面逐個、NPC pack 解析評估、
+  L1PcInstance facade 小步。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
