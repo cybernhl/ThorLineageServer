@@ -231,37 +231,9 @@ public class C_NPCAction extends ClientBasePacket {
 			} else if (NpcActionCastleDispatch.handle(pc, obj, objid, s,
 					ctx) == NpcActionCastleDispatch.HANDLED) {
 				// 城堡段已處理，落回收尾 html
-			} else if (s.equalsIgnoreCase("open") // 開
-					|| s.equalsIgnoreCase("close")) { // 閉
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				NpcActionCastleDoor.openCloseDoor(pc, npc, s);
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("expel")) { // 外部人間追出
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				NpcActionClanGate.expelOtherClan(pc, npc.getNpcTemplate().get_npcId());
-				ctx.htmlid = ""; // 消
-			} else if (s.equalsIgnoreCase("pay")) { // 稅金納
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				ctx.htmldata = NpcActionHouseHandler.makeHouseTaxStrings(pc, npc);
-				ctx.htmlid = "agpay";
-			} else if (s.equalsIgnoreCase("payfee")) { // 稅金納
-				final L1NpcInstance npc = (L1NpcInstance) obj;
-				NpcActionHouseTax.payFee(pc, npc);
-				ctx.htmlid = "";
-			} else if (s.equalsIgnoreCase("name")) {
-				NpcActionHouseKeeper.name(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("rem")) {
-				NpcActionHouseKeeper.rem();
-			} else if (s.equalsIgnoreCase("tel0")
-					|| s.equalsIgnoreCase("tel1")
-					|| s.equalsIgnoreCase("tel2")
-					|| s.equalsIgnoreCase("tel3")) {
-				NpcActionHouseKeeper.tel(pc, (L1NpcInstance) obj, s, ctx);
-			} else if (s.equalsIgnoreCase("upgrade")) {
-				NpcActionHouseKeeper.upgrade(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("hall")
-					&& (obj instanceof L1HousekeeperInstance)) {
-				NpcActionHouseKeeper.hallBasement(pc, (L1NpcInstance) obj, ctx);
+			} else if (NpcActionHouseDispatch.handle(pc, obj, s,
+					ctx) == NpcActionHouseDispatch.HANDLED) {
+				// 房屋段已處理，落回收尾 html
 			}
 
 			// ElfAttr:0.無屬性,1.地屬性,2.火屬性,4.水屬性,8.風屬性
