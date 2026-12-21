@@ -222,32 +222,12 @@ public class C_NPCAction extends ClientBasePacket {
 			/*
 			 * 其他命令處理
 			 */
-			if (s.equalsIgnoreCase("buy")) {// 買
-				NpcActionShop.buy(pc, objid);
-			} else if (s.equalsIgnoreCase("sell")) {// 賣
-				NpcActionShop.sell(pc, (L1NpcInstance) obj, objid, ctx);
-			} else if (s.equalsIgnoreCase("retrieve")) {
-				if (NpcActionWarehouse.retrieve(pc, client, objid)) {
-					return;
-				}
-			} else if (s.equalsIgnoreCase("retrieve-elven")) {
-				if (NpcActionWarehouse.retrieveElven(pc, client, objid)) {
-					return;
-				}
-			} else if (s.equalsIgnoreCase("retrieve-pledge")) {
-				if (NpcActionWarehouse.retrievePledge(pc, client, objid)) {
-					return;
-				}
-			} else if (s.equalsIgnoreCase("get")) {
-				NpcActionGetReward.get(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("room")) { // 租房間
-				NpcActionInnRent.room(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("hall") && (obj instanceof L1MerchantInstance)) { // 租會議廳
-				NpcActionInnRent.hall(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("return")) { // 退租
-				NpcActionInnReturn.returnRoom(pc, (L1NpcInstance) obj, ctx);
-			} else if (s.equalsIgnoreCase("enter")) { // 進入房間或會議廳
-				NpcActionInnReturn.enter(pc, (L1NpcInstance) obj, ctx);
+			final int basicResult = NpcActionBasicDispatch.handle(pc, obj,
+					client, objid, s, ctx);
+			if (basicResult == NpcActionBasicDispatch.RETURN) {
+				return;
+			} else if (basicResult == NpcActionBasicDispatch.HANDLED) {
+				// 基本段已處理，落回收尾 html（原 else-if 鏈語意）
 			} else if (s.equalsIgnoreCase("openigate")) { //  / 城門開
 				final L1NpcInstance npc = (L1NpcInstance) obj;
 				NpcActionCastleGate.openCloseGate(pc, npc.getNpcTemplate().get_npcId(), true);
