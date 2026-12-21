@@ -124,18 +124,9 @@ public class C_NPCAction extends ClientBasePacket {
 				} catch (Exception e) {
 				}
 
-				final int difflocx = Math.abs(pc.getX() - npcObj.getX());
-				final int difflocy = Math.abs(pc.getY() - npcObj.getY());
-				// 3以上離場合無效
-				if (NpcActionPreDispatch.isTooFar(difflocx, difflocy)) {
-					return;
-				}
-				if (NpcActionPreDispatch.isMahjongBetAction(s)) {
-					CustomTaiwanMahjong.get().npcAction(pc, objid, s);
-					return;
-				}
-				if (NpcActionPreDispatch.isMahjongCheatAction(s)) {
-					CustomTaiwanMahjong.get().cheatAction(pc, s);
+				if (NpcActionPreDispatch.handleGuards(pc, objid, s,
+						Math.abs(pc.getX() - npcObj.getX()),
+						Math.abs(pc.getY() - npcObj.getY()), false)) {
 					return;
 				}
 				if (NpcActionCraftDispatch.handle(pc, npcObj, s, s2, true)) {
@@ -171,22 +162,9 @@ public class C_NPCAction extends ClientBasePacket {
 				} else {
 					final L1NpcInstance npc = (L1NpcInstance) obj;
 
-					final int difflocx = Math.abs(pc.getX() - npc.getX());
-					final int difflocy = Math.abs(pc.getY() - npc.getY());
-					if (NpcActionPreDispatch.isBaccaratAction(s)) {
-						CustomBaccarat.getInstance().npcAction(pc, s);
-						return;
-					}
-					// 3以上離場合無效
-					if (NpcActionPreDispatch.isTooFar(difflocx, difflocy)) {
-						return;
-					}
-					if (NpcActionPreDispatch.isMahjongBetAction(s)) {
-						CustomTaiwanMahjong.get().npcAction(pc, objid, s);
-						return;
-					}
-					if (NpcActionPreDispatch.isMahjongCheatAction(s)) {
-						CustomTaiwanMahjong.get().cheatAction(pc, s);
+					if (NpcActionPreDispatch.handleGuards(pc, objid, s,
+							Math.abs(pc.getX() - npc.getX()),
+							Math.abs(pc.getY() - npc.getY()), true)) {
 						return;
 					}
 					if (NpcActionCraftDispatch.handle(pc, npc, s, s2, false)) {

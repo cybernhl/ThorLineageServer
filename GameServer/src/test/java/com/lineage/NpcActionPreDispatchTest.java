@@ -91,6 +91,37 @@ public class NpcActionPreDispatchTest {
 		}
 		check("actionNullNpe", npe, true);
 
+
+		// guardRoute（第一百八十八輪）：兩分支順序
+		check("guardBaccaratFirst",
+				NpcActionPreDispatch.guardRoute("bet_player", true, true) == 1,
+				true);
+		check("guardShopNoBaccarat",
+				NpcActionPreDispatch.guardRoute("bet_player", true, false) == 2,
+				true);
+		check("guardTooFarBeforeMahjong",
+				NpcActionPreDispatch.guardRoute("bet_type_0", true, false) == 2,
+				true);
+		check("guardMahjongBet",
+				NpcActionPreDispatch.guardRoute("bet_type_0", false, true) == 3,
+				true);
+		check("guardMahjongCheat",
+				NpcActionPreDispatch.guardRoute("cheat_0", false, false) == 4,
+				true);
+		check("guardNone",
+				NpcActionPreDispatch.guardRoute("buy", false, true) == 0,
+				true);
+		check("guardShopTooFarNullS",
+				NpcActionPreDispatch.guardRoute(null, true, false) == 2,
+				true);
+		npe = false;
+		try {
+			NpcActionPreDispatch.guardRoute(null, true, true);
+		} catch (final NullPointerException e) {
+			npe = true;
+		}
+		check("guardNormalNullNpe", npe, true);
+
 		if (failures > 0) {
 			System.out
 					.println("NpcActionPreDispatchTest FAILED: " + failures);
