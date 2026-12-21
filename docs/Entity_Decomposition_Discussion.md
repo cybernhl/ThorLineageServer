@@ -1386,6 +1386,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   下一步候選：C_NPCAction 主鏈分派殼整理、
   PcPacketOutlet 逐群切換、singleton 介面小步、
   NPC pack 解析評估。
+- 第一百八十二輪（完成）：C_NPCAction craft/ACTION
+  前置分派去重 → `NpcActionCraftDispatch`（商店/一般
+  兩分支逐字相同區塊合一，returnAfterFinalAction
+  保留 fallthrough 差異）。C_NPCAction 623 → 540 行。
+  NpcActionCraftDispatchTest 9 邊界值 PASS。Commit
+  `5c712e9`（暫停前已推送），Build 50668072124
+  （JDK 17/21，含新測試）／Smoke 50820474433
+  雙模式流程全串 success。tag `0.g.i`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
