@@ -156,7 +156,7 @@ public class L1ChatParty {
 		return this._membersList.size();
 	}
 
-	private void sendLeftMessage(final L1PcInstance sendTo, final L1PcInstance left) {
+	private void sendLeftMessage(final PcPacketOutlet sendTo, final L1PcInstance left) {
 		try {
 			// %0去。
 			sendTo.sendPackets(new S_ServerMessage(420, left.getName()));
