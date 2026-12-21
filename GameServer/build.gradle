@@ -1119,6 +1119,13 @@ task runNpcActionCastleDispatchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionCastleDispatchTest"
 }
+
+task runNpcActionHouseDispatchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionHouseDispatchTest (house dispatch route)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionHouseDispatchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
