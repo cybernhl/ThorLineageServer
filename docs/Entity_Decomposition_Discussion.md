@@ -1414,6 +1414,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   15 邊界值 PASS。Commit `7540dac`，Build 50822577580
   （JDK 17/21，含新測試）／Smoke 50822584262
   雙模式流程全串 success。tag `0.g.l`。
+- 第一百八十六輪（完成）：C_NPCAction action 字串鏈
+  精靈/UB/加速變身段 → `NpcActionElfUbDispatch`；
+  分段鏈改循序 NOT_MATCHED 呼叫、段序不變。
+  C_NPCAction 441 → 421 行。NpcActionElfUbDispatchTest
+  13 邊界值 PASS。Commit `970bf8e`，Build 50823586114
+  （JDK 17/21，含新測試）／Smoke 50823592168
+  雙模式流程全串 success。tag `0.g.m`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
