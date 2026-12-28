@@ -1233,6 +1233,12 @@ task runPetTypeReferrerSwitch2Test(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PetTypeReferrerSwitch2Test"
 }
+task runNpcActionReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcActionReferrerSwitchTest (NpcActionStorage 參照端切換完成邊界測試：C_NPCAction 與 C_Amount 兩處 get 改經 NpcActionStorage 型別，實例參照端全數切換（GameServer/L1Reload 靜態 load 入口不變）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcActionReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

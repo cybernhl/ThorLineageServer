@@ -4,6 +4,7 @@ package com.lineage.server.clientpackets;
 import java.util.Random;
 
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.NpcActionStorage;
 import com.lineage.server.serverpackets.*;
 import com.lineage.server.templates.*;
 import com.lineage.server.world.WorldPcShop;
@@ -133,8 +134,8 @@ public class C_NPCAction extends ClientBasePacket {
 			}
 
 			// XML化
-			final L1NpcAction action = NpcActionTable.getInstance().get(s, pc,
-					obj);
+			final NpcActionStorage npcActions = NpcActionTable.getInstance();
+			final L1NpcAction action = npcActions.get(s, pc, obj);
 			if (action != null) {
 				final L1NpcHtml result = action.execute(s, pc, obj,
 						this.readByte());
