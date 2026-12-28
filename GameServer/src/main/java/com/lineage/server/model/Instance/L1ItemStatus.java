@@ -4,6 +4,7 @@ package com.lineage.server.model.Instance;
 import com.custom.ability.AbilityData;
 import com.custom.bless.BlessStatFactory;
 import com.lineage.server.datatables.CardUseTalble;
+import com.lineage.server.datatables.storage.CardUseStorage;
 import com.lineage.server.datatables.PetItemTable;
 import com.lineage.server.templates.L1Item;
 import com.lineage.server.templates.L1ItemPower_name;
@@ -1944,7 +1945,8 @@ public class L1ItemStatus {
      * @return
      */
     private BinaryOutputStream etcitem() {
-        for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+        final CardUseStorage cardUses = CardUseTalble.getInstance();
+        for (CardUse liu : cardUses.getTemplate()) {
             if (liu.getItemId() == this._itemInstance.getItemId()) {
                 int kong = liu.getAddExpGet();
                 int Hp = liu.getAddHp();
