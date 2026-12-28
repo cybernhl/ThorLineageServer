@@ -3,6 +3,7 @@ package com.lineage.data.item_etcitem;
 import com.lineage.config.ConfigOther;
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.CardUseTalble;
+import com.lineage.server.datatables.storage.CardUseStorage;
 import com.lineage.server.model.L1PcInventory;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -111,7 +112,8 @@ public class Appraisal_Reel extends ItemExecutor {
 			pc.sendPackets(new S_SystemMessage("\\fW"
 					+ item1.getItem().getQuality10()));
 		}
-		for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+		final CardUseStorage cardUses = CardUseTalble.getInstance();
+		for (CardUse liu : cardUses.getTemplate()) {
 			if (liu.getItemId() == item1.getItemId()) {
 				if (liu.getAddHp() > 0) {
 					pc.sendPackets(new S_SystemMessage("\\fW最大HP +"

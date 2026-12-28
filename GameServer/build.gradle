@@ -1215,6 +1215,12 @@ task runUBStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.UBStorageInterfaceTest"
 }
+task runCardUseStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CardUseStorageInterfaceTest (card use storage interface)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CardUseStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
