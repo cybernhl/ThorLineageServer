@@ -59,8 +59,8 @@ public class Dissolution extends ItemExecutor {
 				return;
 			}
 		}
-		final ResolventStorage resolvent = ResolventTable.get();
-		long crystalCount = resolvent.getCrystalCount(
+		final ResolventStorage resolvents = ResolventTable.get();
+		long crystalCount = resolvents.getCrystalCount(
 				item.getItem().getItemId());
 		if (crystalCount == 0) {
 			pc.sendPackets(new S_ServerMessage(1161)); // 無法溶解。
