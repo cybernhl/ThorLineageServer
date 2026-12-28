@@ -3,6 +3,7 @@ package com.lineage.server.model;
 import com.lineage.server.IdFactoryNpc;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.UBTable;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_NPCPack;
@@ -100,7 +101,8 @@ public class L1UbSpawn implements Comparable<L1UbSpawn> {
 	// --------------------end getter/setter--------------------
 
 	public void spawnOne() {
-		final L1UltimateBattle ub = UBTable.getInstance().getUb(this._ubId);
+		final UBStorage ubTable = UBTable.getInstance();
+		final L1UltimateBattle ub = ubTable.getUb(this._ubId);
 		final L1Location loc = ub.getLocation().randomLocation(
 				(ub.getLocX2() - ub.getLocX1()) / 2, false);
 		final L1MonsterInstance mob = new L1MonsterInstance(NpcTable.get()

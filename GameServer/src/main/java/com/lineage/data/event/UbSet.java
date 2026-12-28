@@ -3,6 +3,7 @@ package com.lineage.data.event;
 import com.lineage.data.executor.EventExecutor;
 import com.lineage.server.datatables.UBSpawnTable;
 import com.lineage.server.datatables.UBTable;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.templates.L1Event;
 import com.lineage.server.timecontroller.event.UbTime;
 
@@ -27,7 +28,8 @@ public class UbSet extends EventExecutor {
 	@Override
 	public void execute(final L1Event event) {
 
-		UBTable.getInstance().load();// 無線大賽設置資料
+		final UBStorage ubTable = UBTable.getInstance();
+		ubTable.load();// 無線大賽設置資料
 
 		UBSpawnTable.getInstance().load();// 無線大賽召喚資料
 

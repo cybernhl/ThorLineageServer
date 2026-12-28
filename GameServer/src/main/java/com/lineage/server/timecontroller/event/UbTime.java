@@ -7,6 +7,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.UBTable;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.model.L1UltimateBattle;
 import com.lineage.server.thread.GeneralThreadPool;
 
@@ -41,7 +42,8 @@ public class UbTime extends TimerTask {
 	}
 
 	private static void checkUbTime() {
-		for (final L1UltimateBattle ub : UBTable.getInstance().getAllUb()) {
+		final UBStorage ubTable = UBTable.getInstance();
+		for (final L1UltimateBattle ub : ubTable.getAllUb()) {
 			if (ub.checkUbTime() && !ub.isActive()) {
 				ub.start(); // UB開始
 			}
