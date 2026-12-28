@@ -1564,6 +1564,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   NpcTeleportActionStorageInterfaceTest 4 檢查 PASS。
   Commit `a70ab24`，Build 52332515716（JDK 17/21，含新測試）／
   Smoke 52332527185 雙模式流程全串 success。tag `0.h.i`。
+- 第二百零九輪（完成）：singleton 介面小步
+  `BeginnerStorage`（BeginnerTable 實作、入口不變、
+  C_CreateChar 首切）。BeginnerStorageInterfaceTest 4
+  檢查 PASS。Commit `2033477`，Build 52333053018（JDK 17/21，
+  含新測試）／Smoke 52333064442 雙模式流程全串 success。
+  tag `0.h.j`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
