@@ -4,6 +4,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.UBTable;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.model.L1HauntedHouse;
 import com.lineage.server.model.L1Location;
 import com.lineage.server.model.L1Teleport;
@@ -60,7 +61,8 @@ public final class NpcActionUbHandler {
 	}
 
 	public static String watchUb(final L1PcInstance pc, final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
+		final UBStorage ubTable = UBTable.getInstance();
+		final L1UltimateBattle ub = ubTable.getUbForNpcId(npcId);
 		final L1Location loc = ub.getLocation();
 		if (pc.getInventory().consumeItem(L1ItemId.ADENA, 100)) {
 			try {
@@ -79,7 +81,8 @@ public final class NpcActionUbHandler {
 	}
 
 	public static String enterUb(final L1PcInstance pc, final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
+		final UBStorage ubTable = UBTable.getInstance();
+		final L1UltimateBattle ub = ubTable.getUbForNpcId(npcId);
 		final String rejection = ubEnterRejection(ub.isActive(),
 				ub.canPcEnter(pc), ub.isNowUb(), ub.getMembersCount(),
 				ub.getMaxPlayer());
@@ -109,7 +112,8 @@ public final class NpcActionUbHandler {
 	}
 
 	public static String[] makeUbInfoStrings(final int npcId) {
-		final L1UltimateBattle ub = UBTable.getInstance().getUbForNpcId(npcId);
+		final UBStorage ubTable = UBTable.getInstance();
+		final L1UltimateBattle ub = ubTable.getUbForNpcId(npcId);
 		return ub.makeUbInfoStrings();
 	}
 

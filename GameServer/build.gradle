@@ -1209,6 +1209,12 @@ task runNpcActionStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionStorageInterfaceTest"
 }
+task runUBStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs UBStorageInterfaceTest (ub storage interface)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.UBStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
