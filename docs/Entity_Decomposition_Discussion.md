@@ -1570,6 +1570,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   檢查 PASS。Commit `2033477`，Build 52333053018（JDK 17/21，
   含新測試）／Smoke 52333064442 雙模式流程全串 success。
   tag `0.h.j`。
+- 第二百一十輪（完成）：singleton 介面小步
+  `CastleWarGiftStorage`（CastleWarGiftTable 實作、
+  入口不變、ServerWarExecutor 首切）。
+  CastleWarGiftStorageInterfaceTest 5 檢查 PASS。
+  Commit `ddeb831`，Build 52333674924（JDK 17/21，含新測試）／
+  Smoke 52333687123 雙模式流程全串 success。tag `0.h.k`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
