@@ -23,6 +23,7 @@ import com.lineage.config.Config;
 import com.lineage.data.cmd.CreateNewItem;
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.NpcActionTable;
+import com.lineage.server.datatables.storage.NpcActionStorage;
 import com.lineage.server.datatables.lock.AuctionBoardReading;
 import com.lineage.server.datatables.lock.CharItemsReading;
 import com.lineage.server.datatables.lock.HouseReading;
@@ -292,7 +293,8 @@ public class C_Amount extends ClientBasePacket {
                         npc.ACTION.action(pc, npc, s, amount);
                         return;
                     }
-                    final L1NpcAction action = NpcActionTable.getInstance().get(s, pc, npc);
+                    final NpcActionStorage npcActions = NpcActionTable.getInstance();
+                    final L1NpcAction action = npcActions.get(s, pc, npc);
                     if (action != null) {
                         final L1NpcHtml result = action.executeWithAmount(s, pc, npc, amount);
                         if (result != null) {
@@ -309,7 +311,8 @@ public class C_Amount extends ClientBasePacket {
                 npc.ACTION.action(pc, npc, s, amount);
                 return;
             }
-            final L1NpcAction action = NpcActionTable.getInstance().get(s, pc, npc);
+            final NpcActionStorage npcActions = NpcActionTable.getInstance();
+            final L1NpcAction action = npcActions.get(s, pc, npc);
             if (action != null) {
                 final L1NpcHtml result = action.executeWithAmount(s, pc, npc, amount);
                 if (result != null) {
