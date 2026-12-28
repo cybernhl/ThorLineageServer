@@ -26,6 +26,7 @@ import java.util.logging.Logger;
 
 import com.lineage.DatabaseFactory;
 import com.lineage.server.model.Instance.L1PcInstance;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.serverpackets.S_SystemMessage;
 
 public class L1Search implements L1CommandExecutor {
@@ -79,7 +80,7 @@ public class L1Search implements L1CommandExecutor {
 		}
 
 
-	private void find_object(L1PcInstance pc, String type, String name) {
+	private void find_object(PcPacketOutlet pc, String type, String name) {
 		try {
 			String str1 = null;
 			String str2 = null;
@@ -142,7 +143,7 @@ public class L1Search implements L1CommandExecutor {
 		}
 	}
 
-	private void find_object(L1PcInstance pc, String name) {
+	private void find_object(PcPacketOutlet pc, String name) {
 		try {
 			String str1 = null;
 			String str2 = null;
