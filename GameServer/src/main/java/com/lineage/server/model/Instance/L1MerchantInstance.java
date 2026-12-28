@@ -3,6 +3,7 @@ package com.lineage.server.model.Instance;
 import com.add.CustomBaccarat;
 import com.add.CustomTaiwanMahjong;
 import com.lineage.server.serverpackets.*;
+import com.william.BlendTable;
 import com.william.L1BlendTable;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -1768,9 +1769,10 @@ public class L1MerchantInstance extends L1NpcInstance {
 					player.sendPackets(new S_NPCTalkReturn(objid, htmlid));
 				}
 			} else {
-				if (L1BlendTable.getInstance().containsKey(npcid)) {
+				final BlendTable blendTable = L1BlendTable.getInstance();
+				if (blendTable.containsKey(npcid)) {
 					final String[] msgs = new String[42];
-					Map<String, String> craftlist = L1BlendTable.getInstance().get_craftlist();
+					Map<String, String> craftlist = blendTable.get_craftlist();
 
 					if (!craftlist.isEmpty()) {
 						for (int i = 0; i < 41; i++) {
