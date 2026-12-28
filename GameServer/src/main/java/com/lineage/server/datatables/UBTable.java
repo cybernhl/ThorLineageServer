@@ -11,6 +11,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.model.L1UltimateBattle;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class UBTable {
+public class UBTable implements UBStorage {
 
 	private static final Log _log = LogFactory.getLog(UBTable.class);
 
@@ -36,6 +37,7 @@ public class UBTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		java.sql.Connection con = null;
@@ -123,14 +125,17 @@ public class UBTable {
 		_log.info("載入無線大賽設置資料數量: " + _ub.size() + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public L1UltimateBattle getUb(final int ubId) {
 		return _ub.get(ubId);
 	}
 
+	@Override
 	public Collection<L1UltimateBattle> getAllUb() {
 		return Collections.unmodifiableCollection(_ub.values());
 	}
 
+	@Override
 	public L1UltimateBattle getUbForNpcId(final int npcId) {
 		for (final L1UltimateBattle ub : _ub.values()) {
 			if (ub.containsManager(npcId)) {
@@ -147,6 +152,7 @@ public class UBTable {
 	 *            調UBID。
 	 * @return 最大數。
 	 */
+	@Override
 	public int getMaxPattern(final int ubId) {
 		int n = 0;
 		java.sql.Connection con = null;

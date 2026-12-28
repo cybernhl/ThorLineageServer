@@ -1502,6 +1502,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   4 檢查 PASS。Commit `03ef702`，Build 52323353420
   （JDK 17/21，含新測試）／Smoke 52323360007
   雙模式流程全串 success。tag `0.g.y`。
+- 第一百九十九輪（完成）：singleton 介面小步
+  `NpcActionStorage`（NpcActionTable 實作、入口
+  不變、C_NPCTalk 首切）。NpcActionStorageInterfaceTest
+  4 檢查 PASS。Commit `bb39841`，Build 52323989127
+  （JDK 17/21，含新測試）／Smoke 52323994195
+  雙模式流程全串 success。tag `0.g.z`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
