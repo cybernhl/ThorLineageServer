@@ -1464,6 +1464,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   （Smoke 不觸發）。下一步候選：PcPacketOutlet
   逐群、singleton 介面逐個、NPC pack 解析評估、
   L1PcInstance facade 小步。
+- 第一百九十二輪（完成）：BlendTable 參照端續切
+  C_Amount／NpcActionCraftList。BlendTableReferrerSwitchTest
+  4 檢查 PASS。Commit `d43ae64`，Build 52319606193
+  （JDK 17/21，含新測試）／Smoke 52319614908
+  雙模式流程全串 success。tag `0.g.s`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
