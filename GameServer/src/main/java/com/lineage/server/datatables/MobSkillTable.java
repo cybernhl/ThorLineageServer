@@ -10,6 +10,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
+import com.lineage.server.datatables.storage.MobSkillStorage;
 import com.lineage.server.templates.L1MobSkill;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class MobSkillTable {
+public class MobSkillTable implements MobSkillStorage {
 
 	private static final Log _log = LogFactory.getLog(MobSkillTable.class);
 
@@ -37,6 +38,7 @@ public class MobSkillTable {
 		return _instance;
 	}
 
+	@Override
 	public boolean isInitialized() {
 		return this._initialized;
 	}
@@ -123,6 +125,7 @@ public class MobSkillTable {
 		}
 	}
 
+	@Override
 	public L1MobSkill getTemplate(final int id) {
 		return _mobskills.get(id);
 	}

@@ -1197,6 +1197,12 @@ task runPetTypeStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PetTypeStorageInterfaceTest"
 }
+task runMobSkillStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MobSkillStorageInterfaceTest (mob skill storage interface)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MobSkillStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
