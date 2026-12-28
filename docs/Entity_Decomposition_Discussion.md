@@ -1514,6 +1514,20 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   7 檢查 PASS。Commit `5787940`，Build 52324596060
   （JDK 17/21，含新測試）／Smoke 52324602882
   雙模式流程全串 success。tag `0.h.a`。
+- 第二百零一輪（完成）：singleton 介面小步
+  `CardUseStorage`（CardUseTalble 實作、入口不變、
+  Appraisal_Reel 首切）。CardUseStorageInterfaceTest
+  3 檢查 PASS。Commit `3fa86bd`，Build 52325226655
+  （JDK 17/21，含新測試）／Smoke 52325232558
+  雙模式流程全串 success。tag `0.h.b`。
+- 本批第十九批一百九十二～二百零一輪總結：BlendTable
+  參照端全數切換完成、PcPacketOutlet 三小群、singleton
+  新介面五個（PetType/MobSkill/NpcAction/UB/CardUse
+  Storage）；新增邊界測試 43 檢查；十輪首跑皆雙綠。
+  NPC 對話副作用仍未覆蓋（Smoke 不觸發）。下一步
+  候選：新介面參照端續切、PcPacketOutlet 逐群、
+  singleton 介面逐個、NPC pack 解析評估、L1PcInstance
+  facade 小步、npctemp 死變數清理評估。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

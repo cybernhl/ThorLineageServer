@@ -1221,6 +1221,12 @@ task runCardUseStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CardUseStorageInterfaceTest"
 }
+task runPetTypeReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PetTypeReferrerSwitchTest (PetTypeStorage 參照端續切邊界測試：L1PetInstance 四處 get 改經 PetTypeStorage 型別本地變數，getInstance 入口不變)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PetTypeReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

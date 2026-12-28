@@ -199,3 +199,18 @@ L1AttackPc 2,031、L1ItemInstance 1,928、World 1,081，
 L1PcInstance facade 小步、public/package-private 欄位
 兩階段收斂；估計約 20–60 輪（介面群大小不一，隨掃描修正），
 之後才進 Kotlin 階段。
+
+第二百零一輪後更新（2026-12-28）：第一百九十二至二百零一輪
+完成（第十九批）。BlendTable 參照端全數切換完成；
+PcPacketOutlet 再切三小群（C_Mail、L1Search、
+Npc_Gambling/Npc_Dspy）；singleton 新介面五個
+（PetTypeStorage、MobSkillStorage、NpcActionStorage、
+UBStorage、CardUseStorage，各含首個參照端切換）。
+大類別行數不變：L1PcInstance 6,910、L1SkillUse 3,113、
+L1NpcInstance 2,739、L1Character 2,360、L1AttackPc 2,031、
+L1ItemInstance 1,928、World 1,081、C_NPCAction 200。
+剩餘主要是介面階段：新介面參照端續切、PcPacketOutlet
+逐群切換、singleton 背後介面逐個、NPC pack 解析評估、
+L1PcInstance facade 小步、public/package-private 欄位
+兩階段收斂；估計約 10–50 輪（原 20–60，扣本批 10 輪），
+之後才進 Kotlin 階段。
