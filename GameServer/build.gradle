@@ -1257,6 +1257,12 @@ task runCardUseReferrerSwitch2Test(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CardUseReferrerSwitch2Test"
 }
+task runNpcTeleportActionStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcTeleportActionStorageInterfaceTest (singleton 介面邊界測試：NpcTeleportActionTable 實作 NpcTeleportActionStorage、get 入口不變、Npc_Teleport 唯一參照端切換)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcTeleportActionStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

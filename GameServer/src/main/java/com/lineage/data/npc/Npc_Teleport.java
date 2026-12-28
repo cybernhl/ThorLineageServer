@@ -9,6 +9,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.data.executor.NpcExecutor;
 import com.lineage.server.datatables.ItemTable;
 import com.lineage.server.datatables.NpcTeleportActionTable;
+import com.lineage.server.datatables.storage.NpcTeleportActionStorage;
 import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
@@ -44,7 +45,8 @@ public class Npc_Teleport extends NpcExecutor {
 	@Override
 	public void action(final L1PcInstance pc, final L1NpcInstance npc, final String cmd, final long amount) {
 		int npcid = npc.getNpcId();
-		L1TeleportAction teleport = NpcTeleportActionTable.get().get_loc(npcid, cmd);
+		final NpcTeleportActionStorage teleportActions = NpcTeleportActionTable.get();
+		L1TeleportAction teleport = teleportActions.get_loc(npcid, cmd);
 		
 		if (teleport == null) {
 			_log.error("npc自定傳系設置錯誤(npc_teleport) npcid: " + npcid);
