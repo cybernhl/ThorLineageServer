@@ -1548,6 +1548,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   UBReferrerSwitchTest 4 檢查 PASS。Commit `4d388e3`，
   Build 52330590790（JDK 17/21，含新測試）／Smoke 52330603712
   雙模式流程全串 success。tag `0.h.f`。
+- 第二百零六輪（完成）：CardUseStorage 參照端續切
+  CardSet 四處。CardUseReferrerSwitchTest 3 檢查
+  PASS。Commit `ccd87e1`，Build 52331109343（JDK 17/21，含
+  新測試）／Smoke 52331121523 雙模式流程全串 success。
+  tag `0.h.g`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
