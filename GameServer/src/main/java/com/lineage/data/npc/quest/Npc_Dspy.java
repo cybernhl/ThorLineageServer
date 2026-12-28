@@ -10,6 +10,7 @@ import com.lineage.data.executor.NpcExecutor;
 import com.lineage.data.quest.ElfLv50_1;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.model.L1Location;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1FollowerInstance;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
@@ -184,7 +185,7 @@ public class Npc_Dspy extends NpcExecutor {
 	 * 召喚魔族暗殺團
 	 * @param npc
 	 */
-	private void spawnAssassin(final L1PcInstance pc, final L1NpcInstance npc) {
+	private void spawnAssassin(final PcPacketOutlet pc, final L1NpcInstance npc) {
 		try {
 			if (_random.nextInt(100) <= 2) {
 				final L1Location loc = npc.getLocation().randomLocation(4, false);

@@ -1185,6 +1185,12 @@ task runPcPacketOutletSearchSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PcPacketOutletSearchSwitchTest"
 }
+task runPcPacketOutletNpcSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletNpcSwitchTest (pc packet outlet npc switch)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletNpcSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
