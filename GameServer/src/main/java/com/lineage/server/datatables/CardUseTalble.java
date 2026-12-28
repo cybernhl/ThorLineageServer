@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 import com.lineage.DatabaseFactory;
+import com.lineage.server.datatables.storage.CardUseStorage;
 import com.lineage.server.utils.SQLUtil;
 import com.william.CardUse;
 
@@ -17,7 +18,7 @@ import com.william.CardUse;
  * @author long
  *
  */
-public class CardUseTalble
+public class CardUseTalble implements CardUseStorage
 {
 	private static CardUseTalble _instance;
 
@@ -130,6 +131,7 @@ public class CardUseTalble
 		//System.out.println("[初始化] 物品升级清单已载入: " + data.size());
 	}
 
+	@Override
 	public final ArrayList<CardUse> getTemplate(){
 		return data;
 	}

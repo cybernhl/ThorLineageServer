@@ -1508,6 +1508,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   4 檢查 PASS。Commit `bb39841`，Build 52323989127
   （JDK 17/21，含新測試）／Smoke 52323994195
   雙模式流程全串 success。tag `0.g.z`。
+- 第二百輪（完成）：singleton 介面小步
+  `UBStorage`（UBTable 實作、入口不變、
+  NpcActionUbHandler 首切）。UBStorageInterfaceTest
+  7 檢查 PASS。Commit `5787940`，Build 52324596060
+  （JDK 17/21，含新測試）／Smoke 52324602882
+  雙模式流程全串 success。tag `0.h.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
