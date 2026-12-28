@@ -38,6 +38,7 @@ import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.templates.L1AuctionBoardTmp;
 import com.lineage.server.templates.L1House;
 import com.lineage.server.world.World;
+import com.william.BlendTable;
 import com.william.L1Blend;
 import com.william.L1BlendTable;
 
@@ -201,8 +202,8 @@ public class C_Amount extends ClientBasePacket {
             /** 道具製造DB化 */
             String craftkey = pc.get_craftkey();// 取回製造命令
             if (craftkey != null) {
-                L1Blend ItemBlend = L1BlendTable.getInstance().getTemplate(
-                        craftkey);
+                final BlendTable blendTable = L1BlendTable.getInstance();
+                L1Blend ItemBlend = blendTable.getTemplate(craftkey);
                 final int[] Materials = ItemBlend.getMaterials();// 所需材料陣列
                 final int[] counts = ItemBlend.getMaterials_count();// 所需材料數量陣列
                 // 可製作數量
