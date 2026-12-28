@@ -11,6 +11,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
+import com.lineage.server.datatables.storage.NpcTeleportActionStorage;
 import com.lineage.server.templates.L1TeleportAction;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author juonena
  * 
  */
-public class NpcTeleportActionTable {
+public class NpcTeleportActionTable implements NpcTeleportActionStorage {
 
 	private static final Log _log = LogFactory.getLog(NpcTeleportActionTable.class);
 
@@ -36,6 +37,7 @@ public class NpcTeleportActionTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -109,6 +111,7 @@ public class NpcTeleportActionTable {
 	 * @param cmd
 	 * @return
 	 */
+	@Override
 	public L1TeleportAction get_loc(final int npcid, final String cmd) {
 		if (_teleportList.containsKey(npcid)) {
 			HashMap<String, L1TeleportAction> list = _teleportList.get(npcid);
