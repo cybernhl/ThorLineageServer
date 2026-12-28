@@ -9,6 +9,7 @@ import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.lock.MailReading;
 import com.lineage.server.datatables.sql.CharacterTable;
 import com.lineage.server.model.L1Clan;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_Mail;
 import com.lineage.server.serverpackets.S_ServerMessage;
@@ -108,7 +109,7 @@ public class C_Mail extends ClientBasePacket {
 		}
 	}
 
-	private void clientPackG(L1PcInstance pc, int type, int saveid) {
+	private void clientPackG(PcPacketOutlet pc, int type, int saveid) {
 		try {
 			final L1Mail mail = MailReading.get().getMail(saveid);
 			
@@ -122,7 +123,7 @@ public class C_Mail extends ClientBasePacket {
 		}
 	}
 
-	private void clientPackF(L1PcInstance pc, int type, int delid) {
+	private void clientPackF(PcPacketOutlet pc, int type, int delid) {
 		try {
 			final L1Mail mail = MailReading.get().getMail(delid);
 			
@@ -223,7 +224,7 @@ public class C_Mail extends ClientBasePacket {
 	 * @param type
 	 * @param id
 	 */
-	private void clientPackB(L1PcInstance pc, int type, int id) {
+	private void clientPackB(PcPacketOutlet pc, int type, int id) {
 		try {
 			final L1Mail mail = MailReading.get().getMail(id);
 			

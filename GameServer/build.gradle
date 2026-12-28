@@ -1173,6 +1173,12 @@ task runBlendTableReferrerSwitch2Test(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.BlendTableReferrerSwitch2Test"
 }
+task runPcPacketOutletMailSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PcPacketOutletMailSwitchTest (pc packet outlet mail switch)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PcPacketOutletMailSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
