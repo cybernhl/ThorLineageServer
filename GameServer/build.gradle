@@ -1161,6 +1161,12 @@ task runBlendTableInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.BlendTableInterfaceTest"
 }
+task runBlendTableReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs BlendTableReferrerSwitchTest (blend table referrer switch)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.BlendTableReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

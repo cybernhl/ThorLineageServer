@@ -6,6 +6,7 @@ import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_NPCTalkReturn;
 import com.lineage.server.serverpackets.S_SystemMessage;
+import com.william.BlendTable;
 import com.william.L1BlendTable;
 
 /**
@@ -56,8 +57,8 @@ public final class NpcActionCraftList {
 	public static void showCraftList(final L1PcInstance pc,
 			final L1NpcInstance npc) {
 		final int npcid = npc.getNpcId();
-		final Map<String, String> craftlist = L1BlendTable.getInstance()
-				.get_craftlist();
+		final BlendTable blendTable = L1BlendTable.getInstance();
+		final Map<String, String> craftlist = blendTable.get_craftlist();
 		final String[] msgs = collectMsgs(craftlist, npcid);
 		if (msgs[0] != null) {
 			pc.sendPackets(new S_NPCTalkReturn(npc.getId(), "smithitem1",
