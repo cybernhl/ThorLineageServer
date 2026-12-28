@@ -15,6 +15,7 @@ import com.lineage.echo.ClientExecutor;
 import com.lineage.list.BadNamesList;
 import com.lineage.server.IdFactory;
 import com.lineage.server.datatables.BeginnerTable;
+import com.lineage.server.datatables.storage.BeginnerStorage;
 import com.lineage.server.datatables.CharObjidTable;
 import com.lineage.server.datatables.SkillsTable;
 import com.lineage.server.datatables.lock.CharSkillReading;
@@ -242,7 +243,8 @@ public class C_CreateChar extends ClientBasePacket {
 			// 紀錄人物初始化資料
 			CharacterTable.saveCharStatus(pc);
 			// 給予新手道具
-			BeginnerTable.get().giveItem(pc);
+			final BeginnerStorage beginners = BeginnerTable.get();
+			beginners.giveItem(pc);
 			// 加入建立PC OBJID資料
 			CharObjidTable.get().addChar(pc.getId(), pc.getName());
 
