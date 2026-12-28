@@ -7,6 +7,7 @@ import com.lineage.data.event.gambling.GamblingNpc;
 import com.lineage.data.executor.NpcExecutor;
 import com.lineage.server.datatables.lock.GamblingReading;
 import com.lineage.server.model.L1Teleport;
+import com.lineage.server.model.PcPacketOutlet;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -104,7 +105,7 @@ public class Npc_Gambling extends NpcExecutor {
 	 * @param pc
 	 * @param npc
 	 */
-	private void reading(final L1PcInstance pc, final L1NpcInstance npc) {
+	private void reading(final PcPacketOutlet pc, final L1NpcInstance npc) {
 		final StringBuilder stringBuilder = new StringBuilder();
 		final Gambling gambling = GamblingTime.get_gambling();
 		final Map<Integer, GamblingNpc> npclist = gambling.get_allNpc();
