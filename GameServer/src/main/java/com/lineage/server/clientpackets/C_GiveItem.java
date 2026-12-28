@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.ItemRestrictionsTable;
 import com.lineage.server.datatables.PetTypeTable;
+import com.lineage.server.datatables.storage.PetTypeStorage;
 import com.lineage.server.model.L1Inventory;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.L1PcInventory;
@@ -103,7 +104,8 @@ public class C_GiveItem extends ClientBasePacket {
 			}
 			if (item.getItem().getItemId() != 40507 && item.getItem().getItemId() != 40057 && item.getItem().getItemId() != 40056 && item.getItem().getItemId() != 40060) {
 				if (!(target instanceof L1PetInstance || target instanceof L1SummonInstance)) {
-					final L1PetType petType = PetTypeTable.getInstance().get(target.getNpcTemplate().get_npcId());
+					final PetTypeStorage petTypes = PetTypeTable.getInstance();
+					final L1PetType petType = petTypes.get(target.getNpcTemplate().get_npcId());
 					if (petType == null || petType.getItemIdForTaming() != item.getItemId()) {
 						if (item.isIdentified()) {
 							return;
@@ -191,8 +193,8 @@ public class C_GiveItem extends ClientBasePacket {
 				WriteLogTxt.NormalLog("給予NPC物品紀錄", "玩家" + ":【 " + pc.getName() + " 】 " + "把" + "【 + " + item.getEnchantLevel() + " " + item.getName() + "(" + item.getCount() + ")" + "】 " + "流水編號是:" + "(" + item.getId() + ")" + " 丟給NPC: " + target.getName() + "。");
 			}
 			// 寵物相關判斷
-			final L1PetType petType = 
-				PetTypeTable.getInstance().get(target.getNpcTemplate().get_npcId());
+			final PetTypeStorage petTypes = PetTypeTable.getInstance();
+			final L1PetType petType = petTypes.get(target.getNpcTemplate().get_npcId());
 			if ((petType == null) || target.isDead()) {
 				return;
 			}

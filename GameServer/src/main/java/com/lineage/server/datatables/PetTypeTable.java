@@ -12,6 +12,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
+import com.lineage.server.datatables.storage.PetTypeStorage;
 import com.lineage.server.templates.L1PetType;
 import com.lineage.server.utils.RangeInt;
 import com.lineage.server.utils.PerformanceTimer;
@@ -23,7 +24,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class PetTypeTable {
+public class PetTypeTable implements PetTypeStorage {
 
 	private static final Log _log = LogFactory.getLog(PetTypeTable.class);
 
@@ -87,10 +88,12 @@ public class PetTypeTable {
 		}
 	}
 
+	@Override
 	public L1PetType get(final int baseNpcId) {
 		return _types.get(baseNpcId);
 	}
 
+	@Override
 	public boolean isNameDefault(final String name) {
 		return _defaultNames.contains(name.toLowerCase());
 	}
