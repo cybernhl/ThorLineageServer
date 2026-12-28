@@ -1305,11 +1305,11 @@ task runMobGroupStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.MobGroupStorageInterfaceTest"
 }
-task runTrapStorageInterfaceTest(type: JavaExec) {
+task runTrapTableStorageInterfaceTest(type: JavaExec) {
     group = "verification"
-    description = "Runs TrapStorageInterfaceTest (singleton 介面邊界測試：TrapTable 實作 TrapStorage、get 入口不變、TrapsSpawn 首切（GameServer load 未切、static reload 不變）)"
+    description = "Runs TrapTableStorageInterfaceTest (singleton 介面邊界測試：TrapTable 實作 TrapTableStorage、get 入口不變、TrapsSpawn 首切（GameServer load 未切、static reload 不變）)"
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = "com.lineage.TrapStorageInterfaceTest"
+    mainClass = "com.lineage.TrapTableStorageInterfaceTest"
 }
 task runAllatori(type: JavaExec) {
     group = "obfuscation"

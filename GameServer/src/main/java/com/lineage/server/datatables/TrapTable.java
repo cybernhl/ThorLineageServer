@@ -13,7 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.L1Trap;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
-import com.lineage.server.datatables.storage.TrapStorage;
+import com.lineage.server.datatables.storage.TrapTableStorage;
 
 /**
  * 陷阱資料
@@ -21,7 +21,7 @@ import com.lineage.server.datatables.storage.TrapStorage;
  * @author dexc
  *
  */
-public class TrapTable implements TrapStorage {
+public class TrapTable implements TrapTableStorage {
 
 	private static final Log _log = LogFactory.getLog(TrapTable.class);
 

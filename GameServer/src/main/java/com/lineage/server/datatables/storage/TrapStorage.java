@@ -1,16 +1,30 @@
 package com.lineage.server.datatables.storage;
 
-import com.lineage.server.templates.L1Trap;
-
 /**
- * TrapTable 的資料存取介面（實體拆解第二百一十七輪，
- * singleton 介面小步）：TrapTable 實作之，get()
- * 入口與回傳型別不變；實例方法與既有公開方法
- * 簽名逐字一致。
+ * 陷阱數據接口
+ * @author daien
+ *
  */
 public interface TrapStorage {
+	
+	/**
+	 * 文字類型欄位
+	 * @param name 欄位名稱
+	 * @return
+	 */
+	public String getString(String name);
 
-	void load();
+	/**
+	 * 數字類型欄位
+	 * @param name 欄位名稱
+	 * @return
+	 */
+	public int getInt(String name);
 
-	L1Trap getTemplate(final int id);
+	/**
+	 * boolean 類型欄位
+	 * @param name 欄位名稱
+	 * @return
+	 */
+	public boolean getBoolean(String name);
 }
