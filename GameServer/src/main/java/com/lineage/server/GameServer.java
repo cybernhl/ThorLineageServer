@@ -80,6 +80,7 @@ import com.william.AutoAddSkillTable;
 import com.william.Drop_limit;
 import com.william.EnchantOrginal;
 import com.william.EnchantOrginal1;
+import com.william.BlendTable;
 import com.william.L1BlendTable;
 import com.william.NpcQuest;
 import com.william.NpcTalkTable;
@@ -409,7 +410,8 @@ public class GameServer {
 			// W系統NPC任務
 			NpcQuest.get();
 			/** 道具製造DB化 */
-			L1BlendTable.getInstance().loadBlendTable();
+			final BlendTable blendTable = L1BlendTable.getInstance();
+			blendTable.loadBlendTable();
 			/**武器加成 */
 			EnchantOrginal.getInstance();// 武器加成
 			EnchantOrginal1.getInstance();// 装备加成
