@@ -16,6 +16,7 @@ import com.lineage.DatabaseFactoryLogin;
 import com.lineage.server.datatables.PetTypeTable;
 import com.lineage.server.datatables.mappers.PetMapper;
 import com.lineage.server.datatables.storage.PetStorage;
+import com.lineage.server.datatables.storage.PetTypeStorage;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.templates.L1Pet;
 import com.lineage.server.utils.PerformanceTimer;
@@ -262,7 +263,8 @@ public class PetTable implements PetStorage {
 			if (!rs.next()) { // 同名前無
 				return false;
 			}
-			if (PetTypeTable.getInstance().isNameDefault(nameLower)) { // 名前重複
+			final PetTypeStorage petTypes = PetTypeTable.getInstance();
+			if (petTypes.isNameDefault(nameLower)) { // 名前重複
 				return false;
 			}
 			

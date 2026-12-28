@@ -1528,6 +1528,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   候選：新介面參照端續切、PcPacketOutlet 逐群、
   singleton 介面逐個、NPC pack 解析評估、L1PcInstance
   facade 小步、npctemp 死變數清理評估。
+- 第二百零二輪（完成）：PetTypeStorage 參照端續切
+  L1PetInstance 四處。PetTypeReferrerSwitchTest 4
+  檢查 PASS。Commit `eda8337`，Build 52325956300
+  （JDK 17/21，含新測試）／Smoke 52327532329
+  雙模式流程全串 success。tag `0.h.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
