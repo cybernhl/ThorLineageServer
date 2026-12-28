@@ -19,6 +19,7 @@ import com.lineage.data.npc.Npc_clan;
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.ActionCodes;
 import com.lineage.server.datatables.GetBackRestartTable;
+import com.lineage.server.datatables.storage.GetBackRestartStorage;
 import com.lineage.server.datatables.SkillsTable;
 import com.lineage.server.datatables.lock.CharBookReading;
 import com.lineage.server.datatables.lock.CharBuffReading;
@@ -449,8 +450,8 @@ public class C_LoginToServer extends ClientBasePacket {
 		try {
 
 			// 指定MAP回村設置
-			final L1GetBackRestart gbr = 
-				GetBackRestartTable.get().getGetBackRestart(pc.getMapId());
+			final GetBackRestartStorage getBackRestart = GetBackRestartTable.get();
+			final L1GetBackRestart gbr = getBackRestart.getGetBackRestart(pc.getMapId());
 			if (gbr != null) {
 				pc.setX(gbr.getLocX());
 				pc.setY(gbr.getLocY());

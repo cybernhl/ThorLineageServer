@@ -13,6 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.L1GetBackRestart;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.GetBackRestartStorage;
 
 /**
  * 回城座標資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class GetBackRestartTable {
+public class GetBackRestartTable implements GetBackRestartStorage {
 
 	private static final Log _log = LogFactory.getLog(GetBackRestartTable.class);
 
@@ -35,6 +36,7 @@ public class GetBackRestartTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		//System.out.println(this.getClass().getSimpleName());// XXX
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -74,6 +76,7 @@ public class GetBackRestartTable {
 	 * @param locy 回村後的Y
 	 * @param map 回村後的MAPID
 	 */
+	@Override
 	public void add(int area,int locx,int locy,int map) {
 
 		L1GetBackRestart tmp = _getbackrestart.get(new Integer(area));
@@ -94,6 +97,7 @@ public class GetBackRestartTable {
 	 * @param mapid
 	 * @return
 	 */
+	@Override
 	public L1GetBackRestart getGetBackRestart(int mapid) {
 		L1GetBackRestart tmp = _getbackrestart.get(new Integer(mapid));
 		if (tmp == null) {
@@ -106,6 +110,7 @@ public class GetBackRestartTable {
 	 * 取回該MAP回村資料
 	 * @return
 	 */
+	@Override
 	public L1GetBackRestart[] getGetBackRestartTableList() {
 		return _getbackrestart.values().toArray(
 				new L1GetBackRestart[_getbackrestart.size()]);
