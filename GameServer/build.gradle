@@ -1269,6 +1269,12 @@ task runBeginnerStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.BeginnerStorageInterfaceTest"
 }
+task runCastleWarGiftStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CastleWarGiftStorageInterfaceTest (singleton 介面邊界測試：CastleWarGiftTable 實作 CastleWarGiftStorage、get 入口不變、ServerWarExecutor 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CastleWarGiftStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

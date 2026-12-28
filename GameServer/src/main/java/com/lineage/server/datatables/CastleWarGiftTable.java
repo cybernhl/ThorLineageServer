@@ -14,6 +14,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
 import com.lineage.server.datatables.lock.CharItemsReading;
+import com.lineage.server.datatables.storage.CastleWarGiftStorage;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Clan;
 import com.lineage.server.model.Instance.L1ItemInstance;
@@ -28,7 +29,7 @@ import com.lineage.server.world.World;
  * @author dexc
  * 
  */
-public class CastleWarGiftTable {
+public class CastleWarGiftTable implements CastleWarGiftStorage {
 
 	private static final Log _log = LogFactory.getLog(CastleWarGiftTable.class);
 
@@ -52,6 +53,7 @@ public class CastleWarGiftTable {
 	/**
 	 * 初始化載入
 	 */
+	@Override
 	public void load() {
 		Connection cn = null;
 		PreparedStatement ps = null;
@@ -97,6 +99,7 @@ public class CastleWarGiftTable {
 	 * @param objid
 	 * @return
 	 */
+	@Override
 	public boolean isGift(final int key) {
 		final ArrayList<Gift> list = _gifts.get(key);
 		if (list == null) {
@@ -109,6 +112,7 @@ public class CastleWarGiftTable {
 	 * 給予攻城獎勵
 	 * @param key
 	 */
+	@Override
 	public void get_gift(final int key) {
 		L1Clan castle_clan = null;
 		final ArrayList<Gift> list = _gifts.get(key);

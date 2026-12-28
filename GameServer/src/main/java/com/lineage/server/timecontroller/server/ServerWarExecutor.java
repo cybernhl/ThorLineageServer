@@ -11,6 +11,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.config.Config;
 import com.lineage.config.ConfigAlt;
 import com.lineage.server.datatables.CastleWarGiftTable;
+import com.lineage.server.datatables.storage.CastleWarGiftStorage;
 import com.lineage.server.datatables.DoorSpawnTable;
 import com.lineage.server.datatables.lock.CastleReading;
 import com.lineage.server.datatables.lock.CharOtherReading;
@@ -259,7 +260,8 @@ public class ServerWarExecutor {
 						_log.info(_castleName[i] + " 的攻城戰結束。時間: " + time);
 						
 						// 攻城獎勵
-						CastleWarGiftTable.get().get_gift(castle_id);
+						final CastleWarGiftStorage gifts = CastleWarGiftTable.get();
+						gifts.get_gift(castle_id);
 					}
 				}
 			}
