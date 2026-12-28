@@ -1576,6 +1576,21 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CastleWarGiftStorageInterfaceTest 5 檢查 PASS。
   Commit `ddeb831`，Build 52333674924（JDK 17/21，含新測試）／
   Smoke 52333687123 雙模式流程全串 success。tag `0.h.k`。
+- 第二百一十一輪（完成，評估輪）：bot 玩家／NPC
+  shadow／夥伴互動＋常駐居民評估
+  （docs/Bot_Npc_Partner_Test_Assessment.md，只評估
+  不實作）。Commit `2083cfd`，Build 52334423260（JDK 17/21）／
+  Smoke 52334437128 雙模式流程全串 success。tag `0.h.l`。
+- 本批第二十批二百零二～二百一十一輪總結：四介面
+  參照端全數切換完成、singleton 新介面三個、評估
+  輪一輪；新增邊界測試 33 檢查；204 Smoke 429 空
+  commit 重觸發，其餘首跑雙綠。NPC 對話副作用仍未
+  覆蓋。完成定義定案：全部 singleton/呼叫點切完＋
+  相依方向乾淨（估 80–100 輪），完成時才 checkpoint
+  tag＋preserve branch 供評估，之後才進 Kotlin。
+  下一步候選：singleton 介面逐個、GameServer load
+  參照端、PcPacketOutlet 逐群、NPC pack 解析、
+  L1PcInstance facade 小步。本批停、等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
