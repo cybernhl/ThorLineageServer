@@ -1299,6 +1299,12 @@ task runResolventStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ResolventStorageInterfaceTest"
 }
+task runMobGroupStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MobGroupStorageInterfaceTest (singleton 介面邊界測試：MobGroupTable 實作 MobGroupStorage、get 入口不變、L1MobGroupSpawn 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MobGroupStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
