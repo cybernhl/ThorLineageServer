@@ -8,6 +8,7 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.UBStorage;
 import com.lineage.server.templates.L1Item;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -906,7 +907,8 @@ public class L1MonsterInstance extends L1NpcInstance {
 
 	private void giveUbSeal() {
 		if (this.getUbSealCount() != 0) { // UB勇者證
-			final L1UltimateBattle ub = UBTable.getInstance().getUb(this.getUbId());
+			final UBStorage ubTable = UBTable.getInstance();
+			final L1UltimateBattle ub = ubTable.getUb(this.getUbId());
 			if (ub != null) {
 				for (final L1PcInstance pc : ub.getMembersArray()) {
 					if ((pc != null) && !pc.isDead() && !pc.isGhost()) {

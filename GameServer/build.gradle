@@ -1239,6 +1239,12 @@ task runNpcActionReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcActionReferrerSwitchTest"
 }
+task runUBReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs UBReferrerSwitchTest (UBStorage 參照端切換完成邊界測試：L1MonsterInstance/L1UbSpawn/UbTime/UbSet 改經 UBStorage 型別，實例參照端全數切換)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.UBReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
