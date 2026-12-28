@@ -1543,6 +1543,11 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   17/21，含新測試）／Smoke 52330194302 雙模式流程全串
   success（首跑 Smoke 52329668300 sqlite 腿 429 紅、
   空 commit 重觸發）。tag `0.h.e`。
+- 第二百零五輪（完成）：UBStorage 參照端切換完成
+  L1MonsterInstance／L1UbSpawn／UbTime／UbSet。
+  UBReferrerSwitchTest 4 檢查 PASS。Commit `4d388e3`，
+  Build 52330590790（JDK 17/21，含新測試）／Smoke 52330603712
+  雙模式流程全串 success。tag `0.h.f`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
