@@ -20,6 +20,7 @@ import com.lineage.server.datatables.ExpTable;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.PetItemTable;
 import com.lineage.server.datatables.PetTypeTable;
+import com.lineage.server.datatables.storage.PetTypeStorage;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
@@ -229,7 +230,8 @@ public class L1PetInstance extends L1NpcInstance {
 
 		this._petMaster = master;
 		this._itemObjId = pet.get_itemobjid();
-		this._type = PetTypeTable.getInstance().get(template.get_npcId());
+		final PetTypeStorage petTypes = PetTypeTable.getInstance();
+		this._type = petTypes.get(template.get_npcId());
 		this.index = master.getPetList().size();
 
 		// 上書
@@ -285,8 +287,8 @@ public class L1PetInstance extends L1NpcInstance {
 
 		this._petMaster = master;
 		this._itemObjId = itemid;
-		this._type = 
-			PetTypeTable.getInstance().get(target.getNpcTemplate().get_npcId());
+		final PetTypeStorage petTypes = PetTypeTable.getInstance();
+		this._type = petTypes.get(target.getNpcTemplate().get_npcId());
 		this.index = master.getPetList().size();
 
 		// 上書
@@ -339,8 +341,8 @@ public class L1PetInstance extends L1NpcInstance {
 
 		this._petMaster = master;
 		this._itemObjId = itemid;
-		this._type = 
-			PetTypeTable.getInstance().get(npcid);
+		final PetTypeStorage petTypes = PetTypeTable.getInstance();
+		this._type = petTypes.get(npcid);
 		this.index = master.getPetList().size();
 		final L1Npc npc = NpcTable.get().getTemplate(npcid);
 		
@@ -487,7 +489,8 @@ public class L1PetInstance extends L1NpcInstance {
 		final int tmpMaxMp = this.getMaxMp();
 
 		this.transform(newNpcId);
-		this._type = PetTypeTable.getInstance().get(newNpcId);
+		final PetTypeStorage petTypes = PetTypeTable.getInstance();
+		this._type = petTypes.get(newNpcId);
 
 		this.setLevel(1);
 		// HPMP元半分
