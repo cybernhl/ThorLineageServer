@@ -1293,6 +1293,12 @@ task runItemMsgStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemMsgStorageInterfaceTest"
 }
+task runResolventStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ResolventStorageInterfaceTest (singleton 介面邊界測試：ResolventTable 實作 ResolventStorage、get 入口不變、Dissolution 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ResolventStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
