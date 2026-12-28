@@ -14,6 +14,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactory;
 import com.lineage.server.datatables.lock.CharItemsReading;
+import com.lineage.server.datatables.storage.BeginnerStorage;
 import com.lineage.server.datatables.lock.CharItemsTimeReading;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -26,7 +27,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class BeginnerTable {
+public class BeginnerTable implements BeginnerStorage {
 
 	public static final Log _log = LogFactory.getLog(BeginnerTable.class);
 
@@ -45,6 +46,7 @@ public class BeginnerTable {
 	private BeginnerTable() {
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		int i = 0;
@@ -102,6 +104,7 @@ public class BeginnerTable {
 		_beginnerList.put(key, list);
 	}
 
+	@Override
 	public void giveItem(final L1PcInstance pc) {
 		String key = "A";
 		if (pc.isCrown()) {// 王族
