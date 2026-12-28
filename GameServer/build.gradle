@@ -1245,6 +1245,12 @@ task runUBReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.UBReferrerSwitchTest"
 }
+task runCardUseReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CardUseReferrerSwitchTest (CardUseStorage 參照端續切邊界測試：CardSet 四處 getTemplate 改經 CardUseStorage 型別)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CardUseReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

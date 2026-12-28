@@ -7,6 +7,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.data.executor.EventExecutor;
 import com.lineage.server.datatables.CardUseTalble;
+import com.lineage.server.datatables.storage.CardUseStorage;
 import com.lineage.server.datatables.lock.CharItemsTimeReading;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -79,7 +80,8 @@ public class CardSet extends EventExecutor {
 				}
 				item.setEquipped(true);
 				//Add
-				for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+				final CardUseStorage cardUses = CardUseTalble.getInstance();
+				for (CardUse liu : cardUses.getTemplate()) {
 					if (liu.getItemId() == item.getItemId()){
 						if (liu.getName() != null){
 							pc.setOtherName(liu.getName());
@@ -144,7 +146,8 @@ public class CardSet extends EventExecutor {
 		}
 		try {
 			item.setEquipped(true);
-			for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+			final CardUseStorage cardUses = CardUseTalble.getInstance();
+			for (CardUse liu : cardUses.getTemplate()) {
 				if (liu.getItemId() == item.getItemId()){
 					if (liu.getName() != null){
 						pc.setOtherName(liu.getName());
@@ -221,7 +224,8 @@ public class CardSet extends EventExecutor {
 		}
 		try {
 			item.setEquipped(true);
-			for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+			final CardUseStorage cardUses = CardUseTalble.getInstance();
+			for (CardUse liu : cardUses.getTemplate()) {
 				if (liu.getItemId() == item.getItemId()){
 					if (liu.getName() != null){
 						pc.setOtherName(liu.getName());
@@ -285,7 +289,8 @@ public class CardSet extends EventExecutor {
 		}
 		try {
 			item.setEquipped(false);
-			for (CardUse liu : CardUseTalble.getInstance().getTemplate()) {
+			final CardUseStorage cardUses = CardUseTalble.getInstance();
+			for (CardUse liu : cardUses.getTemplate()) {
 				if (liu.getItemId() == item.getItemId()){
 					pc.setOtherName(null);					
 					pc.setExpNotLose(0);
