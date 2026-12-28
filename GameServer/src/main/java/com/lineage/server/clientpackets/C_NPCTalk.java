@@ -6,6 +6,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.NpcActionTable;
+import com.lineage.server.datatables.storage.NpcActionStorage;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -66,7 +67,8 @@ public class C_NPCTalk extends ClientBasePacket {
 					npcObj.TALK.talk(pc, npcObj);
 					return;
 				}
-				final L1NpcAction action = NpcActionTable.getInstance().get(pc, npcObj);
+				final NpcActionStorage npcActions = NpcActionTable.getInstance();
+				final L1NpcAction action = npcActions.get(pc, npcObj);
 				if (action != null) {
 					final L1NpcHtml html = action.execute("", pc, npcObj, new byte[0]);
 					if (html != null) {
@@ -94,7 +96,8 @@ public class C_NPCTalk extends ClientBasePacket {
 						return;
 					}
 				}
-				final L1NpcAction action = NpcActionTable.getInstance().get(pc, obj);
+				final NpcActionStorage npcActions = NpcActionTable.getInstance();
+				final L1NpcAction action = npcActions.get(pc, obj);
 				if (action != null) {
 					final L1NpcHtml html = action.execute("", pc, obj, new byte[0]);
 					if (html != null) {

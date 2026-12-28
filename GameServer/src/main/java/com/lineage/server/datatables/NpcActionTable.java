@@ -14,6 +14,7 @@ import org.apache.commons.logging.LogFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
+import com.lineage.server.datatables.storage.NpcActionStorage;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.model.npc.action.L1NpcAction;
@@ -27,7 +28,7 @@ import com.lineage.server.utils.PerformanceTimer;
  * @author dexc
  *
  */
-public class NpcActionTable {
+public class NpcActionTable implements NpcActionStorage {
 
 	private static final Log _log = LogFactory.getLog(LightSpawnTable.class);
 
@@ -99,6 +100,7 @@ public class NpcActionTable {
 		return _instance;
 	}
 
+	@Override
 	public L1NpcAction get(final String actionName, final L1PcInstance pc, final L1Object obj) {
 		//System.out.println("getLevel:" + pc.getLevel() + " actionName:" + actionName+  " obj:" + obj.getId());
 		for (final L1NpcAction action : _actions) {
@@ -109,6 +111,7 @@ public class NpcActionTable {
 		return null;
 	}
 
+	@Override
 	public L1NpcAction get(final L1PcInstance pc, final L1Object obj) {
 		for (final L1NpcAction action : _talkActions) {
 			if (action.acceptsRequest("", pc, obj)) {
