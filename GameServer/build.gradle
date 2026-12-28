@@ -1227,6 +1227,12 @@ task runPetTypeReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PetTypeReferrerSwitchTest"
 }
+task runPetTypeReferrerSwitch2Test(type: JavaExec) {
+    group = "verification"
+    description = "Runs PetTypeReferrerSwitch2Test (PetTypeStorage 參照端切換完成邊界測試：PetTable isNameDefault 改經 PetTypeStorage 型別，實例參照端全數切換（GameServer 靜態 load 入口不變）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PetTypeReferrerSwitch2Test"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
