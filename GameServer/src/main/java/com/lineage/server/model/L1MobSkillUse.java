@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.ActionCodes;
 import com.lineage.server.datatables.MobSkillTable;
+import com.lineage.server.datatables.storage.MobSkillStorage;
 import com.lineage.server.datatables.SkillsTable;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1MonsterInstance;
@@ -51,8 +52,8 @@ public class L1MobSkillUse {
 		try {
 			_sleepTime = 0;
 
-			_mobSkillTemplate = MobSkillTable.getInstance().getTemplate(
-					npc.getNpcTemplate().get_npcId());
+			final MobSkillStorage mobSkills = MobSkillTable.getInstance();
+			_mobSkillTemplate = mobSkills.getTemplate(npc.getNpcTemplate().get_npcId());
 			if (_mobSkillTemplate == null) {
 				return;
 			}
