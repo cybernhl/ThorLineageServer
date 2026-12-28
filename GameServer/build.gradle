@@ -1287,6 +1287,12 @@ task runGetBackRestartStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.GetBackRestartStorageInterfaceTest"
 }
+task runItemMsgStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemMsgStorageInterfaceTest (singleton 介面邊界測試：ItemMsgTable 實作 ItemMsgStorage、get 入口不變、DropShare 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemMsgStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
