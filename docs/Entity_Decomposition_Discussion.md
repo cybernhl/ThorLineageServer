@@ -1490,6 +1490,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   `1fbce50`，Build 52321938464（JDK 17/21，含新
   測試）／Smoke 52321944731 雙模式流程全串
   success。tag `0.g.w`。
+- 第一百九十七輪（完成）：singleton 介面小步
+  `PetTypeStorage`（PetTypeTable 實作、入口不變、
+  C_GiveItem 首切）。PetTypeStorageInterfaceTest 4
+  檢查 PASS。Commit `1369c4a`，Build 52322583145
+  （JDK 17/21，含新測試）／Smoke 52322589938
+  雙模式流程全串 success。tag `0.g.x`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
