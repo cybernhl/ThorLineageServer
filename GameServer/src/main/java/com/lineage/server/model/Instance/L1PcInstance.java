@@ -3872,7 +3872,8 @@ public int getrenwu5() {
 			sendPackets(new S_OwnCharStatus(this));
 
 			// 地圖等級限制判斷
-			MapLevelTable.get().get_level(getMapId(), this);
+			final MapLevelStorage mapLevel = MapLevelTable.get();
+			mapLevel.get_level(getMapId(), this);
 		}
 	}
 
