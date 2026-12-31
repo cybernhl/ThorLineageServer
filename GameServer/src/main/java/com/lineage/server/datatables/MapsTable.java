@@ -21,7 +21,7 @@ import com.lineage.server.datatables.storage.MapsStorage;
  * @author dexc
  *
  */
-public final class MapsTable {
+public final class MapsTable implements MapsStorage {
 
 	private static final Log _log = LogFactory.getLog(MapsTable.class);
 
