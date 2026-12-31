@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.WeaponSkillStorage;
 import com.lineage.server.datatables.storage.ItemTeleportStorage;
 import com.lineage.server.timecontroller.server.TTEDetectBot;
 import org.apache.commons.logging.Log;
@@ -246,7 +247,8 @@ public class GameServer {
 			
 			DoorSpawnTable.get().load();// 門資料
 
-			WeaponSkillTable.get().load();// 技能武器資料
+			final WeaponSkillStorage weaponSkillTable = WeaponSkillTable.get();
+			weaponSkillTable.load();// 技能武器資料
 
 			NpcActionTable.load();// NPC XML對話結果資料
 
