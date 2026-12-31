@@ -15,6 +15,7 @@ import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.templates.L1Quest;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.QuestStorage;
 
 /**
  * Quest(任務)設置資料
@@ -22,7 +23,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class QuestTable {
+public class QuestTable implements QuestStorage {
 
 	private static final Log _log = LogFactory.getLog(QuestTable.class);
 
@@ -46,6 +47,8 @@ public class QuestTable {
 		}
 		return _instance;
 	}
+
+	@Override
 
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -129,6 +132,7 @@ public class QuestTable {
 	 * @param id
 	 * @return
 	 */
+	@Override
 	public L1Quest getTemplate(final int id) {
 		return _questList.get(new Integer(id));
 	}
@@ -137,6 +141,7 @@ public class QuestTable {
 	 * 傳回任務清單
 	 * @return
 	 */
+	@Override
 	public HashMap<Integer, L1Quest> getList() {
 		return _questList;
 	}
@@ -145,6 +150,7 @@ public class QuestTable {
 	 * 傳回任務數量
 	 * @return
 	 */
+	@Override
 	public int size() {
 		return _questList.size();
 	}
@@ -153,6 +159,7 @@ public class QuestTable {
 	 * 傳回該等級可執行未完成任務數量
 	 * @return
 	 */
+	@Override
 	public int levelQuest(final L1PcInstance pc, final int level) {
 		int i = 0;
 		for (Integer key : _questList.keySet()) {

@@ -8,6 +8,7 @@ import com.lineage.server.datatables.QuestTable;
 import com.lineage.server.datatables.QuesttSpawnTable;
 import com.lineage.server.templates.L1Event;
 import com.lineage.server.timecontroller.quest.QuestTimer;
+import com.lineage.server.datatables.storage.QuestStorage;
 
 /**
  * 任務/副本系統
@@ -40,7 +41,8 @@ public class QuestSet extends EventExecutor {
 			QuestTable.get().load();
 			
 			// 任務設置召喚啟動
-			if (QuestTable.get().size() > 0) {
+			final QuestStorage questTable = QuestTable.get();
+			if (questTable.size() > 0) {
 				QuesttSpawnTable.get().load();
 			}
 			
