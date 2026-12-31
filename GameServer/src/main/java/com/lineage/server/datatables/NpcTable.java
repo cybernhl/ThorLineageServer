@@ -17,6 +17,7 @@ import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.templates.L1Npc;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.NpcStorage;
 
 /**
  * NPC設置資料
@@ -24,7 +25,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class NpcTable {
+public class NpcTable implements NpcStorage {
 
 	private static final Log _log = LogFactory.getLog(NpcTable.class);
 
@@ -46,6 +47,8 @@ public class NpcTable {
 		}
 		return _instance;
 	}
+
+	@Override
 
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -217,6 +220,7 @@ public class NpcTable {
 	 * @param id
 	 * @return
 	 */
+	@Override
 	public L1Npc getTemplate(final int id) {
 		return _npcs.get(id);
 	}
@@ -226,6 +230,7 @@ public class NpcTable {
 	 * @param id
 	 * @return
 	 */
+	@Override
 	public String getNpcName(final int id) {
 		final L1Npc npcTemp = this.getTemplate(id);
 		if (npcTemp == null) {
@@ -240,6 +245,8 @@ public class NpcTable {
 	 * @param id NPCID
 	 * @return 
 	 */
+	@Override
+	@Override
 	public L1NpcInstance newNpcInstance(final int id) {
 		try {
 			final L1Npc npcTemp = this.getTemplate(id);
@@ -313,6 +320,7 @@ public class NpcTable {
 	 * @param name 依照NPC名稱
 	 * @return
 	 */
+	@Override
 	public int findNpcIdByName(final String name) {
 		for (final L1Npc npc : _npcs.values()) {
 			if (npc.get_name().equals(name)) {
@@ -327,6 +335,7 @@ public class NpcTable {
 	 * @param name 依照NPC名稱
 	 * @return
 	 */
+	@Override
 	public int findNpcIdByNameWithoutSpace(final String name) {
 		for (final L1Npc npc : _npcs.values()) {
 			if (npc.get_name().replace(" ", "").equals(name)) {

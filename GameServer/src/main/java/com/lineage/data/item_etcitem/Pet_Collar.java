@@ -14,6 +14,7 @@ import com.lineage.server.templates.L1Npc;
 import com.lineage.server.templates.L1Pet;
 import java.util.Collection;
 import java.util.Map;
+import com.lineage.server.datatables.storage.NpcStorage;
 
 public class Pet_Collar extends ItemExecutor
 {
@@ -93,7 +94,8 @@ public class Pet_Collar extends ItemExecutor
 			return false;
 		}
 
-		final L1Npc npcTemp = NpcTable.get().getTemplate(npcId);
+		final NpcStorage npcTable = NpcTable.get();
+		final L1Npc npcTemp = npcTable.getTemplate(npcId);
 	    final L1PetInstance pet = new L1PetInstance(npcTemp, pc, l1pet);
 		pet.setPetcost(divisor);
 		return true;
