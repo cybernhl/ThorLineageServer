@@ -1317,6 +1317,12 @@ task runNpcScoreStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcScoreStorageInterfaceTest"
 }
+task runItemTeleportStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemTeleportStorageInterfaceTest (singleton 介面邊界測試：ItemTeleportTable 實作 ItemTeleportStorage、get 入口不變、SOR_UserSet 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemTeleportStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
