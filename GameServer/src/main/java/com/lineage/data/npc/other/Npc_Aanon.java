@@ -11,6 +11,7 @@ import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_CloseList;
 import com.lineage.server.serverpackets.S_NPCTalkReturn;
+import com.lineage.server.datatables.storage.SprStorage;
 
 /**
  * 亞南<BR>
@@ -157,7 +158,8 @@ public class Npc_Aanon extends NpcExecutor {
 		
 		private Work(final L1NpcInstance npc) {
 			this._npc = npc;
-			this._spr = SprTable.get().getMoveSpeed(npc.getTempCharGfx(), 0);
+			final SprStorage sprTable = SprTable.get();
+			this._spr = sprTable.getMoveSpeed(npc.getTempCharGfx(), 0);
 		}
 
 		/**
