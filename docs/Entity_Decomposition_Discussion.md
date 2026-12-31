@@ -1855,6 +1855,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `8c651cb`，Build 52953029005
   （JDK 17/21，含新測試）／Smoke 52953036807
   雙模式流程全串 success。tag `0.i.v`。
+- 第二百四十八輪（完成）：PetItemStorage 參照端切換完成
+  （L1PetInstance 兩處、L1ItemStatus getTemplate 與 GameServer load 改經 PetItemStorage 型別，實例參照端全數切換完成）。
+  PetItemStorageReferrerSwitchTest 4 檢查 PASS。
+  Commit `adf0257`，Build 52953573103
+  （JDK 17/21，含新測試）／Smoke 52953578795
+  雙模式流程全串 success。tag `0.i.w`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
