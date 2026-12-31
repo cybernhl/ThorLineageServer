@@ -1925,7 +1925,7 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   ResolventStorageReferrerSwitchTest 4 檢查 PASS。
   Commit `17ef081`，Build 52975075468
   （JDK 17/21，含新測試）／Smoke 52975081792
-  雙模式流程全串 success。tag `0.j.f`。（首跑 Build 52974615683／Smoke 52974621920 紅，空 commit 重觸發雙綠）
+  雙模式流程全串 success。tag `0.j.f`。（首跑 Build 52974615683 JDK 21 腿紅、JDK 17 腿與 Smoke 52974621920 綠，空 commit 重觸發雙綠）
 - 第二百五十八輪（完成）：MobGroupStorage 參照端切換完成
   （GameServer load 改經 MobGroupStorage 型別，實例參照端全數切換完成）。
   MobGroupStorageReferrerSwitchTest 4 檢查 PASS。
