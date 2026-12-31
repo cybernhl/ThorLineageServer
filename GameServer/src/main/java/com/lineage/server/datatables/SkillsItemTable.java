@@ -13,6 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.L1SkillItem;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.SkillsItemStorage;
 
 /**
  * 購買技能 材料 設置資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class SkillsItemTable {
+public class SkillsItemTable implements SkillsItemStorage {
 
 	private static final Log _log = LogFactory.getLog(SkillsItemTable.class);
 
@@ -34,6 +35,8 @@ public class SkillsItemTable {
 		}
 		return _instance;
 	}
+
+	@Override
 
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -117,6 +120,7 @@ public class SkillsItemTable {
 	 * @param i
 	 * @return
 	 */
+	@Override
 	public L1SkillItem getTemplate(final int i) {
 		return _skills.get(new Integer(i));
 	}

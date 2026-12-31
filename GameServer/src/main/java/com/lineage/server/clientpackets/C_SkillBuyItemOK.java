@@ -17,6 +17,7 @@ import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.serverpackets.S_SkillSound;
 import com.lineage.server.templates.L1SkillItem;
 import com.lineage.server.templates.L1Skills;
+import com.lineage.server.datatables.storage.SkillsItemStorage;
 
 /**
  * 要求完成學習魔法(道具)
@@ -90,7 +91,8 @@ public class C_SkillBuyItemOK extends ClientBasePacket {
 						final L1Skills l1skills = SkillsTable.get().getTemplate(skillId);
 
 						// 取回應耗用材料表
-						final L1SkillItem priceItem = SkillsItemTable.get().getTemplate(skillId);
+						final SkillsItemStorage skillsItemTable = SkillsItemTable.get();
+						final L1SkillItem priceItem = skillsItemTable.getTemplate(skillId);
 						
 						if (priceItem != null && priceItem.get_items() != null) {
 							final int length = priceItem.get_items().length;
