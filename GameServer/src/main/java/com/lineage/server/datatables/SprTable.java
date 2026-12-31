@@ -14,6 +14,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.SprStorage;
 
 /**
  * 圖形影格資料
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class SprTable {
+public class SprTable implements SprStorage {
 
 	private static final Log _log = LogFactory.getLog(SprTable.class);
 
@@ -53,6 +54,7 @@ public class SprTable {
 	/**
 	 * spr_action
 	 */
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -155,6 +157,7 @@ public class SprTable {
 	 * @param actid
 	 * @return 指定spr攻擊速度(ms)
 	 */
+	@Override
 	public int getAttackSpeed(final int sprid, final int actid) {
 		if (_dataMap.containsKey(sprid)) {
 			if (_dataMap.get(sprid)._attackSpeed.containsKey(actid)) {
@@ -176,6 +179,7 @@ public class SprTable {
 	 * @param actid
 	 * @return
 	 */
+	@Override
 	public int getMoveSpeed(final int sprid, final int actid) {
 		if (_dataMap.containsKey(sprid)) {
 			if (_dataMap.get(sprid)._moveSpeed.containsKey(actid)) {
@@ -196,6 +200,7 @@ public class SprTable {
 	 * @param sprid
 	 * @return
 	 */
+	@Override
 	public int getDirSpellSpeed(final int sprid) {
 		if (_dataMap.containsKey(sprid)) {
 			return _dataMap.get(sprid)._dirSpellSpeed;
@@ -208,6 +213,7 @@ public class SprTable {
 	 * @param sprid
 	 * @return
 	 */
+	@Override
 	public int getNodirSpellSpeed(final int sprid) {
 		if (_dataMap.containsKey(sprid)) {
 			return _dataMap.get(sprid)._nodirSpellSpeed;
@@ -220,6 +226,7 @@ public class SprTable {
 	 * @param sprid
 	 * @return
 	 */
+	@Override
 	public int getDirSpellSpeed30(final int sprid) {
 		if (_dataMap.containsKey(sprid)) {
 			return _dataMap.get(sprid)._dirSpellSpeed30;
@@ -232,6 +239,7 @@ public class SprTable {
 	 * @param sprid
 	 * @return
 	 */
+	@Override
 	public int getDmg(final int sprid) {
 		if (_dataMap.containsKey(sprid)) {
 			return _dataMap.get(sprid)._dmg;
@@ -239,13 +247,19 @@ public class SprTable {
 		return 0;
 	}
 
+	@Override
+
 	public long spr_move_speed(final int tempCharGfx) {
 		return 200;
 	}
 
+	@Override
+
 	public long spr_attack_speed(final int tempCharGfx) {
 		return 200;
 	}
+
+	@Override
 
 	public long spr_skill_speed(final int tempCharGfx) {
 		return 200;
