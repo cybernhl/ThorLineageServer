@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.TrapTableStorage;
 import com.lineage.server.datatables.storage.MobGroupStorage;
 import com.lineage.server.datatables.storage.ResolventStorage;
 import com.lineage.server.datatables.storage.ItemMsgStorage;
@@ -207,7 +208,8 @@ public class GameServer {
 			
 			WorldSummons.get();
 
-			TrapTable.get().load();// 陷阱資料
+			final TrapTableStorage trapTable = TrapTable.get();
+			trapTable.load();// 陷阱資料
 			
 			TrapsSpawn.get().load();// 陷阱召喚資料
 
