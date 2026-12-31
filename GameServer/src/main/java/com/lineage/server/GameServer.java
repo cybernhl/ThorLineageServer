@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.DungeonRStorage;
 import com.lineage.server.datatables.storage.CastleWarGiftStorage;
 import com.lineage.server.datatables.storage.BeginnerStorage;
 import com.lineage.server.datatables.storage.MapExpStorage;
@@ -239,7 +240,8 @@ public class GameServer {
 			final DungeonStorage dungeonTable = DungeonTable.get();
 			dungeonTable.load();// 地圖切換點設置
 
-			DungeonRTable.get().load();// 地圖切換點設置(多點)
+			final DungeonRStorage dungeonRTable = DungeonRTable.get();
+			dungeonRTable.load();// 地圖切換點設置(多點)
 
 			NPCTalkDataTable.get().load();// NPC對話資料
 
