@@ -1920,6 +1920,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `4cea3c0`，Build 52974221552
   （JDK 17/21，含新測試）／Smoke 52974226828
   雙模式流程全串 success。tag `0.j.e`。
+- 第二百五十七輪（完成）：ResolventStorage 參照端切換完成
+  （GameServer load 改經 ResolventStorage 型別，實例參照端全數切換完成）。
+  ResolventStorageReferrerSwitchTest 4 檢查 PASS。
+  Commit `17ef081`，Build 52975075468
+  （JDK 17/21，含新測試）／Smoke 52975081792
+  雙模式流程全串 success。tag `0.j.f`。（首跑 Build 52974615683／Smoke 52974621920 紅，空 commit 重觸發雙綠）
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
