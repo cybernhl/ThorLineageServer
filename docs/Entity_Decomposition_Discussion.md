@@ -1944,6 +1944,19 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `da7f691`，Build 52976561899
   （JDK 17/21，含新測試）／Smoke 52976567106
   雙模式流程全串 success。tag `0.j.i`。
+- 第二百六十一輪（完成）：PolyStorage 參照端切換完成
+  （C_UseSkill 與 L1PolyMorph 四處 getTemplate、GameServer load 改經 PolyStorage 型別，實例參照端全數切換完成）。
+  PolyStorageReferrerSwitchTest 5 檢查 PASS。
+  Commit `303c8ed`，Build 52977670932
+  （JDK 17/21，含新測試）／Smoke 52977678801
+  雙模式流程全串 success。tag `0.j.j`。
+- 本批第二十五批二百五十二～二百六十一輪總結：
+  十個既有介面參照端全數切換完成（含
+  GameServer load）；新增邊界測試 45
+  檢查，外部介面零改動。下一批候選：參照端
+  續切小群、PcPacketOutlet 逐群、NPC pack
+  解析、L1PcInstance facade 小步。本批停、
+  等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
