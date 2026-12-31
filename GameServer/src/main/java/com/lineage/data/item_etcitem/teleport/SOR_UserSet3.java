@@ -5,6 +5,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.ItemTeleportTable;
+import com.lineage.server.datatables.storage.ItemTeleportStorage;
 import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -50,7 +51,8 @@ public class SOR_UserSet3 extends ItemExecutor {
      */
     @Override
     public void execute(final int[] data, final L1PcInstance pc, final L1ItemInstance item) {
-        final int[] loc = ItemTeleportTable.get().getLoc(item.getItemId());
+        final ItemTeleportStorage itemTeleports = ItemTeleportTable.get();
+        final int[] loc = itemTeleports.getLoc(item.getItemId());
 
         if (loc != null) {
             final int locX = loc[0];
