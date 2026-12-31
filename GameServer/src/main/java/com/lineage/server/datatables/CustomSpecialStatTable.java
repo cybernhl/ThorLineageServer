@@ -12,8 +12,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+import com.lineage.server.datatables.storage.CustomSpecialStatStorage;
 
-public class CustomSpecialStatTable {
+public class CustomSpecialStatTable implements CustomSpecialStatStorage {
     private static final Log _log = LogFactory.getLog(CustomSpecialStatTable.class);
     private static CustomSpecialStatTable _instance;
     public static CustomSpecialStatTable get() {
@@ -23,6 +24,7 @@ public class CustomSpecialStatTable {
         return _instance;
     }
     private Map<Integer, CustomAttachStat> specialData = new HashMap<>();
+    @Override
     public void load() {
         this.specialData.clear();
         final PerformanceTimer timer = new PerformanceTimer();
@@ -46,6 +48,8 @@ public class CustomSpecialStatTable {
         }
         _log.info("載入特殊能力資料 (" + timer.get() + "ms)");
     }
+
+    @Override
 
     public final Map<Integer, CustomAttachStat> getSpecialDatas() {
         return this.specialData;
