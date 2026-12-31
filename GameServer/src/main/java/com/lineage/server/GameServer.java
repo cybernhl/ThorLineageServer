@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.NpcScoreStorage;
 import com.lineage.server.datatables.storage.TrapTableStorage;
 import com.lineage.server.datatables.storage.MobGroupStorage;
 import com.lineage.server.datatables.storage.ResolventStorage;
@@ -183,7 +184,8 @@ public class GameServer {
 
 			NpcTable.get().load();// NPC資料
 			
-			NpcScoreTable.get().load();// NPC積分資料
+			final NpcScoreStorage npcScoreTable = NpcScoreTable.get();
+			npcScoreTable.load();// NPC積分資料
 
 			CharacterTable.loadAllCharName();// 載入已用名稱
 
