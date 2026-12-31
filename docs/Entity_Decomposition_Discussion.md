@@ -1867,6 +1867,15 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `7020475`，Build 52954027840
   （JDK 17/21，含新測試）／Smoke 52954034048
   雙模式流程全串 success。tag `0.i.x`。
+- 第二百五十輪（完成）：ArmorSetStorage 參照端切換完成
+  （L1Reload、L1ReloadArmor 與 GameServer load
+  改經 ArmorSetStorage 型別，實例參照端全數
+  切換完成）。
+  ArmorSetStorageReferrerSwitchTest 4 檢查 PASS。
+  Commit `b639856`，Build 52955010944
+  （JDK 17/21，含新測試）／Smoke 52955015903
+  雙模式流程全串 success。tag `0.i.y`。
+  （首跑 Build JDK 21 腿紅、空 commit 重觸發雙綠）
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
