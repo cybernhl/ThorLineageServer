@@ -1688,6 +1688,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   4 檢查 PASS。Commit `2b98691`，Build 52936140998
   （JDK 17/21，含新測試）／Smoke 52936150985
   雙模式流程全串 success。tag `0.h.z`。
+- 第二百二十六輪（完成）：singleton 介面小步
+  `QuestMapStorage`（QuestMapTable 實作、入口不變、
+  Ring 首切（GameServer load 未切））。QuestMapStorageInterfaceTest
+  7 檢查 PASS。Commit `32d615a`，Build 52936712969
+  （JDK 17/21，含新測試）／Smoke 52936718408
+  雙模式流程全串 success。tag `0.i.a`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
