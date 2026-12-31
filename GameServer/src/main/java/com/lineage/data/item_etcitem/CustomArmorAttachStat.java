@@ -11,6 +11,7 @@ import org.apache.commons.logging.LogFactory;
 
 import java.util.Map;
 import java.util.Random;
+import com.lineage.server.datatables.storage.CustomAttachStatStorage;
 
 public class CustomArmorAttachStat extends ItemExecutor {
     private static final Log _log = LogFactory.getLog(CustomArmorAttachStat.class);
@@ -55,7 +56,8 @@ public class CustomArmorAttachStat extends ItemExecutor {
             }
 
             // 取回物件屬性
-            final Map<Integer, CustomAttachStatTable.CustomAttachStat> statData = CustomAttachStatTable.get().getArmorDatas();
+            final CustomAttachStatStorage customAttachStatTable = CustomAttachStatTable.get();
+            final Map<Integer, CustomAttachStatTable.CustomAttachStat> statData = customAttachStatTable.getArmorDatas();
             if (statData.isEmpty()) {
                 // 79：\f1沒有任何事情發生。
                 pc.sendPackets(new S_ServerMessage(79));
