@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.MobGroupStorage;
 import com.lineage.server.datatables.storage.ResolventStorage;
 import com.lineage.server.datatables.storage.ItemMsgStorage;
 import com.lineage.server.datatables.storage.GetBackRestartStorage;
@@ -230,7 +231,8 @@ public class GameServer {
 			
 			SkillsItemTable.get().load();// 購買技能 金幣/材料 設置資料
 
-			MobGroupTable.get().load();// MOB隊伍資料
+			final MobGroupStorage mobGroupTable = MobGroupTable.get();
+			mobGroupTable.load();// MOB隊伍資料
 
 			SpawnTable.get().load();// 召喚清單
 
