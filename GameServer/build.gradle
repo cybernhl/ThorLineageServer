@@ -1563,6 +1563,12 @@ task runTrapTableStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.TrapTableStorageReferrerSwitchTest"
 }
+task runNpcScoreStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcScoreStorageReferrerSwitchTest (NpcScoreStorage 參照端切換完成邊界測試：GameServer load 改經 NpcScoreStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcScoreStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
