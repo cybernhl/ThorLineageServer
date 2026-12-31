@@ -66,6 +66,7 @@ import com.lineage.server.ActionCodes;
 import com.lineage.server.clientpackets.AcceleratorChecker;
 import com.lineage.server.datatables.ExpTable;
 import com.lineage.server.datatables.MapLevelTable;
+import com.lineage.server.datatables.storage.MapLevelStorage;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.lock.CharBuffReading;
 import com.lineage.server.datatables.lock.CharOtherReading;
@@ -3754,7 +3755,8 @@ public int getrenwu5() {
 				}
 			}
 			// 地圖等級限制判斷
-			MapLevelTable.get().get_level(getMapId(), this);
+			final MapLevelStorage mapLevel = MapLevelTable.get();
+			mapLevel.get_level(getMapId(), this);
 			showWindows();
 		}
 		if ((getLevel() == 50 || getLevel() == 55 || getLevel() == 60 || getLevel() == 65 || getLevel() == 70 || getLevel() == 75 || getLevel() == 80) && !isGm()) {

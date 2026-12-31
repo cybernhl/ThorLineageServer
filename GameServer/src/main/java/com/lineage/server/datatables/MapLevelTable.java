@@ -14,6 +14,7 @@ import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.MapLevelStorage;
 
 /**
  * 指定地圖可待等級
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class MapLevelTable {
+public class MapLevelTable implements MapLevelStorage {
 
 	private static final Log _log = LogFactory.getLog(MapLevelTable.class);
 
@@ -36,6 +37,7 @@ public class MapLevelTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection co = null;
@@ -80,6 +82,7 @@ public class MapLevelTable {
 	 * @param mapid
 	 * @param pc
 	 */
+	@Override
 	public void get_level(final int mapid, final L1PcInstance pc) {
 		final int[] levelX = _level.get(new Integer(mapid));
 		if (levelX == null) {
