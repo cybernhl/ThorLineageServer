@@ -12,6 +12,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.config.Config;
 import com.lineage.server.command.executor.L1CommandExecutor;
 import com.lineage.server.datatables.CommandsTable;
+import com.lineage.server.datatables.storage.CommandsStorage;
 import com.lineage.server.datatables.lock.ServerGmCommandReading;
 import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -92,7 +93,8 @@ public class GMCommands {
 				return;
 			}
 			
-			final L1Command command = CommandsTable.get().get(cmd.toLowerCase());
+			final CommandsStorage commandsTable = CommandsTable.get();
+			final L1Command command = commandsTable.get(cmd.toLowerCase());
 
 			if (command == null) {
 				_log.error("指令異常: 沒有這個命令(" + cmd.toLowerCase() + ")");
@@ -177,7 +179,8 @@ public class GMCommands {
 	 */
 	private boolean executeDatabaseCommand(final L1PcInstance pc, final String cmd, final String arg) {
 		try {
-			final L1Command command = CommandsTable.get().get(cmd.toLowerCase());
+			final CommandsStorage commandsTable = CommandsTable.get();
+			final L1Command command = commandsTable.get(cmd.toLowerCase());
 			if (command == null) {
 				return false;
 			}
