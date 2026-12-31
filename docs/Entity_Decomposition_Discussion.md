@@ -1902,6 +1902,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `70ed321`，Build 52972719575
   （JDK 17/21，含新測試）／Smoke 52972724506
   雙模式流程全串 success。tag `0.j.b`。
+- 第二百五十四輪（完成）：DungeonRStorage 參照端切換完成
+  （GameServer load 改經 DungeonRStorage 型別，實例參照端全數切換完成）。
+  DungeonRStorageReferrerSwitchTest 4 檢查 PASS。
+  Commit `b631ede`，Build 52973254518
+  （JDK 17/21，含新測試）／Smoke 52973258922
+  雙模式流程全串 success。tag `0.j.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
