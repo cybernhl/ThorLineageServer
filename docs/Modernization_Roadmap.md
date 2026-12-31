@@ -238,3 +238,14 @@ C_NPCAction 201（介面輪 import 行微增）。
 preserve branch 保留該狀態，供使用者做額外評估，
 評估後才進 Kotlin 階段；在此之前不提前打 checkpoint
 tag、不提前開 preserve branch。
+
+第二百二十一輪後更新（2026-12-31）：第二十一批二百一十二至
+二百二十一輪完成。singleton 新介面十個（DungeonRStorage、
+GetBackRestartStorage、ItemMsgStorage、ResolventStorage、
+MobGroupStorage、TrapTableStorage、NpcScoreStorage、
+ItemTeleportStorage、WeaponSkillStorage、CommandsStorage，
+各含首個參照端切換，GameServer load 參照留待後續）；
+新增邊界測試 44 檢查。完成定義不變：全部 singleton 與
+呼叫點介面化＋Java 拆乾淨、相依方向清楚不糾纏，剩餘
+估計仍 80–100 輪量級（扣本批 10 輪），逐批授權、批末
+停下等使用者，之後才進 Kotlin。

@@ -1646,6 +1646,24 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   4 檢查 PASS。Commit `572f94e`，Build 52930235293
   （JDK 17/21，含新測試）／Smoke 52930244465
   雙模式流程全串 success。tag `0.h.u`。
+- 第二百二十一輪（完成）：singleton 介面小步
+  `CommandsStorage`（CommandsTable 實作、入口不變、
+  L1CommandHelp 首切（GameServer load 未切））。CommandsStorageInterfaceTest
+  5 檢查 PASS。Commit `f6494ea`，Build 52931141735
+  （JDK 17/21，含新測試）／Smoke 52931146001
+  雙模式流程全串 success。tag `0.h.v`。
+- 本批第二十一批二百一十二～二百二十一輪總結：
+  singleton 新介面十個（DungeonR/GetBackRestart/
+  ItemMsg/Resolvent/MobGroup/TrapTable/NpcScore/
+  ItemTeleport/WeaponSkill/Commands，各含首個參照端
+  切換，GameServer load 未切）；新增邊界測試 44 檢查；
+  215、217 首跑紅（同名碰撞）修正後雙綠，其餘首跑
+  雙綠。217–221 於 2026-12-31 額度重置後續行完成。
+  下一步候選：singleton 介面逐個（Poly/MapLevel/
+  MapExp/ArmorSet/QuestMap/Exp/NpcChat/Getback 等）、
+  已定義介面參照端續切、GameServer load 參照端、
+  PcPacketOutlet 逐群、NPC pack 解析、L1PcInstance
+  facade 小步。本批停、等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
