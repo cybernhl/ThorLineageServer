@@ -1521,6 +1521,12 @@ task runBeginnerStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.BeginnerStorageReferrerSwitchTest"
 }
+task runCastleWarGiftStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CastleWarGiftStorageReferrerSwitchTest (CastleWarGiftStorage 參照端切換完成邊界測試：GameServer load 改經 CastleWarGiftStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CastleWarGiftStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
