@@ -1735,6 +1735,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   介面參照端續切、GameServer load 參照端、
   PcPacketOutlet 逐群、NPC pack 解析、L1PcInstance
   facade 小步。本批停、等再授權。
+- 第二百三十二輪（完成）：singleton 介面小步
+  `CharObjidStorage`（CharObjidTable 實作、入口不變、
+  C_AddBuddy 首切（GameServer load 未切；BadIpDatabase
+  全 static 跳過））。CharObjidStorageInterfaceTest
+  11 檢查 PASS。Commit `7b122c9`，Build 52941460700
+  （JDK 17/21，含新測試）／Smoke 52941484077
+  雙模式流程全串 success。tag `0.i.g`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

@@ -18,6 +18,7 @@ import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.templates.L1Doll;
 import com.lineage.server.templates.L1ItemPowerUpdate;
+import com.lineage.server.datatables.storage.DollPowerStorage;
 
 /**
  * 60219	魔法娃娃成長藥劑
@@ -69,8 +70,9 @@ public class DollSolution extends ItemExecutor {
 				return;
 			}
 			
+			final DollPowerStorage dollPowerTable = DollPowerTable.get();
 			final L1Doll doll = 
-					DollPowerTable.get().get_type(tgItem.getItemId());
+					dollPowerTable.get_type(tgItem.getItemId());
 			if (doll == null) {
 				// 2,477：只有魔法娃娃可以選擇。  
 				pc.sendPackets(new S_ServerMessage(2477));
