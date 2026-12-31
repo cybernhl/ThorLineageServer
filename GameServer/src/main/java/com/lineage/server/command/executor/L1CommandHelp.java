@@ -6,6 +6,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.CommandsTable;
+import com.lineage.server.datatables.storage.CommandsStorage;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.templates.L1Command;
@@ -32,7 +33,8 @@ public class L1CommandHelp implements L1CommandExecutor {
 	@Override
 	public void execute(final L1PcInstance pc, final String cmdName, final String arg) {
 		final ArrayList<L1Command> list = new ArrayList<L1Command>();
-		for (final L1Command command : CommandsTable.get().getList()) {
+		final CommandsStorage commands = CommandsTable.get();
+		for (final L1Command command : commands.getList()) {
 			if (pc == null) {
 				if (command.isSystem()) {
 					list.add(command);

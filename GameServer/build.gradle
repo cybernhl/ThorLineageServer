@@ -1329,6 +1329,12 @@ task runWeaponSkillStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.WeaponSkillStorageInterfaceTest"
 }
+task runCommandsStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CommandsStorageInterfaceTest (singleton 介面邊界測試：CommandsTable 實作 CommandsStorage、get 入口不變、L1CommandHelp 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CommandsStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
