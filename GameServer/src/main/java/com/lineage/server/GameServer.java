@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.GetBackRestartStorage;
 import com.lineage.server.datatables.storage.DungeonRStorage;
 import com.lineage.server.datatables.storage.CastleWarGiftStorage;
 import com.lineage.server.datatables.storage.BeginnerStorage;
@@ -258,7 +259,8 @@ public class GameServer {
 
 			L1CastleLocation.setCastleTaxRate(); // 城堡稅收數據
 
-			GetBackRestartTable.get().load();// 回城座標資料
+			final GetBackRestartStorage getBackRestartTable = GetBackRestartTable.get();
+			getBackRestartTable.load();// 回城座標資料
 			
 			DoorSpawnTable.get().load();// 門資料
 
