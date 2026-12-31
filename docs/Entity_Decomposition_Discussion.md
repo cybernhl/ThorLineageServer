@@ -1876,6 +1876,20 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   （JDK 17/21，含新測試）／Smoke 52955015903
   雙模式流程全串 success。tag `0.i.y`。
   （首跑 Build JDK 21 腿紅、空 commit 重觸發雙綠）
+- 第二百五十一輪（完成）：MapExpStorage 參照端切換完成
+  （GameServer load 改經 MapExpStorage 型別，實例參照端全數切換完成（Teleportation 註解內舊呼叫保留未動））。
+  MapExpStorageReferrerSwitchTest 5 檢查 PASS。
+  Commit `bdd247e`，Build 52958519116
+  （JDK 17/21，含新測試）／Smoke 52958524319
+  雙模式流程全串 success。tag `0.i.z`。
+- 本批第二十四批二百四十二～二百五十一輪總結：
+  十個既有介面參照端全數切換完成（含
+  GameServer load 與 L1Reload 系列）；新增
+  邊界測試 45 檢查，外部介面零改動。
+  下一步候選：參照端續切小群、GameServer
+  load 續切、PcPacketOutlet 逐群、NPC pack
+  解析、L1PcInstance facade 小步。本批停、
+  等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
