@@ -1497,6 +1497,12 @@ task runPetItemStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PetItemStorageReferrerSwitchTest"
 }
+task runMapLevelStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MapLevelStorageReferrerSwitchTest (MapLevelStorage 參照端切換完成邊界測試：L1PcInstance finally 段 get_level 與 GameServer load 改經 MapLevelStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MapLevelStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
