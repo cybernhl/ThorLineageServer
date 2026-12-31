@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.ResolventStorage;
 import com.lineage.server.datatables.storage.ItemMsgStorage;
 import com.lineage.server.datatables.storage.GetBackRestartStorage;
 import com.lineage.server.datatables.storage.DungeonRStorage;
@@ -279,7 +280,8 @@ public class GameServer {
 			
 			ItemBoxTable.get().load();// 箱子開出物設置
 
-			ResolventTable.get().load();// 溶解物品設置
+			final ResolventStorage resolventTable = ResolventTable.get();
+			resolventTable.load();// 溶解物品設置
 
 			NpcTeleportTable.get().load();// NPC傳送點設置
 
