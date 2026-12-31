@@ -1569,6 +1569,12 @@ task runNpcScoreStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcScoreStorageReferrerSwitchTest"
 }
+task runPolyStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PolyStorageReferrerSwitchTest (PolyStorage 參照端切換完成邊界測試：C_UseSkill 與 L1PolyMorph 四處 getTemplate、GameServer load 改經 PolyStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PolyStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

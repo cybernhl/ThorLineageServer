@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.PolyStorage;
 import com.lineage.server.datatables.storage.NpcScoreStorage;
 import com.lineage.server.datatables.storage.TrapTableStorage;
 import com.lineage.server.datatables.storage.MobGroupStorage;
@@ -240,7 +241,8 @@ public class GameServer {
 
 			SpawnTable.get().load();// 召喚清單
 
-			PolyTable.get().load();// 人物變身資料
+			final PolyStorage polyTable = PolyTable.get();
+			polyTable.load();// 人物變身資料
 
 			ShopTable.get().load();// 商店販賣資料
 			
