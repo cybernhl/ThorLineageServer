@@ -1365,6 +1365,12 @@ task runQuestMapStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.QuestMapStorageInterfaceTest"
 }
+task runNpcChatStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcChatStorageInterfaceTest (singleton 介面邊界測試：NpcChatTable 實作 NpcChatStorage、get 入口不變、NpcChatTimer 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcChatStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
