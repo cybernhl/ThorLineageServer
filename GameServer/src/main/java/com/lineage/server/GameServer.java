@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.CommandsStorage;
 import com.lineage.server.datatables.storage.WeaponSkillStorage;
 import com.lineage.server.datatables.storage.ItemTeleportStorage;
 import com.lineage.server.timecontroller.server.TTEDetectBot;
@@ -275,7 +276,8 @@ public class GameServer {
 			ItemPowerUpdateTable2.get().load();// 特殊物品升級資料
 			ItemPowerUpdateTable3.get().load();// 特殊物品升級資料
 
-			CommandsTable.get().load();// GM命令
+			final CommandsStorage commandsTable = CommandsTable.get();
+			commandsTable.load();// GM命令
 
 			BeginnerTable.get().load();// 新手物品資料
 			
