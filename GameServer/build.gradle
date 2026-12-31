@@ -1323,6 +1323,12 @@ task runItemTeleportStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemTeleportStorageInterfaceTest"
 }
+task runWeaponSkillStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs WeaponSkillStorageInterfaceTest (singleton 介面邊界測試：WeaponSkillTable 實作 WeaponSkillStorage、get 入口不變、L1WeaponSkill 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.WeaponSkillStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

@@ -13,6 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.model.L1WeaponSkill;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.WeaponSkillStorage;
 
 /**
  * 技能武器資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class WeaponSkillTable {
+public class WeaponSkillTable implements WeaponSkillStorage {
 
 	private static final Log _log = LogFactory.getLog(WeaponSkillTable.class);
 
@@ -35,6 +36,7 @@ public class WeaponSkillTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -77,6 +79,7 @@ public class WeaponSkillTable {
 		}
 	}
 
+	@Override
 	public L1WeaponSkill getTemplate(final int weaponId) {
 		return _weaponIdIndex.get(weaponId);
 	}
