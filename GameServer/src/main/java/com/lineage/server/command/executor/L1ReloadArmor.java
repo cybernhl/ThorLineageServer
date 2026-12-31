@@ -2,6 +2,7 @@ package com.lineage.server.command.executor;
 
 import com.lineage.server.datatables.ItemTable;
 import com.lineage.server.datatables.ArmorSetTable;
+import com.lineage.server.datatables.storage.ArmorSetStorage;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -30,7 +31,8 @@ public class L1ReloadArmor implements L1CommandExecutor {
 	public void execute(L1PcInstance paramL1PcInstance, String paramString1,
 			String paramString2) {
 		ItemTable.get().load();
-		ArmorSetTable.get().load();
+		final ArmorSetStorage armorSetTable = ArmorSetTable.get();
+		armorSetTable.load();
 		paramL1PcInstance.sendPackets(new S_SystemMessage(
 				"[armor]+[armor_set]資料庫已重讀完成!"));
 
