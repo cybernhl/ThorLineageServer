@@ -1786,6 +1786,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `d219da4`，Build 52944835550
   （JDK 17/21，含新測試）／Smoke 52944840907
   雙模式流程全串 success。tag `0.i.m`。
+- 第二百三十九輪（完成）：singleton 介面小步
+  `ItemStorage`（ItemTable 實作、入口不變、
+  OnlineGiftSet 首切（GameServer load 未切））。
+  ItemStorageInterfaceTest 9 檢查 PASS。
+  Commit `b75f9c4`，Build 52945173407
+  （JDK 17/21，含新測試）／Smoke 52945179183
+  雙模式流程全串 success。tag `0.i.n`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

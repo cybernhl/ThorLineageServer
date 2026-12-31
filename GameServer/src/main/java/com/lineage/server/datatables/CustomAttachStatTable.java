@@ -12,8 +12,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+import com.lineage.server.datatables.storage.CustomAttachStatStorage;
 
-public class CustomAttachStatTable {
+public class CustomAttachStatTable implements CustomAttachStatStorage {
     private static final Log _log = LogFactory.getLog(CustomAttachStatTable.class);
     private static CustomAttachStatTable _instance;
 
@@ -25,6 +26,8 @@ public class CustomAttachStatTable {
     }
     private final Map<Integer, CustomAttachStat> weaponDatas = new HashMap<>();
     private final Map<Integer, CustomAttachStat> armorDatas = new HashMap<>();
+
+    @Override
 
     public void load() {
         this.weaponDatas.clear();
@@ -57,9 +60,13 @@ public class CustomAttachStatTable {
         _log.info("載入附魔武器資料數量: " + weaponDatas.size() + " 附魔裝備資料數量: " + armorDatas.size() + " (" + timer.get() + "ms)");
     }
 
+    @Override
+
     public final Map<Integer, CustomAttachStat> getWeaponDatas() {
         return this.weaponDatas;
     }
+
+    @Override
 
     public final Map<Integer, CustomAttachStat> getArmorDatas() {
         return this.armorDatas;
