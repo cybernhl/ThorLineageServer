@@ -12,6 +12,7 @@ import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.serverpackets.S_SystemMessage;
 import com.lineage.server.templates.L1BuddyTmp;
+import com.lineage.server.datatables.storage.CharObjidStorage;
 
 /**
  * 要求新增好友
@@ -50,7 +51,8 @@ public class C_AddBuddy extends ClientBasePacket {
 				}
 			}
 
-			int objid = CharObjidTable.get().charObjid(charName);
+			final CharObjidStorage charObjidTable = CharObjidTable.get();
+			int objid = charObjidTable.charObjid(charName);
 			if (objid != 0) {
 				String name = CharObjidTable.get().isChar(objid);
 				BuddyReading.get().addBuddy(pc.getId(), objid, name);

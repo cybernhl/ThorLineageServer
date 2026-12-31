@@ -11,6 +11,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.DatabaseFactoryLogin;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.CharObjidStorage;
 
 /**
  * 人物已用OBJID預先加載
@@ -19,7 +20,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  * 
  */
-public class CharObjidTable {
+public class CharObjidTable implements CharObjidStorage {
 
 	private static final Log _log = LogFactory.getLog(CharObjidTable.class);
 
@@ -38,6 +39,7 @@ public class CharObjidTable {
 	/**
 	 * 初始化載入
 	 */
+	@Override
 	public void load() {
 		loadPc();
 		loadClan();
@@ -104,6 +106,7 @@ public class CharObjidTable {
 	 * @param objid
 	 * @param char_name
 	 */
+	@Override
 	public void reChar(int objid, String char_name) {
 		_objList.put(objid, char_name);
 	}
@@ -113,6 +116,7 @@ public class CharObjidTable {
 	 * @param objid
 	 * @param char_name
 	 */
+	@Override
 	public void addChar(int objid, String char_name) {
 		int tmp = charObjid(char_name);
 		if (tmp == 0) {
@@ -125,6 +129,7 @@ public class CharObjidTable {
 	 * @param objid
 	 * @return
 	 */
+	@Override
 	public String isChar(int objid) {
 		String username = _objList.get(objid);
 		if (username != null) {
@@ -138,6 +143,7 @@ public class CharObjidTable {
 	 * @param char_name
 	 * @return
 	 */
+	@Override
 	public int charObjid(String char_name) {
 		for (Integer integer : _objList.keySet()) {
 			String tgname = _objList.get(integer);
@@ -153,6 +159,7 @@ public class CharObjidTable {
 	 * @param objid
 	 * @return
 	 */
+	@Override
 	public void charRemove(String char_name) {
 		int objid = charObjid(char_name);
 		String username = _objList.get(objid);
@@ -168,6 +175,7 @@ public class CharObjidTable {
 	 * @param clan_id
 	 * @param clan_name
 	 */
+	@Override
 	public void addClan(int clan_id, String clan_name) {
 		int tmp = clanObjid(clan_name);
 		if (tmp == 0) {
@@ -180,6 +188,7 @@ public class CharObjidTable {
 	 * @param objid
 	 * @return
 	 */
+	@Override
 	public boolean isClan(int clan_id) {
 		String username = _objClanList.get(clan_id);
 		if (username != null) {
@@ -193,6 +202,7 @@ public class CharObjidTable {
 	 * @param char_name
 	 * @return
 	 */
+	@Override
 	public int clanObjid(String clan_name) {
 		for (Integer integer : _objClanList.keySet()) {
 			String tgname = _objClanList.get(integer);
