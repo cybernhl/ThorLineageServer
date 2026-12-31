@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.DollPowerStorage;
 import com.lineage.server.datatables.storage.EventStorage;
 import com.lineage.server.datatables.storage.DungeonStorage;
 import com.lineage.server.datatables.storage.CommandsStorage;
@@ -372,7 +373,8 @@ public class GameServer {
 			DwarfForElfReading.get().load();
 			
 			// 娃娃能力資料
-			DollPowerTable.get().load();
+			final DollPowerStorage dollPowerTable = DollPowerTable.get();
+			dollPowerTable.load();
 
 			// 寵物資料
 			PetReading.get().load();
