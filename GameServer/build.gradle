@@ -1395,6 +1395,12 @@ task runPetItemStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.PetItemStorageInterfaceTest"
 }
+task runCharObjidStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CharObjidStorageInterfaceTest (singleton 介面邊界測試：CharObjidTable 實作 CharObjidStorage、get 入口不變、C_AddBuddy 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CharObjidStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

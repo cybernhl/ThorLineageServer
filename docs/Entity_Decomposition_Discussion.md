@@ -1718,6 +1718,23 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   6 檢查 PASS。Commit `27f6c85`，Build 52938659226
   （JDK 17/21，含新測試）／Smoke 52938671185
   雙模式流程全串 success。tag `0.i.e`。
+- 第二百三十一輪（完成）：singleton 介面小步
+  `PetItemStorage`（PetItemTable 實作、入口不變、
+  C_UsePetItem 首切（GameServer load 未切））。PetItemStorageInterfaceTest
+  4 檢查 PASS。Commit `c12cd6f`，Build 52939331322
+  （JDK 17/21，含新測試）／Smoke 52939338143
+  雙模式流程全串 success。tag `0.i.f`。
+- 本批第二十二批二百二十二～二百三十一輪總結：
+  singleton 新介面十個（Poly/MapLevel/MapExp/
+  ArmorSet/QuestMap/NpcChat/DoorSpawn/Dungeon/
+  Event/PetItem，各含首個參照端切換，GameServer
+  load 未切；Exp/Getback 多 static 跳過）；新增
+  邊界測試 52 檢查；十輪首跑雙綠。下一步候選：
+  singleton 介面逐個（BadIp/CharObjid/DollPower/
+  Maps/Npc/Quest/SkillsItem/Spr/Item 等）、已定義
+  介面參照端續切、GameServer load 參照端、
+  PcPacketOutlet 逐群、NPC pack 解析、L1PcInstance
+  facade 小步。本批停、等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
