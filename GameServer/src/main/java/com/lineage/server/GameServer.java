@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.ItemTeleportStorage;
 import com.lineage.server.timecontroller.server.TTEDetectBot;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -265,7 +266,8 @@ public class GameServer {
 
 			ArmorSetTable.get().load();// 套裝設置
 
-			ItemTeleportTable.get().load();// 傳送卷軸傳送點定義
+			final ItemTeleportStorage itemTeleportTable = ItemTeleportTable.get();
+			itemTeleportTable.load();// 傳送卷軸傳送點定義
 			
 			ItemPowerUpdateTable.get().load();// 特殊物品升級資料
 			ItemPowerUpdateTable2.get().load();// 特殊物品升級資料
