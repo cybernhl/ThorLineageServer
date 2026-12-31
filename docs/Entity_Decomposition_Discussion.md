@@ -1908,6 +1908,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `b631ede`，Build 52973254518
   （JDK 17/21，含新測試）／Smoke 52973258922
   雙模式流程全串 success。tag `0.j.c`。
+- 第二百五十五輪（完成）：GetBackRestartStorage 參照端切換完成
+  （GameServer load 改經 GetBackRestartStorage 型別，實例參照端全數切換完成）。
+  GetBackRestartStorageReferrerSwitchTest 6 檢查 PASS。
+  Commit `52b53ab`，Build 52973741643
+  （JDK 17/21，含新測試）／Smoke 52973746421
+  雙模式流程全串 success。tag `0.j.d`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
