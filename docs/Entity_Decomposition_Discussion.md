@@ -1938,6 +1938,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `8fd117d`，Build 52975873697
   （JDK 17/21，含新測試）／Smoke 52975878233
   雙模式流程全串 success。tag `0.j.h`。
+- 第二百六十輪（完成）：NpcScoreStorage 參照端切換完成
+  （GameServer load 改經 NpcScoreStorage 型別，實例參照端全數切換完成）。
+  NpcScoreStorageReferrerSwitchTest 5 檢查 PASS。
+  Commit `da7f691`，Build 52976561899
+  （JDK 17/21，含新測試）／Smoke 52976567106
+  雙模式流程全串 success。tag `0.j.i`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
