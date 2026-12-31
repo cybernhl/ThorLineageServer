@@ -5,6 +5,7 @@ import java.util.Random;
 import com.lineage.data.cmd.CreateNewItem;
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.ResolventTable;
+import com.lineage.server.datatables.storage.ResolventStorage;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_ServerMessage;
@@ -58,7 +59,8 @@ public class Dissolution extends ItemExecutor {
 				return;
 			}
 		}
-		long crystalCount = ResolventTable.get().getCrystalCount(
+		final ResolventStorage resolvents = ResolventTable.get();
+		long crystalCount = resolvents.getCrystalCount(
 				item.getItem().getItemId());
 		if (crystalCount == 0) {
 			pc.sendPackets(new S_ServerMessage(1161)); // 無法溶解。

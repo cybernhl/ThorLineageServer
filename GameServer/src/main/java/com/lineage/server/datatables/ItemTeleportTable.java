@@ -12,6 +12,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.ItemTeleportStorage;
 
 /**
  * 傳送卷軸傳送點定義
@@ -19,7 +20,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class ItemTeleportTable {
+public class ItemTeleportTable implements ItemTeleportStorage {
 
 	private static final Log _log = LogFactory.getLog(ItemTeleportTable.class);
 
@@ -36,6 +37,7 @@ public class ItemTeleportTable {
 	/**
 	 * 初始化載入
 	 */
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -70,6 +72,7 @@ public class ItemTeleportTable {
 	/**
 	 * 傳回指定傳送卷軸傳送點
 	 */
+	@Override
 	public int[] getLoc(final int item_id) {
 		return _teleportList.get(item_id);
 	}

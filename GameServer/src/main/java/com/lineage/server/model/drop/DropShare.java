@@ -11,6 +11,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.config.ConfigAlt;
 import com.lineage.config.ConfigBoxMsg;
 import com.lineage.server.datatables.ItemMsgTable;
+import com.lineage.server.datatables.storage.ItemMsgStorage;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.L1Inventory;
 import com.lineage.server.model.Instance.L1ItemInstance;
@@ -189,7 +190,8 @@ public class DropShare implements DropShareExecutor {
 										}
 										
 										if (ConfigBoxMsg.ISMSG) {
-											if (ItemMsgTable.get().contains(item.getItemId())) {
+											final ItemMsgStorage itemMsg = ItemMsgTable.get();
+										if (itemMsg.contains(item.getItemId())) {
 												ConfigBoxMsg.msg(player.getName(), _npc.getNameId(), item.getLogName());
 											}
 										}

@@ -9,6 +9,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 import com.lineage.server.datatables.*;
 import com.lineage.server.datatables.storage.UBStorage;
+import com.lineage.server.datatables.storage.NpcScoreStorage;
 import com.lineage.server.templates.L1Item;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -848,7 +849,8 @@ public class L1MonsterInstance extends L1NpcInstance {
 			
 			// 加入經驗值與積分
 			CalcExp.calcExp(pc, this.getId(), targetList, hateList, exp);
-			final int score = NpcScoreTable.get().get_score(getNpcId());
+			final NpcScoreStorage npcScores = NpcScoreTable.get();
+			final int score = npcScores.get_score(getNpcId());
 			if (score > 0 && !isResurrect()) {
 				// 3032 你得到了 %0 積分。
 				pc.sendPackets(new S_ServerMessage("\\fX你得到了" + score + "積分"));

@@ -214,3 +214,38 @@ L1ItemInstance 1,928、World 1,081、C_NPCAction 200。
 L1PcInstance facade 小步、public/package-private 欄位
 兩階段收斂；估計約 10–50 輪（原 20–60，扣本批 10 輪），
 之後才進 Kotlin 階段。
+
+第二百一十一輪後更新（2026-12-28）：第二十批二百零二至
+二百一十一輪完成。PetType/NpcAction/UB/CardUse 四介面
+實例參照端全數切換完成；singleton 新介面三個
+（NpcTeleportActionStorage、BeginnerStorage、
+CastleWarGiftStorage，各含首個參照端切換，GameServer
+load 參照留待後續）；第二百一十一輪為評估輪
+（docs/Bot_Npc_Partner_Test_Assessment.md：bot 玩家／
+NPC shadow／夥伴互動三條路＋常駐居民面向，只評估
+不實作）。大類別行數：L1PcInstance 6,910、L1SkillUse
+3,113、L1NpcInstance 2,739、L1Character 2,360、
+L1AttackPc 2,031、L1ItemInstance 1,928、World 1,082、
+C_NPCAction 201（介面輪 import 行微增）。
+
+完成定義定案（2026-12-28 使用者定案，取代先前
+10–50 輪估計）：「全部拆完」＝全部 singleton 與呼叫點
+都介面化切完，且 Java 拆乾淨、相依方向清楚不糾纏
+（無循環依賴、邊界清楚）；邊際效益遞減不構成停下理由，
+拆乾淨後面（Kotlin 等）才好處理。剩餘估計 80–100 輪
+量級，慢慢拆、逐批授權、批末停下等使用者，不連續
+燒額度。達到完成定義時才打 checkpoint tag 並開
+preserve branch 保留該狀態，供使用者做額外評估，
+評估後才進 Kotlin 階段；在此之前不提前打 checkpoint
+tag、不提前開 preserve branch。
+
+第二百二十一輪後更新（2026-12-31）：第二十一批二百一十二至
+二百二十一輪完成。singleton 新介面十個（DungeonRStorage、
+GetBackRestartStorage、ItemMsgStorage、ResolventStorage、
+MobGroupStorage、TrapTableStorage、NpcScoreStorage、
+ItemTeleportStorage、WeaponSkillStorage、CommandsStorage，
+各含首個參照端切換，GameServer load 參照留待後續）；
+新增邊界測試 44 檢查。完成定義不變：全部 singleton 與
+呼叫點介面化＋Java 拆乾淨、相依方向清楚不糾纏，剩餘
+估計仍 80–100 輪量級（扣本批 10 輪），逐批授權、批末
+停下等使用者，之後才進 Kotlin。

@@ -13,13 +13,14 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.model.L1PolyMorph;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.PolyStorage;
 
 /**
  * 人物變身資料
  * @author dexc
  *
  */
-public class PolyTable {
+public class PolyTable implements PolyStorage {
 
 	private static final Log _log = LogFactory.getLog(PolyTable.class);
 
@@ -36,6 +37,7 @@ public class PolyTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -79,10 +81,12 @@ public class PolyTable {
 		}
 	}
 
+	@Override
 	public L1PolyMorph getTemplate(final String name) {
 		return _polymorphs.get(name);
 	}
 
+	@Override
 	public L1PolyMorph getTemplate(final int polyId) {
 		return _polyIdIndex.get(polyId);
 	}

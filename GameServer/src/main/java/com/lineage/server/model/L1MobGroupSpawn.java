@@ -7,6 +7,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.IdFactoryNpc;
 import com.lineage.server.datatables.MobGroupTable;
+import com.lineage.server.datatables.storage.MobGroupStorage;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
@@ -54,7 +55,8 @@ public class L1MobGroupSpawn {
 	public void doSpawn(final L1NpcInstance leader, final int groupId,
 			final boolean isRespawnScreen, final boolean isInitSpawn) {
 
-		final L1MobGroup mobGroup = MobGroupTable.get().getTemplate(groupId);
+		final MobGroupStorage mobGroups = MobGroupTable.get();
+		final L1MobGroup mobGroup = mobGroups.getTemplate(groupId);
 		if (mobGroup == null) {
 			return;
 		}

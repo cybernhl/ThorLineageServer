@@ -16,6 +16,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.server.ActionCodes;
 import com.lineage.server.datatables.SkillsTable;
 import com.lineage.server.datatables.WeaponSkillTable;
+import com.lineage.server.datatables.storage.WeaponSkillStorage;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1NpcInstance;
@@ -132,8 +133,8 @@ public class L1WeaponSkill {
 
 	public static double getWeaponSkillDamage(final L1PcInstance pc, final L1Character cha,
 			final int weaponId) {
-		final L1WeaponSkill weaponSkill = WeaponSkillTable.get().getTemplate(
-				weaponId);
+		final WeaponSkillStorage weaponSkills = WeaponSkillTable.get();
+		final L1WeaponSkill weaponSkill = weaponSkills.getTemplate(weaponId);
 		if ((pc == null) || (cha == null) || (weaponSkill == null)) {
 			return 0;
 		}

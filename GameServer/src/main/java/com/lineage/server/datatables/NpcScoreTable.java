@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.NpcScoreStorage;
 
 /**
  * NPC積分設置資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class NpcScoreTable {
+public class NpcScoreTable implements NpcScoreStorage {
 
 	private static final Log _log = LogFactory.getLog(NpcScoreTable.class);
 
@@ -35,6 +36,7 @@ public class NpcScoreTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -62,10 +64,12 @@ public class NpcScoreTable {
 		_log.info("載入NPC積分設置資料數量: " + _scoreList.size() + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public Map<Integer, Integer> get_scoreList() {
 		return _scoreList;
 	}
 
+	@Override
 	public int get_score(final int npcid) {
 		if (_scoreList.get(npcid) != null) {
 			return _scoreList.get(npcid);

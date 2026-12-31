@@ -1576,6 +1576,94 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   CastleWarGiftStorageInterfaceTest 5 檢查 PASS。
   Commit `ddeb831`，Build 52333674924（JDK 17/21，含新測試）／
   Smoke 52333687123 雙模式流程全串 success。tag `0.h.k`。
+- 第二百一十一輪（完成，評估輪）：bot 玩家／NPC
+  shadow／夥伴互動＋常駐居民評估
+  （docs/Bot_Npc_Partner_Test_Assessment.md，只評估
+  不實作）。Commit `2083cfd`，Build 52334423260（JDK 17/21）／
+  Smoke 52334437128 雙模式流程全串 success。tag `0.h.l`。
+- 本批第二十批二百零二～二百一十一輪總結：四介面
+  參照端全數切換完成、singleton 新介面三個、評估
+  輪一輪；新增邊界測試 33 檢查；204 Smoke 429 空
+  commit 重觸發，其餘首跑雙綠。NPC 對話副作用仍未
+  覆蓋。完成定義定案：全部 singleton/呼叫點切完＋
+  相依方向乾淨（估 80–100 輪），完成時才 checkpoint
+  tag＋preserve branch 供評估，之後才進 Kotlin。
+  下一步候選：singleton 介面逐個、GameServer load
+  參照端、PcPacketOutlet 逐群、NPC pack 解析、
+  L1PcInstance facade 小步。本批停、等再授權。
+- 第二百一十二輪（完成）：singleton 介面小步
+  `DungeonRStorage`（DungeonRTable 實作、入口不變、
+  C_MoveChar 首切（GameServer load 未切））。DungeonRStorageInterfaceTest
+  4 檢查 PASS。Commit `b57195c`，Build 52342388600
+  （JDK 17/21，含新測試）／Smoke 52343002799
+  雙模式流程全串 success。tag `0.h.m`。
+- 第二百一十三輪（完成）：singleton 介面小步
+  `GetBackRestartStorage`（GetBackRestartTable 實作、入口不變、
+  C_LoginToServer 首切（GameServer load 未切））。GetBackRestartStorageInterfaceTest
+  6 檢查 PASS。Commit `61dd64d`，Build 52343579636
+  （JDK 17/21，含新測試）／Smoke 52343588552
+  雙模式流程全串 success。tag `0.h.n`。
+- 第二百一十四輪（完成）：singleton 介面小步
+  `ItemMsgStorage`（ItemMsgTable 實作、入口不變、
+  DropShare 首切（GameServer load 未切））。ItemMsgStorageInterfaceTest
+  4 檢查 PASS。Commit `3169ce0`，Build 52344180337
+  （JDK 17/21，含新測試）／Smoke 52344186729
+  雙模式流程全串 success。tag `0.h.o`。
+- 第二百一十五輪（完成）：singleton 介面小步
+  `ResolventStorage`（ResolventTable 實作、入口不變、
+  Dissolution 首切（GameServer load 未切））。ResolventStorageInterfaceTest
+  4 檢查 PASS。Commit `3153e46`，Build 52345190048
+  （JDK 17/21，含新測試）／Smoke 52345196031
+  雙模式流程全串 success。tag `0.h.p`。
+- 第二百一十六輪（完成）：singleton 介面小步
+  `MobGroupStorage`（MobGroupTable 實作、入口不變、
+  L1MobGroupSpawn 首切（GameServer load 未切））。MobGroupStorageInterfaceTest
+  4 檢查 PASS。Commit `39a1968`，Build 52345774631
+  （JDK 17/21，含新測試）／Smoke 52345781313
+  雙模式流程全串 success。tag `0.h.q`。
+- 第二百一十七輪（完成）：singleton 介面小步
+  `TrapTableStorage`（TrapTable 實作、入口不變、
+  TrapsSpawn 首切（GameServer load 未切、static reload
+  不變）；名稱避開既有 TrapStorage）。TrapTableStorageInterfaceTest
+  4 檢查 PASS。Commit `c1efa36`，Build 52346890953
+  （JDK 17/21，含新測試）／Smoke 52346898175
+  雙模式流程全串 success。tag `0.h.r`。
+- 第二百一十八輪（完成）：singleton 介面小步
+  `NpcScoreStorage`（NpcScoreTable 實作、入口不變、
+  L1MonsterInstance 首切（GameServer load 未切））。NpcScoreStorageInterfaceTest
+  5 檢查 PASS。Commit `998f967`，Build 52928000054
+  （JDK 17/21，含新測試）／Smoke 52928009291
+  雙模式流程全串 success。tag `0.h.s`。
+- 第二百一十九輪（完成）：singleton 介面小步
+  `ItemTeleportStorage`（ItemTeleportTable 實作、入口不變、
+  SOR_UserSet 首切（GameServer load 未切））。ItemTeleportStorageInterfaceTest
+  4 檢查 PASS。Commit `1684fb3`，Build 52929507321
+  （JDK 17/21，含新測試）／Smoke 52929512065
+  雙模式流程全串 success。tag `0.h.t`。
+- 第二百二十輪（完成）：singleton 介面小步
+  `WeaponSkillStorage`（WeaponSkillTable 實作、入口不變、
+  L1WeaponSkill 首切（GameServer load 未切））。WeaponSkillStorageInterfaceTest
+  4 檢查 PASS。Commit `572f94e`，Build 52930235293
+  （JDK 17/21，含新測試）／Smoke 52930244465
+  雙模式流程全串 success。tag `0.h.u`。
+- 第二百二十一輪（完成）：singleton 介面小步
+  `CommandsStorage`（CommandsTable 實作、入口不變、
+  L1CommandHelp 首切（GameServer load 未切））。CommandsStorageInterfaceTest
+  5 檢查 PASS。Commit `f6494ea`，Build 52931141735
+  （JDK 17/21，含新測試）／Smoke 52931146001
+  雙模式流程全串 success。tag `0.h.v`。
+- 本批第二十一批二百一十二～二百二十一輪總結：
+  singleton 新介面十個（DungeonR/GetBackRestart/
+  ItemMsg/Resolvent/MobGroup/TrapTable/NpcScore/
+  ItemTeleport/WeaponSkill/Commands，各含首個參照端
+  切換，GameServer load 未切）；新增邊界測試 44 檢查；
+  215、217 首跑紅（同名碰撞）修正後雙綠，其餘首跑
+  雙綠。217–221 於 2026-12-31 額度重置後續行完成。
+  下一步候選：singleton 介面逐個（Poly/MapLevel/
+  MapExp/ArmorSet/QuestMap/Exp/NpcChat/Getback 等）、
+  已定義介面參照端續切、GameServer load 參照端、
+  PcPacketOutlet 逐群、NPC pack 解析、L1PcInstance
+  facade 小步。本批停、等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

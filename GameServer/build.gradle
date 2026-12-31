@@ -1275,6 +1275,72 @@ task runCastleWarGiftStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CastleWarGiftStorageInterfaceTest"
 }
+task runDungeonRStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DungeonRStorageInterfaceTest (singleton 介面邊界測試：DungeonRTable 實作 DungeonRStorage、get 入口不變、C_MoveChar 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DungeonRStorageInterfaceTest"
+}
+task runGetBackRestartStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs GetBackRestartStorageInterfaceTest (singleton 介面邊界測試：GetBackRestartTable 實作 GetBackRestartStorage、get 入口不變、C_LoginToServer 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.GetBackRestartStorageInterfaceTest"
+}
+task runItemMsgStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemMsgStorageInterfaceTest (singleton 介面邊界測試：ItemMsgTable 實作 ItemMsgStorage、get 入口不變、DropShare 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemMsgStorageInterfaceTest"
+}
+task runResolventStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ResolventStorageInterfaceTest (singleton 介面邊界測試：ResolventTable 實作 ResolventStorage、get 入口不變、Dissolution 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ResolventStorageInterfaceTest"
+}
+task runMobGroupStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MobGroupStorageInterfaceTest (singleton 介面邊界測試：MobGroupTable 實作 MobGroupStorage、get 入口不變、L1MobGroupSpawn 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MobGroupStorageInterfaceTest"
+}
+task runTrapTableStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs TrapTableStorageInterfaceTest (singleton 介面邊界測試：TrapTable 實作 TrapTableStorage、get 入口不變、TrapsSpawn 首切（GameServer load 未切、static reload 不變）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.TrapTableStorageInterfaceTest"
+}
+task runNpcScoreStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcScoreStorageInterfaceTest (singleton 介面邊界測試：NpcScoreTable 實作 NpcScoreStorage、get 入口不變、L1MonsterInstance 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcScoreStorageInterfaceTest"
+}
+task runItemTeleportStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemTeleportStorageInterfaceTest (singleton 介面邊界測試：ItemTeleportTable 實作 ItemTeleportStorage、get 入口不變、SOR_UserSet 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemTeleportStorageInterfaceTest"
+}
+task runWeaponSkillStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs WeaponSkillStorageInterfaceTest (singleton 介面邊界測試：WeaponSkillTable 實作 WeaponSkillStorage、get 入口不變、L1WeaponSkill 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.WeaponSkillStorageInterfaceTest"
+}
+task runCommandsStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CommandsStorageInterfaceTest (singleton 介面邊界測試：CommandsTable 實作 CommandsStorage、get 入口不變、L1CommandHelp 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CommandsStorageInterfaceTest"
+}
+task runPolyStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PolyStorageInterfaceTest (singleton 介面邊界測試：PolyTable 實作 PolyStorage、get 入口不變、Sosc_PolyReel 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PolyStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

@@ -11,13 +11,14 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.ItemMsgStorage;
 
 /**
  * 要公告的打寶物品記錄
  * @author loli
  *
  */
-public class ItemMsgTable {
+public class ItemMsgTable implements ItemMsgStorage {
 
 	private static final Log _log = LogFactory.getLog(ItemMsgTable.class);
 
@@ -34,6 +35,7 @@ public class ItemMsgTable {
 	/**
 	 * 初始化載入
 	 */
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -62,6 +64,7 @@ public class ItemMsgTable {
 		_log.info("載入打寶公告物編號數量: " + _idList.size() + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public boolean contains(final int item_id) {
 		return _idList.contains(item_id);
 	}

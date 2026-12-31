@@ -14,6 +14,7 @@ import com.lineage.DatabaseFactoryLogin;
 import com.lineage.server.templates.L1Command;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.CommandsStorage;
 
 /**
  * 管理者命令
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class CommandsTable {
+public class CommandsTable implements CommandsStorage {
 
 	private static final Log _log = LogFactory.getLog(CommandsTable.class);
 
@@ -36,6 +37,7 @@ public class CommandsTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -74,6 +76,7 @@ public class CommandsTable {
 		_log.info("載入管理者命令數量: " + _commandList.size() + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public L1Command get(final String name) {
 		return _commandList.get(name);
 	}
@@ -82,6 +85,7 @@ public class CommandsTable {
 	 * 管理者命令清單
 	 * @return
 	 */
+	@Override
 	public Collection<L1Command> getList() {
 		return _commandList.values();
 	}

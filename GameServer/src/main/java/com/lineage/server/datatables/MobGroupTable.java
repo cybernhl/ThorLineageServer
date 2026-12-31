@@ -16,6 +16,7 @@ import com.lineage.server.templates.L1NpcCount;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 import com.lineage.server.utils.collections.Lists;
+import com.lineage.server.datatables.storage.MobGroupStorage;
 
 /**
  * MOB隊伍資料
@@ -23,7 +24,7 @@ import com.lineage.server.utils.collections.Lists;
  * @author dexc
  *
  */
-public class MobGroupTable {
+public class MobGroupTable implements MobGroupStorage {
 
 	private static final Log _log = LogFactory.getLog(MobGroupTable.class);
 
@@ -38,6 +39,7 @@ public class MobGroupTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -73,6 +75,7 @@ public class MobGroupTable {
 		}
 	}
 
+	@Override
 	public L1MobGroup getTemplate(final int mobGroupId) {
 		return _mobGroupIndex.get(mobGroupId);
 	}

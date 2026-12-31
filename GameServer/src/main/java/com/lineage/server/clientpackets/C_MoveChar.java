@@ -11,6 +11,7 @@ import com.lineage.config.Config;
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.DungeonTable;
 import com.lineage.server.datatables.DungeonRTable;
+import com.lineage.server.datatables.storage.DungeonRStorage;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.serverpackets.S_CharVisualUpdate;
 import com.lineage.server.serverpackets.S_Lock;
@@ -160,7 +161,8 @@ public class C_MoveChar extends ClientBasePacket {
 			}
 			
 			// 地圖切換(多點)
-			if (DungeonRTable.get().dg(newlocx, newlocy, pc.getMap().getId(), pc)) {
+			final DungeonRStorage dungeonR = DungeonRTable.get();
+			if (dungeonR.dg(newlocx, newlocy, pc.getMap().getId(), pc)) {
 				return;
 			}
 			

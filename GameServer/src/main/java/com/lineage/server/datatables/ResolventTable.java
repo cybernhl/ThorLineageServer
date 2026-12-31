@@ -12,6 +12,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.ResolventStorage;
 
 /**
  * 溶解物品設置
@@ -19,7 +20,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public final class ResolventTable {
+public final class ResolventTable implements ResolventStorage {
 
 	private static final Log _log = LogFactory.getLog(ResolventTable.class);
 
@@ -34,6 +35,7 @@ public final class ResolventTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -62,6 +64,7 @@ public final class ResolventTable {
 				+ "ms)");
 	}
 
+	@Override
 	public int getCrystalCount(final int itemId) {
 		int crystalCount = 0;
 		if (_resolvent.containsKey(itemId)) {

@@ -22,13 +22,14 @@ import com.lineage.server.serverpackets.S_MapID;
 import com.lineage.server.serverpackets.S_OwnCharPack;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.DungeonRStorage;
 
 /**
  * 地圖切換點設置(多點)
  * @author dexc
  *
  */
-public class DungeonRTable {
+public class DungeonRTable implements DungeonRStorage {
 
 	private static final Log _log = LogFactory.getLog(DungeonRTable.class);
 
@@ -47,6 +48,7 @@ public class DungeonRTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -131,6 +133,7 @@ public class DungeonRTable {
 		_log.info("載入地圖切換點設置(多點)數量: " + _dungeonMapID.size() + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public boolean dg(final int locX, final int locY, final int mapId, final L1PcInstance pc) {
 		final String key = new StringBuilder().append(mapId).append(locX).append(locY).toString();
 		if (_dungeonMap.containsKey(key)) {

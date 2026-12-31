@@ -18,6 +18,7 @@ import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 import com.lineage.server.world.World;
 import com.lineage.server.world.WorldTrap;
+import com.lineage.server.datatables.storage.TrapTableStorage;
 
 /**
  * 陷阱召喚
@@ -52,7 +53,8 @@ public class TrapsSpawn {
 
 			while (rs.next()) {
 				final int trapId = rs.getInt("trapId");
-				final L1Trap trapTemp = TrapTable.get().getTemplate(trapId);
+				final TrapTableStorage traps = TrapTable.get();
+			final L1Trap trapTemp = traps.getTemplate(trapId);
 				// 座標資料
 				final L1Location loc = new L1Location();
 				loc.setMap(rs.getInt("mapId"));
