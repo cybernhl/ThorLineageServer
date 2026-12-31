@@ -15,6 +15,7 @@ import com.lineage.data.EventClass;
 import com.lineage.server.templates.L1Event;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.EventStorage;
 
 /**
  * 活動設置資料
@@ -22,7 +23,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  * 
  */
-public class EventTable {
+public class EventTable implements EventStorage {
     private static final Log _log = LogFactory.getLog(EventTable.class);
 
     private static final Map<Integer, L1Event> _eventList = new HashMap<Integer, L1Event>();
@@ -44,6 +45,7 @@ public class EventTable {
     private EventTable() {
     }
 
+    @Override
     public void load() {
         final PerformanceTimer timer = new PerformanceTimer();
         Connection con = null;
@@ -95,6 +97,7 @@ public class EventTable {
      * @param id
      * @return
      */
+    @Override
     public L1Event getTemplate(final int id) {
         return _eventList.get(new Integer(id));
     }
@@ -104,6 +107,7 @@ public class EventTable {
      * 
      * @return
      */
+    @Override
     public Map<Integer, L1Event> getList() {
         return _eventList;
     }
@@ -113,6 +117,7 @@ public class EventTable {
      * 
      * @return
      */
+    @Override
     public int size() {
         return _eventList.size();
     }

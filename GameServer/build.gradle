@@ -1383,6 +1383,12 @@ task runDungeonStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.DungeonStorageInterfaceTest"
 }
+task runEventStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs EventStorageInterfaceTest (singleton 介面邊界測試：EventTable 實作 EventStorage、get 入口不變、EventSpawnTable 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.EventStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

@@ -1,6 +1,7 @@
 package com.lineage.server.datatables;
 
 import com.lineage.server.datatables.storage.EventSpawnStorage;
+import com.lineage.server.datatables.storage.EventStorage;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -56,7 +57,8 @@ public class EventSpawnTable implements EventSpawnStorage {
 				final int eventid = rs.getInt("eventid");
 
 				// 檢查活動編號 是否啟用
-				if (EventTable.get().getTemplate(eventid) != null) {
+				final EventStorage eventTable = EventTable.get();
+				if (eventTable.getTemplate(eventid) != null) {
 
 					final int npcTemplateId = rs.getInt("npc_templateid");
 					final L1Npc template1 = NpcTable.get().getTemplate(npcTemplateId);
