@@ -1801,6 +1801,24 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `5fb753b`，Build 52945708962
   （JDK 17/21，含新測試）／Smoke 52945713781
   雙模式流程全串 success。tag `0.i.o`。
+- 第二百四十一輪（完成）：singleton 介面小步
+  `CustomSpecialStatStorage`（CustomSpecialStatTable
+  實作、入口不變、CustomSpecialStat 首切
+  （GameServer load 未切））。
+  CustomSpecialStatStorageInterfaceTest 4 檢查 PASS。
+  Commit `cd0d516`，Build 52946188530
+  （JDK 17/21，含新測試）／Smoke 52946194844
+  雙模式流程全串 success。tag `0.i.p`。
+- 本批第二十三批二百三十二～二百四十一輪總結：
+  singleton 新介面十個（CharObjid/DollPower/Maps/
+  Npc/Quest/SkillsItem/Spr/Item/CustomAttachStat/
+  CustomSpecialStat，各含首個參照端切換，GameServer
+  load 未切；BadIpDatabase 全 static 跳過）；新增
+  邊界測試 91 檢查；234/235 首跑紅修正後雙綠，
+  其餘首跑雙綠。下一步候選：已定義介面參照端
+  續切、GameServer load 參照端、PcPacketOutlet
+  逐群、NPC pack 解析、L1PcInstance facade 小步。
+  本批停、等再授權。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
