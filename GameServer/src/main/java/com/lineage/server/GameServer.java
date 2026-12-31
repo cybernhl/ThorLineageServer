@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.ItemMsgStorage;
 import com.lineage.server.datatables.storage.GetBackRestartStorage;
 import com.lineage.server.datatables.storage.DungeonRStorage;
 import com.lineage.server.datatables.storage.CastleWarGiftStorage;
@@ -417,7 +418,8 @@ public class GameServer {
 			FurnitureSpawnReading.get().load();
 
 			// 打寶公告
-			ItemMsgTable.get().load();
+			final ItemMsgStorage itemMsgTable = ItemMsgTable.get();
+			itemMsgTable.load();
 			
 			// 武器額外傷害資料
 			WeaponPowerTable.get().load();
