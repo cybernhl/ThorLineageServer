@@ -1425,6 +1425,12 @@ task runQuestStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.QuestStorageInterfaceTest"
 }
+task runSkillsItemStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs SkillsItemStorageInterfaceTest (singleton 介面邊界測試：SkillsItemTable 實作 SkillsItemStorage、get 入口不變、C_SkillBuyItemOK 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.SkillsItemStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
