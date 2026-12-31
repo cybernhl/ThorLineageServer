@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.BeginnerStorage;
 import com.lineage.server.datatables.storage.MapExpStorage;
 import com.lineage.server.datatables.storage.ArmorSetStorage;
 import com.lineage.server.datatables.storage.MapLevelStorage;
@@ -291,7 +292,8 @@ public class GameServer {
 			final CommandsStorage commandsTable = CommandsTable.get();
 			commandsTable.load();// GM命令
 
-			BeginnerTable.get().load();// 新手物品資料
+			final BeginnerStorage beginnerTable = BeginnerTable.get();
+			beginnerTable.load();// 新手物品資料
 			
 			ItemRestrictionsTable.get().load();// 物品交易限制清單
 
