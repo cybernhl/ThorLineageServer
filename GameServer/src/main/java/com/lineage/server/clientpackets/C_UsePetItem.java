@@ -7,6 +7,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.PetItemTable;
+import com.lineage.server.datatables.storage.PetItemStorage;
 import com.lineage.server.model.L1Inventory;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -96,7 +97,8 @@ public class C_UsePetItem extends ClientBasePacket {
 
 			final int itemId = item.getItemId();
 			// 寵物用道具
-			final L1PetItem petItem = PetItemTable.get().getTemplate(itemId);
+			final PetItemStorage petItemTable = PetItemTable.get();
+			final L1PetItem petItem = petItemTable.getTemplate(itemId);
 
 			if (petItem != null) {
 				// 武器

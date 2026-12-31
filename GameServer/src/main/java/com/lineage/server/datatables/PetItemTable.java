@@ -13,6 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.L1PetItem;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.PetItemStorage;
 
 /**
  * 寵物道具資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class PetItemTable {
+public class PetItemTable implements PetItemStorage {
 
 	private static final Log _log = LogFactory.getLog(PetItemTable.class);
 
@@ -35,6 +36,7 @@ public class PetItemTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -82,6 +84,7 @@ public class PetItemTable {
 		}
 	}
 
+	@Override
 	public L1PetItem getTemplate(final int itemId) {
 		return _petItemIdIndex.get(itemId);
 	}
