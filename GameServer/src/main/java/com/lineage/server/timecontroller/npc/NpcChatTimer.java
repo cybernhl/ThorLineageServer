@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.config.Config;
 import com.lineage.server.datatables.NpcChatTable;
+import com.lineage.server.datatables.storage.NpcChatStorage;
 import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.templates.L1NpcChat;
 import com.lineage.server.thread.GeneralThreadPool;
@@ -37,7 +38,8 @@ public class NpcChatTimer extends TimerTask {
 	@Override
 	public void run() {
 		try {
-			final Collection<L1NpcChat> allChat = NpcChatTable.get().all();
+			final NpcChatStorage npcChatTable = NpcChatTable.get();
+			final Collection<L1NpcChat> allChat = npcChatTable.all();
 			// 不包含元素
 			if (allChat.isEmpty()) {
 				return;

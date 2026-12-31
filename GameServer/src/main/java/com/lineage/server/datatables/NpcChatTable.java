@@ -16,6 +16,7 @@ import com.lineage.server.model.Instance.L1NpcInstance;
 import com.lineage.server.templates.L1NpcChat;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.NpcChatStorage;
 
 /**
  * NPC會話資料
@@ -23,7 +24,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class NpcChatTable {
+public class NpcChatTable implements NpcChatStorage {
 
 	private static final Log _log = LogFactory.getLog(NpcChatTable.class);
 
@@ -44,6 +45,7 @@ public class NpcChatTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -103,6 +105,7 @@ public class NpcChatTable {
 	 * @param i NPCID
 	 * @return
 	 */
+	@Override
 	public L1NpcChat getTemplateAppearance(final int i) {
 		return _npcChatAppearance.get(new Integer(i));
 	}
@@ -112,6 +115,7 @@ public class NpcChatTable {
 	 * @param i NPCID
 	 * @return
 	 */
+	@Override
 	public L1NpcChat getTemplateDead(final int i) {
 		return _npcChatDead.get(new Integer(i));
 	}
@@ -121,6 +125,7 @@ public class NpcChatTable {
 	 * @param i NPCID
 	 * @return
 	 */
+	@Override
 	public L1NpcChat getTemplateHide(final int i) {
 		return _npcChatHide.get(new Integer(i));
 	}
@@ -130,6 +135,7 @@ public class NpcChatTable {
 	 * @param i NPCID
 	 * @return
 	 */
+	@Override
 	public L1NpcChat getTemplateGameTime(final int i) {
 		return _npcChatGameTime.get(new Integer(i));
 	}
@@ -140,6 +146,7 @@ public class NpcChatTable {
 	 * 全部定時NPC對話
 	 * @return
 	 */
+	@Override
 	public Collection<L1NpcChat> all() {
 		try {
 			final Collection<L1NpcChat> vs = _allTimeValues;
@@ -151,6 +158,7 @@ public class NpcChatTable {
 		return null;
 	}
 	
+	@Override
 	public L1NpcChat[] getAllGameTime() {
 		return _npcChatGameTime.values().toArray(
 				new L1NpcChat[_npcChatGameTime.size()]);
