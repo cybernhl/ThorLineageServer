@@ -1849,6 +1849,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `5712827`，Build 52952506192
   （JDK 17/21，含新測試）／Smoke 52952512993
   雙模式流程全串 success。tag `0.i.u`。
+- 第二百四十七輪（完成）：DollPowerStorage 參照端切換完成
+  （Magic_Doll 三處 get_type（迴圈內兩處共用一次 get）與 GameServer load 改經 DollPowerStorage 型別，實例參照端全數切換完成）。
+  DollPowerStorageReferrerSwitchTest 5 檢查 PASS。
+  Commit `8c651cb`，Build 52953029005
+  （JDK 17/21，含新測試）／Smoke 52953036807
+  雙模式流程全串 success。tag `0.i.v`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，

@@ -21,6 +21,7 @@ import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.datatables.PetItemTable;
 import com.lineage.server.datatables.PetTypeTable;
 import com.lineage.server.datatables.storage.PetTypeStorage;
+import com.lineage.server.datatables.storage.PetItemStorage;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.L1AttackMode;
 import com.lineage.server.model.L1AttackPc;
@@ -566,7 +567,8 @@ public class L1PetInstance extends L1NpcInstance {
 			if (item.isEquipped()) { // 使用中
 				if (isDepositnpc) {// 寵物進入管理所
 					final int itemId = item.getItem().getItemId();
-					final L1PetItem petItem = PetItemTable.get().getTemplate(itemId);
+					final PetItemStorage petItemTable = PetItemTable.get();
+					final L1PetItem petItem = petItemTable.getTemplate(itemId);
 					// 解除使用狀態
 					if (petItem != null) {
 						this.setHitByWeapon(0);
@@ -621,7 +623,8 @@ public class L1PetInstance extends L1NpcInstance {
 			item.set_showId(this.get_showId());
 			if (item.isEquipped()) { // 使用中
 				final int itemId = item.getItem().getItemId();
-				final L1PetItem petItem = PetItemTable.get().getTemplate(itemId);
+				final PetItemStorage petItemTable = PetItemTable.get();
+				final L1PetItem petItem = petItemTable.getTemplate(itemId);
 				// 解除使用狀態
 				if (petItem != null) {
 					this.setHitByWeapon(0);
