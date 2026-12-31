@@ -1473,6 +1473,12 @@ task runCommandsStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CommandsStorageReferrerSwitchTest"
 }
+task runDungeonStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DungeonStorageReferrerSwitchTest (DungeonStorage 參照端切換完成邊界測試：C_MoveChar dg、L1Reload 與 GameServer load 改經 DungeonStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DungeonStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

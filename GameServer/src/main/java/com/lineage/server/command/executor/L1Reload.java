@@ -1,6 +1,7 @@
 package com.lineage.server.command.executor;
 
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.DungeonStorage;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -105,7 +106,8 @@ public class L1Reload implements L1CommandExecutor {
                 pc.sendPackets(new S_SystemMessage("重新載入地圖切換點設置數量。"));
             }
 
-            DungeonTable.get().load();
+            final DungeonStorage dungeonTable = DungeonTable.get();
+            dungeonTable.load();
 
         } else if (arg.equalsIgnoreCase("npc")) {
             if (pc == null) {

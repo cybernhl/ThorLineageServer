@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.DungeonStorage;
 import com.lineage.server.datatables.storage.CommandsStorage;
 import com.lineage.server.datatables.storage.WeaponSkillStorage;
 import com.lineage.server.datatables.storage.ItemTeleportStorage;
@@ -225,7 +226,8 @@ public class GameServer {
 			
 			ShopCnTable.get().load();// 特殊商店販賣資料
 
-			DungeonTable.get().load();// 地圖切換點設置
+			final DungeonStorage dungeonTable = DungeonTable.get();
+			dungeonTable.load();// 地圖切換點設置
 
 			DungeonRTable.get().load();// 地圖切換點設置(多點)
 
