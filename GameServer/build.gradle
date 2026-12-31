@@ -1449,6 +1449,12 @@ task runCustomAttachStatStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CustomAttachStatStorageInterfaceTest"
 }
+task runCustomSpecialStatStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs CustomSpecialStatStorageInterfaceTest (singleton 介面邊界測試：CustomSpecialStatTable 實作 CustomSpecialStatStorage、get 入口不變、CustomSpecialStat 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.CustomSpecialStatStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

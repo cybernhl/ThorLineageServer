@@ -11,6 +11,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import java.util.Random;
+import com.lineage.server.datatables.storage.CustomSpecialStatStorage;
 
 public class CustomSpecialStat extends ItemExecutor {
     private static final Log _log = LogFactory.getLog(CustomSpecialStat.class);
@@ -38,7 +39,8 @@ public class CustomSpecialStat extends ItemExecutor {
             pc.sendPackets(new S_ServerMessage("無法繼續使用。"));
             return;
         }
-        if (!CustomSpecialStatTable.get().getSpecialDatas().containsKey(tgItem.getItemId())) {
+        final CustomSpecialStatStorage customSpecialStatTable = CustomSpecialStatTable.get();
+        if (!customSpecialStatTable.getSpecialDatas().containsKey(tgItem.getItemId())) {
             pc.sendPackets(new S_ServerMessage(79));
             return;
         }
