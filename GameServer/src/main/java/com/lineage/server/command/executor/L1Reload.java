@@ -3,6 +3,7 @@ package com.lineage.server.command.executor;
 import com.lineage.server.datatables.*;
 import com.lineage.server.datatables.storage.DungeonStorage;
 import com.lineage.server.datatables.storage.EventStorage;
+import com.lineage.server.datatables.storage.ArmorSetStorage;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -44,7 +45,8 @@ public class L1Reload implements L1CommandExecutor {
             }
 
             ItemTable.get().load();
-            ArmorSetTable.get().load();
+            final ArmorSetStorage armorSetTable = ArmorSetTable.get();
+            armorSetTable.load();
 
         } else if (arg.equalsIgnoreCase("etcitem")) {
             if (pc == null) {

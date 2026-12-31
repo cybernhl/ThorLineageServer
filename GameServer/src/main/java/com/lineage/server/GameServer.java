@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.ArmorSetStorage;
 import com.lineage.server.datatables.storage.MapLevelStorage;
 import com.lineage.server.datatables.storage.PetItemStorage;
 import com.lineage.server.datatables.storage.DollPowerStorage;
@@ -275,7 +276,8 @@ public class GameServer {
 
 			NpcChatTable.get().load();// NPC會話資料
 
-			ArmorSetTable.get().load();// 套裝設置
+			final ArmorSetStorage armorSetTable = ArmorSetTable.get();
+			armorSetTable.load();// 套裝設置
 
 			final ItemTeleportStorage itemTeleportTable = ItemTeleportTable.get();
 			itemTeleportTable.load();// 傳送卷軸傳送點定義
