@@ -1670,6 +1670,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   5 檢查 PASS。Commit `5686a11`，Build 52933774330
   （JDK 17/21，含新測試）／Smoke 52933790857
   雙模式流程全串 success。tag `0.h.w`。
+- 第二百二十三輪（完成）：singleton 介面小步
+  `MapLevelStorage`（MapLevelTable 實作、入口不變、
+  L1PcInstance 首切（GameServer load 未切））。MapLevelStorageInterfaceTest
+  4 檢查 PASS。Commit `46e2bc4`，Build 52934689457
+  （JDK 17/21，含新測試）／Smoke 52934700137
+  雙模式流程全串 success。tag `0.h.x`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
