@@ -12,6 +12,7 @@ import com.lineage.server.serverpackets.S_Message_YN;
 import com.lineage.server.serverpackets.S_ServerMessage;
 import com.lineage.server.world.World;
 import com.lineage.server.world.WorldClan;
+import com.lineage.server.datatables.storage.MapsStorage;
 
 /**
  * <font color=#00800>穿雲箭(血盟)</font><br>
@@ -55,7 +56,8 @@ public class Clan_Teleprot extends ItemExecutor {
 			L1Clan clan = WorldClan.get().getClan(clanName);
 			final L1PcInstance[] clanMembers = clan.getOnlineClanMember();
 			final String msg = pc.getName() + "使用" + item.getName();
-			final String mapName = MapsTable.get().getMapName(pc.getMapId());
+			final MapsStorage mapsTable = MapsTable.get();
+			final String mapName = mapsTable.getMapName(pc.getMapId());
 
 			for (final L1PcInstance listner : clanMembers) {
 

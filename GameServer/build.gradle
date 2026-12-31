@@ -1407,6 +1407,12 @@ task runDollPowerStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.DollPowerStorageInterfaceTest"
 }
+task runMapsStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MapsStorageInterfaceTest (singleton 介面邊界測試：MapsTable 實作 MapsStorage、get 入口不變、Clan_Teleprot 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MapsStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

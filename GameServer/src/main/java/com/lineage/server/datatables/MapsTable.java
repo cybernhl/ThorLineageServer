@@ -13,6 +13,7 @@ import com.lineage.DatabaseFactory;
 import com.lineage.server.templates.MapData;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.MapsStorage;
 
 /**
  * 地圖設置資料
@@ -54,6 +55,7 @@ public final class MapsTable {
 	/**
 	 * 可否讀迂、HashMap _maps格納。
 	 */
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -121,6 +123,7 @@ public final class MapsTable {
 	 * 傳回全部地圖資料
 	 * @return
 	 */
+	@Override
 	public Map<Integer, MapData> getMaps() {
 		return _maps;
 	}
@@ -132,6 +135,7 @@ public final class MapsTable {
 	 *            地圖編號
 	 * @return 地圖名稱
 	 */
+	@Override
 	public String getMapName(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -146,6 +150,7 @@ public final class MapsTable {
 	 * @param mapId 地圖編號
 	 * @return X開始座標
 	 */
+	@Override
 	public int getStartX(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -161,6 +166,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return X終了座標
 	 */
+	@Override
 	public int getEndX(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -176,6 +182,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return Y開始座標
 	 */
+	@Override
 	public int getStartY(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -191,6 +198,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return Y終了座標
 	 */
+	@Override
 	public int getEndY(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -206,6 +214,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return 量倍率
 	 */
+	@Override
 	public double getMonsterAmount(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -221,6 +230,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return 倍率
 	 */
+	@Override
 	public double getDropRate(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -237,6 +247,7 @@ public final class MapsTable {
 	 *
 	 * @return 水中true
 	 */
+	@Override
 	public boolean isUnderwater(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -252,6 +263,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return 可能true
 	 */
+	@Override
 	public boolean isMarkable(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -267,6 +279,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return 可能true
 	 */
+	@Override
 	public boolean isTeleportable(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -282,6 +295,7 @@ public final class MapsTable {
 	 *            調ID
 	 * @return 可能true
 	 */
+	@Override
 	public boolean isEscapable(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -298,6 +312,7 @@ public final class MapsTable {
 	 *
 	 * @return 復活可能true
 	 */
+	@Override
 	public boolean isUseResurrection(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -314,6 +329,7 @@ public final class MapsTable {
 	 *
 	 * @return 使用可能true
 	 */
+	@Override
 	public boolean isUsePainwand(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -330,6 +346,7 @@ public final class MapsTable {
 	 *
 	 * @return true
 	 */
+	@Override
 	public boolean isEnabledDeathPenalty(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -346,6 +363,7 @@ public final class MapsTable {
 	 *
 	 * @return ・連行true
 	 */
+	@Override
 	public boolean isTakePets(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -362,6 +380,7 @@ public final class MapsTable {
 	 *
 	 * @return ・呼出true
 	 */
+	@Override
 	public boolean isRecallPets(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -378,6 +397,7 @@ public final class MapsTable {
 	 *
 	 * @return 使用true
 	 */
+	@Override
 	public boolean isUsableItem(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -394,6 +414,7 @@ public final class MapsTable {
 	 *
 	 * @return 使用true
 	 */
+	@Override
 	public boolean isUsableSkill(final int mapId) {
 		final MapData map = _maps.get(mapId);
 		if (map == null) {
@@ -407,6 +428,7 @@ public final class MapsTable {
      * @param mapId
      * @return
      */
+    @Override
     public boolean isBot(final int mapId) {
     	final MapData map = _maps.get(mapId);
         if (map == null) {
@@ -420,6 +442,7 @@ public final class MapsTable {
      * @param mapId
      * @return
      */
+    @Override
     public boolean isBotItem(final int mapId) {
     	final MapData map = _maps.get(mapId);
         if (map == null) {
@@ -433,6 +456,7 @@ public final class MapsTable {
      * @param mapids
      * @return
      */
+	@Override
 	public MapData getTemplate(int mapids) {
 		return _maps.get(mapids);
 	}
