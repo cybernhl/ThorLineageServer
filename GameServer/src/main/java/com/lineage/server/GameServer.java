@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.CastleWarGiftStorage;
 import com.lineage.server.datatables.storage.BeginnerStorage;
 import com.lineage.server.datatables.storage.MapExpStorage;
 import com.lineage.server.datatables.storage.ArmorSetStorage;
@@ -421,7 +422,8 @@ public class GameServer {
 			FishingTable.get().load();
 			
 			// 攻城獎勵
-			CastleWarGiftTable.get().load();
+			final CastleWarGiftStorage castleWarGiftTable = CastleWarGiftTable.get();
+			castleWarGiftTable.load();
 			
 			//道具使用系統
 			ItemUseTable.get();
