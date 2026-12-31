@@ -13,6 +13,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.QuestMapStorage;
 
 /**
  * Quest(副本)地圖設置資料
@@ -20,7 +21,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class QuestMapTable {
+public class QuestMapTable implements QuestMapStorage {
 
 	private static final Log _log = LogFactory.getLog(QuestMapTable.class);
 
@@ -39,6 +40,7 @@ public class QuestMapTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -84,6 +86,7 @@ public class QuestMapTable {
 	 * @param mapid
 	 * @return true:是 false:不是
 	 */
+	@Override
 	public boolean isQuestMap(final int mapid) {
 		return _mapList.get(new Integer(mapid)) != null;
 	}
@@ -93,6 +96,7 @@ public class QuestMapTable {
 	 * @param mapid MAP編號
 	 * @return 可進入人數限制
 	 */
+	@Override
 	public int getTemplate(final int mapid) {
 		if (_mapList.get(new Integer(mapid)) != null) {
 			return _mapList.get(new Integer(mapid));
@@ -105,6 +109,7 @@ public class QuestMapTable {
 	 * @param mapid MAP編號
 	 * @return 可進入時間限制(單位:秒)
 	 */
+	@Override
 	public Integer getTime(final int mapid) {
 		return _timeList.get(new Integer(mapid));
 	}
@@ -113,6 +118,7 @@ public class QuestMapTable {
 	 * 傳回Quest(副本)地圖設置清單
 	 * @return
 	 */
+	@Override
 	public Map<Integer, Integer> getList() {
 		return _mapList;
 	}

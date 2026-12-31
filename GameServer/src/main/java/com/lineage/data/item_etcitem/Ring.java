@@ -2,6 +2,7 @@ package com.lineage.data.item_etcitem;
 
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.QuestMapTable;
+import com.lineage.server.datatables.storage.QuestMapStorage;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Teleport;
 import com.lineage.server.model.Instance.L1ItemInstance;
@@ -46,7 +47,8 @@ public class Ring extends ItemExecutor {
 		switch (pc.getMapId()) {
 		default:
 			// 是副本專用地圖
-			if (QuestMapTable.get().isQuestMap(pc.getMapId())) {
+			final QuestMapStorage questMap = QuestMapTable.get();
+			if (questMap.isQuestMap(pc.getMapId())) {
 				return;
 			}
 			if (pc.getPartnerId() != 0) { // 結婚中

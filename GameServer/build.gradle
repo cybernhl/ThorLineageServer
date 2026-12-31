@@ -1359,6 +1359,12 @@ task runArmorSetStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ArmorSetStorageInterfaceTest"
 }
+task runQuestMapStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs QuestMapStorageInterfaceTest (singleton 介面邊界測試：QuestMapTable 實作 QuestMapStorage、get 入口不變、Ring 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.QuestMapStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
