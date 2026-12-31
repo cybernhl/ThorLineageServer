@@ -1533,6 +1533,12 @@ task runDungeonRStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.DungeonRStorageReferrerSwitchTest"
 }
+task runGetBackRestartStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs GetBackRestartStorageReferrerSwitchTest (GetBackRestartStorage 參照端切換完成邊界測試：GameServer load 改經 GetBackRestartStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.GetBackRestartStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
