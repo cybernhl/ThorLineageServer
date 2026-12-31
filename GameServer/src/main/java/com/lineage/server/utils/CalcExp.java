@@ -12,6 +12,7 @@ import com.lineage.config.ConfigGuaji;
 import com.lineage.config.ConfigRate;
 import com.lineage.server.datatables.ExpTable;
 import com.lineage.server.datatables.MapExpTable;
+import com.lineage.server.datatables.storage.MapExpStorage;
 import com.lineage.server.datatables.lock.PetReading;
 import com.lineage.server.model.L1Character;
 import com.lineage.server.model.L1Object;
@@ -577,8 +578,9 @@ public class CalcExp {
 
 			final int mapid = pc.getMapId();
 			// 地圖經驗加倍
-			if (MapExpTable.get().get_level(mapid, pc.getLevel())) {
-				add_exp += (MapExpTable.get().get_exp(mapid) - 1.0D);
+			final MapExpStorage mapExp = MapExpTable.get();
+			if (mapExp.get_level(mapid, pc.getLevel())) {
+				add_exp += (mapExp.get_exp(mapid) - 1.0D);
 			}
 			   //掛機經驗減半控制
             if(ConfigGuaji.guajiexp2){

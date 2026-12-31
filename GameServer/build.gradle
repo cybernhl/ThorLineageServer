@@ -1347,6 +1347,12 @@ task runMapLevelStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.MapLevelStorageInterfaceTest"
 }
+task runMapExpStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MapExpStorageInterfaceTest (singleton 介面邊界測試：MapExpTable 實作 MapExpStorage、get 入口不變、CalcExp 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MapExpStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

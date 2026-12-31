@@ -12,6 +12,7 @@ import org.apache.commons.logging.LogFactory;
 import com.lineage.DatabaseFactory;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.MapExpStorage;
 
 /**
  * 指定地圖經驗倍率
@@ -19,7 +20,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class MapExpTable {
+public class MapExpTable implements MapExpStorage {
 
 	private static final Log _log = LogFactory.getLog(MapExpTable.class);
 
@@ -36,6 +37,7 @@ public class MapExpTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection co = null;
@@ -77,6 +79,7 @@ public class MapExpTable {
 	 * @param level
 	 * @return true:吻合 false:不吻合
 	 */
+	@Override
 	public boolean get_level(final int mapid, final int level) {
 		// 非經驗加倍地圖
 		if (_exp.get(new Integer(mapid)) == null) {
@@ -98,6 +101,7 @@ public class MapExpTable {
 	 * @param mapid
 	 * @return 經驗倍率
 	 */
+	@Override
 	public Double get_exp(final int mapid) {
 		return _exp.get(new Integer(mapid));
 	}
