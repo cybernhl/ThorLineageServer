@@ -14,6 +14,7 @@ import com.lineage.data.item_armor.set.ArmorSet;
 import com.lineage.server.templates.L1ArmorSets;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.ArmorSetStorage;
 
 /**
  * 套裝設置
@@ -21,7 +22,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class ArmorSetTable {
+public class ArmorSetTable implements ArmorSetStorage {
 
 	private static final Log _log = LogFactory.getLog(ArmorSetTable.class);
 
@@ -36,6 +37,7 @@ public class ArmorSetTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection con = null;
@@ -115,6 +117,7 @@ public class ArmorSetTable {
 		}
 	}
 
+	@Override
 	public L1ArmorSets[] getAllList() {
 		return _armorSetList.toArray(new L1ArmorSets[_armorSetList.size()]);
 	}
