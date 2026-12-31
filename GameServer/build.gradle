@@ -1335,6 +1335,12 @@ task runCommandsStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CommandsStorageInterfaceTest"
 }
+task runPolyStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PolyStorageInterfaceTest (singleton 介面邊界測試：PolyTable 實作 PolyStorage、get 入口不變、Sosc_PolyReel 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PolyStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

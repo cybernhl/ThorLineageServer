@@ -4,6 +4,7 @@ import static com.lineage.server.model.skill.L1SkillId.SHAPE_CHANGE;
 
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.PolyTable;
+import com.lineage.server.datatables.storage.PolyStorage;
 import com.lineage.server.model.L1PolyMorph;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -38,7 +39,8 @@ public class Sosc_PolyReel extends ItemExecutor {
 			return;
 		}
 
-		L1PolyMorph poly = PolyTable.get().getTemplate(text);
+		final PolyStorage polyTable = PolyTable.get();
+		L1PolyMorph poly = polyTable.getTemplate(text);
 
 		if ((poly != null) || (text.equals("none"))) {
 			if (text.equals("none")) {
