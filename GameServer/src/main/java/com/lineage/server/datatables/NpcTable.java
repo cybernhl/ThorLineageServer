@@ -246,7 +246,6 @@ public class NpcTable implements NpcStorage {
 	 * @return 
 	 */
 	@Override
-	@Override
 	public L1NpcInstance newNpcInstance(final int id) {
 		try {
 			final L1Npc npcTemp = this.getTemplate(id);
@@ -267,6 +266,7 @@ public class NpcTable implements NpcStorage {
 	 * @param template NPC資料
 	 * @return
 	 */
+	@Override
 	public L1NpcInstance newNpcInstance(final L1Npc template) {
 		try {
 			if (template == null) {
