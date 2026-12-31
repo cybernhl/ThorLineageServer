@@ -1621,6 +1621,13 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   4 檢查 PASS。Commit `39a1968`，Build 52345774631
   （JDK 17/21，含新測試）／Smoke 52345781313
   雙模式流程全串 success。tag `0.h.q`。
+- 第二百一十七輪（完成）：singleton 介面小步
+  `TrapTableStorage`（TrapTable 實作、入口不變、
+  TrapsSpawn 首切（GameServer load 未切、static reload
+  不變）；名稱避開既有 TrapStorage）。TrapTableStorageInterfaceTest
+  4 檢查 PASS。Commit `c1efa36`，Build 52346890953
+  （JDK 17/21，含新測試）／Smoke 52346898175
+  雙模式流程全串 success。tag `0.h.r`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
