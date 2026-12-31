@@ -20,6 +20,7 @@ import com.lineage.server.serverpackets.S_Teleport;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 import com.lineage.server.utils.Teleportation;
+import com.lineage.server.datatables.storage.DungeonStorage;
 
 /**
  * 地圖切換點設置
@@ -27,7 +28,7 @@ import com.lineage.server.utils.Teleportation;
  * @author dexc
  * 
  */
-public class DungeonTable {
+public class DungeonTable implements DungeonStorage {
 
 	private static final Log _log = LogFactory.getLog(DungeonTable.class);
 
@@ -46,6 +47,7 @@ public class DungeonTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		Connection cn = null;
@@ -184,6 +186,7 @@ public class DungeonTable {
 	 * @param pc
 	 * @return
 	 */
+	@Override
 	public boolean dg(final int locX, final int locY, final int mapId,
 			final L1PcInstance pc) {
 		final int servertime = L1GameTimeClock.getInstance().currentTime()

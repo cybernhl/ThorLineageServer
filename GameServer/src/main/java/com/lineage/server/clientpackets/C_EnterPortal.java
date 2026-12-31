@@ -5,6 +5,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.DungeonTable;
+import com.lineage.server.datatables.storage.DungeonStorage;
 import com.lineage.server.model.Instance.L1PcInstance;
 
 /**
@@ -43,7 +44,8 @@ public class C_EnterPortal extends ClientBasePacket {
 				return;
 			}
 			// 執行座標移動
-			DungeonTable.get().dg(locx, locy, pc.getMap().getId(), pc);
+			final DungeonStorage dungeon = DungeonTable.get();
+			dungeon.dg(locx, locy, pc.getMap().getId(), pc);
 			
 		} catch (final Exception e) {
 			//_log.error(e.getLocalizedMessage(), e);
