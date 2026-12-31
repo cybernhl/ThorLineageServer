@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.MapExpStorage;
 import com.lineage.server.datatables.storage.ArmorSetStorage;
 import com.lineage.server.datatables.storage.MapLevelStorage;
 import com.lineage.server.datatables.storage.PetItemStorage;
@@ -160,7 +161,8 @@ public class GameServer {
 
 			MapsTable.get().load();// 地圖設置
 
-			MapExpTable.get().load();// 地圖經驗設置
+			final MapExpStorage mapExpTable = MapExpTable.get();
+			mapExpTable.load();// 地圖經驗設置
 			
 			final MapLevelStorage mapLevelTable = MapLevelTable.get();
 			mapLevelTable.load();// 地圖等級限制

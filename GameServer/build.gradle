@@ -1509,6 +1509,12 @@ task runArmorSetStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ArmorSetStorageReferrerSwitchTest"
 }
+task runMapExpStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs MapExpStorageReferrerSwitchTest (MapExpStorage 參照端切換完成邊界測試：GameServer load 改經 MapExpStorage 型別，實例參照端全數切換完成（Teleportation 註解內舊呼叫保留未動）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.MapExpStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
