@@ -1491,6 +1491,12 @@ task runDollPowerStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.DollPowerStorageReferrerSwitchTest"
 }
+task runPetItemStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs PetItemStorageReferrerSwitchTest (PetItemStorage 參照端切換完成邊界測試：L1PetInstance 兩處、L1ItemStatus getTemplate 與 GameServer load 改經 PetItemStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.PetItemStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

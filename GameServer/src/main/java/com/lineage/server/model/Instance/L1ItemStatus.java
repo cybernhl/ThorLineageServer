@@ -6,6 +6,7 @@ import com.custom.bless.BlessStatFactory;
 import com.lineage.server.datatables.CardUseTalble;
 import com.lineage.server.datatables.storage.CardUseStorage;
 import com.lineage.server.datatables.PetItemTable;
+import com.lineage.server.datatables.storage.PetItemStorage;
 import com.lineage.server.templates.L1Item;
 import com.lineage.server.templates.L1ItemPower_name;
 import com.lineage.server.templates.L1PetItem;
@@ -98,7 +99,8 @@ public class L1ItemStatus {
                 return this.etcitem();
 
             case -12: // 寵物用具
-                final L1PetItem petItem = PetItemTable.get().getTemplate(this._item.getItemId());
+                final PetItemStorage petItemTable = PetItemTable.get();
+                final L1PetItem petItem = petItemTable.getTemplate(this._item.getItemId());
                 // 武器
                 if (petItem.isWeapom()) {
                     return this.petweapon(petItem);

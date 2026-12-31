@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.PetItemStorage;
 import com.lineage.server.datatables.storage.DollPowerStorage;
 import com.lineage.server.datatables.storage.EventStorage;
 import com.lineage.server.datatables.storage.DungeonStorage;
@@ -261,7 +262,8 @@ public class GameServer {
 
 			PetTypeTable.load();// 寵物種族資料
 
-			PetItemTable.get().load();// 寵物道具資料
+			final PetItemStorage petItemTable = PetItemTable.get();
+			petItemTable.load();// 寵物道具資料
 			
 			ItemBoxTable.get().load();// 箱子開出物設置
 
