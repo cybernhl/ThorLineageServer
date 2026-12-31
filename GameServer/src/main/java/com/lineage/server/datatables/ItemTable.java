@@ -25,6 +25,7 @@ import com.lineage.server.templates.L1ItemsWeapon;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 import com.lineage.server.world.World;
+import com.lineage.server.datatables.storage.ItemStorage;
 
 /**
  * 道具,武器,防具資料
@@ -32,7 +33,7 @@ import com.lineage.server.world.World;
  * @author dexc
  *
  */
-public class ItemTable {
+public class ItemTable implements ItemStorage {
 
 	private static final Log _log = LogFactory.getLog(ItemTable.class);
 
@@ -247,6 +248,8 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 		}
 		return _instance;
 	}
+
+	@Override
 
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -557,6 +560,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	/**
 	 * 具有套裝設置的物件 加入效果數字陣列
 	 */
+	@Override
 	public void se_mode() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		for (final L1Item item : this._allTemplates) {
@@ -579,6 +583,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	 * @param id
 	 * @return
 	 */
+	@Override
 	public L1Item getTemplate(final int id) {
 		try {
 			return this._allTemplates[id];
@@ -593,6 +598,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	 * @param nameid
 	 * @return
 	 */
+	@Override
 	public L1Item getTemplate(final String nameid) {
 		for (final L1Item item : this._allTemplates) {
 			if ((item != null) && item.getNameId().equals(nameid)) {
@@ -607,6 +613,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	 * @param itemId
 	 * @return
 	 */
+	@Override
 	public L1ItemInstance createItem(final int itemId) {
 		final L1Item temp = this.getTemplate(itemId);
 		if (temp == null) {
@@ -627,6 +634,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	 * @param name
 	 * @return
 	 */
+	@Override
 	public int findItemIdByName(final String name) {
 		int itemid = 0;
 		for (final L1Item item : this._allTemplates) {
@@ -643,6 +651,7 @@ private static Map<Integer, L1ItemsArmor> _itemsarmor1;
 	 * @param name
 	 * @return
 	 */
+	@Override
 	public int findItemIdByNameWithoutSpace(final String name) {
 		int itemid = 0;
 		for (final L1Item item : this._allTemplates) {

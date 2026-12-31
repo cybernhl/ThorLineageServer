@@ -1437,6 +1437,12 @@ task runSprStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.SprStorageInterfaceTest"
 }
+task runItemStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemStorageInterfaceTest (singleton 介面邊界測試：ItemTable 實作 ItemStorage、get 入口不變、OnlineGiftSet 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

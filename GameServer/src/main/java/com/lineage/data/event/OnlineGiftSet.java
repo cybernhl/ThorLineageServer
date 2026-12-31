@@ -20,6 +20,7 @@ import com.lineage.server.templates.L1Item;
 import com.lineage.server.thread.GeneralThreadPool;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.world.World;
+import com.lineage.server.datatables.storage.ItemStorage;
 
 /**
  * 連線獎勵系統<BR>
@@ -128,7 +129,8 @@ public class OnlineGiftSet extends EventExecutor {
 					if (iteminfo == null) {
 						continue;
 					}
-					final L1ItemInstance item = ItemTable.get().createItem(iteminfo._getItemId);
+					final ItemStorage itemTable = ItemTable.get();
+					final L1ItemInstance item = itemTable.createItem(iteminfo._getItemId);
 					item.setCount(iteminfo._getAmount);
 					if (item != null) {
 						// 加入背包成功
