@@ -1700,6 +1700,12 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   9 檢查 PASS。Commit `ef23068`，Build 52937291914
   （JDK 17/21，含新測試）／Smoke 52937302252
   雙模式流程全串 success。tag `0.i.b`。
+- 第二百二十八輪（完成）：singleton 介面小步
+  `DoorSpawnStorage`（DoorSpawnTable 實作、入口不變、
+  L1CrownInstance 首切（GameServer load 未切））。DoorSpawnStorageInterfaceTest
+  4 檢查 PASS。Commit `4b594a4`，Build 52937683357
+  （JDK 17/21，含新測試）／Smoke 52937690399
+  雙模式流程全串 success。tag `0.i.c`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
