@@ -15,6 +15,7 @@ import com.lineage.data.npc.shop.CustomPlayerShopByNpc;
 import com.lineage.mina.CustomSafeConnectIP;
 import com.lineage.mina.MinaCoreFactory;
 import com.lineage.server.datatables.*;
+import com.lineage.server.datatables.storage.EventStorage;
 import com.lineage.server.datatables.storage.DungeonStorage;
 import com.lineage.server.datatables.storage.CommandsStorage;
 import com.lineage.server.datatables.storage.WeaponSkillStorage;
@@ -384,10 +385,11 @@ public class GameServer {
 			
 			
 			// 各項特殊活動設置啟動
-			EventTable.get().load();
+			final EventStorage eventTable = EventTable.get();
+			eventTable.load();
 			
 			// 特殊活動設置召喚啟動
-			if (EventTable.get().size() > 0) {
+			if (eventTable.size() > 0) {
 				EventSpawnTable.get().load();
 			}
 			

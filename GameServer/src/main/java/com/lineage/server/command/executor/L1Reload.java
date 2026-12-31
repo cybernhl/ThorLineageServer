@@ -2,6 +2,7 @@ package com.lineage.server.command.executor;
 
 import com.lineage.server.datatables.*;
 import com.lineage.server.datatables.storage.DungeonStorage;
+import com.lineage.server.datatables.storage.EventStorage;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -97,7 +98,8 @@ public class L1Reload implements L1CommandExecutor {
                 pc.sendPackets(new S_SystemMessage("重新載入活動設置資料數量。"));
             }
 
-            EventTable.get().load();
+            final EventStorage eventTable = EventTable.get();
+            eventTable.load();
 
         }else if (arg.equalsIgnoreCase("dungeon")) {
             if (pc == null) {
