@@ -1461,6 +1461,12 @@ task runItemTeleportStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.ItemTeleportStorageReferrerSwitchTest"
 }
+task runWeaponSkillStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs WeaponSkillStorageReferrerSwitchTest (WeaponSkillStorage 參照端切換完成邊界測試：L1ReloadWeapon 與 GameServer load 改經 WeaponSkillStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.WeaponSkillStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

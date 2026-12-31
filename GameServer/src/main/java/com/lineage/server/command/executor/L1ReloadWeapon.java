@@ -2,6 +2,7 @@ package com.lineage.server.command.executor;
 
 import com.lineage.server.datatables.ItemTable;
 import com.lineage.server.datatables.WeaponSkillTable;
+import com.lineage.server.datatables.storage.WeaponSkillStorage;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -30,7 +31,8 @@ public class L1ReloadWeapon implements L1CommandExecutor {
 	public void execute(L1PcInstance paramL1PcInstance, String paramString1,
 			String paramString2) {
 		ItemTable.get().load();
-		WeaponSkillTable.get().load();
+		final WeaponSkillStorage weaponSkillTable = WeaponSkillTable.get();
+		weaponSkillTable.load();
 		paramL1PcInstance.sendPackets(new S_SystemMessage(
 				"[weapon]+[weapon_skill]資料庫已重讀完成!"));
 
