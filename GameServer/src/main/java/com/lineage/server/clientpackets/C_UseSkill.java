@@ -10,6 +10,7 @@ import org.apache.commons.logging.LogFactory;
 
 import com.lineage.echo.ClientExecutor;
 import com.lineage.server.datatables.PolyTable;
+import com.lineage.server.datatables.storage.PolyStorage;
 import com.lineage.server.model.L1Object;
 import com.lineage.server.model.PcSkillCooldownRules;
 import com.lineage.server.model.L1PolyMorph;
@@ -94,7 +95,8 @@ public class C_UseSkill extends ClientBasePacket {
 
 			// 變身限制
 			final int polyId = pc.getTempCharGfx();
-			final L1PolyMorph poly = PolyTable.get().getTemplate(polyId);
+			final PolyStorage polyTable = PolyTable.get();
+			final L1PolyMorph poly = polyTable.getTemplate(polyId);
 			// 該變身無法使用魔法
 			if ((poly != null) && !poly.canUseSkill()) {
 				isError = true;

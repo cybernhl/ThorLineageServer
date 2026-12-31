@@ -6,6 +6,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.PolyTable;
+import com.lineage.server.datatables.storage.PolyStorage;
 import com.lineage.server.model.Instance.L1ItemInstance;
 import com.lineage.server.model.Instance.L1MonsterInstance;
 import com.lineage.server.model.Instance.L1PcInstance;
@@ -179,7 +180,8 @@ public class L1PolyMorph {
 		if ((pc == null) || pc.isDead()) {
 			return;
 		}
-		final L1PolyMorph poly = PolyTable.get().getTemplate(s);
+		final PolyStorage polyTable = PolyTable.get();
+		final L1PolyMorph poly = polyTable.getTemplate(s);
 		if ((poly != null) || s.equals("none")) {
 			if (s.equals("none")) {
 
@@ -324,7 +326,8 @@ public class L1PolyMorph {
 	// 指定polyIdweapontType武器裝備出來？
 	public static boolean isEquipableWeapon(final int polyId, final int weaponType) {
 		try {
-			final L1PolyMorph poly = PolyTable.get().getTemplate(polyId);
+			final PolyStorage polyTable = PolyTable.get();
+			final L1PolyMorph poly = polyTable.getTemplate(polyId);
 			if (poly == null) {
 				return true;
 			}
@@ -344,7 +347,8 @@ public class L1PolyMorph {
 	// 指定polyIdarmorType防具裝備出來？
 	public static boolean isEquipableArmor(final int polyId, final int armorType) {
 		try {
-			final L1PolyMorph poly = PolyTable.get().getTemplate(polyId);
+			final PolyStorage polyTable = PolyTable.get();
+			final L1PolyMorph poly = polyTable.getTemplate(polyId);
 			if (poly == null) {
 				return true;
 			}
@@ -364,7 +368,8 @@ public class L1PolyMorph {
 	// 指定polyId何變身、變身？
 	public static boolean isMatchCause(final int polyId, final int cause) {
 		try {
-			final L1PolyMorph poly = PolyTable.get().getTemplate(polyId);
+			final PolyStorage polyTable = PolyTable.get();
+			final L1PolyMorph poly = polyTable.getTemplate(polyId);
 			if (poly == null) {
 				return true;
 			}
