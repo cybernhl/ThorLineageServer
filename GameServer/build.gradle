@@ -1377,6 +1377,12 @@ task runDoorSpawnStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.DoorSpawnStorageInterfaceTest"
 }
+task runDungeonStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DungeonStorageInterfaceTest (singleton 介面邊界測試：DungeonTable 實作 DungeonStorage、get 入口不變、C_EnterPortal 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DungeonStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
