@@ -6,6 +6,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.ArmorSetTable;
+import com.lineage.server.datatables.storage.ArmorSetStorage;
 import com.lineage.server.datatables.ItemTable;
 import com.lineage.server.model.Instance.L1PcInstance;
 import com.lineage.server.templates.L1ArmorSets;
@@ -80,7 +81,8 @@ public abstract class ArmorSet {
 	 */
 	public static void load() {
 		try {
-			for (final L1ArmorSets armorSets : ArmorSetTable.get().getAllList()) {
+			final ArmorSetStorage armorSetTable = ArmorSetTable.get();
+			for (final L1ArmorSets armorSets : armorSetTable.getAllList()) {
 				final int id = armorSets.getId();
 				int[] gfxs = null;
 				if (armorSets.get_gfxs() != null) {

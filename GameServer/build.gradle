@@ -1353,6 +1353,12 @@ task runMapExpStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.MapExpStorageInterfaceTest"
 }
+task runArmorSetStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ArmorSetStorageInterfaceTest (singleton 介面邊界測試：ArmorSetTable 實作 ArmorSetStorage、get 入口不變、ArmorSet 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ArmorSetStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
