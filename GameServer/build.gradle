@@ -1539,6 +1539,12 @@ task runGetBackRestartStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.GetBackRestartStorageReferrerSwitchTest"
 }
+task runItemMsgStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs ItemMsgStorageReferrerSwitchTest (ItemMsgStorage 參照端切換完成邊界測試：GameServer load 改經 ItemMsgStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.ItemMsgStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
