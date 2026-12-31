@@ -1401,6 +1401,12 @@ task runCharObjidStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.CharObjidStorageInterfaceTest"
 }
+task runDollPowerStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DollPowerStorageInterfaceTest (singleton 介面邊界測試：DollPowerTable 實作 DollPowerStorage、get 入口不變、DollSolution 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DollPowerStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

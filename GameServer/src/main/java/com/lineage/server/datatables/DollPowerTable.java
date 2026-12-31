@@ -16,6 +16,7 @@ import com.lineage.server.templates.L1Doll;
 import com.lineage.server.templates.L1Item;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
+import com.lineage.server.datatables.storage.DollPowerStorage;
 
 /**
  * 娃娃能力資料
@@ -23,7 +24,7 @@ import com.lineage.server.utils.SQLUtil;
  * @author dexc
  *
  */
-public class DollPowerTable {
+public class DollPowerTable implements DollPowerStorage {
 
 	private static final Log _log = LogFactory.getLog(DollPowerTable.class);
 
@@ -44,6 +45,8 @@ public class DollPowerTable {
 		}
 		return _instance;
 	}
+
+	@Override
 
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
@@ -247,6 +250,7 @@ public class DollPowerTable {
 	 * @param key
 	 * @return
 	 */
+	@Override
 	public L1Doll get_type(int key) {
 		return _powerMap.get(key);
 	}
@@ -255,6 +259,7 @@ public class DollPowerTable {
 	 * 傳回娃娃能力設置
 	 * @return
 	 */
+	@Override
 	public HashMap<Integer, L1Doll> map() {
 		return _powerMap;
 	}
