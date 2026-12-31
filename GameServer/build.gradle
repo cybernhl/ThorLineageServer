@@ -1413,6 +1413,12 @@ task runMapsStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.MapsStorageInterfaceTest"
 }
+task runNpcStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs NpcStorageInterfaceTest (singleton 介面邊界測試：NpcTable 實作 NpcStorage、get 入口不變、Pet_Collar 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.NpcStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

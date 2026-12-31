@@ -1749,6 +1749,14 @@ _originalBowHitup/_baseBowHitup 等原始/基礎能力欄位（有 reset 與
   Commit `502bf5f`，Build 52941949164
   （JDK 17/21，含新測試）／Smoke 52941954249
   雙模式流程全串 success。tag `0.i.h`。
+- 第二百三十四輪（完成）：singleton 介面小步
+  `MapsStorage`（MapsTable 實作、入口不變、
+  Clan_Teleprot 首切（GameServer load 未切））。
+  MapsStorageInterfaceTest 25 檢查 PASS。
+  Commit `2816747`＋修正 `e968553`（final class
+  漏 implements，首跑紅後修正），Build 52942651355
+  （JDK 17/21，含新測試）／Smoke 52942656539
+  雙模式流程全串 success。tag `0.i.i`。
 - 跳過候選（需先處理外部介面）：public `_originalHpr`/`_originalMpr`、
   public `_oldTime`（public 欄位外部可直接存取，抽出即改介面）；
   package-private `_venom_resist`（同 package 類別可直接存取，
