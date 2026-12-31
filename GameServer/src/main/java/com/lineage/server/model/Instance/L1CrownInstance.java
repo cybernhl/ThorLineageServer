@@ -8,6 +8,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import com.lineage.server.datatables.DoorSpawnTable;
+import com.lineage.server.datatables.storage.DoorSpawnStorage;
 import com.lineage.server.datatables.lock.ClanReading;
 import com.lineage.server.model.L1CastleLocation;
 import com.lineage.server.model.L1Clan;
@@ -214,7 +215,8 @@ public class L1CrownInstance extends L1NpcInstance {
 			warspawn.spawnTower(castle_id);
 
 			// 城門元戾
-			for (final L1DoorInstance door : DoorSpawnTable.get().getDoorList()) {
+			final DoorSpawnStorage doorSpawn = DoorSpawnTable.get();
+			for (final L1DoorInstance door : doorSpawn.getDoorList()) {
 				if (L1CastleLocation.checkInWarArea(castle_id, door)) {
 					door.repairGate();
 				}

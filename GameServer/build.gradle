@@ -1371,6 +1371,12 @@ task runNpcChatStorageInterfaceTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.NpcChatStorageInterfaceTest"
 }
+task runDoorSpawnStorageInterfaceTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DoorSpawnStorageInterfaceTest (singleton 介面邊界測試：DoorSpawnTable 實作 DoorSpawnStorage、get 入口不變、L1CrownInstance 首切（GameServer load 未切）)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DoorSpawnStorageInterfaceTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"

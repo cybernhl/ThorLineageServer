@@ -16,6 +16,7 @@ import com.lineage.server.templates.L1Npc;
 import com.lineage.server.utils.PerformanceTimer;
 import com.lineage.server.utils.SQLUtil;
 import com.lineage.server.world.World;
+import com.lineage.server.datatables.storage.DoorSpawnStorage;
 
 /**
  * 門資料
@@ -23,7 +24,7 @@ import com.lineage.server.world.World;
  * @author dexc
  *
  */
-public class DoorSpawnTable {
+public class DoorSpawnTable implements DoorSpawnStorage {
 
 	private static final Log _log = LogFactory.getLog(DoorSpawnTable.class);
 
@@ -38,6 +39,7 @@ public class DoorSpawnTable {
 		return _instance;
 	}
 
+	@Override
 	public void load() {
 		final PerformanceTimer timer = new PerformanceTimer();
 		int i = 0;
@@ -109,6 +111,7 @@ public class DoorSpawnTable {
 		_log.info("載入門資料數量: " + i + "(" + timer.get() + "ms)");
 	}
 
+	@Override
 	public L1DoorInstance[] getDoorList() {
 		return _doorList.toArray(new L1DoorInstance[_doorList.size()]);
 	}
