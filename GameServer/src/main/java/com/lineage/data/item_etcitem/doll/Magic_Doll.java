@@ -7,6 +7,7 @@ import com.lineage.config.ConfigAlt;
 import com.lineage.config.ConfigOther;
 import com.lineage.data.executor.ItemExecutor;
 import com.lineage.server.datatables.DollPowerTable;
+import com.lineage.server.datatables.storage.DollPowerStorage;
 import com.lineage.server.datatables.ItemTable;
 import com.lineage.server.datatables.NpcTable;
 import com.lineage.server.model.L1War;
@@ -86,8 +87,9 @@ public class Magic_Doll extends ItemExecutor {
       					pc.sendPackets(new S_ServerMessage("\\fY不能攜帶相同的娃娃"));
       					return;
       				}
-      			    L1Doll Dolltype = DollPowerTable.get().get_type(itemId);
-      			    L1Doll Dolltype2 = DollPowerTable.get().get_type(itemid2);
+      			    final DollPowerStorage dollPowerTable = DollPowerTable.get();
+      			    L1Doll Dolltype = dollPowerTable.get_type(itemId);
+      			    L1Doll Dolltype2 = dollPowerTable.get_type(itemid2);
       			    if((Dolltype.get_type() == Dolltype2.get_type())&& (Dolltype.get_type()>0)&&(Dolltype2.get_type()>0) )	{
       				pc.sendPackets(new S_ServerMessage("\\fY不能攜帶相同類型的娃娃"));
       					return;
@@ -124,7 +126,8 @@ public class Magic_Doll extends ItemExecutor {
         }
 
         boolean iserror = false;
-        final L1Doll type = DollPowerTable.get().get_type(itemId);
+        final DollPowerStorage dollPowerTable = DollPowerTable.get();
+        final L1Doll type = dollPowerTable.get_type(itemId);
         if (type != null) {
             if (type.get_need() != null) {
                 final int[] itemids = type.get_need();

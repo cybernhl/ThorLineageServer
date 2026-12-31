@@ -1485,6 +1485,12 @@ task runEventStorageReferrerSwitchTest(type: JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = "com.lineage.EventStorageReferrerSwitchTest"
 }
+task runDollPowerStorageReferrerSwitchTest(type: JavaExec) {
+    group = "verification"
+    description = "Runs DollPowerStorageReferrerSwitchTest (DollPowerStorage 參照端切換完成邊界測試：Magic_Doll 三處 get_type（迴圈內兩處共用一次 get）與 GameServer load 改經 DollPowerStorage 型別，實例參照端全數切換完成)"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "com.lineage.DollPowerStorageReferrerSwitchTest"
+}
 task runAllatori(type: JavaExec) {
     group = "obfuscation"
     description = "Runs Allatori obfuscator"
